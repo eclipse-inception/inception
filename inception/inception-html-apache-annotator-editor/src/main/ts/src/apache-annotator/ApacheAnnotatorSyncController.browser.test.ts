@@ -22,6 +22,8 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import {
     buildDocumentStructure,
+    calculateStartOffset,
+    measureOffsetTops,
     type DocumentStructureStrategy,
 } from '@inception-project/inception-js-api';
 
@@ -520,6 +522,198 @@ describe('ApacheAnnotatorSyncController regressions', () => {
         style.remove();
 
         expect(diffs).toEqual([]);
+    });
+    it('measures offsets in secluded sections where they are laid out in full', () => {
+        const p = nestedPane();
+        const style = document.createElement('style');
+        style.textContent = SECLUSION_CSS;
+        document.head.appendChild(style);
+        materialize(p);
+
+        // The viewport at the end, far past "part", which hides "a1" and "a2"
+        const root = p.container.firstElementChild!;
+        const part = p.section('part');
+        const offsets = [
+            calculateStartOffset(root, p.section('a2')),
+            // Text in "part" itself after the hidden chapters, which moves up when they are hidden
+            calculateStartOffset(root, part.lastElementChild!),
+            calculateStartOffset(root, p.section('b')),
+        ];
+        p.container.scrollTop = p.container.scrollHeight;
+        const scrollTop = p.container.scrollTop;
+
+        const plain = p.controller.measureOffsets(offsets);
+        setSeclusion(p, true);
+        expect(part.classList.contains('iaa-secluded')).toBe(true);
+        // Measure again, instead of taking what was measured before the seclusion
+        p.controller.layoutChanged();
+        const secluded = p.controller.measureOffsets(offsets);
+
+        // The seclusion and the scroll position are as they were
+        expect(part.classList.contains('iaa-secluded')).toBe(true);
+        expect(p.container.scrollTop).toBe(scrollTop);
+        setSeclusion(p, false);
+        style.remove();
+
+        expect(plain[0]).toBeLessThan(plain[1]);
+        secluded.forEach((top, i) => expect(Math.abs(top - plain[i])).toBeLessThanOrEqual(1));
+    });
+
+    it('lays out the document for measuring once per layout, for the regions and the strip alike', () => {
+        const p = nestedPane();
+        const style = document.createElement('style');
+        style.textContent = SECLUSION_CSS;
+        document.head.appendChild(style);
+        materialize(p);
+        p.container.scrollTop = p.container.scrollHeight;
+        setSeclusion(p, true);
+
+        const root = p.container.firstElementChild!;
+        const starts = ['a1', 'a2', 'b'].map((key) => calculateStartOffset(root, p.section(key)));
+        p.controller.setExternalSyncRegions(
+            starts.map((start, i) => ({ key: `r${i}`, start, kind: 'unchanged' }))
+        );
+
+        // Lifting the seclusion takes the class off the secluded sections and puts it back
+        let lifts = 0;
+        const observer = new MutationObserver((records) => (lifts += records.length));
+        const observe = () => observer.observe(root, { attributeFilter: ['class'], subtree: true });
+        const measure = (offsets: number[]) => {
+            lifts = 0;
+            observe();
+            const tops = p.controller.measureOffsets(offsets);
+            lifts += observer.takeRecords().length;
+            observer.disconnect();
+            return { tops, lifts };
+        };
+
+        // The strip asks for one start first: the regions are measured along with it
+        const first = measure([starts[1]]);
+        expect(first.lifts).toBeGreaterThan(0);
+        const regions = measure(starts);
+        expect(regions.lifts).toBe(0);
+        expect(regions.tops[1]).toBe(first.tops[0]);
+
+        // What was measured before is measured again once the layout has changed
+        p.controller.layoutChanged();
+        const again = measure(starts);
+        expect(again.lifts).toBeGreaterThan(0);
+        expect(again.tops).toEqual(regions.tops);
+
+        setSeclusion(p, false);
+        style.remove();
+    });
+
+    it('places offsets after the last rendered text at the end and never measures one higher than the one before', () => {
+        const p = build(500, (root) => {
+            for (let i = 0; i < 6; i++) root.appendChild(paragraph());
+            // Text only an overlay holds, after the last paragraph
+            const marks = document.createElement('div');
+            marks.className = 'iaa-diff-marks';
+            marks.textContent = 'marks';
+            root.appendChild(marks);
+        });
+        const root = p.container.firstElementChild!;
+        const paragraphs = root.querySelectorAll('p');
+        const first = calculateStartOffset(root, paragraphs[0]);
+        const last = calculateStartOffset(root, paragraphs[paragraphs.length - 1]);
+        const overlay = root.textContent!.lastIndexOf('marks');
+
+        const [firstTop, lastTop, overlayTop, earlierTop] = p.controller.measureOffsets([
+            first,
+            last,
+            overlay,
+            first,
+        ]);
+        // The first paragraph comes after the title
+        expect(firstTop).toBeGreaterThan(0);
+        expect(lastTop).toBeGreaterThan(firstTop);
+        expect(overlayTop).toBe(p.container.scrollHeight);
+        expect(earlierTop).toBe(overlayTop);
+
+        // The first region starts at the top of the document, the others where their text starts
+        p.controller.setExternalSyncRegions([
+            { key: 'r0', start: first, kind: 'unchanged' },
+            { key: 'r1', start: last, kind: 'unchanged' },
+            { key: 'r2', start: overlay, kind: 'unchanged' },
+        ]);
+        expect(p.controller.externalBoundaries()!.map((boundary) => boundary.top)).toEqual([
+            0,
+            lastTop,
+            p.container.scrollHeight,
+        ]);
+    });
+
+    it('reads the text of secluded sections for the diff like the rest', () => {
+        const p = nestedPane();
+        const style = document.createElement('style');
+        style.textContent = SECLUSION_CSS;
+        document.head.appendChild(style);
+        materialize(p);
+        p.container.scrollTop = p.container.scrollHeight;
+
+        const plain = p.controller.getDiffSource();
+        // "a1" is secluded inside the secluded "part", so it is not displayed at all
+        setSeclusion(p, true);
+        expect(getComputedStyle(p.section('a1')).display).toBe('none');
+        const secluded = p.controller.getDiffSource();
+
+        expect(p.section('a1').classList.contains('iaa-secluded')).toBe(true);
+        setSeclusion(p, false);
+        style.remove();
+
+        expect(plain.units.length).toBeGreaterThan(40);
+        expect(secluded).toEqual(plain);
+    });
+});
+
+describe('measureOffsetTops', () => {
+    /**
+     * A pane holding the given HTML, and where the first character of an element matching a
+     * selector is drawn: below the element's top by the half-leading of its line.
+     */
+    function measured(html: string) {
+        const p = build(500, (root) => root.insertAdjacentHTML('beforeend', html));
+        const root = p.container.firstElementChild!;
+        const top = (selector: string) => {
+            const text = root.querySelector(selector)!.firstChild!;
+            const range = document.createRange();
+            range.setStart(text, 0);
+            range.setEnd(text, String.fromCodePoint(text.nodeValue!.codePointAt(0)!).length);
+            return range.getBoundingClientRect().top;
+        };
+        return { root, top };
+    }
+
+    it('measures at the first rendered character at or after an offset', () => {
+        const { root, top } = measured('<p id="a">one</p>\n\n<p id="b">two</p>');
+        const offset = (text: string) => root.textContent!.indexOf(text);
+        const [a, gap, b] = measureOffsetTops(root, [offset('one'), offset('\n\n'), offset('two')]);
+        expect(Math.abs(a! - top('#a'))).toBeLessThanOrEqual(1);
+        // The whitespace between the blocks has no box: the next character is measured instead
+        expect(gap).toBe(b);
+        expect(Math.abs(b! - top('#b'))).toBeLessThanOrEqual(1);
+    });
+
+    it('skips text that is ignored or not rendered, and gives null after the last rendered text', () => {
+        const { root, top } = measured(
+            '<p id="a">one</p><div class="overlay">x</div><p id="b">two</p><div class="overlay">y</div>'
+        );
+        const text = root.textContent!;
+        const tops = measureOffsetTops(root, [text.indexOf('x'), text.indexOf('y')], '.overlay');
+        expect(Math.abs(tops[0]! - top('#b'))).toBeLessThanOrEqual(1);
+        expect(tops[1]).toBeNull();
+    });
+
+    it('measures text starting with a character outside the basic plane', () => {
+        const { root, top } = measured('<p id="a">\u{1F600} smile</p><p id="b">\u{1F600}</p>');
+        const text = root.textContent!;
+        const tops = measureOffsetTops(root, [
+            text.indexOf('\u{1F600}'),
+            text.lastIndexOf('\u{1F600}'),
+        ]);
+        expect(Math.abs(tops[0]! - top('#a'))).toBeLessThanOrEqual(1);
+        expect(Math.abs(tops[1]! - top('#b'))).toBeLessThanOrEqual(1);
     });
 });
 

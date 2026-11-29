@@ -1026,3 +1026,268 @@ describe('ApacheAnnotatorSyncController region geometry', () => {
         expect(controller.isApplyingViewportSync()).toBe(false);
     });
 });
+
+describe('external sync regions', () => {
+    const CLIENT_HEIGHT = 500;
+    let root: HTMLElement;
+    let container: HTMLElement;
+    let controller: ApacheAnnotatorSyncController;
+
+    beforeEach(() => {
+        root = document.createElement('div');
+        root.innerHTML = '<p>first</p><p>second</p>';
+        container = document.createElement('div');
+        container.appendChild(root);
+        document.body.appendChild(container);
+        controller = new ApacheAnnotatorSyncController(root, () => container);
+        // These tests read where a sync puts the viewport right away
+        controller.glide = false;
+    });
+
+    afterEach(() => container.remove());
+
+    /** Supply the regions from outside, already measured at the given content positions. */
+    function external(regions: [string, number][], scrollHeight: number) {
+        Object.defineProperty(container, 'scrollHeight', { value: scrollHeight });
+        Object.defineProperty(container, 'clientHeight', { value: CLIENT_HEIGHT });
+        container.getBoundingClientRect = () => ({ top: 0 }) as DOMRect;
+
+        controller.setExternalSyncRegions(regions.map(([key], i) => ({ key, start: i })));
+        const internals = controller as any;
+        internals.externalRegionsLayout = internals.layoutKey(container);
+        regions.forEach(([, top], i) => (internals.externalRegions[i].scrollTop = top));
+    }
+
+    it('creeps through the end of the region before while the other side is in something this side does not have', () => {
+        external(
+            [
+                ['a', 0],
+                ['b', 1000],
+            ],
+            3000
+        );
+        const sections: SectionTop[] = [
+            { key: 'a', top: 0 },
+            { key: 'inserted', top: 0.3 },
+            { key: 'b', top: 0.5 },
+        ];
+
+        const syncPoints = [0.3, 0.4, 0.5].map((scrollProgress) => {
+            controller.reset();
+            controller.scrollToViewportPosition({
+                begin: 0,
+                fraction: 0,
+                scrollProgress,
+                sectionKey: 'inserted',
+                sectionFraction: 0.5,
+                sections,
+            });
+            return Math.round((controller as any).syncPointAt(container));
+        });
+        // The last half viewport (250 px) of 'a' is given to the inserted block
+        expect(syncPoints).toEqual([750, 875, 1000]);
+    });
+
+    it('reports the region at the end while overscrolled past it', () => {
+        external(
+            [
+                ['inserted-elsewhere', 0],
+                ['b', 1000],
+            ],
+            3000
+        );
+        const maxScroll = 3000 - CLIENT_HEIGHT;
+
+        // Safari rubber-banding: scrollTop briefly lies outside [0, maxScroll]
+        const report = (scrollTop: number) => {
+            Object.defineProperty(container, 'scrollTop', { value: scrollTop, configurable: true });
+            const pos = { begin: 0, end: 0, fraction: 0 } as ViewportScrollPosition;
+            (controller as any).augmentWithSectionPosition(pos, container);
+            return [pos.sectionKey, pos.sectionFraction];
+        };
+
+        expect(report(-8)).toEqual(report(0));
+        expect(report(-8)).toEqual(['inserted-elsewhere', 0]);
+        expect(report(maxScroll + 8)).toEqual(report(maxScroll));
+        expect(report(maxScroll + 8)).toEqual(['b', 1]);
+    });
+
+    it('uses the regions of the document structure again once cleared', () => {
+        controller.setExternalSyncRegions([{ key: 'a', start: 0 }]);
+        controller.setExternalSyncRegions(null);
+        expect((controller as any).syncRegions()).toBeUndefined();
+    });
+
+    it('reports where the regions start, with their kinds, until they are cleared', () => {
+        Object.defineProperty(container, 'scrollHeight', { value: 3000 });
+        Object.defineProperty(container, 'clientHeight', { value: CLIENT_HEIGHT });
+        controller.setExternalSyncRegions([
+            { key: 'a', start: 0, kind: 'unchanged' },
+            { key: 'b', start: 1, kind: 'changed' },
+            { key: 'c', start: 2, kind: 'inserted' },
+        ]);
+        // Measured already, as in external() above: jsdom has no layout to measure
+        const internals = controller as any;
+        internals.externalRegionsLayout = internals.layoutKey(container);
+        [0, 1000, 2000].forEach((top, i) => (internals.externalRegions[i].scrollTop = top));
+
+        const boundaries = controller.externalBoundaries();
+        expect(boundaries).toEqual([
+            { top: 0, kind: 'unchanged' },
+            { top: 1000, kind: 'changed' },
+            { top: 2000, kind: 'inserted' },
+        ]);
+        // Kept for the layout it was measured in
+        expect(controller.externalBoundaries()).toBe(boundaries);
+
+        controller.setExternalSyncRegions(null);
+        expect(controller.externalBoundaries()).toBeUndefined();
+    });
+
+    it('reports the boundaries anew once the scroll sync has measured the regions in a new layout', () => {
+        let scrollHeight = 3000;
+        Object.defineProperty(container, 'scrollHeight', { get: () => scrollHeight });
+        Object.defineProperty(container, 'clientHeight', { value: CLIENT_HEIGHT });
+        controller.setExternalSyncRegions([
+            { key: 'a', start: 0, kind: 'unchanged' },
+            { key: 'b', start: 1, kind: 'changed' },
+        ]);
+        // jsdom has no layout: what a measurement finds is stubbed
+        let measuredTop = 1000;
+        controller.measureOffsets = () => [0, measuredTop];
+
+        expect(controller.externalBoundaries()?.slice(1)).toEqual([{ top: 1000, kind: 'changed' }]);
+
+        // The layout changes and the scroll sync measures the regions before the boundaries are
+        // asked for again
+        scrollHeight = 3600;
+        measuredTop = 1200;
+        (controller as any).syncRegions();
+        expect(controller.externalBoundaries()?.slice(1)).toEqual([{ top: 1200, kind: 'changed' }]);
+    });
+
+    it('measures again once told the content moved, although the scroll area kept its size', () => {
+        Object.defineProperty(container, 'scrollHeight', { value: 3000 });
+        Object.defineProperty(container, 'clientHeight', { value: CLIENT_HEIGHT });
+        controller.setExternalSyncRegions([
+            { key: 'a', start: 0, kind: 'unchanged' },
+            { key: 'b', start: 1, kind: 'changed' },
+        ]);
+        // jsdom has no layout: what a measurement finds is stubbed
+        let measuredTop = 1000;
+        controller.measureOffsets = () => [0, measuredTop];
+        const geometryVersion = () => controller.getViewportGeometry()?.layout;
+
+        expect(controller.externalBoundaries()?.slice(1)).toEqual([{ top: 1000, kind: 'changed' }]);
+        const before = geometryVersion();
+
+        // Inline labels render above 'b' inside a section that keeps its height: the text of 'b'
+        // moves down, the scroll area does not change
+        measuredTop = 1029;
+        expect(controller.externalBoundaries()?.slice(1)).toEqual([{ top: 1000, kind: 'changed' }]);
+
+        controller.layoutChanged();
+        expect(controller.externalBoundaries()?.slice(1)).toEqual([{ top: 1029, kind: 'changed' }]);
+        expect(geometryVersion()).not.toBe(before);
+    });
+
+    it('follows the same position again once its own regions have moved', () => {
+        Object.defineProperty(container, 'scrollHeight', { value: 3000 });
+        Object.defineProperty(container, 'clientHeight', { value: CLIENT_HEIGHT });
+        container.getBoundingClientRect = () => ({ top: 0 }) as DOMRect;
+        controller.setExternalSyncRegions([
+            { key: 'a', start: 0 },
+            { key: 'b', start: 1 },
+        ]);
+        // jsdom has no layout: what a measurement finds is stubbed
+        let measuredTop = 1000;
+        controller.measureOffsets = () => [0, measuredTop];
+        const target: ViewportScrollTarget = {
+            begin: 0,
+            fraction: 0,
+            scrollProgress: 0.5,
+            sectionKey: 'b',
+            sectionFraction: 0,
+            sections: [
+                { key: 'a', top: 0 },
+                { key: 'b', top: 0.5 },
+            ],
+        };
+        const syncPoint = () => Math.round((controller as any).syncPointAt(container));
+
+        controller.scrollToViewportPosition(target);
+        expect(syncPoint()).toBe(1000);
+
+        // Annotations render above 'b'; the sender has not moved and sends the same position again
+        measuredTop = 1200;
+        controller.layoutChanged();
+        controller.scrollToViewportPosition(target);
+        expect(syncPoint()).toBe(1200);
+    });
+
+    it('marks nothing for regions supplied without a kind', () => {
+        external(
+            [
+                ['a', 0],
+                ['b', 1000],
+            ],
+            3000
+        );
+        expect(controller.externalBoundaries()).toEqual([]);
+    });
+});
+
+describe('getDiffSource', () => {
+    let root: HTMLElement;
+    let container: HTMLElement;
+
+    beforeEach(() => {
+        root = document.createElement('div');
+        container = document.createElement('div');
+        container.appendChild(root);
+        document.body.appendChild(container);
+    });
+
+    afterEach(() => container.remove());
+
+    const strategy = {
+        sectionSelector: 'sec',
+        preprocess: () => {},
+        extractTitle: (s: Element) => s.getAttribute('data-key') ?? undefined,
+        extractKey: (s: Element) => s.getAttribute('data-key') ?? undefined,
+    };
+
+    it('marks the sections whose keys the structure reports as generated', () => {
+        root.innerHTML =
+            '<sec data-key="one">Chapter one</sec>' +
+            '<sec data-key="sec-wrap-1" data-generated="">Chapter two</sec>';
+        const tocRoot = buildDocumentStructure(root, strategy);
+        const controller = new ApacheAnnotatorSyncController(root, () => container);
+        controller.setDocumentStructure({
+            sectionSelector: () => strategy.sectionSelector,
+            extractKey: strategy.extractKey,
+            isKeyGenerated: (s) => s.hasAttribute('data-generated'),
+            tocRoot: () => tocRoot,
+        });
+
+        expect(controller.getDiffSource().sections).toEqual([
+            { key: 'one', start: 0, generated: false },
+            { key: 'sec-wrap-1', start: 11, generated: true },
+        ]);
+    });
+
+    it('treats every key as taken from the document when the structure cannot tell', () => {
+        root.innerHTML = '<sec data-key="one">Chapter one</sec>';
+        const tocRoot = buildDocumentStructure(root, strategy);
+        const controller = new ApacheAnnotatorSyncController(root, () => container);
+        controller.setDocumentStructure({
+            sectionSelector: () => strategy.sectionSelector,
+            extractKey: strategy.extractKey,
+            tocRoot: () => tocRoot,
+        });
+
+        expect(controller.getDiffSource().sections).toEqual([
+            { key: 'one', start: 0, generated: false },
+        ]);
+    });
+});

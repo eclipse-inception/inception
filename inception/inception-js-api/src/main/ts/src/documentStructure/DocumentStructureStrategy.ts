@@ -53,6 +53,12 @@ export interface DocumentStructureStrategy {
     extractKey(section: Element): string | undefined;
 
     /**
+     * Whether the section's key is synthesized rather than taken from the document. Such a key is
+     * positional, so the same key in two documents says nothing about their sections being related.
+     */
+    isKeyGenerated?(section: Element): boolean;
+
+    /**
      * The element to scroll into view when the user clicks a TOC entry.
      * Usually the heading/title inside the section. Falls back to the
      * section itself.

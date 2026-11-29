@@ -288,6 +288,7 @@
     <rollup.version>^4.62.5</rollup.version>
     <sass.version>^1.108.2</sass.version>
     <stomp-stompjs.version>^7.2.1</stomp-stompjs.version>
+    <diff.version>^8.0.2</diff.version>
     <svelte.version>^5.57.3</svelte.version>
     <svelte-preprocess.version>^6.0.5</svelte-preprocess.version>
     <sveltejs-vite-plugin-svelte.version>~7.3.2</sveltejs-vite-plugin-svelte.version>

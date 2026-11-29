@@ -57,6 +57,11 @@ export class HtmlDocumentStructure implements DocumentStructureStrategy {
         return headingId || section.id || undefined;
     }
 
+    isKeyGenerated(section: Element): boolean {
+        // A section is always a wrapper created in preprocess(), so its own id is always ours
+        return !section.querySelector(DIRECT_HEADING_SELECTOR)?.id;
+    }
+
     private wrapHeadingSectionsIn(container: Element, counter: { n: number }) {
         const doc = container.ownerDocument;
         const isHeading = (node: Node): node is HTMLElement =>

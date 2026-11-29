@@ -1,0 +1,91 @@
+////
+// Licensed to the Technische Universität Darmstadt under one
+// or more contributor license agreements.  See the NOTICE file
+// distributed with this work for additional information
+// regarding copyright ownership.  The Technische Universität Darmstadt
+// licenses this file to you under the Apache License, Version 2.0 (the
+// "License"); you may not use this file except in compliance
+// with the License.
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+////
+
+[[sect_annotation_split_view]]
+= Working with Two Documents Side by Side
+
+The annotation page can show two documents next to each other, for example two revisions of the same text, or a document and its translation.
+Each of the two editors works like the single editor: you can open documents in it, navigate in it and annotate in it.
+
+image::images/annotation_split_view.png[align="center"]
+
+This is only available on the annotation page, and only to users who may open the documents of the project in any order.
+Curators and managers always may.
+Annotators may with the <<sect_matrix_workload,static assignment>> workload manager if *Allow annotators to freely navigate between documents* is enabled, but not with the <<sect_dynamic_workload,dynamic>> workload manager, which hands out one document after the other.
+Otherwise, the annotation page shows a single editor.
+
+The buttons for working with two documents are at the bottom of the left sidebar, above the *Preferences* button:
+
+* *Split into a second editor* (the two-column icon) opens a second, empty editor next to the first one.
+  The empty editor offers an *Open a document...* button.
+  Once there are two editors, the same button turns into *Close the second editor* (the square icon).
+* *Synchronize scrolling* (the chain icon) and *Compare* (the equals sign) appear while there are two editors.
+  They are described below.
+
+Each editor has its own header showing the project and the document, its own action bar, and a button to close it (×).
+The arrow in the header hides or shows the editor's action bar, which leaves more room for the text.
+
+One of the two editors is the *active* one, marked by a blue frame.
+The sidebars always refer to the active editor: the annotation sidebar lists the annotations of the document in the active editor, and the annotation detail editor on the right edits annotations in it.
+An editor becomes active when you open a document in it, or when you select or create an annotation in it.
+
+[[sect_annotation_split_view_scroll_sync]]
+== Synchronized Scrolling
+
+Click the chain icon to let the two editors scroll together: scrolling in one editor moves the other one to the corresponding position.
+Click it again to let them scroll independently.
+The chain is shown broken while scrolling is not synchronized.
+
+Synchronized scrolling works best for documents that share their structure, for example two annotators' versions of the same document.
+To follow two revisions of a text in which passages were added or removed, use the comparison described in the next section.
+
+Synchronized scrolling is not available while one of the editors shows no document, or while the editors show their documents in pages that cannot be matched up.
+That is the case when only one of the editors is paged, when the two editors page differently, or when two paged editors show different documents.
+Editors that show the document sentence by sentence, with buttons to move to the next and previous page, are paged.
+In that case the button is disabled, and its tooltip says why.
+If this happens while synchronized scrolling is on, it is paused, and continues by itself once the obstacle is gone.
+While it is paused, you can still click the button to switch it off.
+
+[[sect_annotation_split_view_compare]]
+== Comparing Two Documents
+
+Click the *Compare* button (the equals sign) to compare the documents in the two editors, for example two revisions of a specification or two editions of a book.
+The button then shows two crossing arrows.
+Comparing also switches on synchronized scrolling.
+
+image::images/annotation_compare.png[align="center"]
+
+The documents are compared paragraph by paragraph.
+A strip between the two editors connects each paragraph with the one it corresponds to in the other document, and shows by its colour what changed:
+
+* *blue*: the paragraph was *changed*; the words that differ are highlighted inside the paragraph, red for removed words on the left and green for added words on the right;
+* *red*: the paragraph was *deleted*: it exists only in the left document;
+* *green*: the paragraph was *inserted*: it exists only in the right document;
+* *amber*: the paragraph was *replaced* by a different one;
+* no colour: the paragraph is the same in both documents.
+
+The differing paragraphs are also marked in the documents themselves, with a bar at the edge facing the other editor and a light background in the same colour.
+
+While comparing, scrolling keeps the two editors on corresponding paragraphs, also across passages that exist in only one of the documents.
+Click the button again to stop comparing and return to the normal side-by-side view.
+
+Comparing needs a document open in each of the two editors, and both editors must support comparison.
+Currently, only the *HTML (Apache Annotator)* editor does.
+If comparing is not possible, the button is disabled, and its tooltip says why.
+
+How similar two paragraphs must be to count as one changed paragraph, rather than as one deleted and one inserted paragraph, can be configured by an administrator; see the <<admin-guide.adoc#sect_settings_annotation, Admin Guide>>.

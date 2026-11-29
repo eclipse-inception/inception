@@ -17,8 +17,8 @@
  */
 
 // Scroll-sync playground: bundles the real entry points of the external editor loader (with the
-// ViewportSyncHub), the HTML document structure and the Apache Annotator editor, rebuilds them on
-// every change, and serves them together with the scroll-sync scenario documents and the driver
+// ViewportSyncHub), the HTML document structure, the Apache Annotator editor and the diff
+// alignment strip of the split editor workspace, rebuilds them on every change, and serves them together with the scroll-sync scenario documents and the driver
 // page (scrollsync.html). No INCEpTION backend is involved; the driver page stubs DIAM.
 //
 // Run from src/main/ts (after a module build has installed node_modules):
@@ -43,6 +43,10 @@ const outdir = path.resolve(tsRoot, '../../../target/playground');
 const docsDir = path.join(
     modules,
     'inception-test-scenarios/src/main/resources/de/tudarmstadt/ukp/inception/testscenarios/scrollsync'
+);
+const diffDocsDir = path.join(
+    modules,
+    'inception-test-scenarios/src/main/resources/de/tudarmstadt/ukp/inception/testscenarios/diffmode'
 );
 
 const portArg = process.argv.indexOf('--port');
@@ -82,6 +86,26 @@ const bundles = [
                 compilerOptions: { dev: true },
                 preprocess: sveltePreprocess(),
                 filterWarnings: (warning) => warning.code !== 'css-unused-selector',
+            }),
+        ],
+    },
+    {
+        // The diff alignment strip of the split editor workspace (diff mode). Same entry point as
+        // inception-ui-annotation's build.mjs, which that module must have been built for: svelte
+        // and diff resolve from its node_modules. Emits DiffAlignmentStrip.css alongside
+        entryPoints: [
+            path.join(
+                modules,
+                'inception-ui-annotation/src/main/ts/src/DiffAlignmentStripFactory.ts'
+            ),
+        ],
+        outfile: path.join(outdir, 'DiffAlignmentStrip.js'),
+        globalName: 'DiffAlignmentStrip',
+        plugins: [
+            sassPlugin(),
+            esbuildSvelte({
+                compilerOptions: { dev: true, runes: true },
+                preprocess: sveltePreprocess(),
             }),
         ],
     },
@@ -164,12 +188,13 @@ function generate(spec, label) {
     return out.join('\n');
 }
 
-// / -> the driver page, /dist/* -> the bundles, /docs/* -> the scenario documents, /gen?spec=...
-// -> a generated document. Files are read on every request, so edits to the driver page or the
+// / -> the driver page, /dist/* -> the bundles, /docs/* -> the scroll-sync scenario documents,
+// /diffdocs/* -> the diff-mode scenario documents, /gen?spec=... -> a generated document. Files are read on every request, so edits to the driver page or the
 // documents also show up on reload.
 const routes = [
     ['/dist/', outdir],
     ['/docs/', docsDir],
+    ['/diffdocs/', diffDocsDir],
 ];
 
 http.createServer((req, res) => {

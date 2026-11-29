@@ -54,6 +54,7 @@ import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.editor.ViewportSyncLink.O
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.url.EditorUrlParameterStrategy;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.ws.DocumentEditorWorkspace_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.ws.EditorRequest;
+import de.tudarmstadt.ukp.inception.editor.AnnotationEditorRegistry;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditor;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditorManager;
@@ -79,8 +80,10 @@ public class SplitEditorWorkspace
 
     private static final String MID_EDITOR_PANELS = "editorPanels";
     private static final String MID_EDITOR_PANEL_CONTAINER = "editorPanelContainer";
+    private static final String MID_DIFF_STRIP = "diffStrip";
 
     private @SpringBean WorkloadManagementService workloadManagementService;
+    private @SpringBean AnnotationEditorRegistry editorRegistry;
 
     private final int maxEditors;
     private final LoadableDetachableModel<Boolean> isDocumentRandomAccessAllowed = //
@@ -90,6 +93,7 @@ public class SplitEditorWorkspace
 
     private final WebMarkupContainer editorPanelContainer;
     private final RepeatingView editorPanels;
+    private final DiffAlignmentStrip diffStrip;
 
     private DocumentEditor activeEditor;
 
@@ -99,6 +103,10 @@ public class SplitEditorWorkspace
     /** Whether the user wants the two panes to scroll together. */
     private final PausableSwitch<Obstacle> scrollSync = new PausableSwitch<>(
             () -> scrollSyncLink.getObstacle());
+
+    /** Whether the user wants the two panes compared, and whether they can be. */
+    private final DiffModeSwitch diffMode = new DiffModeSwitch(() -> getScrollSyncPane(0),
+            () -> getScrollSyncPane(1), id -> editorRegistry.getEditorFactory(id), scrollSync);
 
     /**
      * @param aUrlParameterStrategy
@@ -137,6 +145,11 @@ public class SplitEditorWorkspace
         editorPanelContainer.setOutputMarkupId(true);
         editorPanelContainer.add(editorPanels);
         add(editorPanelContainer);
+
+        diffStrip = new DiffAlignmentStrip(MID_DIFF_STRIP, () -> getViewportSyncClientId(0),
+                () -> getViewportSyncClientId(1));
+        diffStrip.add(visibleWhen(diffMode::isActive));
+        editorPanelContainer.add(diffStrip);
     }
 
     /**
@@ -302,6 +315,7 @@ public class SplitEditorWorkspace
     private void fireEditorSetChanged(AjaxRequestTarget aTarget)
     {
         refreshScrollSync(aTarget);
+        refreshDiffStrip(aTarget);
 
         var page = findPage();
         if (page != null) {
@@ -612,6 +626,41 @@ public class SplitEditorWorkspace
         refreshScrollSync(aTarget);
     }
 
+    public DiffModeSwitch getDiffMode()
+    {
+        return diffMode;
+    }
+
+    /**
+     * Switch diff mode.
+     *
+     * @param aTarget
+     *            the AJAX target.
+     * @see DiffModeSwitch#toggle()
+     */
+    public void actionToggleDiffMode(AjaxRequestTarget aTarget)
+    {
+        diffMode.toggle();
+
+        refreshScrollSync(aTarget);
+        refreshDiffStrip(aTarget);
+    }
+
+    private String getViewportSyncClientId(int aIndex)
+    {
+        var pane = getScrollSyncPane(aIndex);
+        return pane != null ? pane.getViewportSyncClientId().orElse(null) : null;
+    }
+
+    private void refreshDiffStrip(AjaxRequestTarget aTarget)
+    {
+        if (aTarget == null) {
+            return;
+        }
+
+        aTarget.add(diffStrip);
+    }
+
     /**
      * @return the pane at the given index, but only while there are exactly two. With any other
      *         number of panes the link has no sides and emits nothing, which leaves the client-side
@@ -656,6 +705,7 @@ public class SplitEditorWorkspace
     public void onEditorContentReplaced(EditorContentReplacedEvent aEvent)
     {
         refreshScrollSync(aEvent.getRequestHandler());
+        refreshDiffStrip(aEvent.getRequestHandler());
     }
 
     @Override

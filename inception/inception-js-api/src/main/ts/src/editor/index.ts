@@ -17,6 +17,14 @@
  */
 export type {
     AnnotationEditor,
+    DiffDisplay,
+    DiffKind,
+    DiffMark,
+    DiffSection,
+    DiffSource,
+    DiffSpan,
+    ExternalSyncRegion,
+    ViewportGeometry,
     ViewportSyncPeer,
     ViewportScrollPosition,
     ViewportScrollTarget,

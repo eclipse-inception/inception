@@ -90,6 +90,11 @@ export class ViewportSyncHub {
         console.debug(`[ViewportSyncHub] Unregistered editor [${aId}]`);
     }
 
+    /** @return the editor registered under the given id, if any. */
+    getEditor(aId: string): AnnotationEditor | undefined {
+        return this.peers.get(aId)?.editor;
+    }
+
     /** Make the two editors track each other's scrolling. Replaces any existing links of either. */
     link(aId: string, aOtherId: string): void {
         if (!aId || !aOtherId || aId === aOtherId) return;

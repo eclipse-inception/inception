@@ -16,17 +16,15 @@
 
 = Settings
 
-Once the document is opened, a default of 5 sentences is loaded on the annotation page.
-The *Settings* button will  allow  you  to specify the settings of the annotation layer.
+The *Preferences* button (the gear icon at the bottom of the left sidebar) opens a dialog in
+which you can adjust how documents are displayed.
 
 image::images/annotation_settings.png[align="center",width="50%"]
 
 The *Editor* setting can be used to switch between different modes of presentation.
 It is currently only available on the annotation page.
 
-The *Sidebar size* controls the width of the sidebar containing the annotation detail editor and 
-actions box. In particular on small screens, increasing this can be useful.
-The sidebar can be configured to take between 10% and 50% of the screen.
+To change the width of the sidebars, drag their edges.
 
 The *Font zoom* setting controls the font size in the annotation area.
 This setting may not apply to all editors.
@@ -48,12 +46,8 @@ This setting overrides any per-layer preferences.
 
 == Layer preferences
 
-In this section you can select which annotation layers are displayed during annotation and how
-they are displayed.
-
-Hiding layers is useful to reduce clutter if there are many annotation layers.
-Mind that hiding a layer which has relations attached to it will also hide the respective relations.
-E.g. if you disable POS, then no dependency relations will be visible anymore.
+In this section you can select how the annotation layers are displayed during annotation.
+To hide layers, use the *Layers* tab of the left sidebar instead.
 
 The *Palette* setting for each layer controls how the layer is colored.
 There are the following options:

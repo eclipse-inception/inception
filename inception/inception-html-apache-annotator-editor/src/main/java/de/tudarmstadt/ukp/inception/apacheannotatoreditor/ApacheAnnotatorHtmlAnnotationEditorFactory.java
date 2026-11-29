@@ -97,6 +97,12 @@ public class ApacheAnnotatorHtmlAnnotationEditorFactory
     }
 
     @Override
+    public boolean isDiffModeSupported()
+    {
+        return true;
+    }
+
+    @Override
     public AnnotationEditorBase create(String aId, IModel<AnnotatorState> aModel,
             DocumentEditorManager aManager, AnnotationActionHandler aActionHandler,
             CasProvider aCasProvider)

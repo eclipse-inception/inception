@@ -18,6 +18,7 @@
 package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.config;
 
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -34,6 +35,7 @@ import jakarta.servlet.ServletContext;
 
 @ConditionalOnWebApplication
 @Configuration
+@EnableConfigurationProperties(DiffModePropertiesImpl.class)
 public class AnnotationUIAutoConfiguration
 {
     @Bean

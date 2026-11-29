@@ -24,6 +24,11 @@ import {
     type DiamLoadAnnotationsOptions,
     type VID,
     type ViewportScrollPosition,
+    type DiffDisplay,
+    type DiffSource,
+    type DiffSpan,
+    type ExternalSyncRegion,
+    type ViewportGeometry,
     type ViewportScrollTarget,
     type ViewportSyncPeer,
     offsetToRange,
@@ -47,6 +52,8 @@ import {
     ApacheAnnotatorSyncController,
     type SyncStructureAccessors,
 } from './ApacheAnnotatorSyncController';
+import { DiffHighlighter } from './DiffHighlighter';
+import { DiffMarkLayer } from './DiffMarkLayer';
 import { endMarginLostWhenEmptied } from './SectionMaterialization';
 import {
     groupHighlightsByVid,
@@ -91,6 +98,8 @@ export class ApacheAnnotatorVisualizer {
     private relationGripLayer: RelationGripLayer;
     private relationDragController: RelationDragController;
     private syncController: ApacheAnnotatorSyncController;
+    private diffMarkLayer: DiffMarkLayer;
+    private diffHighlighter: DiffHighlighter;
 
     private data?: AnnotatedText;
 
@@ -222,6 +231,14 @@ export class ApacheAnnotatorVisualizer {
             this.root,
             () => this.scrollContainer
         );
+
+        // Marks where the regions of a diff start, while a diff supplies them
+        this.diffMarkLayer = new DiffMarkLayer(this.scrollContainer ?? this.root, this.root, () =>
+            this.syncController.externalBoundaries()
+        );
+
+        // Highlights the words a diff found changed
+        this.diffHighlighter = new DiffHighlighter(this.root);
     }
 
     /**
@@ -238,6 +255,18 @@ export class ApacheAnnotatorVisualizer {
      */
     public refreshRelationLabelMode(): void {
         this.relationVisualizer.setLabelsAlwaysVisible(annotatorState.showRelationLabels);
+    }
+
+    /**
+     * The content may have moved without the scroll area changing size: positions measured for the
+     * scroll sync and the diff boundaries have to be measured again. Rendering may also have
+     * replaced the text nodes the diff highlights refer to. Absent on the first call of
+     * optimizeLayout, from the constructor, before any of them exists.
+     */
+    private contentMoved(): void {
+        this.syncController?.layoutChanged();
+        this.diffMarkLayer?.update();
+        this.diffHighlighter?.update();
     }
 
     public optimizeLayout(trigger: string) {
@@ -265,6 +294,7 @@ export class ApacheAnnotatorVisualizer {
             // where everything is now. Absent on the first call, from the constructor; the sync
             // controller records once it gets the document structure instead.
             this.syncController?.recordLayout();
+            this.contentMoved();
 
             this.sectionTracker = this.sectionSeclusionTracker(this.root, this.sectionSelector);
             this.rootResizeTracker = new ResizeObserver((entries) => {
@@ -582,6 +612,7 @@ export class ApacheAnnotatorVisualizer {
 
             this.refreshRelationLabelMode();
             this.renderRelations(doc);
+            this.contentMoved();
 
             const endTime = performance.now();
             console.log(`Client-side rendering took ${endTime - startTime}ms`);
@@ -961,6 +992,8 @@ export class ApacheAnnotatorVisualizer {
             this.removePingMarkersTimeout = undefined;
             this.removePingMarkers.forEach((remove) => remove());
             this.removePingMarkers = [];
+            // Unwrapping the markers moved the text nodes the diff highlights refer to
+            this.diffHighlighter.update();
         }
     }
 
@@ -1117,6 +1150,31 @@ export class ApacheAnnotatorVisualizer {
         return this.syncController.isApplyingViewportSync();
     }
 
+    getDiffSource(): DiffSource {
+        return this.syncController.getDiffSource();
+    }
+
+    setExternalSyncRegions(regions: ExternalSyncRegion[] | null): void {
+        this.syncController.setExternalSyncRegions(regions);
+        this.diffMarkLayer.update();
+    }
+
+    setDiffDisplay(display: DiffDisplay | null): void {
+        this.diffMarkLayer.setDisplay(display);
+    }
+
+    setDiffHighlights(spans: DiffSpan[] | null): void {
+        this.diffHighlighter.setSpans(spans);
+    }
+
+    measureOffsets(offsets: number[]): number[] {
+        return this.syncController.measureOffsets(offsets);
+    }
+
+    getViewportGeometry(): ViewportGeometry | null {
+        return this.syncController.getViewportGeometry();
+    }
+
     connectToHub(aHub: ViewportSyncPeer, aId: string, aEditor: AnnotationEditor): void {
         this.syncController.connectToHub(aHub, aId, aEditor);
     }
@@ -1147,6 +1205,8 @@ export class ApacheAnnotatorVisualizer {
         this.clearScrollMarkers();
         this.renderPingMarkers(pingRanges);
         this.root.normalize(); // https://github.com/apache/incubator-annotator/issues/120
+        // Wrapping the pinged text moved the text nodes the diff highlights refer to
+        this.diffHighlighter.update();
 
         this.scrolling = false;
         this.sectionAnnotationCreator.resume();
@@ -1181,6 +1241,8 @@ export class ApacheAnnotatorVisualizer {
         this.relationVisualizer.destroy();
         this.relationGripLayer.destroy();
         this.relationDragController.destroy();
+        this.diffMarkLayer.destroy();
+        this.diffHighlighter.destroy();
         this.tracker.disconnect();
         this.sectionTracker.disconnect();
         this.scrollContainer?.removeEventListener('scroll', this.onContentScroll);
