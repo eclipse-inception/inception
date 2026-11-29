@@ -40,6 +40,7 @@ TS_MODULES="
 ./inception-layer-docmetadata/src/main/ts
 ./inception-assistant-ui/src/main/ts
 ./inception-workload/src/main/ts
+./inception-ui-annotation/src/main/ts
 "
 
 # Lock update mode:

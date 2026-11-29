@@ -63,6 +63,16 @@ public interface AnnotationEditorFactory
     }
 
     /**
+     * @return whether the editors produced by this factory can take part in diff mode, i.e. whether
+     *         two of them shown side by side can be compared. Such an editor has to implement the
+     *         diff methods of the client-side {@code AnnotationEditor} interface.
+     */
+    default boolean isDiffModeSupported()
+    {
+        return false;
+    }
+
+    /**
      * Create an editor.
      *
      * @param id

@@ -24,14 +24,19 @@
   ViewportSyncLink does in INCEpTION.
 
   Each pane shows a document generated from a spec (see generate() in serve.mjs for the syntax), or
-  a scenario document given as file:<name>. The presets below are just pairs of specs.
+  a scenario document given as file:<name> (scroll-sync scenario) or diff:<name> (diff-mode
+  scenario). The presets below are just pairs of specs.
 
   Query parameters: a, b (pane specs), wa, wb (pane widths in px; default: half the window each),
   link (0 to start unlinked), overlay (0 to hide the section overlay), syncpoint (0 to hide the
   sync point hairline), rs, re (sync point ramp lengths at the start and end, in viewport heights),
   band (viewport heights of the shared section before a section only one side has that are given
   to it; 0 to hold instead), glide (0 to jump instead of gliding), gms, gth (glide time constant in
-  ms and threshold in viewport heights).
+  ms and threshold in viewport heights), diff (1 to show the diff alignment strip between the panes,
+  which also hands its alignment to both controllers as their sync regions, as diff mode does in the
+  split editor workspace), st, anc, at (the strip's similarity threshold, 0 to disable section
+  anchors, and anchor threshold; defaults as in DiffModePropertiesImpl), ds (how the panes show the
+  diff: any of lines, bars, tint, separated by spaces; default bars and tint, as DiffModeUserPrefs).
 -->
 <html>
 <head>
@@ -66,9 +71,16 @@
                              padding: 0 3px; background: #d0f; color: #fff; white-space: nowrap; }
   .overlay .section span { position: absolute; left: 2px; top: 0; font: 10px monospace;
                            padding: 0 3px; background: rgba(255,255,255,0.85); color: #555; }
+  /* Same width as .i7n-diff-strip-column in SplitEditorWorkspace.html; the panes give up half of it
+     and of the extra gap each */
+  .strip { flex: 0 0 48px; display: none; }
+  main.diff .strip { display: block; }
+  main.diff .pane { width: calc(50% - 30px); }
   .pane output { font: 11px monospace; padding: 2px 4px; background: #f6f6f6; white-space: pre; }
 </style>
 <script src="/dist/ExternalEditor.js"></script>
+<script src="/dist/DiffAlignmentStrip.js"></script>
+<link rel="stylesheet" href="/dist/DiffAlignmentStrip.css">
 </head>
 <body>
 <header>
@@ -89,11 +101,26 @@
     <input type="checkbox" id="glide"> glide
     <input type="number" id="glide-ms" min="10" step="10" style="width: 4.5em"> ms
     &ge; <input type="number" id="glide-threshold" min="0" step="0.05" style="width: 4em"> vh</label>
-  <span title="N[:p] section chN with p paragraphs | N.M subsection | N=L force heading level L | ~N heading without id | @lead[:p] / @tail[:p] unsectioned paragraphs | xF scale paragraph length | file:name scenario document">Spec syntax &#9432;</span>
+  <label title="Diff mode: the diff alignment strip between the panes. It aligns the two documents block by block and hands the alignment to both controllers as their sync regions (setExternalSyncRegions), replacing the regions of the document structure. Similarity: score from which two blocks count as one changed block. Anchors: whether shared section keys split the documents before the diff, and the score from which two sections sharing a key count as the same section. Applies live (the strip is remounted).">
+    <input type="checkbox" id="diff"> diff
+    sim &ge; <input type="number" id="diff-similarity" min="0" max="1" step="0.05" style="width: 4em">
+    <input type="checkbox" id="diff-anchors"> anchors
+    &ge; <input type="number" id="diff-anchor-threshold" min="0" max="1" step="0.05" style="width: 4em"></label>
+  <label title="How the editors mark the diff (the strip's marks, as DiffModeUserPrefs in INCEpTION). lines: a line where each region starts. bars: a bar at each pane's inner edge, next to the strip, for every region that is not unchanged. tint: a faint tint behind every region that is not unchanged (changed, replaced, deleted, inserted). Applies live (the strip is remounted).">
+    style <select id="diff-style">
+      <option value="lines">lines</option>
+      <option value="bars">bars</option>
+      <option value="tint">tint</option>
+      <option value="bars tint">bars + tint</option>
+      <option value="lines bars">lines + bars</option>
+      <option value="lines bars tint">lines + bars + tint</option>
+    </select></label>
+  <span title="N[:p] section chN with p paragraphs | N.M subsection | N=L force heading level L | ~N heading without id | @lead[:p] / @tail[:p] unsectioned paragraphs | xF scale paragraph length | file:name scroll-sync scenario document | diff:name diff-mode scenario document">Spec syntax &#9432;</span>
   <span>Enter applies a spec. Drag a pane's bottom-right corner to change its width.</span>
 </header>
 <main>
   <div class="pane" id="pane-a"><div class="view"><iframe id="a"></iframe><div class="overlay"></div></div><output></output></div>
+  <div class="strip" id="strip"></div>
   <div class="pane" id="pane-b"><div class="view"><iframe id="b"></iframe><div class="overlay"></div></div><output></output></div>
 </main>
 <script>
@@ -177,12 +204,15 @@
       ['Source / translation', 'file:scrollsync-source.html', 'file:scrollsync-translation.html'],
       ['Source / gap', 'file:scrollsync-source.html', 'file:scrollsync-gap.html'],
       ['Source / other', 'file:scrollsync-source.html', 'file:scrollsync-other.html'],
+      ['Diff: two revisions', 'diff:diffmode-rev1.html', 'diff:diffmode-rev2.html'],
+      ['Diff: unrelated', 'diff:diffmode-rev1.html', 'diff:diffmode-unrelated.html'],
     ]],
   ];
   const PRESETS = PRESET_GROUPS.flatMap(([, presets]) => presets);
 
   function srcFor(id, spec) {
     if (spec.startsWith('file:')) return `/docs/${encodeURIComponent(spec.slice(5))}`;
+    if (spec.startsWith('diff:')) return `/diffdocs/${encodeURIComponent(spec.slice(5))}`;
     return `/gen?${new URLSearchParams({ spec, label: id.toUpperCase() })}`;
   }
 
@@ -206,7 +236,9 @@
   function hue(key) {
     let h = 0;
     for (const c of key) h = (h * 31 + c.charCodeAt(0)) % 360;
-    return h;
+    // Spread by the golden angle, so keys differing only in their last character (diff-1, diff-2)
+    // still get clearly different colours
+    return (h * 137.508) % 360;
   }
 
   function line(overlay, cls, y, label, color) {
@@ -360,13 +392,16 @@
     const regions = controller.syncRegions() ?? [];
     const current = editors[id].getViewportScrollPosition?.()?.sectionKey;
     const tops = regions.map((r) => controller.regionTopScrollPos(container, r));
+    // Regions handed in by the diff strip have no start element, but each has a real key
+    const external = Boolean(controller.externalRegions);
     regions.forEach((region, i) => {
-      const color = region.startElement ? `hsl(${hue(region.key)} 70% 40%)` : '#666';
+      const keyed = external || region.startElement;
+      const color = keyed ? `hsl(${hue(region.key)} 70% 40%)` : '#666';
       const bottom = i + 1 < tops.length ? tops[i + 1] : container.scrollHeight;
       const band = line(overlay, `band${region.key === current ? ' current' : ''}`, toY(tops[i]));
       band.style.height = `${bottom - tops[i]}px`;
       band.style.background = color;
-      const name = region.startElement ? region.key : 'leading';
+      const name = keyed ? `${external ? 'diff ' : ''}${region.key}` : 'leading';
       line(overlay, 'region', toY(tops[i]), `${name} [${region.start}, ${region.end})`, color);
     });
     if (!regions.length) line(overlay, 'section', 0, 'no sync regions: offset anchoring only');
@@ -385,6 +420,11 @@
       gms: document.getElementById('glide-ms').value,
       gth: document.getElementById('glide-threshold').value,
       band: document.getElementById('band').value,
+      diff: document.getElementById('diff').checked ? 1 : 0,
+      st: document.getElementById('diff-similarity').value,
+      anc: document.getElementById('diff-anchors').checked ? 1 : 0,
+      at: document.getElementById('diff-anchor-threshold').value,
+      ds: document.getElementById('diff-style').value,
     });
     // Keep only widths that were set explicitly (by dragging or the URL), so the default stays
     // relative to the window
@@ -435,6 +475,43 @@
       link.checked ? ExternalEditor.viewportSync.link('a', 'b') : ExternalEditor.viewportSync.unlink('a');
     link.addEventListener('change', applyLink);
     applyLink();
+
+    // Diff mode: mount the real strip the way SvelteBehavior does for DiffAlignmentStrip.java. It
+    // looks the editors up in the hub by id and computes its alignment once, so any change of its
+    // options remounts it; unmounting clears the sync regions it handed to the controllers.
+    const diff = document.getElementById('diff');
+    const similarity = document.getElementById('diff-similarity');
+    const anchors = document.getElementById('diff-anchors');
+    const anchorThreshold = document.getElementById('diff-anchor-threshold');
+    diff.checked = params.get('diff') === '1';
+    similarity.value = params.get('st') ?? 0.4;
+    anchors.checked = params.get('anc') !== '0';
+    anchorThreshold.value = params.get('at') ?? 0.2;
+    const diffStyle = document.getElementById('diff-style');
+    diffStyle.value = params.get('ds') ?? 'bars tint';
+    let strip;
+    const applyDiff = () => {
+      strip?.$destroy();
+      strip = undefined;
+      document.querySelector('main').classList.toggle('diff', diff.checked);
+      if (!diff.checked) return;
+      strip = new DiffAlignmentStrip.default({
+        target: document.getElementById('strip'),
+        props: {
+          leftEditorId: 'a',
+          rightEditorId: 'b',
+          similarityMeasure: 'word-sequence',
+          similarityThreshold: Number(similarity.value),
+          anchorsEnabled: anchors.checked,
+          anchorThreshold: Number(anchorThreshold.value),
+          marks: diffStyle.value.split(' '),
+        },
+      });
+    };
+    for (const input of [diff, similarity, anchors, anchorThreshold, diffStyle]) {
+      input.addEventListener('change', applyDiff);
+    }
+    applyDiff();
 
     document.getElementById('overlay').checked = params.get('overlay') !== '0';
     document.getElementById('syncpoint').checked = params.get('syncpoint') !== '0';

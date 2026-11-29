@@ -17,12 +17,20 @@
  */
 import {
     type AnnotationEditor,
+    type DiffKind,
+    type DiffSection,
+    type DiffSource,
+    type ExternalSyncRegion,
     type SectionTop,
     type TocLevel,
     type ViewportScrollPosition,
+    type ViewportGeometry,
     type ViewportScrollTarget,
     type ViewportSyncPeer,
+    BLOCK_DISPLAY_CATEGORIES,
+    enumerateDiffUnits,
     generateTOCKeyIndex,
+    measureOffsetTops,
     offsetToRange,
     calculateStartOffset,
     calculateStartOffsets,
@@ -41,6 +49,8 @@ export interface SyncStructureAccessors {
     sectionSelector: () => string;
     /** The structural key for a section element, or undefined when it has none. */
     extractKey: (section: Element) => string | undefined;
+    /** Whether a section's key is synthesized rather than taken from the document. */
+    isKeyGenerated?: (section: Element) => boolean;
     /** The current document's TOC tree, or undefined before a document is loaded. */
     tocRoot: () => TocLevel | undefined;
 }
@@ -77,7 +87,21 @@ export interface SyncRegion {
      * none. Regions do not nest, but the sections that open them do.
      */
     parentKey?: string;
+    /**
+     * The region's top as a scroll position. Only regions supplied from outside have this: they can
+     * start in the middle of an element, so no element marks their top.
+     */
+    scrollTop?: number;
+    /** How the region compares to the other side, if the regions were supplied with one. */
+    kind?: DiffKind;
 }
+
+/** Where a region supplied from outside starts, for marking it; see {@link externalBoundaries}. */
+export type DiffBoundary = {
+    /** The start as a position in the scrolled content (0 = content top). */
+    top: number;
+    kind: DiffKind;
+};
 
 /**
  * Build the sorted, non-overlapping regions from a TOC. Region boundaries are the keyed sections'
@@ -303,23 +327,11 @@ export function resolveSegmentTarget(
     return lerp(b, c, rb, rc);
 }
 
-// CSS `display` values whose boxes are block-level; an element with one of these owns a
-// distinct block in the flow and so can anchor a text offset (a box whose height is a
-// meaningful denominator for the intra-anchor scroll fraction).
-const ANCHOR_DISPLAY_CATEGORIES = new Set([
-    'block',
-    'flex',
-    'grid',
-    'table',
-    'table-row',
-    'list-item',
-]);
-
 // Our own overlay elements: they sit above the content at the viewport top but carry no document
 // offsets, so scroll-sync anchoring must skip them and look at the content behind them instead.
 const OVERLAY_SELECTOR =
     '.iaa-section-control, .iaa-vertical-marker-focus, .iaa-ping-marker,' +
-    ' iaa-visible-annotations-panel, iaa-visible-annotations-panel-spacer';
+    ' iaa-visible-annotations-panel, iaa-visible-annotations-panel-spacer, .iaa-diff-marks';
 
 /**
  * How long the two transitions of the sync point are, in viewport heights of scrolling: from the
@@ -532,6 +544,22 @@ export class ApacheAnnotatorSyncController {
      * that changes later (e.g. annotations rendering) can make it drift a little, which is accepted.
      */
     private recordedTops = new WeakMap<Element, number>();
+
+    /** Regions supplied from outside, which take precedence over the document structure's. */
+    private externalRegions?: SyncRegion[];
+    /** The layout {@link externalRegions} was measured in, see {@link measureExternalRegions}. */
+    private externalRegionsLayout?: string;
+    /** The starts of {@link externalRegions}, see {@link externalBoundaries}. */
+    private boundaries?: DiffBoundary[];
+    /** Counts the changes reported to {@link layoutChanged}. */
+    private layoutVersion = 0;
+    /**
+     * Where the offsets measured so far are in the content, or null where no text is rendered after
+     * them, see {@link measureOffsets}. Only valid for the layout {@link offsetTopsLayout}.
+     */
+    private offsetTops = new Map<number, number | null>();
+    /** The layout {@link offsetTops} were measured in. */
+    private offsetTopsLayout?: string;
 
     constructor(root: Element, getScrollContainer: () => Element | undefined) {
         this.root = root;
@@ -751,6 +779,8 @@ export class ApacheAnnotatorSyncController {
         region: SyncRegion,
         containerTop = container.getBoundingClientRect().top
     ): number {
+        if (region.scrollTop !== undefined) return region.scrollTop;
+
         const element = region.startElement;
         if (!element) return 0;
 
@@ -967,6 +997,11 @@ export class ApacheAnnotatorSyncController {
      * Returns undefined when there is no structure/outline (then sync uses plain offset anchoring).
      */
     private syncRegions(): SyncRegion[] | undefined {
+        if (this.externalRegions) {
+            this.measureExternalRegions();
+            return this.externalRegions.length ? this.externalRegions : undefined;
+        }
+
         const tocRoot = this.structure?.tocRoot();
         if (!tocRoot) return undefined;
 
@@ -976,6 +1011,206 @@ export class ApacheAnnotatorSyncController {
             this.regionsTocRoot = tocRoot;
         }
         return this.regions.length ? this.regions : undefined;
+    }
+
+    /**
+     * @see AnnotationEditor.getDiffSource
+     */
+    getDiffSource(): DiffSource {
+        const keyed: { key: string; element: Element }[] = [];
+        const visit = (level: TocLevel) => {
+            if (level.key && level.element) keyed.push({ key: level.key, element: level.element });
+            level.children.forEach(visit);
+        };
+        const tocRoot = this.structure?.tocRoot();
+        if (tocRoot) visit(tocRoot);
+
+        const starts = calculateStartOffsets(
+            this.root,
+            keyed.map((k) => k.element)
+        );
+        const sections: DiffSection[] = [];
+        keyed.forEach(({ key, element }, i) => {
+            if (starts[i] < 0) return;
+            sections.push({
+                key,
+                start: starts[i],
+                generated: this.structure?.isKeyGenerated?.(element) ?? false,
+            });
+        });
+
+        // Nested secluded sections are not displayed, and text that is not displayed is no part of
+        // the diff, so their text would be missing
+        const container = this.getScrollContainer();
+        const read = () => enumerateDiffUnits(this.root, OVERLAY_SELECTOR);
+        const units = container ? this.withSeclusionLifted(container, read) : read();
+        return { units, sections };
+    }
+
+    /**
+     * @see AnnotationEditor.setExternalSyncRegions
+     */
+    setExternalSyncRegions(regions: ExternalSyncRegion[] | null): void {
+        this.lastAppliedViewportScrollPosition = undefined;
+        this.externalRegionsLayout = undefined;
+        this.boundaries = undefined;
+        if (!regions) {
+            this.externalRegions = undefined;
+            // Rebuild the regions of the document structure on their next use
+            this.regions = undefined;
+            return;
+        }
+
+        const docEnd = calculateEndOffset(this.root, this.root);
+        this.externalRegions = regions.map((region, i) => ({
+            key: region.key,
+            start: region.start,
+            end: regions[i + 1]?.start ?? docEnd,
+            kind: region.kind,
+        }));
+    }
+
+    /**
+     * Where the regions supplied from outside start, in document order, for those supplied with a
+     * kind. Each region ends where the next one starts, the last at the end of the content. The
+     * positions are those scroll sync uses, so they are only measured again when the layout
+     * changes, and the same array is returned until then. Undefined while there is nothing to mark.
+     */
+    externalBoundaries(): DiffBoundary[] | undefined {
+        if (!this.externalRegions) return undefined;
+
+        // Measuring the regions again drops the boundaries taken from them
+        this.measureExternalRegions();
+        return (this.boundaries ??= this.externalRegions
+            .filter((r) => r.kind && r.scrollTop !== undefined)
+            .map((r) => ({ top: r.scrollTop!, kind: r.kind! })));
+    }
+
+    /**
+     * Tell the controller that content may have moved without the scroll area changing size, so that
+     * what it measured is measured again. Sections keep at least their materialized height, so
+     * annotations rendering into one (e.g. inline labels making lines taller) move the text inside it
+     * but leave the size of the scroll area as it was.
+     */
+    layoutChanged(): void {
+        this.layoutVersion++;
+    }
+
+    /** Identifies the layout something was measured in; see {@link layoutChanged}. */
+    private layoutKey(container: Element): string {
+        return `${container.scrollHeight}x${container.clientWidth}#${this.layoutVersion}`;
+    }
+
+    /**
+     * Measuring every region takes a walk over the document, which is too much for every scroll frame.
+     * So the result is kept until the layout changes: the size of the scroll area, or a change
+     * reported to {@link layoutChanged}.
+     */
+    private measureExternalRegions(): void {
+        const container = this.getScrollContainer();
+        if (!container || !this.externalRegions) return;
+
+        const layout = this.layoutKey(container);
+        if (layout === this.externalRegionsLayout) return;
+        this.externalRegionsLayout = layout;
+        this.boundaries = undefined;
+
+        const tops = this.measureOffsets(this.externalRegions.map((region) => region.start));
+        this.externalRegions.forEach((region, i) => {
+            // The first region must include the top of the document, whatever comes before its text
+            region.scrollTop = i === 0 ? 0 : tops[i];
+        });
+    }
+
+    /**
+     * Measuring lays out the whole document, so what is measured is kept until the layout changes,
+     * as with {@link measureExternalRegions}. The diff strip measures the starts of its segments,
+     * which are those of the regions it supplied, so whichever asks first measures the starts of the
+     * regions as well, and the other one finds them measured.
+     *
+     * @see AnnotationEditor.measureOffsets
+     */
+    measureOffsets(offsets: number[]): number[] {
+        const container = this.getScrollContainer();
+        if (!container) return offsets.map(() => 0);
+
+        const layout = this.layoutKey(container);
+        if (layout !== this.offsetTopsLayout) {
+            this.offsetTops.clear();
+            this.offsetTopsLayout = layout;
+        }
+
+        const missing = new Set(offsets.filter((offset) => !this.offsetTops.has(offset)));
+        if (missing.size) {
+            this.externalRegions?.forEach((region) => {
+                if (!this.offsetTops.has(region.start)) missing.add(region.start);
+            });
+            const measured = Array.from(missing).sort((a, b) => a - b);
+            this.withSeclusionLifted(container, () => {
+                const base = container.scrollTop - container.getBoundingClientRect().top;
+                const tops = measureOffsetTops(this.root, measured, OVERLAY_SELECTOR);
+                measured.forEach((offset, i) => {
+                    const top = tops[i];
+                    this.offsetTops.set(offset, top === null ? null : top + base);
+                });
+            });
+        }
+
+        let previous = 0;
+        return offsets.map((offset) => {
+            const top = this.offsetTops.get(offset)!;
+            // Text that is not rendered takes the place of what comes before it
+            previous = Math.max(previous, top === null ? container.scrollHeight : top);
+            return previous;
+        });
+    }
+
+    /**
+     * Run {@code measure} on the document as laid out with nothing secluded. Text inside a secluded
+     * section cannot be measured: nested secluded sections are display: none, so their text has no
+     * box and whatever follows them in the section moves up. The materialized minimum heights keep
+     * the secluded sections as tall as they were laid out in full, so lifting the seclusion moves
+     * nothing outside them, and what is measured holds for the secluded document too. Content that
+     * has grown since (e.g. annotations rendering) can make it drift a little, as with
+     * {@link recordedTops}.
+     * <p>
+     * The seclusion is restored before this returns, so the browser never renders the lifted
+     * document and the seclusion tracker never sees it. This costs a layout of the whole document,
+     * so it is only for measurements that are kept until the layout changes.
+     */
+    private withSeclusionLifted<T>(container: Element, measure: () => T): T {
+        const secluded = Array.from(this.root.querySelectorAll('.iaa-secluded'));
+        if (secluded.length === 0) return measure();
+
+        // Lifting the seclusion can make content above the viewport taller than its materialized
+        // height. Scroll anchoring would then move the viewport, and not move it back.
+        const style = (container as HTMLElement).style;
+        const overflowAnchor = style?.overflowAnchor;
+        if (style) style.overflowAnchor = 'none';
+        secluded.forEach((e) => e.classList.remove('iaa-secluded'));
+        try {
+            return measure();
+        } finally {
+            secluded.forEach((e) => e.classList.add('iaa-secluded'));
+            if (style) style.overflowAnchor = overflowAnchor;
+        }
+    }
+
+    /**
+     * @see AnnotationEditor.getViewportGeometry
+     */
+    getViewportGeometry(): ViewportGeometry | null {
+        const container = this.getScrollContainer();
+        if (!container) return null;
+
+        const frame = this.root.ownerDocument.defaultView?.frameElement;
+        return {
+            scrollTop: container.scrollTop,
+            scrollHeight: container.scrollHeight,
+            clientHeight: container.clientHeight,
+            top: container.getBoundingClientRect().top + (frame?.getBoundingClientRect().top ?? 0),
+            layout: this.layoutKey(container),
+        };
     }
 
     /**
@@ -1118,13 +1353,13 @@ export class ApacheAnnotatorSyncController {
         if (!element.textContent) return false;
         if (element.closest('svg')) return false;
         if (element.closest(OVERLAY_SELECTOR)) return false;
-        return ANCHOR_DISPLAY_CATEGORIES.has(window.getComputedStyle(element).display);
+        return BLOCK_DISPLAY_CATEGORIES.has(window.getComputedStyle(element).display);
     }
 
     private closestAnchorElement(element: Element | null): Element | null {
         let current = element;
         while (current && current !== this.root) {
-            if (ANCHOR_DISPLAY_CATEGORIES.has(window.getComputedStyle(current).display)) {
+            if (BLOCK_DISPLAY_CATEGORIES.has(window.getComputedStyle(current).display)) {
                 return current;
             }
             current = current.parentElement;

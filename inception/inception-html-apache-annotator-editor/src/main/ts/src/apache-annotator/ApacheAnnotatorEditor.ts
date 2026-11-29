@@ -18,6 +18,11 @@
 import {
     type AnnotationEditor,
     type DiamAjax,
+    type DiffDisplay,
+    type DiffSource,
+    type DiffSpan,
+    type ExternalSyncRegion,
+    type ViewportGeometry,
     type DocumentStructureStrategy,
     type Offsets,
     type TocLevel,
@@ -169,6 +174,8 @@ export class ApacheAnnotatorEditor implements AnnotationEditor {
                 this.vis.setSyncDocumentStructure({
                     sectionSelector: () => this.documentStructure.sectionSelector,
                     extractKey: (section) => this.documentStructure.extractKey(section),
+                    isKeyGenerated: (section) =>
+                        this.documentStructure.isKeyGenerated?.(section) ?? false,
                     tocRoot: () => this.tocRoot,
                 });
 
@@ -533,6 +540,32 @@ export class ApacheAnnotatorEditor implements AnnotationEditor {
 
     isApplyingViewportSync(): boolean {
         return this.vis?.isApplyingViewportSync() ?? false;
+    }
+
+    getDiffSource(): DiffSource | null {
+        if (!this.initializationComplete) return null;
+        return this.vis?.getDiffSource() ?? null;
+    }
+
+    setExternalSyncRegions(regions: ExternalSyncRegion[] | null): void {
+        this.vis?.setExternalSyncRegions(regions);
+    }
+
+    setDiffDisplay(display: DiffDisplay | null): void {
+        this.vis?.setDiffDisplay(display);
+    }
+
+    setDiffHighlights(spans: DiffSpan[] | null): void {
+        this.vis?.setDiffHighlights(spans);
+    }
+
+    measureOffsets(offsets: number[]): number[] {
+        return this.vis?.measureOffsets(offsets) ?? [];
+    }
+
+    getViewportGeometry(): ViewportGeometry | null {
+        if (!this.initializationComplete) return null;
+        return this.vis?.getViewportGeometry() ?? null;
     }
 
     connectViewportSync(aHub: ViewportSyncPeer, aId: string): void {

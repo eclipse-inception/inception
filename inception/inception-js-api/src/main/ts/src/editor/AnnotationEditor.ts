@@ -16,6 +16,7 @@
  * limitations under the License.
  */
 import type { Offsets } from '../model/Offsets';
+import type { DiffUnit } from '../util/DiffUnits';
 
 /**
  * Vertical scroll position: where an editor's sync point currently falls in the document, expressed
@@ -117,6 +118,86 @@ export type ViewportScrollTarget = {
 };
 
 /**
+ * What an editor reports about its document so that it can be compared with another one.
+ */
+export type DiffSource = {
+    units: DiffUnit[];
+    /** The document's keyed sections. */
+    sections: DiffSection[];
+};
+
+export type DiffSection = {
+    key: string;
+    start: number;
+    /** Whether the key is synthesized rather than taken from the document. */
+    generated: boolean;
+};
+
+/**
+ * How a stretch of one document compares to its counterpart in the other: the same text, similar
+ * text, different text in the same place (replaced), or text only one side has (deleted: only the
+ * left side has it, inserted: only the right side).
+ */
+export type DiffKind = 'unchanged' | 'changed' | 'replaced' | 'deleted' | 'inserted';
+
+/**
+ * A way of marking the regions of a diff in an editor. They can be combined:
+ * {@code lines} draws a line where each region starts, {@code bars} a bar along the edge facing the
+ * other editor for each region that differs, {@code tint} a faint tint behind each region that
+ * differs.
+ */
+export type DiffMark = 'lines' | 'bars' | 'tint';
+
+/**
+ * How an editor shows the diff regions it was given with {@link
+ * AnnotationEditor.setExternalSyncRegions}.
+ */
+export type DiffDisplay = {
+    marks: DiffMark[];
+    /** Which of the two editors this one is, so it knows which of its edges faces the other. */
+    side: 'left' | 'right';
+};
+
+/**
+ * A scroll-sync region supplied from outside the editor. It extends to the start of the next one.
+ */
+export type ExternalSyncRegion = {
+    key: string;
+    start: number;
+    /** If given, the editor marks where the region starts, in a way that tells the kinds apart. */
+    kind?: DiffKind;
+};
+
+/**
+ * A stretch of an editor's text that differs from the corresponding text in the other document:
+ * words a changed block lost (deleted, on the left) or gained (inserted, on the right).
+ */
+export type DiffSpan = {
+    start: number;
+    end: number;
+    kind: 'deleted' | 'inserted';
+};
+
+/**
+ * Where an editor's scrollable viewport currently is.
+ */
+export type ViewportGeometry = {
+    scrollTop: number;
+    scrollHeight: number;
+    clientHeight: number;
+    /** The top of the viewport in client coordinates of the host page. */
+    top: number;
+    /**
+     * Identifies the layout of the content: positions measured with {@link
+     * AnnotationEditor.measureOffsets} and the scroll height hold while this stays the same. It must
+     * change whenever the content may have moved: when the scroll area changes size, but also when
+     * the content moves without that, e.g. when annotations render into the document. Opaque to the
+     * caller.
+     */
+    layout: string;
+};
+
+/**
  * The peer-facing view of the host-page scroll-sync hub: the subset an editor uses to add and
  * remove itself as a sync peer. Kept minimal (and defined here rather than importing the concrete
  * hub) so an editor can register without depending on the external-editor module that owns the hub.
@@ -183,6 +264,43 @@ export interface AnnotationEditor {
 
     /** Remove this editor from the hub it was connected to via {@link connectViewportSync}. */
     disconnectViewportSync?(): void;
+
+    /**
+     * Report the document's text units and keyed sections. Returns null before initialization has
+     * completed.
+     */
+    getDiffSource?(): DiffSource | null;
+
+    /**
+     * Use the given regions for by-key scroll sync instead of the ones derived from the document
+     * structure. While they are set, they are aligned with the other side's regions exactly as the
+     * document's sections would be, including regions only one side has. Null restores the
+     * document structure.
+     */
+    setExternalSyncRegions?(regions: ExternalSyncRegion[] | null): void;
+
+    /**
+     * Choose how the regions given to {@link setExternalSyncRegions} with a kind are marked. Null
+     * returns to what the editor does by default.
+     */
+    setDiffDisplay?(display: DiffDisplay | null): void;
+
+    /**
+     * Highlight the given stretches of text, in ascending order and not overlapping, replacing those
+     * given before. The highlight is for display only: it does not change the document or its
+     * annotations. Null removes it.
+     */
+    setDiffHighlights?(spans: DiffSpan[] | null): void;
+
+    /**
+     * Measure the given offsets (in ascending order) as scroll positions in the viewport.
+     */
+    measureOffsets?(offsets: number[]): number[];
+
+    /**
+     * Report where the viewport is. Returns null before initialization has completed.
+     */
+    getViewportGeometry?(): ViewportGeometry | null;
 
     destroy(): void;
 }

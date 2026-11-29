@@ -15,6 +15,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+export * from './BinarySearch';
 export * from './Coloring';
+export * from './DiffUnits';
 export * from './OffsetUtils';
 export * from './ViewportTracker';

@@ -300,6 +300,42 @@ describe('HtmlDocumentStructure', () => {
         });
     });
 
+    describe('isKeyGenerated', () => {
+        it('is false when the section heading carries a source id', () => {
+            container.innerHTML =
+                '<sec-wrap id="sec-wrap-3"><h2 id="introduction">Intro</h2></sec-wrap>';
+            const section = container.querySelector('sec-wrap')!;
+            expect(new HtmlDocumentStructure().isKeyGenerated(section)).toBe(false);
+        });
+
+        it('is true when the key falls back to the sec-wrap id', () => {
+            container.innerHTML = '<sec-wrap id="sec-wrap-3"><h2>Intro</h2></sec-wrap>';
+            const section = container.querySelector('sec-wrap')!;
+            expect(new HtmlDocumentStructure().isKeyGenerated(section)).toBe(true);
+        });
+
+        it('ignores ids on headings of nested sections', () => {
+            container.innerHTML =
+                '<sec-wrap id="sec-wrap-0"><h1>A</h1>' +
+                '<sec-wrap id="sec-wrap-1"><h2 id="b">B</h2></sec-wrap></sec-wrap>';
+            const [outer, inner] = container.querySelectorAll('sec-wrap');
+            const s = new HtmlDocumentStructure();
+            expect(s.isKeyGenerated(outer)).toBe(true);
+            expect(s.isKeyGenerated(inner)).toBe(false);
+        });
+
+        it('marks only the preprocess-wrapped sections without heading ids', () => {
+            container.innerHTML = '<h1 id="one">Chapter one</h1><p>x</p><h1>Chapter two</h1>';
+            const s = new HtmlDocumentStructure();
+            s.preprocess(container);
+            const wraps = container.querySelectorAll('sec-wrap');
+            expect(s.extractKey(wraps[0])).toBe('one');
+            expect(s.isKeyGenerated(wraps[0])).toBe(false);
+            expect(s.extractKey(wraps[1])).toBe(wraps[1].id);
+            expect(s.isKeyGenerated(wraps[1])).toBe(true);
+        });
+    });
+
     describe('sectionSelector', () => {
         it('matches the synthetic wrapper element', () => {
             const s = new HtmlDocumentStructure();

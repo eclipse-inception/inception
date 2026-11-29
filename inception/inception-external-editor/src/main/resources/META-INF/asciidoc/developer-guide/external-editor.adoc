@@ -279,7 +279,7 @@ export class MyEditorFactory implements AnnotationEditorFactory {
 .Example `MyEditor.ts` file skeleton
 [source,typescript]
 ----
-import type { AnnotationEditor, DiamAjax } from "@inception-project/inception-js-api";
+import type { AnnotationEditor, DiamAjax, Offsets } from "@inception-project/inception-js-api";
 
 const ANNOTATIONS_SERIALIZER = "Brat"; // The annotation format requested from the server
 
@@ -304,6 +304,11 @@ export class MyEditor implements AnnotationEditor {
       });
   }
 
+  public scrollTo(args: { offset: number; position?: string; pingRanges?: Offsets[] }): void {
+    // Place code here that scrolls your editor to the given character offset and briefly highlights the
+    // ping ranges, if any.
+  }
+
   public destroy(): void {
     // Depending on your editor implementation, it may be necessary to clean up stuff, e.g. to prevent memory leaks. 
     // Do these cleanup actions here.
@@ -325,3 +330,140 @@ export class MyEditor implements AnnotationEditor {
   }
 }
 ----
+
+=== The editor interface
+
+An editor implements the `AnnotationEditor` interface from `@inception-project/inception-js-api`.
+Three of its methods are mandatory. The others are optional: they let the editor take part in
+features that show two documents side by side. An editor that leaves them out still works, but
+does not take part in these features. Comparing documents additionally needs support on the
+server side, which editors loaded from `plugin.json` cannot declare yet (see below).
+
+==== Mandatory methods
+
+`loadAnnotations()`::
+  Called by the server whenever the annotations or the view on them have changed, e.g. after the
+  user created or deleted an annotation. The editor fetches the annotations through the DIAM AJAX
+  client and renders them.
+
+`scrollTo(args)`::
+  Called by the server to show a location in the document, e.g. when the user navigates to an
+  annotation. `args.offset` is a character offset relative to the whole document, not to the part
+  the editor currently shows. `args.position` is `TOP` or `CENTERED` and says where in the
+  viewport the offset should end up; it may be missing. `args.pingRanges`, if present, are
+  `[begin, end]` ranges the editor should briefly highlight to draw the user's attention.
+
+`destroy()`::
+  Called when the editor is removed. The editor releases everything it holds, e.g. event
+  listeners, observers and pending animation frames. An editor that takes part in scroll
+  synchronization also disconnects from it here (see below).
+
+==== Scroll synchronization
+
+When two documents are shown side by side, INCEpTION can keep their scroll positions in step. A
+hub on the host page listens for scrolling in each editor and, when the user scrolls one, moves
+the other to the same place. Since the two editors may lay out the same text at different heights,
+the place is not exchanged in pixels but as a position in the text, which each editor converts
+using its own layout.
+
+To take part, an editor implements at least `connectViewportSync`, `disconnectViewportSync`,
+`getViewportScrollPosition` and `scrollToViewportPosition`.
+
+`connectViewportSync(hub, id)`::
+  Called by the host after the editor has been initialized. The editor registers itself with
+  `hub.register(id, this, scrollContainer)`, passing the element that actually scrolls its content.
+  The hub uses that element to tell the editor's own scrolling apart from that of other scrollable
+  elements in the same document. If the whole document scrolls, the element is left out. The
+  editor remembers `hub` and `id`, and calls `connectViewportSync` again if it ever replaces its
+  scroll container.
+
+`disconnectViewportSync()`::
+  Calls `hub.unregister(id)`. Call it from `destroy()`.
+
+`getViewportScrollPosition()`::
+  Called on the editor the user scrolls, at most once per animation frame. It reports where the
+  editor's _sync point_ falls in the document. The sync point is a horizontal line in the
+  viewport of the editor's choosing, e.g. the top of the viewport. The position is given as the
+  element the sync point cuts through (`begin` and `end`, as character offsets) and how far the sync
+  point has got through it (`fraction`, from 0 to 1). The other fields are optional:
+  `scrollProgress` is how far the viewport has got through the whole document, from 0 to 1;
+  `sectionKey` and `sectionFraction` name the document section at the sync point and how far into
+  it the sync point is, which lets the other editor align by section even if the two documents
+  differ; `sections` and `viewportFraction` let it interpolate between sections it does not have.
+  Returns null while the editor cannot tell, e.g. before it is initialized.
+
+`scrollToViewportPosition(target)`::
+  Called on the other editor with the position reported by `getViewportScrollPosition`. The editor
+  puts the same position at its own sync point and stays within its own scroll bounds. If it has
+  a section under `target.sectionKey`, it aligns by `sectionFraction` within that section;
+  otherwise it uses `begin`, `end` and `fraction`. `end` may be missing, in which case it equals
+  `begin`.
+
+`isApplyingViewportSync()`::
+  Optional even within scroll synchronization. Moving an editor causes scroll events of its own,
+  which must not be passed back to the editor the user is scrolling. Without this method, the hub
+  treats a scroll event as such an echo if the scroll position is still exactly where
+  `scrollToViewportPosition` left it. An editor that moves to the target over several frames, e.g.
+  with smooth scrolling, implements this method and returns true until it has arrived, and false
+  as soon as anything else moves it.
+
+==== Comparing documents
+
+When two documents are compared side by side, INCEpTION aligns their text blocks, draws bands
+between the editors that connect corresponding blocks, and asks each editor to mark what differs.
+For this, both editors must implement `getDiffSource`; without it, the documents are not compared.
+To draw the bands, both editors must also implement `getViewportGeometry` and `measureOffsets`.
+
+NOTE: Comparing documents is currently only offered for editors whose server-side factory declares
+support for it. Editors loaded from `plugin.json` cannot declare this yet, so for them the compare
+toggle stays disabled even if they implement the methods below.
+
+`getDiffSource()`::
+  Reports the document's text as `units`, each with `start` and `end` offsets and its `text`. Units
+  are the leaf blocks of the document (paragraphs, headings, list items, table rows) and the text
+  between them, and together they cover all visible text exactly once. Editors rendering the
+  document as HTML can use `enumerateDiffUnits` from `@inception-project/inception-js-api`.
+  `sections` lists the document's keyed sections with the offset at which each starts; sections
+  whose key was made up by the editor rather than taken from the document are marked as
+  `generated` and are not used to align the documents. Returns null until the document is loaded;
+  INCEpTION asks again on the next animation frame.
+
+`setExternalSyncRegions(regions)`::
+  Gives the editor the aligned blocks as regions, each with a `key` and the offset at which it
+  `start`s. Scroll synchronization then aligns the two editors by these regions instead of by the
+  document's sections. A region with a `kind` (`unchanged`, `changed`, `replaced`, `deleted` or
+  `inserted`) is marked in the editor in a way that tells the kinds apart. Null returns to the
+  document's own sections.
+
+`setDiffDisplay(display)`::
+  Says how the regions with a kind are marked: `display.marks` is any combination of `lines` (a
+  line where each region starts), `bars` (a bar along the edge facing the other editor for each
+  region that differs) and `tint` (a faint tint behind each region that differs). `display.side`
+  is `left` or `right`, so that the editor knows which of its edges faces the other editor. Null
+  returns to the editor's default.
+
+`setDiffHighlights(spans)`::
+  Highlights the words that differ within a changed block, replacing the highlights given before.
+  The spans are in ascending order and do not overlap; their `kind` is `deleted` (on the left) or
+  `inserted` (on the right). The highlight is for display only and changes neither the document
+  nor its annotations. Null removes it.
+
+`getViewportGeometry()`::
+  Reports the viewport: `scrollTop`, `scrollHeight`, `clientHeight`, `top`, the
+  top of the viewport in client coordinates of the host page, i.e. including the offset of the
+  iframe the editor may run in. INCEpTION calls this on every
+  animation frame while the documents are compared, so it must be cheap. `layout` identifies the
+  layout of the content, as a string INCEpTION only compares: it must change whenever the content
+  may have moved, i.e. when the scroll area changes size and, for an editor that knows of them,
+  when its content moves without that, e.g. when annotations are rendered into the text. An editor
+  that does not track such moves can report its scroll height and width, e.g. `3000x800`. Returns null
+  until the editor is initialized.
+
+`measureOffsets(offsets)`::
+  Measures where each of the given offsets, in ascending order, is in the scrolled content: its
+  distance from the top of the content, so that subtracting `scrollTop` and adding `top` gives
+  its position on the host page. The results never decrease: an offset without rendered text
+  takes the position of the one before it. Measuring can be costly, so INCEpTION only measures again when
+  the `layout` reported by `getViewportGeometry()` has changed. Editors rendering the
+  document as HTML can build on `measureOffsetTops` from `@inception-project/inception-js-api`,
+  which measures in client coordinates.

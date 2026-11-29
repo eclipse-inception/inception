@@ -83,3 +83,32 @@
 | 100
 | 1000
 |===
+
+.Settings related to diff mode
+[cols="4*", options="header"]
+|===
+| Setting
+| Description
+| Default
+| Example
+
+| annotation.diff.similarity.measure
+| The measure used to compare paragraphs when two documents are compared side by side. Currently, `word-sequence` is the only valid value. Any other value causes the comparison to fail when diff mode is switched on.
+| word-sequence
+|
+
+| annotation.diff.similarity.threshold
+| The similarity score (between 0 and 1) from which two paragraphs are shown as one changed paragraph instead of as one deleted and one inserted paragraph.
+| 0.4
+| 0.6
+
+| annotation.diff.anchors.enabled
+| Whether sections that carry the same key in both documents are used to split the documents into parts that are compared separately.
+| true
+| false
+
+| annotation.diff.anchor.threshold
+| The similarity score (between 0 and 1) from which two sections sharing a key are considered to be the same section.
+| 0.2
+| 0.5
+|===

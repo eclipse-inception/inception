@@ -366,6 +366,90 @@ sec-wrap {
     }
 }
 
+// The regions of a diff (DiffMarkLayer), in the colours of the diff strip
+$diff-colors: (
+    unchanged: rgba(128, 128, 128, 0.35),
+    changed: rgba(13, 110, 253, 0.7),
+    replaced: rgba(230, 150, 0, 0.9),
+    deleted: rgba(220, 53, 69, 0.8),
+    inserted: rgba(25, 135, 84, 0.8),
+);
+
+// The words a diff found changed (DiffHighlighter): a background in the colour of their kind.
+// Translucent, because it is painted over the background of any annotation on the same words.
+$diff-word-tints: (
+    deleted: rgba(220, 53, 69, 0.25),
+    inserted: rgba(25, 135, 84, 0.25),
+);
+
+@each $kind, $tint in $diff-word-tints {
+    ::highlight(iaa-diff-#{$kind}) {
+        background-color: $tint;
+    }
+}
+
+$diff-tints: (
+    changed: rgba(13, 110, 253, 0.06),
+    replaced: rgba(255, 176, 0, 0.1),
+    deleted: rgba(220, 53, 69, 0.08),
+    inserted: rgba(25, 135, 84, 0.08),
+);
+
+.iaa-diff-marks {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0;
+    pointer-events: none;
+
+    .iaa-diff-line,
+    .iaa-diff-tint {
+        position: absolute;
+        left: 0;
+        right: 0;
+    }
+
+    .iaa-diff-line {
+        border-top: 1px solid;
+    }
+
+    // Laid over the text, but multiplied, so it reads as a backdrop and the text stays as it is
+    .iaa-diff-tint {
+        mix-blend-mode: multiply;
+    }
+
+    // Along the edge facing the other editor, so it continues into the strip between them
+    .iaa-diff-bar {
+        position: absolute;
+        width: 4px;
+    }
+
+    &.iaa-diff-marks-left .iaa-diff-bar {
+        right: 0;
+    }
+
+    &.iaa-diff-marks-right .iaa-diff-bar {
+        left: 0;
+    }
+
+    @each $kind, $color in $diff-colors {
+        .iaa-diff-line-#{$kind} {
+            border-top-color: $color;
+        }
+
+        .iaa-diff-bar-#{$kind} {
+            background-color: $color;
+        }
+    }
+
+    @each $kind, $tint in $diff-tints {
+        .iaa-diff-tint-#{$kind} {
+            background-color: $tint;
+        }
+    }
+}
+
 .iaa-hover {
     &.iaa-first-highlight {
         border-left-style: solid;
