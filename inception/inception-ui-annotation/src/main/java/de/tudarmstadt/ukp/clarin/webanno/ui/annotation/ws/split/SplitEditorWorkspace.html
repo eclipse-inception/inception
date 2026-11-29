@@ -16,9 +16,15 @@
   limitations under the License.
 -->
 <html xmlns:wicket="http://wicket.apache.org">
+<wicket:head>
+  <style>
+    /* Flex items default to min-width:auto; without this the panes cannot shrink to fit between the sidebars */
+    .i7n-split-panes { min-width: 0; }
+  </style>
+</wicket:head>
 <body>
   <wicket:panel>
-    <div wicket:id="editorPanelContainer" class="flex-content flex-h-container">
+    <div wicket:id="editorPanelContainer" class="flex-content flex-h-container i7n-split-panes">
       <wicket:container wicket:id="editorPanels"></wicket:container>
     </div>
   </wicket:panel>
