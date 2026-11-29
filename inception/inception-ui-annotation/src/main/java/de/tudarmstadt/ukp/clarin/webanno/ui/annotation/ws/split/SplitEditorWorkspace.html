@@ -18,6 +18,9 @@
 <html xmlns:wicket="http://wicket.apache.org">
 <wicket:head>
   <style>
+    /* Flex items default to min-width:auto; without this the panes cannot shrink to fit between the sidebars */
+    .i7n-split-panes { min-width: 0; }
+
     /* The strip comes last in the markup so that the editors remain a plain repeater. */
     .i7n-split-panes > :nth-child(2) { order: 2; }
     .i7n-split-panes > .i7n-diff-strip-column { order: 1; flex: 0 0 48px; }
