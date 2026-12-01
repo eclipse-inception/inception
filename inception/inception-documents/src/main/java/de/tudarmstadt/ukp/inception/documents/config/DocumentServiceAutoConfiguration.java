@@ -19,6 +19,7 @@ package de.tudarmstadt.ukp.inception.documents.config;
 
 import java.util.List;
 
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
@@ -43,6 +44,7 @@ import de.tudarmstadt.ukp.inception.documents.exporters.CrossDocumentExporterReg
 import de.tudarmstadt.ukp.inception.documents.exporters.SourceDocumentExporter;
 import de.tudarmstadt.ukp.inception.log.api.EventRepository;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
+import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 
@@ -71,9 +73,11 @@ public class DocumentServiceAutoConfiguration
 
     @Bean
     public DocumentAccess documentAccess(ProjectService aProjectService, UserDao aUserService,
-            DocumentService aDocumentService)
+            DocumentService aDocumentService,
+            ObjectProvider<WorkloadManagementService> aWorkloadManagementService)
     {
-        return new DocumentAccessImpl(aProjectService, aUserService, aDocumentService);
+        return new DocumentAccessImpl(aProjectService, aUserService, aDocumentService,
+                aWorkloadManagementService);
     }
 
     @Bean

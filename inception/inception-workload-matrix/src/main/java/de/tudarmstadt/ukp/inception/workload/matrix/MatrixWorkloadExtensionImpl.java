@@ -40,6 +40,7 @@ import de.tudarmstadt.ukp.clarin.webanno.model.ProjectState;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
 import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
+import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
@@ -101,6 +102,30 @@ public class MatrixWorkloadExtensionImpl
         WorkloadManager manager = workloadManagementService
                 .loadOrCreateWorkloadManagerConfiguration(aProject);
         return readTraits(manager).isRandomDocumentAccessAllowed();
+    }
+
+    @Override
+    @Transactional
+    public boolean isReopenableByUser(User aSessionOwner, SourceDocument aDocument)
+    {
+        var project = aDocument.getProject();
+
+        // Curators can re-open documents anyway via the workload page, so we can always allow
+        // them to re-open documents from the annotation page as well
+        if (projectService.hasRole(aSessionOwner, project, CURATOR)) {
+            return true;
+        }
+
+        var traits = readTraits(
+                workloadManagementService.loadOrCreateWorkloadManagerConfiguration(project));
+        if (!traits.isReopenableByAnnotator()) {
+            return false;
+        }
+
+        // Check latest state of the document - annotators may not re-open documents once curation
+        // has started
+        var latest = documentService.getSourceDocument(project.getId(), aDocument.getId());
+        return !CURATION_DOCUMENT_STATES.contains(latest.getState());
     }
 
     @Override

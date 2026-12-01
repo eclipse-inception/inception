@@ -28,17 +28,20 @@ import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.CURATION_USER;
 import static org.apache.commons.collections4.CollectionUtils.containsAny;
 
 import java.lang.invoke.MethodHandles;
+import java.util.Collection;
 import java.util.Set;
 import java.util.function.Supplier;
 
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.security.access.AccessDeniedException;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
+import de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel;
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
@@ -47,6 +50,7 @@ import de.tudarmstadt.ukp.inception.documents.api.DocumentAccess;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.config.DocumentServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
+import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;
 import jakarta.persistence.NoResultException;
 
 /**
@@ -60,16 +64,27 @@ public class DocumentAccessImpl
 {
     private static final Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
+    private static final String REOPEN_VIA_ACTION_BAR = "Re-open it via the document state "
+            + "button in the action bar.";
+
     private final UserDao userService;
     private final ProjectService projectService;
     private final DocumentService documentService;
+    private final ObjectProvider<WorkloadManagementService> workloadManagementService;
 
+    /**
+     * @param aWorkloadManagementService
+     *            used only to tell users how they can re-open a finished document. Resolved lazily
+     *            and optional, so the access checks work without a workload manager.
+     */
     public DocumentAccessImpl(ProjectService aProjectService, UserDao aUserService,
-            DocumentService aDocumentService)
+            DocumentService aDocumentService,
+            ObjectProvider<WorkloadManagementService> aWorkloadManagementService)
     {
         userService = aUserService;
         projectService = aProjectService;
         documentService = aDocumentService;
+        workloadManagementService = aWorkloadManagementService;
     }
 
     @Override
@@ -188,8 +203,7 @@ public class DocumentAccessImpl
             if (CURATION_USER.equals(aDataOwner)) {
                 if (aDocument.getState() == CURATION_FINISHED) {
                     throw new AccessDeniedException(
-                            "Curation is already finished. You can put it back "
-                                    + "into progress via the monitoring page.");
+                            "Curation is already finished. " + REOPEN_VIA_ACTION_BAR);
                 }
 
                 // Curation cannot begin until all annotations are finished
@@ -220,15 +234,18 @@ public class DocumentAccessImpl
             if (documentService.existsAnnotationDocument(aDocument, dataOwnerSet)) {
                 annDoc = documentService.getAnnotationDocument(aDocument, dataOwnerSet);
                 if (annDoc.getState() == AnnotationDocumentState.FINISHED) {
-                    throw new AccessDeniedException("This document is already closed for user ["
-                            + aDataOwner + "]. Please ask your "
-                            + "project manager to re-open it via the monitoring page.");
+                    throw new AccessDeniedException(
+                            "This document is already finished for user [" + aDataOwner + "]. "
+                                    + howToReopenFinished(aSessionOwner, aDocument, roles));
                 }
 
                 if (annDoc.getState() == AnnotationDocumentState.IGNORE) {
                     throw new AccessDeniedException("This document is blocked for user ["
-                            + aDataOwner + "]. Please ask your "
-                            + "project manager if you believe this is wrong.");
+                            + aDataOwner + "]. "
+                            + (canUseWorkloadPage(roles)
+                                    ? "You can unblock it on the workload page."
+                                    : "Please ask your project manager if you believe this is "
+                                            + "wrong."));
                 }
             }
 
@@ -240,9 +257,13 @@ public class DocumentAccessImpl
                 if (CURATION_DOCUMENT_STATES.contains(aDocument.getState())) {
                     throw new AccessDeniedException(
                             "This document is currently in curation and cannot be opened for "
-                                    + "annotation. Please ask your project manager or curator to "
-                                    + "reopen your annotation document via the monitoring/workload "
-                                    + "page.");
+                                    + "annotation. "
+                                    + (canUseWorkloadPage(roles)
+                                            ? "You can open it for annotation on the workload "
+                                                    + "page."
+                                            : "Please ask your project manager or curator to "
+                                                    + "open it for annotation on the workload "
+                                                    + "page."));
                 }
             }
 
@@ -250,6 +271,35 @@ public class DocumentAccessImpl
         }
 
         throw new AccessDeniedException("You have no permission to edit this document");
+    }
+
+    /**
+     * Point the user to the route by which they can get a document they finished back into editing
+     * - which depends on their roles and on what the project's workload manager offers on the
+     * annotation page.
+     */
+    private String howToReopenFinished(User aSessionOwner, SourceDocument aDocument,
+            Collection<PermissionLevel> aRoles)
+    {
+        var workload = workloadManagementService.getIfAvailable();
+        if (workload != null && workload.getWorkloadManagerExtension(aDocument.getProject())
+                .isReopenableByUser(aSessionOwner, aDocument)) {
+            return REOPEN_VIA_ACTION_BAR;
+        }
+
+        if (canUseWorkloadPage(aRoles)) {
+            return "You can re-open it on the workload page.";
+        }
+
+        return "Please ask your project manager to re-open it.";
+    }
+
+    /**
+     * Both workload management pages are open to curators and managers.
+     */
+    private static boolean canUseWorkloadPage(Collection<PermissionLevel> aRoles)
+    {
+        return containsAny(aRoles, CURATOR, MANAGER);
     }
 
     @Override
