@@ -22,7 +22,6 @@ import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.IN
 import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentStateChangeFlag.EXPLICIT_ANNOTATOR_USER_ACTION;
 import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.CURATOR;
 import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_DOCUMENT_STATES;
 import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.enabledWhen;
 import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
 
@@ -179,25 +178,7 @@ public class MatrixWorkflowActionBarItemGroup
             return false;
         }
 
-        // Curators can re-open documents anyway via the monitoring page, so we can always allow
-        // the re-open documents here as well
-        if (projectService.hasRole(userRepository.getCurrentUsername(), editorContext.getProject(),
-                CURATOR)) {
-            return true;
-        }
-
-        if (!traits.getObject().isReopenableByAnnotator()) {
-            return false;
-        }
-
-        // Check latest state of the document
-        srcDoc = documentService.getSourceDocument(srcDoc.getProject().getId(), srcDoc.getId());
-        if (CURATION_DOCUMENT_STATES.contains(srcDoc.getState())) {
-            // Annotators may not re-open documents once curation has started
-            return false;
-        }
-
-        return true;
+        return matrixWorkloadExtension.isReopenableByUser(userRepository.getCurrentUser(), srcDoc);
     }
 
     protected AnnotationPageBase getAnnotationPage()
@@ -210,7 +191,9 @@ public class MatrixWorkflowActionBarItemGroup
         var state = editorContext.getViewState();
 
         if (documentService.isAnnotationFinished(state.getDocument(), state.getUser())) {
-            return new ResourceModel("stateToggle.annotationFinished");
+            return new ResourceModel(
+                    reopenableByUser.getObject() ? "stateToggle.annotationFinishedReopenable"
+                            : "stateToggle.annotationFinished");
         }
         else {
             return new ResourceModel("stateToggle.annotationInProgress");

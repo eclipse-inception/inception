@@ -197,7 +197,7 @@ public class DocumentEditorPanel
         // Editability comes from our own action handler rather than from the (possibly editable)
         // enclosing page.
         documentNamePanel = new DocumentNamePanel("documentNamePanel", getModel(),
-                this::isEditable);
+                this::getNotEditableReason);
         editorPanelRoot.add(documentNamePanel);
 
         // Warns that the editor on screen is not the configured one, because the configured editor
@@ -531,18 +531,26 @@ public class DocumentEditorPanel
     @Override
     public void ensureIsEditable() throws NotEditableException
     {
-        if (!isEditor()) {
-            throw new NotEditableException("This editor is read-only.");
-        }
-
-        if (getModelObject().getDocument() == null) {
-            throw new NotEditableException("No document selected");
-        }
-
-        var reason = notEditableReason.getObject();
+        var reason = getNotEditableReason();
         if (reason != null) {
             throw new NotEditableException(reason);
         }
+    }
+
+    /**
+     * @return why this editor does not accept mutations, or {@code null} if it does.
+     */
+    private String getNotEditableReason()
+    {
+        if (!isEditor()) {
+            return "This editor is read-only.";
+        }
+
+        if (getModelObject().getDocument() == null) {
+            return "No document selected";
+        }
+
+        return notEditableReason.getObject();
     }
 
     /**

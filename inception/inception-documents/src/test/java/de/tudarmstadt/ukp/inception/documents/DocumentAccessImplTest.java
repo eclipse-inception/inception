@@ -33,6 +33,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNoException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.when;
 
@@ -46,16 +47,21 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.security.access.AccessDeniedException;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
+import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
+import de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel;
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
+import de.tudarmstadt.ukp.inception.workload.extension.WorkloadManagerExtension;
+import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;
 
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
@@ -66,6 +72,9 @@ class DocumentAccessImplTest
     private @Mock DocumentService documentService;
     private @Mock Project project;
     private @Mock SourceDocument sourceDocument;
+    private @Mock ObjectProvider<WorkloadManagementService> workloadManagementServiceProvider;
+    private @Mock WorkloadManagementService workloadManagementService;
+    private @Mock WorkloadManagerExtension<?> workloadManagerExtension;
 
     private @InjectMocks DocumentAccessImpl sut;
 
@@ -334,6 +343,105 @@ class DocumentAccessImplTest
 
         // should not throw
         sut.assertCanEditAnnotationDocument(user, sourceDocument, user.getUsername());
+    }
+
+    @Test
+    void finishedDocument_reopenableInActionBar_pointsToActionBar()
+    {
+        givenOwnDocumentInState(FINISHED, ANNOTATOR);
+        givenReopenableByUser(true);
+
+        assertThatThrownBy(
+                () -> sut.assertCanEditAnnotationDocument(user, sourceDocument, user.getUsername()))
+                        .isInstanceOf(AccessDeniedException.class) //
+                        .hasMessageContaining("document state button in the action bar") //
+                        .hasMessageNotContaining("project manager");
+    }
+
+    @Test
+    void finishedDocument_curatorWithoutActionBarReopen_pointsToWorkloadPage()
+    {
+        givenOwnDocumentInState(FINISHED, ANNOTATOR, CURATOR);
+        givenReopenableByUser(false);
+
+        assertThatThrownBy(
+                () -> sut.assertCanEditAnnotationDocument(user, sourceDocument, user.getUsername()))
+                        .isInstanceOf(AccessDeniedException.class) //
+                        .hasMessageContaining("re-open it on the workload page") //
+                        .hasMessageNotContaining("action bar") //
+                        .hasMessageNotContaining("project manager");
+    }
+
+    @Test
+    void finishedDocument_plainAnnotator_pointsToProjectManager()
+    {
+        givenOwnDocumentInState(FINISHED, ANNOTATOR);
+        givenReopenableByUser(false);
+
+        assertThatThrownBy(
+                () -> sut.assertCanEditAnnotationDocument(user, sourceDocument, user.getUsername()))
+                        .isInstanceOf(AccessDeniedException.class) //
+                        .hasMessageContaining("ask your project manager to re-open it") //
+                        .hasMessageNotContaining("action bar");
+    }
+
+    @Test
+    void finishedDocument_withoutWorkloadManager_fallsBackToRoles()
+    {
+        givenOwnDocumentInState(FINISHED, ANNOTATOR, MANAGER);
+        when(workloadManagementServiceProvider.getIfAvailable()).thenReturn(null);
+
+        assertThatThrownBy(
+                () -> sut.assertCanEditAnnotationDocument(user, sourceDocument, user.getUsername()))
+                        .isInstanceOf(AccessDeniedException.class) //
+                        .hasMessageContaining("re-open it on the workload page");
+    }
+
+    @Test
+    void blockedDocument_manager_pointsToWorkloadPage()
+    {
+        givenOwnDocumentInState(IGNORE, ANNOTATOR, MANAGER);
+
+        assertThatThrownBy(
+                () -> sut.assertCanEditAnnotationDocument(user, sourceDocument, user.getUsername()))
+                        .isInstanceOf(AccessDeniedException.class) //
+                        .hasMessageContaining("unblock it on the workload page") //
+                        .hasMessageNotContaining("project manager");
+    }
+
+    @Test
+    void blockedDocument_plainAnnotator_pointsToProjectManager()
+    {
+        givenOwnDocumentInState(IGNORE, ANNOTATOR);
+
+        assertThatThrownBy(
+                () -> sut.assertCanEditAnnotationDocument(user, sourceDocument, user.getUsername()))
+                        .isInstanceOf(AccessDeniedException.class) //
+                        .hasMessageContaining("ask your project manager") //
+                        .hasMessageNotContaining("workload page");
+    }
+
+    private void givenOwnDocumentInState(AnnotationDocumentState aState, PermissionLevel... aRoles)
+    {
+        when(projectService.listRoles(project, user)).thenReturn(List.of(aRoles));
+        when(sourceDocument.getProject()).thenReturn(project);
+        when(documentService.existsAnnotationDocument(any(SourceDocument.class),
+                any(AnnotationSet.class))).thenReturn(true);
+        var annDoc = AnnotationDocument.builder() //
+                .withState(aState) //
+                .build();
+        when(documentService.getAnnotationDocument(any(SourceDocument.class),
+                any(AnnotationSet.class))).thenReturn(annDoc);
+    }
+
+    private void givenReopenableByUser(boolean aReopenable)
+    {
+        when(workloadManagementServiceProvider.getIfAvailable())
+                .thenReturn(workloadManagementService);
+        doReturn(workloadManagerExtension).when(workloadManagementService)
+                .getWorkloadManagerExtension(project);
+        when(workloadManagerExtension.isReopenableByUser(user, sourceDocument))
+                .thenReturn(aReopenable);
     }
 
     @Test

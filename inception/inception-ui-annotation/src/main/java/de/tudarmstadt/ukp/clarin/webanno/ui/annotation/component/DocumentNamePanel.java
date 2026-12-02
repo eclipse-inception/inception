@@ -48,18 +48,21 @@ public class DocumentNamePanel
     private @SpringBean UserDao userService;
 
     /**
-     * @param aEditable
-     *            whether the described editor is editable; controls the read-only badge.
+     * @param aNotEditableReason
+     *            why the described editor is not editable, or {@code null} if it is editable;
+     *            controls the read-only badge and is shown as its tooltip.
      */
     public DocumentNamePanel(String id, final IModel<AnnotatorState> aModel,
-            IModel<Boolean> aEditable)
+            IModel<String> aNotEditableReason)
     {
         super(id, aModel);
         setOutputMarkupId(true);
 
-        queue(new WebMarkupContainer("read-only").add(
-                visibleWhen(() -> aModel.map(AnnotatorState::getDocument).isPresent().getObject()
-                        && !aEditable.getObject())));
+        queue(new WebMarkupContainer("read-only") //
+                .add(AttributeModifier.replace("title", aNotEditableReason)) //
+                .add(visibleWhen(
+                        () -> aModel.map(AnnotatorState::getDocument).isPresent().getObject()
+                                && aNotEditableReason.getObject() != null)));
         queue(new Label("user", aModel.map(AnnotatorState::getUser).map(User::getUiName))
                 .add(visibleWhenNot(aModel.map(AnnotatorState::getUser)
                         .map(u -> u.getUsername().equals(userService.getCurrentUsername())))));

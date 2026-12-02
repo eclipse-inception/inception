@@ -26,6 +26,7 @@ import org.apache.wicket.model.IModel;
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.model.ProjectState;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
+import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 import de.tudarmstadt.ukp.inception.support.extensionpoint.Extension;
 import de.tudarmstadt.ukp.inception.workload.model.WorkloadManager;
 
@@ -156,5 +157,22 @@ public interface WorkloadManagerExtension<T>
     default Optional<CurationReadinessWarning> getCurationReadinessWarning(SourceDocument aDocument)
     {
         return Optional.empty();
+    }
+
+    /**
+     * Whether the given user can re-open a document they have finished themselves, directly from
+     * the annotation page, without going through the workload management page. Used to tell users
+     * how they can get a finished document back into editing.
+     *
+     * @param aSessionOwner
+     *            the user who wants to re-open the document.
+     * @param aDocument
+     *            a source document.
+     * @return whether the user can re-open the document from the annotation page. Extensions that
+     *         offer no such option report {@code false}.
+     */
+    default boolean isReopenableByUser(User aSessionOwner, SourceDocument aDocument)
+    {
+        return false;
     }
 }
