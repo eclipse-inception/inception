@@ -398,6 +398,11 @@ To take part, an editor implements at least `connectViewportSync`, `disconnectVi
   a section under `target.sectionKey`, it aligns by `sectionFraction` within that section;
   otherwise it uses `begin`, `end` and `fraction`. `end` may be missing, in which case it equals
   `begin`.
+  If `target.userScroll` is true, the call is not a sync: the editor scrolls smoothly, as the
+  user would, and does not count the scroll as a sync, so that the other editor follows it.
+  INCEpTION does this when the user clicks a band between two compared documents, on one of the
+  editors, with the start of the block the band connects as `begin` and a `fraction` of 0. An
+  editor that ignores the flag moves there as for a sync, and the other editor does not follow.
 
 `isApplyingViewportSync()`::
   Optional even within scroll synchronization. Moving an editor causes scroll events of its own,

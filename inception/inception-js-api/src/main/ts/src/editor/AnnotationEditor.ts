@@ -115,6 +115,12 @@ export type ViewportScrollTarget = {
     sections?: SectionTop[];
     /** See {@link ViewportScrollPosition.viewportFraction}. */
     viewportFraction?: number;
+    /**
+     * Scroll smoothly, and as if the user scrolled: not as a sync, so that the editor linked to this
+     * one follows. Used to bring a given position to the sync point, e.g. when the user clicks a
+     * band between two compared documents.
+     */
+    userScroll?: boolean;
 };
 
 /**
