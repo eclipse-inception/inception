@@ -54,6 +54,19 @@ public class AnnotationPreference
     private boolean collapseArcs = false;
     // END: Settings specific to the brat editor
 
+    // BEGIN: Settings specific to the curation editor
+    /**
+     * Default maximum row length (in characters) used to wrap long rows in the curation editor.
+     * Wrapping at a fixed number of characters is opt-in: by default ({@code 0}), each sentence is
+     * one row which the editor soft-wraps to the available width.
+     */
+    public static final int MAX_LINE_LENGTH_DEFAULT = 0;
+    /** Minimum maximum row length - {@code 0} means that rows are not wrapped at all. */
+    public static final int MAX_LINE_LENGTH_MIN = 0;
+    public static final int MAX_LINE_LENGTH_MAX = 1000;
+    private int maxLineLength = MAX_LINE_LENGTH_DEFAULT;
+    // END: Settings specific to the curation editor
+
     // BEGIN: Settings specific to the AnnotationPage layout
     public static final int SIDEBAR_SIZE_MIN = 5;
     public static final int CENTER_SIZE_MIN = 10;
@@ -364,5 +377,42 @@ public class AnnotationPreference
     public void setCollapseArcs(boolean aCollapseArcs)
     {
         collapseArcs = aCollapseArcs;
+    }
+
+    /**
+     * The split-pane curation editor wraps rows (e.g. sentences) that are longer than this number
+     * of characters into several rows at token boundaries, so that long sentences do not cause very
+     * wide rows and horizontal scrolling. This applies to the curator's editor as well as to the
+     * annotators' panels below it.
+     * 
+     * @return the maximum length of a row in characters or {@code 0} if rows should not be wrapped.
+     *         Values outside the valid range yield the default.
+     */
+    public int getMaxLineLength()
+    {
+        if (maxLineLength < MAX_LINE_LENGTH_MIN || maxLineLength > MAX_LINE_LENGTH_MAX) {
+            return MAX_LINE_LENGTH_DEFAULT;
+        }
+
+        return maxLineLength;
+    }
+
+    /**
+     * @param aMaxLineLength
+     *            the maximum length of a row in characters in the curation editor or {@code 0} to
+     *            disable wrapping. Values outside the valid range are clamped.
+     * @see #getMaxLineLength()
+     */
+    public void setMaxLineLength(int aMaxLineLength)
+    {
+        if (aMaxLineLength > MAX_LINE_LENGTH_MAX) {
+            maxLineLength = MAX_LINE_LENGTH_MAX;
+        }
+        else if (aMaxLineLength < MAX_LINE_LENGTH_MIN) {
+            maxLineLength = MAX_LINE_LENGTH_MIN;
+        }
+        else {
+            maxLineLength = aMaxLineLength;
+        }
     }
 }

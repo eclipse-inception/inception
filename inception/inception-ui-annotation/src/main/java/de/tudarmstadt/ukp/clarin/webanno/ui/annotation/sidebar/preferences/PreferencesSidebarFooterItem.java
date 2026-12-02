@@ -39,6 +39,9 @@ public class PreferencesSidebarFooterItem
 
         add(preferencesDialog = new AnnotationPreferencesDialog("preferencesDialog",
                 aPage.getProjectModel(), ANNOTATION));
+        // The pages store their preferences under ANNOTATION mode (also the curation pages), so
+        // the page decides whether the curation editor's line wrapping option is offered.
+        preferencesDialog.setCurationEditorOptionsVisible(aPage.isLineWrappingSupported());
 
         add(new LambdaAjaxLink("showPreferencesDialog", this::actionShowPreferencesDialog));
     }

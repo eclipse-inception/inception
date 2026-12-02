@@ -267,7 +267,7 @@ public class UserPreferencesServiceImpl
 
         var savedProperties = new HashSet<>(asList( //
                 "editor", "fontZoom", "windowSize", "scrollPage", "collapseArcs", "sidebarSizeLeft",
-                "sidebarSizeRight", "defaultLayer"));
+                "sidebarSizeRight", "defaultLayer", "maxLineLength"));
         var wrapper = PropertyAccessorFactory.forBeanPropertyAccess(aPref);
         var props = new Properties();
         for (var value : wrapper.getPropertyDescriptors()) {

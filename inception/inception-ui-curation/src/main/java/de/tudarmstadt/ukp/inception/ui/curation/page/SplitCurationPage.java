@@ -154,6 +154,15 @@ public class SplitCurationPage
         return CURATION_SET;
     }
 
+    /**
+     * The split-pane curation editor wraps long rows according to the "Wrap lines at" preference.
+     */
+    @Override
+    public boolean isLineWrappingSupported()
+    {
+        return true;
+    }
+
     @Override
     protected void requireAccess(User aSessionOwner)
     {

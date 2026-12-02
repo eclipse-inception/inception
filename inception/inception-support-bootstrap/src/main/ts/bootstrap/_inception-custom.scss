@@ -258,6 +258,14 @@ span.form-control {
 .flex-content .scrolling {
     flex-basis: 0;
 }
+/* Let the content of the annotation page panes (e.g. the SVG rendered by brat) shrink with the
+   pane. Otherwise, the content keeps the width it had when it was rendered: when the window, a
+   sidebar or a splitter gets narrower, the editors never notice the change and parts of the text
+   end up outside the visible area so that the user has to scroll horizontally. The panes
+   themselves still scroll if their content cannot get any narrower. */
+.annotation-editor-container > .k-pane > .flex-content {
+    min-width: 0;
+}
 
 .flex-tile-container {
     display: flex;

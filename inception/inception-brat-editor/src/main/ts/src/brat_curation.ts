@@ -50,7 +50,55 @@ function brat(
         });
 
         Wicket.$(markupId).dispatcher = dispatcher;
+
+        observeWidth(element, dispatcher);
     });
+}
+
+const RERENDER_DELAY_MS = 200;
+
+/**
+ * The visualizer lays out the rows for the width the container has at render time. Re-render it
+ * when that width changes, e.g. because the window, a sidebar or the splitter between the curator's
+ * editor and the annotators' panels was resized - otherwise parts of the text would end up outside
+ * the visible area. Only width changes matter: re-rendering changes the height, so reacting to
+ * that would loop. A trailing debounce renders once at the final width while the user is dragging.
+ */
+function observeWidth(element: HTMLElement, dispatcher) {
+    const container = element?.parentElement;
+    if (!container || typeof ResizeObserver === 'undefined') {
+        return;
+    }
+
+    let renderedWidth = container.clientWidth;
+    let timer: number | undefined;
+
+    const observer = new ResizeObserver(() => {
+        // Wicket replaces the markup when the panel is re-rendered - clean up after ourselves
+        if (!element.isConnected) {
+            clearTimeout(timer);
+            observer.disconnect();
+            return;
+        }
+
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+            if (!element.isConnected) {
+                observer.disconnect();
+                return;
+            }
+
+            const width = container.clientWidth;
+            if (Math.abs(width - renderedWidth) < 1) {
+                return;
+            }
+
+            renderedWidth = width;
+            dispatcher.post('rerender');
+        }, RERENDER_DELAY_MS);
+    });
+
+    observer.observe(container);
 }
 
 export = brat;

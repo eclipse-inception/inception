@@ -67,14 +67,27 @@ public class CurationUnitOverviewLink
             aTag.append(ATTR_CLASS, CSS_CLASS_CURRENT, " ");
         }
 
-        // In range or not?
-        if (unitState.getUnitIndex() >= state.getFirstVisibleUnitIndex()
-                && unitState.getUnitIndex() <= state.getLastVisibleUnitIndex()) {
+        // In range or not? This is decided by offsets rather than by unit indexes because the
+        // editor may show the curation units (e.g. sentences) wrapped into several rows, in which
+        // case the visible unit indexes of the editor refer to rows, not to curation units.
+        if (isInRange(unitState, state.getWindowBeginOffset(), state.getWindowEndOffset())) {
             aTag.append(ATTR_CLASS, CSS_CLASS_IN_RANGE, " ");
         }
         else {
             aTag.append(ATTR_CLASS, CSS_CLASS_OUT_RANGE, " ");
         }
+    }
+
+    static boolean isInRange(CurationUnit aUnit, int aWindowBegin, int aWindowEnd)
+    {
+        int begin = aUnit.getBegin();
+        int end = aUnit.getEnd();
+
+        if (begin == end) {
+            return aWindowBegin <= begin && begin <= aWindowEnd;
+        }
+
+        return begin < aWindowEnd && aWindowBegin < end;
     }
 
     @Override

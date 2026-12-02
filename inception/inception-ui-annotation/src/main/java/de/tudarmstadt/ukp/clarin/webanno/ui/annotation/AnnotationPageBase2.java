@@ -543,6 +543,15 @@ public abstract class AnnotationPageBase2
     }
 
     /**
+     * @return whether the editor of this page wraps long rows, so that the preferences dialog
+     *         should offer the corresponding option ("Wrap lines at").
+     */
+    public boolean isLineWrappingSupported()
+    {
+        return false;
+    }
+
+    /**
      * Assert that the session owner may use this page at all, before any URL parameter is acted on.
      *
      * @param aSessionOwner

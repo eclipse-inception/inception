@@ -22,6 +22,8 @@ import static de.tudarmstadt.ukp.clarin.webanno.model.Mode.ANNOTATION;
 import static de.tudarmstadt.ukp.clarin.webanno.model.Mode.CURATION;
 import static de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationPreference.FONT_ZOOM_MAX;
 import static de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationPreference.FONT_ZOOM_MIN;
+import static de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationPreference.MAX_LINE_LENGTH_MAX;
+import static de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationPreference.MAX_LINE_LENGTH_MIN;
 import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.CHAIN_TYPE;
 import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
 import static java.util.Arrays.asList;
@@ -37,6 +39,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.tuple.Pair;
+import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.event.Broadcast;
 import org.apache.wicket.extensions.ajax.markup.html.modal.ModalDialog;
@@ -53,6 +56,7 @@ import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
+import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.slf4j.Logger;
 
@@ -96,6 +100,7 @@ public class AnnotationPreferencesDialogContent
     private final Form<Preferences> form;
     private final IModel<Project> projectModel;
     private final Mode mode;
+    private final boolean curationEditorOptionsVisible;
     private final List<Pair<String, String>> editorChoices;
 
     private final AjaxCallback onChangeAction;
@@ -103,10 +108,31 @@ public class AnnotationPreferencesDialogContent
     public AnnotationPreferencesDialogContent(String aId, IModel<Project> aProject, Mode aMode,
             AjaxCallback aOnChangeAction)
     {
+        this(aId, aProject, aMode, CURATION == aMode, aOnChangeAction);
+    }
+
+    /**
+     * @param aId
+     *            the component ID.
+     * @param aProject
+     *            the project whose preferences are edited.
+     * @param aMode
+     *            the mode under which the preferences are loaded and stored.
+     * @param aCurationEditorOptionsVisible
+     *            whether to show the options that only affect the curation editor (e.g. line
+     *            wrapping). This is independent of the mode because the curation pages store their
+     *            preferences under {@link Mode#ANNOTATION} as well.
+     * @param aOnChangeAction
+     *            callback invoked after the preferences have been saved.
+     */
+    public AnnotationPreferencesDialogContent(String aId, IModel<Project> aProject, Mode aMode,
+            boolean aCurationEditorOptionsVisible, AjaxCallback aOnChangeAction)
+    {
         super(aId);
 
         projectModel = aProject;
         mode = aMode;
+        curationEditorOptionsVisible = aCurationEditorOptionsVisible;
         editorChoices = getEditorChoices();
         onChangeAction = aOnChangeAction;
 
@@ -122,6 +148,17 @@ public class AnnotationPreferencesDialogContent
         fontZoomField.setMinimum(FONT_ZOOM_MIN);
         fontZoomField.setMaximum(FONT_ZOOM_MAX);
         form.add(fontZoomField);
+
+        var maxLineLengthField = new NumberTextField<Integer>("maxLineLength");
+        maxLineLengthField.setType(Integer.class);
+        maxLineLengthField.setMinimum(MAX_LINE_LENGTH_MIN);
+        maxLineLengthField.setMaximum(MAX_LINE_LENGTH_MAX);
+        maxLineLengthField.setRequired(true);
+        maxLineLengthField.setLabel(new ResourceModel("maxLineLength"));
+        maxLineLengthField.add(AttributeModifier.replace("step", "1"));
+        maxLineLengthField.add(AttributeModifier.replace("inputmode", "numeric"));
+        maxLineLengthField.add(visibleWhen(() -> curationEditorOptionsVisible));
+        form.add(maxLineLengthField);
 
         var state = preferencesService
                 .loadDefaultTraitsForProject(KEY_ANNOTATION_EDITOR_MANAGER_PREFS, getProject());
@@ -181,7 +218,8 @@ public class AnnotationPreferencesDialogContent
 
             var editorStructureAffected = !Objects.equals(prefs.getEditor(), model.editor.getKey())
                     || prefs.getWindowSize() != model.windowSize
-                    || prefs.isCollapseArcs() != model.collapseArcs;
+                    || prefs.isCollapseArcs() != model.collapseArcs
+                    || prefs.getMaxLineLength() != model.maxLineLength;
 
             prefs.setScrollPage(model.scrollPage);
             prefs.setWindowSize(model.windowSize);
@@ -190,6 +228,7 @@ public class AnnotationPreferencesDialogContent
             prefs.setReadonlyLayerColoringBehaviour(model.readonlyLayerColoringBehaviour);
             prefs.setEditor(model.editor.getKey());
             prefs.setCollapseArcs(model.collapseArcs);
+            prefs.setMaxLineLength(model.maxLineLength);
 
             userPreferencesService.savePreferences(project, sessionOwner, mode, prefs);
 
@@ -228,6 +267,7 @@ public class AnnotationPreferencesDialogContent
         model.colorPerLayer = prefs.getColorPerLayer();
         model.readonlyLayerColoringBehaviour = prefs.getReadonlyLayerColoringBehaviour();
         model.collapseArcs = prefs.isCollapseArcs();
+        model.maxLineLength = prefs.getMaxLineLength();
 
         model.editor = editorChoices.stream()
                 .filter(editor -> Objects.equals(editor.getKey(), prefs.getEditor())) //
@@ -329,5 +369,6 @@ public class AnnotationPreferencesDialogContent
         private ReadonlyColoringStrategy readonlyLayerColoringBehaviour;
         private Map<Long, ColoringStrategyType> colorPerLayer;
         private boolean collapseArcs;
+        private int maxLineLength;
     }
 }

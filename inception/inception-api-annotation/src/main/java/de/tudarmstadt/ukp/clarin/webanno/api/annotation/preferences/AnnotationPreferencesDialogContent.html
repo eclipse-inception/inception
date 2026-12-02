@@ -55,6 +55,17 @@
                 </div>
               </div>
             </div>
+            <div class="row form-row" wicket:enclosure="maxLineLength">
+              <label wicket:for="maxLineLength" class="col-sm-4 col-form-label"><wicket:label key="maxLineLength"/></label>
+              <div class="col-sm-8">
+                <div class="input-group">
+                  <input wicket:id="maxLineLength" type="number" class="form-control text-end"
+                    aria-describedby="maxLineLength-unit maxLineLength-help"></input>
+                  <span class="input-group-text" id="maxLineLength-unit"><wicket:message key="maxLineLength.unit"/></span>
+                </div>
+                <div id="maxLineLength-help" class="form-text"><wicket:message key="maxLineLength.help"/></div>
+              </div>
+            </div>
             <div class="row form-row">
               <div class="offset-sm-4 col-sm-8">
                 <div class="form-check">

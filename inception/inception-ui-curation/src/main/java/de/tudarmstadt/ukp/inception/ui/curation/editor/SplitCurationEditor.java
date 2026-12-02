@@ -36,6 +36,7 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.markup.head.IHeaderResponse;
 import org.wicketstuff.jquery.core.Options;
 
+import de.tudarmstadt.ukp.clarin.webanno.api.annotation.paging.WrappingPagingStrategy;
 import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasProvider;
 import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.clarin.webanno.brat.annotation.BratLineOrientedAnnotationEditorFactory;
@@ -191,7 +192,33 @@ public class SplitCurationEditor
         // factory's initState deliberately does nothing, so this is the only place it is set.
         factory.initState(state);
 
+        applyLineWrapping(state);
+
         return editor;
+    }
+
+    /**
+     * Long units (typically sentences) make for very wide rows. Wrap them so that the curator does
+     * not have to scroll horizontally. The annotators' panels share the state and thus get the same
+     * rows. The preferences have been (re)loaded into the state before the editor is (re)created,
+     * and a change of the setting re-creates the editor.
+     *
+     * @param aState
+     *            the state whose paging strategy has just been established by the inner editor.
+     */
+    static void applyLineWrapping(AnnotatorState aState)
+    {
+        var strategy = aState.getPagingStrategy();
+        if (strategy instanceof WrappingPagingStrategy wrapping) {
+            strategy = wrapping.getDelegate();
+        }
+
+        var maxLineLength = aState.getPreferences().getMaxLineLength();
+        if (maxLineLength > 0) {
+            strategy = new WrappingPagingStrategy(strategy, maxLineLength);
+        }
+
+        aState.setPagingStrategy(strategy);
     }
 
     @Override

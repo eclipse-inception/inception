@@ -71,6 +71,14 @@ image::images/curation_1.png[align="center"]
 The center part of the annotation page is divided into the *Annotation* pane which is a full-scale
 annotation editor and contains the final data from the curation step. 
 
+The *Annotation* pane and the annotators' panes wrap long sentences to the available width and
+re-wrap them when the window, a sidebar or the divider between the panes is resized, so no
+horizontal scrolling is needed.
+Optionally, long sentences can additionally be split into several numbered rows of a fixed
+maximum length using the *Wrap lines at* setting in the *Preferences* dialog. Rows are split at
+token boundaries. The default `0` disables this, so that each sentence is shown as one row.
+The units in the *Units* sidebar are not affected by this setting - they remain sentences.
+
 Below it are multiple read-only panes containing the annotations from individual annotators. 
 Clicking on an annotation in any of the annotator's panes transfers the respective annotation to the *Annotation* pane.
 There is also a small state icon for each annotator.

@@ -43,6 +43,7 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.slf4j.Logger;
 import org.wicketstuff.event.annotation.OnEvent;
 
+import de.tudarmstadt.ukp.clarin.webanno.api.annotation.paging.WrappingPagingStrategy;
 import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.CasDiffSummaryState;
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
@@ -61,6 +62,7 @@ import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
+import de.tudarmstadt.ukp.inception.rendering.paging.PagingStrategy;
 import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxLink;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.SidebarContext;
 
@@ -259,7 +261,7 @@ public class CurationUnitOverviewSidebar
         LOG.debug("Calculating differences...");
         var unitIndex = 0;
         var curationUnitList = new ArrayList<CurationUnit>();
-        var units = aState.getPagingStrategy().units(editorCas);
+        var units = getCurationUnitStrategy(aState.getPagingStrategy()).units(editorCas);
         for (var unit : units) {
             unitIndex++;
             if (unitIndex % 100 == 0) {
@@ -276,5 +278,22 @@ public class CurationUnitOverviewSidebar
         LOG.debug("Difference calculation completed in {}ms", (currentTimeMillis() - diffStart));
 
         return Optional.of(curationUnitList);
+    }
+
+    /**
+     * Curation units are the units of the paging strategy the curator's editor is based on (e.g.
+     * sentences), not the rows the editor may have wrapped them into for display.
+     *
+     * @param aStrategy
+     *            the paging strategy of the editor.
+     * @return the strategy that defines the curation units.
+     */
+    static PagingStrategy getCurationUnitStrategy(PagingStrategy aStrategy)
+    {
+        if (aStrategy instanceof WrappingPagingStrategy wrapping) {
+            return wrapping.getDelegate();
+        }
+
+        return aStrategy;
     }
 }

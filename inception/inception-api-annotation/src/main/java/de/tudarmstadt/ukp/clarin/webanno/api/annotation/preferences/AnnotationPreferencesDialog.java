@@ -39,12 +39,15 @@ public class AnnotationPreferencesDialog
 
     private AjaxCallback onChangeAction;
 
+    private boolean curationEditorOptionsVisible;
+
     public AnnotationPreferencesDialog(String id, final IModel<Project> aProject, Mode aMode)
     {
         super(id);
 
         project = aProject;
         mode = aMode;
+        curationEditorOptionsVisible = aMode == Mode.CURATION;
 
         trapFocus();
     }
@@ -52,9 +55,23 @@ public class AnnotationPreferencesDialog
     public void show(AjaxRequestTarget aTarget)
     {
         var content = new AnnotationPreferencesDialogContent(CONTENT_ID, project, mode,
-                onChangeAction);
+                curationEditorOptionsVisible, onChangeAction);
 
         open(content, aTarget);
+    }
+
+    public boolean isCurationEditorOptionsVisible()
+    {
+        return curationEditorOptionsVisible;
+    }
+
+    /**
+     * @param aVisible
+     *            whether the dialog should offer the options that only affect the curation editor.
+     */
+    public void setCurationEditorOptionsVisible(boolean aVisible)
+    {
+        curationEditorOptionsVisible = aVisible;
     }
 
     public AjaxCallback getOnChangeAction()
