@@ -810,11 +810,17 @@ export class ApacheAnnotatorSyncController {
         const container = this.getScrollContainer();
         if (!container) return;
 
+        // A scroll as the user's is no sync, so it neither skips a sync to the same position nor
+        // makes a sync to it be skipped later
+        if (pos.userScroll) this.lastAppliedViewportScrollPosition = undefined;
+
         // By-key sync: if the source tagged a region key this document also has, scroll
         // region-fractionally (the inverse of the producer). Otherwise fall back to offset anchoring.
-        if (pos.sectionKey !== undefined && this.scrollToRegion(container, pos)) return;
+        if (pos.sectionKey === undefined || !this.scrollToRegion(container, pos)) {
+            this.scrollToOffset(container, pos);
+        }
 
-        this.scrollToOffset(container, pos);
+        if (pos.userScroll) this.lastAppliedViewportScrollPosition = undefined;
     }
 
     /**
@@ -853,7 +859,7 @@ export class ApacheAnnotatorSyncController {
         }
         this.lastAppliedViewportScrollPosition = { scrollTop };
 
-        this.applyScrollTop(container, scrollTop);
+        this.applyScrollTop(container, scrollTop, pos.userScroll);
         return true;
     }
 
@@ -869,10 +875,22 @@ export class ApacheAnnotatorSyncController {
         return false;
     }
 
-    /** Move the viewport to {@code scrollTop} for a sync, at once or gliding (see {@link glide}). */
-    private applyScrollTop(container: Element, scrollTop: number): void {
+    /**
+     * Move the viewport to {@code scrollTop} for a sync, at once or gliding (see {@link glide}), or
+     * scroll there smoothly as the user would, see {@link ViewportScrollTarget.userScroll}.
+     */
+    private applyScrollTop(container: Element, scrollTop: number, userScroll = false): void {
         const maxScroll = Math.max(0, container.scrollHeight - container.clientHeight);
         const target = Math.min(maxScroll, Math.max(0, scrollTop));
+
+        if (userScroll) {
+            // Not where a sync put it, so the hub passes the scroll on
+            this.stopGlide();
+            this.appliedScrollTop = undefined;
+            container.scrollTo({ top: target, behavior: 'smooth' });
+            return;
+        }
+
         const gliding = this.glideFrame !== undefined;
 
         if (
@@ -989,7 +1007,11 @@ export class ApacheAnnotatorSyncController {
             pos.scrollProgress,
             this.syncPointEnd(container)
         );
-        this.applyScrollTop(container, this.scrollTopForSyncPoint(container, syncPoint));
+        this.applyScrollTop(
+            container,
+            this.scrollTopForSyncPoint(container, syncPoint),
+            pos.userScroll
+        );
     }
 
     /**

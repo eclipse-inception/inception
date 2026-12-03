@@ -18,7 +18,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/svelte';
 import { flushSync } from 'svelte';
-import type { DiffSource, ViewportGeometry } from '@inception-project/inception-js-api';
+import type {
+    DiffSource,
+    ViewportGeometry,
+    ViewportScrollTarget,
+} from '@inception-project/inception-js-api';
 import DiffAlignmentStrip from './DiffAlignmentStrip.svelte';
 
 const MARKS = [{ kind: 'changed', className: 'changed' }] as any;
@@ -68,6 +72,13 @@ class FakeEditor {
         return offsets.map((offset) => offset);
     }
 
+    /** Where the strip last asked this editor to scroll. */
+    scrollTarget: ViewportScrollTarget | undefined = undefined;
+
+    scrollToViewportPosition(target: ViewportScrollTarget) {
+        this.scrollTarget = target;
+    }
+
     getViewportGeometry(): ViewportGeometry {
         const end = this.source.units[this.source.units.length - 1]?.end ?? 0;
         return {
@@ -89,6 +100,30 @@ function nextFrame() {
     const pending = frames;
     frames = [];
     pending.forEach((callback) => callback(performance.now()));
+}
+
+/**
+ * Two documents of which one has a block the other lacks: Alpha at 0 on both sides, Extra from
+ * 100 to 400 on one side only, Beta at 400 on that side and at 100 on the other. Each block is 100
+ * pixels high but Extra, which is 300.
+ */
+function editorsWithExtraBlock(side: 'left' | 'right') {
+    const block = (text: string, height = 100) => text.padEnd(height, ' ');
+    const alpha = block('Alpha one is here. ');
+    const beta = block('Beta two is here. ');
+    const withExtra = new FakeEditor([alpha, block('Extra text only on one side. ', 300), beta]);
+    const without = new FakeEditor([alpha, beta]);
+    editors.left = side === 'left' ? withExtra : without;
+    editors.right = side === 'left' ? without : withExtra;
+}
+
+/** Click the band whose left end starts at {@code leftTop} in the strip. */
+function clickBand(strip: HTMLElement, leftTop: number) {
+    const band = Array.from(strip.querySelectorAll('path.i7n-diff-band')).find(
+        (path) => path.getAttribute('d')!.split(' ')[2] === String(leftTop)
+    );
+    expect(band).toBeDefined();
+    band!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
 }
 
 function mountStrip() {
@@ -455,5 +490,58 @@ describe('DiffAlignmentStrip', () => {
                 'Not compared: comparing this part would take too long'
             );
         }
+    });
+
+    describe('brings the sync points to a clicked band', () => {
+        function mountAligned() {
+            const { container } = mountStrip();
+            const strip = container.querySelector('.i7n-diff-strip') as HTMLElement;
+            // jsdom has no layout: the strip is 20 pixels wide, beside both 600 pixel viewports
+            vi.spyOn(strip, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 20, 600));
+            nextFrame();
+            flushSync();
+            return strip;
+        }
+
+        /** Where each editor was asked to bring its sync point, as the user would scroll. */
+        function syncPointOffsets() {
+            const offset = (editor: FakeEditor) => {
+                const target = editor.scrollTarget;
+                if (!target) return undefined;
+                expect(target).toEqual({ begin: target.begin, fraction: 0, userScroll: true });
+                return target.begin;
+            };
+            return { left: offset(editors.left), right: offset(editors.right) };
+        }
+
+        it('scrolls the left editor to a block both sides have, for scroll sync to take the right along', () => {
+            editorsWithExtraBlock('left');
+            const strip = mountAligned();
+
+            clickBand(strip, 400);
+
+            expect(syncPointOffsets()).toEqual({ left: 400, right: undefined });
+        });
+
+        it('scrolls the left editor to a block only the left has', () => {
+            editorsWithExtraBlock('left');
+            const strip = mountAligned();
+
+            clickBand(strip, 100);
+
+            expect(syncPointOffsets()).toEqual({ left: 100, right: undefined });
+        });
+
+        it('scrolls the right editor to a block only the right has', () => {
+            editorsWithExtraBlock('right');
+            const strip = mountAligned();
+
+            // The band of the inserted block starts where the left lacks it, between Alpha and Beta
+            const inserted = Array.from(strip.querySelectorAll('path.i7n-diff-inserted'));
+            expect(inserted).toHaveLength(1);
+            inserted[0].dispatchEvent(new MouseEvent('click', { bubbles: true }));
+
+            expect(syncPointOffsets()).toEqual({ left: undefined, right: 100 });
+        });
     });
 });

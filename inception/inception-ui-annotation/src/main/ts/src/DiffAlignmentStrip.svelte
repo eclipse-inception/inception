@@ -67,8 +67,11 @@
         marks,
     }: Props = $props();
 
-    /** {@code note} says why a band is not compared in full, if it is not. */
-    type Band = { path: string; kind: DiffKind; note?: string };
+    /**
+     * {@code segment} is the index of the segment the band connects, {@code note} says why a band is
+     * not compared in full, if it is not.
+     */
+    type Band = { segment: number; path: string; kind: DiffKind; note?: string };
 
     let root: HTMLElement;
     let bands = $state<Band[]>([]);
@@ -249,6 +252,7 @@
             const rightBottom = rightTops[i + 1] + rightShift;
 
             next.push({
+                segment: i,
                 kind: segment.kind,
                 note: segment.uncompared
                     ? UNCOMPARED_NOTE
@@ -291,6 +295,22 @@
         const spans = wordHighlights(alignment!, from, to, wordCache);
         leftEditor!.setDiffHighlights?.(spans.left);
         rightEditor!.setDiffHighlights?.(spans.right);
+    }
+
+    /**
+     * Scroll so that both editors' sync points come to lie at the start of the given segment. One
+     * editor scrolls there and scroll sync takes the other one along, so that the two stay together
+     * when scrolled on. The left editor leads unless only the right has the segment's text.
+     */
+    function lineUp(index: number) {
+        const segment = alignment?.segments[index];
+        if (!segment || !leftEditor || !rightEditor) return;
+
+        const [editor, offset] =
+            segment.leftStart < segment.leftEnd
+                ? [leftEditor, segment.leftOffset]
+                : [rightEditor, segment.rightOffset];
+        editor.scrollToViewportPosition?.({ begin: offset, fraction: 0, userScroll: true });
     }
 
     onMount(() => {
@@ -351,8 +371,12 @@
         style:clip-path="inset({clipTop}px 0 {clipBottom}px 0)"
     >
         {#each bands as band, i (i)}
+            <!-- A shortcut for the mouse: the strip is hidden from assistive technology, and
+                 scrolling either editor gets to the same place -->
+            <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
             <path
                 d={band.path}
+                onclick={() => lineUp(band.segment)}
                 class="i7n-diff-band i7n-diff-{band.kind}"
                 class:i7n-diff-uncompared={band.note}
             >
@@ -375,6 +399,7 @@
 
     .i7n-diff-band {
         stroke-width: 1;
+        cursor: pointer;
     }
 
     .i7n-diff-unchanged {
@@ -406,5 +431,31 @@
     .i7n-diff-uncompared {
         fill-opacity: 0.5;
         stroke-dasharray: 4 3;
+    }
+
+    /* The band a click would line up */
+    .i7n-diff-band:hover {
+        stroke-width: 2;
+        fill-opacity: 1;
+    }
+
+    .i7n-diff-unchanged:hover {
+        fill: rgba(128, 128, 128, 0.3);
+    }
+
+    .i7n-diff-changed:hover {
+        fill: rgba(13, 110, 253, 0.55);
+    }
+
+    .i7n-diff-replaced:hover {
+        fill: rgba(255, 176, 0, 0.6);
+    }
+
+    .i7n-diff-deleted:hover {
+        fill: rgba(220, 53, 69, 0.6);
+    }
+
+    .i7n-diff-inserted:hover {
+        fill: rgba(25, 135, 84, 0.6);
     }
 </style>

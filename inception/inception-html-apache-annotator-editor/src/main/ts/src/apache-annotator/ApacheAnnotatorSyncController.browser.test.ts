@@ -755,3 +755,40 @@ describe('ViewportSyncHub with two panes', () => {
         expect(moves.a + moves.b).toBeLessThanOrEqual(2);
     });
 });
+
+describe('A scroll as the user would', () => {
+    it('brings the sync points of both linked panes to the start of the same section', async () => {
+        // Different widths, so that the sections start at different heights in the two panes
+        const a = pane(300, CHAPTERS);
+        const b = pane(700, CHAPTERS);
+        const hub = new ViewportSyncHub();
+        const adapt = (p: Pane) =>
+            ({
+                getViewportScrollPosition: () => p.controller.getViewportScrollPosition(),
+                scrollToViewportPosition: (t: ViewportScrollTarget) =>
+                    p.controller.scrollToViewportPosition(t),
+                isApplyingViewportSync: () => p.controller.isApplyingViewportSync(),
+            }) as unknown as Parameters<ViewportSyncHub['register']>[1];
+        hub.register('a', adapt(a), a.container);
+        hub.register('b', adapt(b), b.container);
+        hub.link('a', 'b');
+
+        try {
+            const root = a.container.firstElementChild!;
+            const begin = calculateStartOffset(root, a.section('ch4'));
+            a.controller.scrollToViewportPosition({ begin, fraction: 0, userScroll: true });
+
+            // a scrolls there, and b follows. Whether a animates is up to the browser: headless
+            // Chromium on the Windows CI runners jumps at once despite behavior 'smooth'.
+            await expect
+                .poll(() => Math.abs(syncPoint(a) - extent(a, 'ch4').top), { timeout: 3000 })
+                .toBeLessThanOrEqual(2);
+            await expect
+                .poll(() => Math.abs(syncPoint(b) - extent(b, 'ch4').top), { timeout: 3000 })
+                .toBeLessThanOrEqual(2);
+        } finally {
+            hub.unregister('a');
+            hub.unregister('b');
+        }
+    });
+});

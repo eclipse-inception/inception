@@ -82,6 +82,9 @@ A strip between the two editors connects each paragraph with the one it correspo
 The differing paragraphs are also marked in the documents themselves, with a bar at the edge facing the other editor and a light background in the same colour.
 
 While comparing, scrolling keeps the two editors on corresponding paragraphs, also across passages that exist in only one of the documents.
+The corresponding paragraphs are not always exactly level, for example just after a passage that exists in only one of the documents, or when a paragraph is much longer on one side than on the other.
+Click a connection in the strip to line them up: both editors scroll so that the two paragraphs it connects start at the same height.
+Scrolling on keeps the two editors together as before.
 Click the button again to stop comparing and return to the normal side-by-side view.
 
 Comparing needs a document open in each of the two editors, and both editors must support comparison.
