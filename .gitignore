@@ -28,6 +28,7 @@ dependency-reduced-pom.xml
 **/src/main/ts/package-lock.json
 # Failure screenshots from Vitest browser-mode tests
 **/src/main/ts/.vitest-attachments/
+**/src/main/ts/.vitest/
 **/__screenshots__/
 local/
 .asciidoctorconfig.adoc

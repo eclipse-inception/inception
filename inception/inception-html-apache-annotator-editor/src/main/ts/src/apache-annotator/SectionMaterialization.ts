@@ -146,3 +146,39 @@ function nextInFlowSibling(element: Element): Element | null | undefined {
 function px(value: string): number {
     return parseFloat(value) || 0;
 }
+
+/**
+ * The element that scrolls the given root: the editor wrapper around it, or the root itself if it
+ * has none.
+ */
+export function scrollContainerOf(root: Element): Element {
+    return root.closest('.i7n-wrapper') || root;
+}
+
+/**
+ * Secludes the sections under the given root that are more than the margin outside the visible
+ * part of its scroll container, and lifts the seclusion as they come back within it.
+ * <p>
+ * The observer root has to be the element that clips, not the root itself: a root that is as tall
+ * as its content intersects with its whole box, so every section in it would count as visible.
+ */
+export function trackSectionSeclusion(
+    root: Element,
+    sectionSelector: string,
+    marginPx: number
+): IntersectionObserver | undefined {
+    if (!sectionSelector) return;
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            for (const entry of entries) {
+                entry.target.classList.toggle('iaa-secluded', !entry.isIntersecting);
+            }
+        },
+        { root: scrollContainerOf(root), rootMargin: `${marginPx}px`, threshold: 0 }
+    );
+
+    root.querySelectorAll(sectionSelector).forEach((n) => observer.observe(n));
+
+    return observer;
+}

@@ -47,7 +47,11 @@ import {
     ApacheAnnotatorSyncController,
     type SyncStructureAccessors,
 } from './ApacheAnnotatorSyncController';
-import { endMarginLostWhenEmptied } from './SectionMaterialization';
+import {
+    endMarginLostWhenEmptied,
+    scrollContainerOf,
+    trackSectionSeclusion,
+} from './SectionMaterialization';
 import {
     groupHighlightsByVid,
     removeClassFromAncestors,
@@ -96,7 +100,7 @@ export class ApacheAnnotatorVisualizer {
 
     private scrolling = false;
     /** Scroll container the relation re-band listener is attached to; detached on destroy. */
-    private scrollContainer?: Element;
+    private scrollContainer: Element;
     /** Pending rAF handle coalescing scroll events into one relation re-band per frame. */
     private relationScrollRaf?: number;
     private lastScrollTop: number | undefined = undefined;
@@ -137,6 +141,7 @@ export class ApacheAnnotatorVisualizer {
         this.ajax = ajax;
         this.root = element;
         this.sectionSelector = sectionSelector;
+        this.scrollContainer = scrollContainerOf(this.root);
 
         this.optimizeLayout('constructor');
 
@@ -213,7 +218,6 @@ export class ApacheAnnotatorVisualizer {
         this.root.addEventListener('mouseleave', () => this.relationGripLayer.clear());
 
         // Re-band relations on manual scroll, independent of the ViewportTracker (see onContentScroll).
-        this.scrollContainer = this.root.closest('.i7n-wrapper') || this.root;
         this.scrollContainer.addEventListener('scroll', this.onContentScroll, { passive: true });
 
         // Editor-to-editor viewport synchronization. The scroll container is read lazily so the
@@ -266,7 +270,11 @@ export class ApacheAnnotatorVisualizer {
             // controller records once it gets the document structure instead.
             this.syncController?.recordLayout();
 
-            this.sectionTracker = this.sectionSeclusionTracker(this.root, this.sectionSelector);
+            this.sectionTracker = trackSectionSeclusion(
+                this.root,
+                this.sectionSelector,
+                SECLUSION_MARGIN_PX
+            );
             this.rootResizeTracker = new ResizeObserver((entries) => {
                 if (this.optimizingLayout || entries.length === 0) return;
 
@@ -297,43 +305,6 @@ export class ApacheAnnotatorVisualizer {
             console.log('Finished optimizeLayout called by ' + trigger);
             this.optimizingLayout = false;
         }
-    }
-
-    private sectionSeclusionTracker(
-        element: Element,
-        sectionSelector: string
-    ): IntersectionObserver | undefined {
-        if (!sectionSelector) return;
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                console.log('hideSectionsOutsideViewport: processing entries', entries.length);
-                for (const entry of entries) {
-                    const target = entry.target as HTMLElement;
-                    if (!target) continue;
-
-                    if (entry.isIntersecting) {
-                        target.classList.remove('iaa-secluded');
-                    } else {
-                        target.classList.add('iaa-secluded');
-                    }
-                }
-            },
-            {
-                root: element instanceof Element ? (element as Element) : null,
-                rootMargin: `${SECLUSION_MARGIN_PX}px`,
-                threshold: 0,
-            }
-        );
-
-        const nodes = element.querySelectorAll(sectionSelector);
-        console.log('hideSectionsOutsideViewport: found nodes count', nodes.length);
-        nodes.forEach((n) => {
-            if (!(n instanceof Element)) return;
-            observer.observe(n);
-        });
-
-        return observer;
     }
 
     private materializeWidthAndHeight(element: Element, sectionSelector: string) {
@@ -1183,7 +1154,7 @@ export class ApacheAnnotatorVisualizer {
         this.relationDragController.destroy();
         this.tracker.disconnect();
         this.sectionTracker.disconnect();
-        this.scrollContainer?.removeEventListener('scroll', this.onContentScroll);
+        this.scrollContainer.removeEventListener('scroll', this.onContentScroll);
         if (this.relationScrollRaf !== undefined) cancelAnimationFrame(this.relationScrollRaf);
         this.clearHighlights();
     }
