@@ -33,7 +33,8 @@ import { createPopper, type Instance } from '@popperjs/core';
  *   pending pick callback with the chosen vid instead of selecting/deleting; dismissing
  *   the popup cancels the relation. No ❌ buttons.
  */
-type PopupMode = 'mouse' | 'keyboard-select' | 'keyboard-delete' | 'relation-target' | 'context-menu';
+type PopupMode =
+    'mouse' | 'keyboard-select' | 'keyboard-delete' | 'relation-target' | 'context-menu';
 
 export class ApacheAnnotatorSelector {
     private ajax: DiamAjax;

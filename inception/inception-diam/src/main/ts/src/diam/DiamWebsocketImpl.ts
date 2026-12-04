@@ -105,7 +105,7 @@ export class DiamWebsocketImpl implements DiamWebsocket {
     ) {
         if (!this.stompClient) return;
 
-        let selectorMap: Record<string, string | string[]> = {
+        const selectorMap: Record<string, string | string[]> = {
             'X-DIAM-FORMAT': 'compact_v2',
             'X-DIAM-EXTENSIONS': [],
         };
@@ -128,8 +128,8 @@ export class DiamWebsocketImpl implements DiamWebsocket {
             }
         }
 
-        let headers = makeHeaders(selectorMap);
-        let selector = buildSelectorHeader(selectorMap);
+        const headers = makeHeaders(selectorMap);
+        const selector = buildSelectorHeader(selectorMap);
         if (selector) {
             headers['selector'] = selector;
         }
@@ -169,7 +169,7 @@ export class DiamWebsocketImpl implements DiamWebsocket {
 export function makeHeaders(
     selectorMap: Record<string, string | string[]>
 ): Record<string, string> {
-    let headers: Record<string, string> = {};
+    const headers: Record<string, string> = {};
     for (const [key, value] of Object.entries(selectorMap)) {
         if (value === null || value === undefined || value === '') {
             continue;

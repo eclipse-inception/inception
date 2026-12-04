@@ -168,7 +168,6 @@
     style:height="{markerHeight}px"
 />
 
-<!-- svelte-ignore css-unused-selector -->
 <style lang="scss">
     .handle {
         position: absolute;

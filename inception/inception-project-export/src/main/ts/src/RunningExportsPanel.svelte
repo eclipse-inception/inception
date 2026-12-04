@@ -19,6 +19,7 @@
 
     import { onMount, onDestroy } from 'svelte';
     import { Client, Stomp, type IFrame } from '@stomp/stompjs';
+    import { SvelteSet } from 'svelte/reactivity';
 
     interface RExportLogMessage {
         level: 'INFO' | 'WARN' | 'ERROR';
@@ -54,7 +55,7 @@
         connected = $bindable(false),
     }: Props = $props();
 
-    let cancelPending = new Set();
+    const cancelPending = new SvelteSet<string>();
     let socket: WebSocket = null;
     let stompClient: Client = null;
     let connectionError = null;
@@ -164,7 +165,7 @@
     {/if}
     {#if exports?.length}
         <ul class="list-group list-group-flush">
-            {#each exports as item}
+            {#each exports as item (item.id)}
                 <li class="list-group-item p-2">
                     <div class="d-flex w-100 justify-content-between">
                         <h5 class="mb-1">{item.title}</h5>
@@ -214,7 +215,7 @@
                                 class="card-body"
                                 style="max-height: 10em; min-height: 3em; overflow: auto;"
                             >
-                                {#each item.messages as message}
+                                {#each item.messages as message, i (i)}
                                     <div>
                                         <small>
                                             {#if message.level === 'ERROR'}

@@ -7,7 +7,7 @@
   "homepage": "https://github.com/eclipse-inception/inception#readme",
   "scripts": {
     "build": "node build.mjs",
-    "test": "exit 0",
+    "test": "vitest run --reporter=junit --outputFile=\"../../../target/surefire-reports/vitest-test-report.xml\"",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit -p . && svelte-check --tsconfig ./tsconfig.json --threshold error",
     "format": "prettier --write \"**/*.{js,ts,json,css,scss,md,html}\"",
@@ -44,6 +44,10 @@
     "typescript": "${typescript.version}",
     "@types/events": "${types-events.version}",
     "@testing-library/svelte": "${testing-library-svelte.version}",
+    "@sveltejs/vite-plugin-svelte": "${sveltejs-vite-plugin-svelte.version}",
+    "jsdom": "${jsdom.version}",
+    "vite": "${vite.version}",
+    "vitest": "${vitest.version}",
     "uuid": "${uuid.version}",
     "yargs": "${yargs.version}"
   }

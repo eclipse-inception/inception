@@ -150,7 +150,7 @@ export class VisualizerUI {
     }
 
     hideSpanButtons() {
-        if ($('#span_btns_wrapper:hover').length != 0) {
+        if ($('#span_btns_wrapper:hover').length !== 0) {
             return;
         }
         clearTimeout(this.displayButtonsTimer);

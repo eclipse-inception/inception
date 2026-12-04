@@ -263,7 +263,8 @@
         {/if}
         {#if tasks?.length}
             <ul class="list-group list-group-flush flex-grow-1">
-                {#each tasks as item}
+                <!-- Keyed by position, not by id: the initial task list can contain a task twice while it is queued in the executor and already registered as running -->
+                {#each tasks as item, i (i)}
                     <li class="list-group-item py-1 px-3">
                         <div class="d-flex w-100 justify-content-between align-items-center">
                             {item.title}
@@ -310,7 +311,7 @@
                             </span>
                         </div>
                         {#if item.state === 'RUNNING' || item.state === 'NOT_STARTED'}
-                            {#each item.progresses as progress}
+                            {#each item.progresses as progress, j (j)}
                                 <div class="d-flex flex-row">
                                     {#if progress.maxProgress}
                                         <progress

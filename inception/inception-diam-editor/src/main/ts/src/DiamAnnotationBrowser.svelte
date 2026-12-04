@@ -124,7 +124,6 @@
     }
   }</script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events -->
 <div class="flex-content flex-v-container" bind:this={element} 
     onclickcapture={cancelRightClick} onmousedowncapture={cancelRightClick} 
     onmouseupcapture={cancelRightClick}>
@@ -134,7 +133,7 @@
     {/if}
 
     <select bind:value={stateStore.groupingMode} class="form-select rounded-0">
-        {#each Object.keys(modes) as value}<option {value}
+        {#each Object.keys(modes) as value (value)}<option {value}
                 >{modes[value]}</option
             >{/each}
     </select>

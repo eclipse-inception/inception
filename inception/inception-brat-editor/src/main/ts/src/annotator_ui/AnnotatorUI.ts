@@ -453,10 +453,10 @@ export class AnnotatorUI {
             if (
                 this.lastStartRec != null &&
                 this.lastStartRec.x === startRec.x &&
-                this.lastStartRec.y == startRec.y &&
+                this.lastStartRec.y === startRec.y &&
                 this.lastEndRec != null &&
-                this.lastEndRec.x == endRec.x &&
-                this.lastEndRec.y == endRec.y
+                this.lastEndRec.x === endRec.x &&
+                this.lastEndRec.y === endRec.y
             ) {
                 return;
             }
@@ -480,9 +480,9 @@ export class AnnotatorUI {
                 );
             } else {
                 if (
-                    startRec.x != this.lastStartRec.x &&
-                    endRec.x != this.lastEndRec.x &&
-                    (startRec.y != this.lastStartRec.y || endRec.y != this.lastEndRec.y)
+                    startRec.x !== this.lastStartRec.x &&
+                    endRec.x !== this.lastEndRec.x &&
+                    (startRec.y !== this.lastStartRec.y || endRec.y !== this.lastEndRec.y)
                 ) {
                     if (startRec.y < this.lastStartRec.y) {
                         this.selRect[0].setAttributeNS(
@@ -727,7 +727,7 @@ export class AnnotatorUI {
         if (evt.ctrlKey) return;
 
         const sel = window.getSelection();
-        let offsets = evt.shiftKey
+        const offsets = evt.shiftKey
             ? this.visualizer.selectionToPoint(sel)
             : this.visualizer.selectionToOffsets(sel);
 

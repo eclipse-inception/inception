@@ -35,7 +35,6 @@ export class ResizeManager {
     private endHandle: ReturnType<typeof mount>;
     private hideTimer?: number;
 
-    // eslint-disable-next-line no-undef
     private mouseOverHandler?: EventListener;
 
     public constructor(visualizer: ApacheAnnotatorVisualizer, ajax: DiamAjax) {
@@ -96,8 +95,9 @@ export class ResizeManager {
     }
 
     private handleResizeHandleReleased(e: Event): void {
-        if (!(e instanceof CustomEvent) || !(e.detail?.event instanceof MouseEvent) || !this.id)
+        if (!(e instanceof CustomEvent) || !(e.detail?.event instanceof MouseEvent) || !this.id) {
             return;
+        }
 
         const position = e.detail.position;
         const dragEvent = e.detail.event as DragEvent;

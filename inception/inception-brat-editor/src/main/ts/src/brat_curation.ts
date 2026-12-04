@@ -40,7 +40,6 @@ function brat(
 
         const element = Wicket.$(markupId);
 
-        // eslint-disable-next-line no-new
         mount(AnnotationDetailPopOver, {
             target: document.body,
             props: {

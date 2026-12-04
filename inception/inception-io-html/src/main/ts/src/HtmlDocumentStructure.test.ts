@@ -59,8 +59,8 @@ function outline(root: Element): string[] {
         (n as Element).localName === 'sec-wrap' ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP
     );
     const depth = new Map<Element, number>();
-    let cur: Element | null;
-    while ((cur = walker.nextNode() as Element | null)) {
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const cur = node as Element;
         // Compute nesting depth by walking up through sec-wrap ancestors.
         let d = 0;
         let p: Element | null = cur.parentElement;

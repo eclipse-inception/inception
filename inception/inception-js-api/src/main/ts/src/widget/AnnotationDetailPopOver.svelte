@@ -209,7 +209,8 @@
         <div class="popover-body p-0">
             {#if annotation.comments && annotation.comments.length > 0}
                 <div class="p-1">
-                    {#each annotation.comments as comment}
+                    <!-- Comments have no identity; the same text may occur more than once -->
+                    {#each annotation.comments as comment, i (i)}
                         <div class="i7n-marker-{comment.type}">{comment.comment}</div>
                     {/each}
                 </div>
@@ -228,12 +229,13 @@
                 </div>
             {:else if detailGroups}
                 <ul class="list-group list-group-flush" class:border-top={annotation.comments}>
-                    {#each detailGroups as detailGroup}
+                    <!-- Detail groups and details have no identity; titles and labels may repeat or be empty -->
+                    {#each detailGroups as detailGroup, i (i)}
                         <li class="list-group-item p-1">
                             {#if detailGroup.title}
                                 <div class="fw-bold">{detailGroup.title}</div>
                             {/if}
-                            {#each detailGroup.details as detail}
+                            {#each detailGroup.details as detail, j (j)}
                                 <div class:ps-2={detailGroup.title} style="white-space: pre-line;">
                                     <span class="fw-semibold">{detail.label}:</span>
                                     {detail.value}

@@ -82,6 +82,7 @@ const HOVER_DEBOUNCE_MS = 250;
 export class ApacheAnnotatorVisualizer {
     private ajax: DiamAjax;
     readonly root: Element;
+    // eslint-disable-next-line svelte/prefer-svelte-reactivity -- internal bookkeeping of highlight cleanups, not observed reactively
     private toCleanUp = new Set<Function>();
     private resizer: ResizeManager;
     private tracker: ViewportTracker;
@@ -300,7 +301,7 @@ export class ApacheAnnotatorVisualizer {
             this.rootResizeTracker = new ResizeObserver((entries) => {
                 if (this.optimizingLayout || entries.length === 0) return;
 
-                let dim = entries[0].contentRect; // Only observing one element
+                const dim = entries[0].contentRect; // Only observing one element
                 // Only re-optimize on width changes. Height fluctuates as annotations
                 // render into sections (materializeWidthAndHeight intentionally locks
                 // width but only sets minHeight, allowing height to grow), so reacting
@@ -427,7 +428,6 @@ export class ApacheAnnotatorVisualizer {
                 }
             });
         } catch (e) {
-            // eslint-disable-next-line no-console
             console.warn('defineMinExtensions failed for selector', sectionSelector, e);
         }
     }
@@ -796,7 +796,6 @@ export class ApacheAnnotatorVisualizer {
         return this.root.querySelectorAll('.iaa-text-marker');
     }
 
-    // eslint-disable-next-line no-undef
     getHighlightsForAnnotation(vid: VID): NodeListOf<Element> {
         return this.root.querySelectorAll(`[data-iaa-id="${vid}"].iaa-highlighted`);
     }
@@ -849,7 +848,7 @@ export class ApacheAnnotatorVisualizer {
             `--iaa-border-color: ${span.color || '#000000'}`,
         ];
 
-        var decorations = '';
+        let decorations = '';
         if (classList.includes('iaa-marker-info')) decorations += INFO_LABEL;
         if (classList.includes('iaa-marker-warn')) decorations += WARN_LABEL;
         if (classList.includes('iaa-marker-error')) decorations += ERROR_LABEL;
@@ -872,34 +871,23 @@ export class ApacheAnnotatorVisualizer {
 
         if (viewportBegin <= begin && end <= viewportEnd) {
             // Quick and easy if the annotation fits entirely into the visible viewport
-            const startTime = performance.now();
             this.renderHighlight(span, begin, end, attributes);
-            const endTime = performance.now();
-            // console.debug(`Rendering span with size ${end - begin} took ${Math.abs(endTime - startTime)}ms`)
         } else {
             // Try optimizing for long spans to improve rendering performance
-            let fragmentCount = 0;
-            const startTime = performance.now();
-
             const coreBegin = Math.max(begin, viewportBegin);
             const coreEnd = Math.min(end, viewportEnd);
             if (coreBegin <= coreEnd) {
                 this.renderHighlight(span, coreBegin, coreEnd, attributes);
-                fragmentCount++;
             }
 
             attributes.class += ' iaa-zero-width'; // Prevent prefix/suffix fragmens from being cleaned up
             if (!(viewportBegin <= begin && begin <= viewportEnd)) {
                 this.renderHighlight(span, begin, begin, attributes);
-                fragmentCount++;
             }
 
             if (!(viewportBegin <= end && end <= viewportEnd)) {
                 this.renderHighlight(span, end, end, attributes);
-                fragmentCount++;
             }
-            const endTime = performance.now();
-            // console.debug(`Rendering span with size ${end - begin} took ${Math.abs(endTime - startTime)}ms (${fragmentCount} fragments)`)
         }
     }
 
@@ -1056,7 +1044,7 @@ export class ApacheAnnotatorVisualizer {
             // for scroll-loop timing: requestIdleCallback fires as soon as the browser
             // is idle, treating its `timeout` argument as a max wait — useless for
             // implementing real delays between scroll iterations or a quiet period.
-            var scrollIntoViewFunc = () => {
+            const scrollIntoViewFunc = () => {
                 this.removeScrollMarkersTimeout = undefined;
                 finalScrollTarget.scrollIntoView({
                     behavior: 'auto',
@@ -1184,15 +1172,15 @@ export class ApacheAnnotatorVisualizer {
     }
 
     private schedule(timeout: number, callback: () => void): number {
-        if (typeof window.requestIdleCallback == 'undefined') {
+        if (typeof window.requestIdleCallback === 'undefined') {
             return window.setTimeout(callback, timeout);
         } else {
-            return window.requestIdleCallback(callback, { timeout: timeout });
+            return window.requestIdleCallback(callback, { timeout });
         }
     }
 
     private cancelScheduled(handle: number) {
-        if (typeof window.cancelIdleCallback == 'undefined') {
+        if (typeof window.cancelIdleCallback === 'undefined') {
             window.clearTimeout(handle);
         } else {
             window.cancelIdleCallback(handle);

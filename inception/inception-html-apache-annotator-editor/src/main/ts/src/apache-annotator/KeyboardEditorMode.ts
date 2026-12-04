@@ -356,7 +356,6 @@ export class KeyboardEditorMode {
 
             sel.removeAllRanges();
             this.ajax.createSpanAnnotation([[begin, end]], '');
-            return;
         }
     }
 

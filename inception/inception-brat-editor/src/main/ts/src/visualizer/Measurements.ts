@@ -128,10 +128,9 @@ export function calculateFragmentTextElementMeasure(
     //     return;
     // }
 
-    let startPos: number, endPos: number;
     //        if (rtlmode) {
     // This rendering is much slower than the "old" version that brat uses, but it is more reliable in RTL mode.
-    [startPos, endPos] = calculateSubstringPositionRobust(
+    const [startPos, endPos] = calculateSubstringPositionRobust(
         fragment,
         text,
         firstChar,
@@ -229,7 +228,7 @@ export function calculateSubstringPositionSegmenter(
             // No analysis available: caller should fall back to legacy measurement.
             return null;
         }
-        if (analysis.clusterStarts.length == 0) {
+        if (analysis.clusterStarts.length === 0) {
             return [0, 0];
         }
 
@@ -312,7 +311,7 @@ export function calculateSubstringPositionRobust(
     rtlmode: boolean,
     segAdapter?: SegmenterAdapter
 ): [number, number] {
-    var result = calculateSubstringPositionSegmenter(
+    const result = calculateSubstringPositionSegmenter(
         fragment,
         text,
         firstChar,
@@ -363,7 +362,7 @@ export function calculateSubstringPositionRobustLegacy(
     lastChar: number,
     rtlmode: boolean
 ): [number, number] {
-    var numberOfChars = text.getNumberOfChars();
+    const numberOfChars = text.getNumberOfChars();
     if (
         numberOfChars <= 0 ||
         firstChar < 0 ||

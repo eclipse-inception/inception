@@ -206,7 +206,7 @@
     <div class="flex-content fit-child-snug">
         {#if groups || groups?.length}
             <ul class="scrolling flex-content list-group list-group-flush">
-                {#each groups as group}
+                {#each groups as group (group.layer.id)}
                     <li class="list-group-item py-0 px-0 border-0">
                         <!-- svelte-ignore a11y_click_events_have_key_events -->
                         <!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -222,7 +222,7 @@
                         </div>
                         <ul class="px-0 list-group list-group-flush" class:d-none={group.collapsed}>
                             {#if filteredAndSortedAnnotations[group.layer.name]}
-                                {#each filteredAndSortedAnnotations[group.layer.name] as ann}
+                                {#each filteredAndSortedAnnotations[group.layer.name] as ann (ann.vid)}
                                     <!-- svelte-ignore a11y_mouse_events_have_key_events -->
                                     {#if ann instanceof Span}
                                         <li
@@ -247,7 +247,7 @@
 
                                         {@const relations = groupedRelations[`${ann.vid}`]}
                                         {#if relations}
-                                            {#each relations as relation}
+                                            {#each relations as relation (relation.vid)}
                                                 {@const target = relation.arguments[1].target}
                                                 <!-- svelte-ignore a11y_mouse_events_have_key_events -->
                                                 <li

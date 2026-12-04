@@ -43,7 +43,7 @@ const defaults = {
   plugins: [
     sassPlugin(),
     esbuildSvelte({
-      compilerOptions: { dev: dev },
+      compilerOptions: { dev },
       preprocess: sveltePreprocess()
     })
   ],

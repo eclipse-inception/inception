@@ -41,7 +41,7 @@ const defaults = {
   format: 'esm',
   plugins: [
     esbuildSvelte({
-      compilerOptions: { dev: dev },
+      compilerOptions: { dev },
       preprocess: sveltePreprocess()
     })
   ],

@@ -41,7 +41,7 @@ export function unpackCompactRelation(
     cooked.color = raw[3]?.c;
     cooked.label = raw[3]?.l;
     cooked.score = raw[3]?.s;
-    cooked.hideScore = raw[3]?.hs ? true : false;
+    cooked.hideScore = !!raw[3]?.hs;
     cooked.comments = unpackCompactComments(doc, cooked, raw[3]?.cm);
 
     // Check if all arguments are defined

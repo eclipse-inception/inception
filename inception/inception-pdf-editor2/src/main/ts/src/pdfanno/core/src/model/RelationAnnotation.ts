@@ -276,8 +276,7 @@ export default class RelationAnnotation extends AbstractAnnotation {
     }
 
     appendChild(base: HTMLElement): HTMLElement | null {
-        let child: HTMLElement | null;
-        child = renderRelation(this);
+        const child = renderRelation(this);
 
         // If no type was provided for an annotation it will result in node being null.
         // Skip appending/transforming if node doesn't exist.

@@ -46,7 +46,7 @@ const defaults = {
     esbuildSvelte({
       compilerOptions: {
         runes: true,
-        dev: dev
+        dev
       },
       preprocess: sveltePreprocess()
     })

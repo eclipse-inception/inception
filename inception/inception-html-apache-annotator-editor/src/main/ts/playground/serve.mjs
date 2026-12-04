@@ -154,12 +154,12 @@ function generate(spec, label) {
         else if ((m = token.match(/^@lead(?::(\d+))?$/))) lead = Number(m[1] ?? 3);
         else if ((m = token.match(/^@tail(?::(\d+))?$/))) tail = Number(m[1] ?? 3);
         else if ((m = token.match(/^(~?)(\d+(?:\.\d+)*)(?:=([1-6]))?(?::(\d+))?$/)))
-            sections.push({
+            {sections.push({
                 keyed: !m[1],
                 num: m[2],
                 level: m[3] && Number(m[3]),
                 paragraphs: Number(m[4] ?? 4),
-            });
+            });}
         else throw new Error(`Unknown token [${token}]`);
     }
 

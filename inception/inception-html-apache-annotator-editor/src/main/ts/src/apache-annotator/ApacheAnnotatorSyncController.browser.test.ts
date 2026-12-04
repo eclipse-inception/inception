@@ -124,8 +124,9 @@ function build(width: number, fill: (root: HTMLElement) => void): Pane {
 /** A pane showing a title followed by one keyed section per chapter number. */
 function pane(width: number, chapters: [number, number][]): Pane {
     return build(width, (root) => {
-        for (const [n, paragraphs] of chapters)
+        for (const [n, paragraphs] of chapters) {
             root.appendChild(keyedSection(`ch${n}`, paragraphs));
+        }
     });
 }
 

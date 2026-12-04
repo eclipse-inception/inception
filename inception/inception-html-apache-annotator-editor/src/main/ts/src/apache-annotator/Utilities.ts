@@ -129,7 +129,7 @@ export function extendHighlightOverProtectedElements(
     const protectedElements = new Set<Element>();
     const highlights = querySelectorAllInRange(searchRange, highlightSelector);
     for (const highlight of highlights) {
-        let protectedElement = closestWithMatcher(highlight as Element, protectedElementsMatcher);
+        const protectedElement = closestWithMatcher(highlight as Element, protectedElementsMatcher);
         if (protectedElement == null) continue;
 
         // Climb to the outermost protected ancestor for this highlight so that
@@ -504,8 +504,7 @@ export function compileNsSelector(selector?: string | null): ((el: Element) => b
 
     if (selector === '') return null;
     type Token =
-        | { type: 'css'; sel: string }
-        | { type: 'ns'; namespace: string | '*'; localName: string };
+        { type: 'css'; sel: string } | { type: 'ns'; namespace: string | '*'; localName: string };
 
     const parts: string[] = [];
     let buf = '';

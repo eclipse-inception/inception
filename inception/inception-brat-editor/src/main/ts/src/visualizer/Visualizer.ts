@@ -1192,7 +1192,7 @@ export class Visualizer {
             // buildChunksFromTokenOffsets
             if (fragment.span.id === 'rel:0-before' || fragment.span.id === 'rel:1-after') continue;
 
-            let chunk = chunks.find((c) => overlapping(c.from, c.to, fragment.from, fragment.to));
+            const chunk = chunks.find((c) => overlapping(c.from, c.to, fragment.from, fragment.to));
 
             if (!chunk) {
                 console.warn('Could not find chunk for fragment', fragment);
@@ -1889,7 +1889,7 @@ export class Visualizer {
         chunks: Chunk[],
         maxTextWidth: number
     ): [Row[], number[], MarkedTextHighlight[]] {
-        let rowCtx: RowRenderContext = {
+        const rowCtx: RowRenderContext = {
             currentX: 0,
             fragmentHeights: [],
             rowIndex: 0,
@@ -1898,7 +1898,7 @@ export class Visualizer {
             sentenceNumber: sourceData.sentence_number_offset,
             rows: [],
             openTextHighlights: {},
-            maxTextWidth: maxTextWidth,
+            maxTextWidth,
             markedTextHighlights: [],
         };
 
@@ -1954,7 +1954,7 @@ export class Visualizer {
         chunk.group = this.svg.group().addTo(rowCtx.row.group);
         chunk.highlightGroup = this.svg.group().addClass('chunk-highlights').addTo(chunk.group);
 
-        let chunkCtx: ChunkRenderContext = {
+        const chunkCtx: ChunkRenderContext = {
             y: 0,
             hasLeftArcs: false,
             hasRightArcs: false,
@@ -2578,7 +2578,6 @@ export class Visualizer {
                 // and a right-to-left traversal.
                 orderedIdx.sort(lrChunkComp);
 
-                // eslint-disable-next-line no-lone-blocks
                 {
                     let openFragments: Fragment[] = [];
                     for (let i = 0; i < orderedIdx.length; i++) {
@@ -2601,7 +2600,6 @@ export class Visualizer {
                 // re-sort for right-to-left traversal by end position
                 orderedIdx.sort(rlChunkComp);
 
-                // eslint-disable-next-line no-lone-blocks
                 {
                     let openFragments: Fragment[] = [];
                     for (let i = 0; i < orderedIdx.length; i++) {
@@ -3056,7 +3054,7 @@ export class Visualizer {
                 shadowGroup = this.svg.group().addTo(arcGroup);
             }
 
-            let { textStart, textEnd } = this.renderArcLabel(
+            const { textStart, textEnd } = this.renderArcLabel(
                 docData,
                 arc,
                 to,
@@ -3139,7 +3137,7 @@ export class Visualizer {
                 }
             };
 
-            let pathLeft = this.makeLeftArcSegmentPath(
+            const pathLeft = this.makeLeftArcSegmentPath(
                 left,
                 textStart,
                 arrowAtLabelAdjust,
@@ -3163,7 +3161,7 @@ export class Visualizer {
             arrowType = arrows[arrowName];
             arrowDecl = arrowType && 'url(#' + arrowType + ')';
 
-            let pathRight = this.makeRightArcSegmentPath(
+            const pathRight = this.makeRightArcSegmentPath(
                 right,
                 textEnd,
                 arrowAtLabelAdjust,
@@ -3196,7 +3194,7 @@ export class Visualizer {
         arc: Arc
     ) {
         const arrowEnd = textEnd + arrowAtLabelAdjust;
-        let path: PathCommand[] = [['M', arrowEnd, -height]];
+        const path: PathCommand[] = [['M', arrowEnd, -height]];
         if (rowIndex !== rightRow || right.span.id === 'rel:1-after') {
             // Render straight line pointing to the end of the row
             path.push(['L', to, -height]);
@@ -3278,10 +3276,7 @@ export class Visualizer {
         arc: Arc
     ) {
         const arrowStart = textStart - arrowAtLabelAdjust;
-        if (isNaN(arrowStart)) {
-            debugger;
-        }
-        let path: PathCommand[] = [['M', arrowStart, -height]];
+        const path: PathCommand[] = [['M', arrowStart, -height]];
         if (rowIndex !== leftRow || left.span.id === 'rel:0-before') {
             // Render straight line pointing to the start of the row
             path.push(['L', from, -height]);
@@ -4270,11 +4265,6 @@ export class Visualizer {
         const originSpanId = target.attr('data-arc-origin');
         const targetSpanId = target.attr('data-arc-target');
         const role = target.attr('data-arc-role');
-        const symmetric =
-            this.relationTypes &&
-            this.relationTypes[role] &&
-            this.relationTypes[role].properties &&
-            this.relationTypes[role].properties.symmetric;
 
         // NOTE: no commentText, commentType for now
         /** @type {string} */ const arcEventDescId: string = target.attr('data-arc-ed');
@@ -4952,13 +4942,15 @@ export class Visualizer {
         while (
             selectedFrom < selectedTo &&
             ' \n\t'.indexOf(this.data.text.substr(selectedFrom, 1)) !== -1
-        )
+        ) {
             selectedFrom++;
+        }
         while (
             selectedFrom < selectedTo &&
             ' \n\t'.indexOf(this.data.text.substr(selectedTo - 1, 1)) !== -1
-        )
+        ) {
             selectedTo--;
+        }
 
         return [selectedFrom, selectedTo];
     }

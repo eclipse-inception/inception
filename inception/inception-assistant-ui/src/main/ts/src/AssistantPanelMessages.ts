@@ -106,7 +106,7 @@ export function buildGroups(messages: MChatMessage[]): MGroupItem[] {
             lastContentHtml: lastAsText ? renderContent(lastAsText) : '',
             // mark whether this group was closed by encountering a non-groupable
             // message. A closed group can be shown as completed in the UI.
-            closed: closed,
+            closed,
         });
         temp = [];
     };

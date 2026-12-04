@@ -216,7 +216,6 @@
     style:height="{markerHeight}px"
 ></span>
 
-<!-- svelte-ignore css_unused_selector -->
 <style lang="scss">
     .handle {
         position: absolute;

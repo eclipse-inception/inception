@@ -16,10 +16,6 @@ export function mapToDocumentCoordinates(aRectangles: Rectangle[]): Rectangle[] 
         return undefined;
     }
 
-    const firstPageLeft = firstPageElement.getBoundingClientRect().left;
-
-    // Get the actual computed border width and margin from the first page
-    const computedStyle = window.getComputedStyle(firstPageElement);
     const pageView = globalThis.PDFViewerApplication.pdfViewer.getPageView(0);
     const scale = pageView.viewport.scale;
 
@@ -54,8 +50,8 @@ export function mapToDocumentCoordinates(aRectangles: Rectangle[]): Rectangle[] 
 
         // PDF.js 5.x has a slight X/Y-axis scaling error that varies with zoom
         // Empirically determined: correction = 1 - (0.029 / scale)
-        // 0.983*r.x @ 1.66667
-        // 0.976*r.x @ 1.25656
+        // 0.983*r.x @ 1.66667
+        // 0.976*r.x @ 1.25656
         // At scale 1.25656: 1 - 0.029/1.25656 = 0.9769 ≈ 0.976
         // At scale 1.66667: 1 - 0.029/1.66667 = 0.9826 ≈ 0.983
         const xCorrectionFactor = 1 - 0.029 / scale;

@@ -64,7 +64,7 @@ describe('SpeechManager', () => {
         sm.speak({ ...(base as MTextMessage), content: ' the pointe', done: true });
 
         // Wait for any async onend handlers to run
-        await new Promise((r) => setTimeout(r, 50));
+        await new Promise((resolve) => setTimeout(resolve, 50));
 
         // Expect that the spoken output includes the trailing text 'the pointe'
         expect(spoken.join(' ')).toContain('the pointe');
