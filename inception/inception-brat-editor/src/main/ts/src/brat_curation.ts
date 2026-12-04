@@ -53,4 +53,7 @@ function brat(
     });
 }
 
+// esbuild makes the function itself the BratCuration global, which the Java side calls directly
+// (BratSuggestionVisualizer). TypeScript only allows export = when compiling to CommonJS.
+// @ts-expect-error TS1203
 export = brat;

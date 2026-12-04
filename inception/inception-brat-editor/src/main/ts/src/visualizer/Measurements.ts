@@ -739,7 +739,8 @@ export function calculateChunkTextElementMeasure(
  * markers with the created DOM node for further per-fragment measurements.
  *
  * @param textsHash - Map from text content to an array of objects that
- *   will be passed to `callback` for that text node.
+ *   will be passed to `callback` for that text node. Without a `callback`,
+ *   only the keys are used.
  * @param cssClass - Optional CSS class applied to the temporary group used for measurement.
  * @param callback - Optional function called as `callback(object, svgTextNode)`,
  *   where the second argument is the underlying `SVGTextContentElement`.
@@ -748,7 +749,7 @@ export function calculateChunkTextElementMeasure(
  */
 export function getTextMeasurements(
     svg: Svg,
-    textsHash: Record<string, Array<unknown>>,
+    textsHash: Record<string, unknown>,
     cssClass?: string,
     callback?: Function
 ): Measurements {
@@ -773,7 +774,7 @@ export function getTextMeasurements(
         widths[text] = (svgText.node as SVGTextContentElement).getComputedTextLength();
 
         if (callback) {
-            textsHash[text].map((object) => callback(object, svgText.node));
+            (textsHash[text] as Array<unknown>).map((object) => callback(object, svgText.node));
         }
     }
 

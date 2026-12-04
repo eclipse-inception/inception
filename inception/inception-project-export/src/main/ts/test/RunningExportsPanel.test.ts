@@ -18,10 +18,12 @@
 import { it, expect, vi } from 'vitest';
 
 // Prevent real WebSocket connections in tests
-globalThis.WebSocket = class {
-    constructor() {}
-    close() {}
-};
+vi.stubGlobal(
+    'WebSocket',
+    class {
+        close() {}
+    }
+);
 
 // Mock @stomp/stompjs so the component won't activate real STOMP websockets
 vi.mock('@stomp/stompjs', () => {
@@ -48,6 +50,9 @@ it('Shows the loading indicator', async () => {
         props: {
             connected: false,
             wsEndpointUrl: 'ws://localhost:8080',
+            csrfToken: '',
+            topicChannel: '',
+            exports: [],
         },
     });
 
@@ -60,12 +65,19 @@ it('Shows the activities', async () => {
     const { queryByText, getByText } = render(RunningExportsPanel, {
         props: {
             connected: true,
+            wsEndpointUrl: 'ws://localhost:8080',
+            csrfToken: '',
+            topicChannel: '',
             exports: [
                 {
                     id: '1',
                     title: 'test-download',
                     progress: 0.5,
                     state: 'RUNNING',
+                    timestamp: 0,
+                    url: '',
+                    messageCount: 0,
+                    messages: [],
                 },
             ],
         },

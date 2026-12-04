@@ -57,6 +57,18 @@ export interface MTextMessage extends MChatMessage {
     thinkingCollapsed?: boolean;
 }
 
+/**
+ * A message as the panel holds and renders it. The panel keeps text messages and call responses
+ * in one list and reads the text fields on all of them, so they are optional here.
+ */
+export type MPanelMessage = MChatMessage &
+    Partial<
+        Pick<
+            MTextMessage,
+            'thinking' | 'thinkingSummary' | 'content' | 'done' | 'thinkingCollapsed'
+        >
+    >;
+
 export interface MCallResponse extends MChatMessage {
     toolName: string;
     arguments: any;
@@ -66,14 +78,14 @@ export interface MCallResponse extends MChatMessage {
 // Group item types for rendering grouped messages in the UI
 export interface MGroupSingle {
     type: 'single';
-    message: MChatMessage;
+    message: MPanelMessage;
 }
 
 export interface MGroupGroup {
     type: 'group';
-    messages: MChatMessage[];
+    messages: MPanelMessage[];
     id: string;
-    lastMessage: MChatMessage;
+    lastMessage: MPanelMessage;
     lastHasThinkingAndContent: boolean;
     activeThinkingMessage: MTextMessage | null;
     activeThinkingHtml: string;

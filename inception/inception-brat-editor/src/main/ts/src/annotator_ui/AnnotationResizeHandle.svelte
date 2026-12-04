@@ -25,6 +25,9 @@
     interface Props {
         highlight?: Element;
         position: 'begin' | 'end';
+        handle?: HTMLSpanElement;
+        marker?: HTMLSpanElement;
+        dragging?: boolean;
     }
 
     let {

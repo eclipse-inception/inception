@@ -38,7 +38,7 @@
  * SOFTWARE.
  */
 
-import { MarkerType, VID } from '../protocol/Protocol';
+import type { MarkerType, VID } from '../protocol/Protocol';
 import { EventDesc } from './EventDesc';
 import { Role } from './Role';
 

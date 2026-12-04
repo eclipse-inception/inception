@@ -37,7 +37,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import { ColorCode, RoleDto, VID } from '../protocol/Protocol';
+import type { ColorCode, RoleDto, VID } from '../protocol/Protocol';
 import { Arc } from './Arc';
 import { Comment } from './Comment';
 import { Role } from './Role';

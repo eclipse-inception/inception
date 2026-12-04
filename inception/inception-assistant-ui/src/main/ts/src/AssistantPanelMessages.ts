@@ -21,7 +21,7 @@
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 import { replaceReferencesWithHtmlLinks } from './AssistantPanelReferences';
-import type { MTextMessage, MChatMessage, MGroupItem } from './AssistantPanelModels';
+import type { MTextMessage, MChatMessage, MGroupItem, MPanelMessage } from './AssistantPanelModels';
 import { isTextMessage, isGroupableMessage } from './AssistantPanelModels';
 
 // Configure marked consistently for these rendering helpers
@@ -31,7 +31,7 @@ marked.setOptions({
     async: false,
 });
 
-export function renderThinking(message: MTextMessage): string {
+export function renderThinking(message: MPanelMessage): string {
     if (!message?.thinking) {
         return '';
     }

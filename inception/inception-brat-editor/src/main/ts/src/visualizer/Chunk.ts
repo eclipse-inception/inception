@@ -42,7 +42,14 @@ import { Fragment } from './Fragment';
 import { Row } from './Row';
 import type { SegmenterAnalysis } from './SegmenterAnalysis';
 
-export type Marker = [textNo: number, start: boolean, offset: number, width: number, type: string];
+// End markers are created without width and type; the width is filled in during layout.
+export type Marker = [
+    textNo: number,
+    start: boolean,
+    offset: number,
+    width?: number,
+    type?: string,
+];
 
 /**
  * Chunk of text generated from the token offsets and representing one or more tokens.
@@ -60,8 +67,8 @@ export class Chunk {
     virtual: boolean;
     group: SVGTypeMapping<SVGGElement>;
     highlightGroup: SVGTypeMapping<SVGGElement>;
-    markedTextStart: MarkerStart[] = [];
-    markedTextEnd: MarkerEnd[] = [];
+    markedTextStart: Marker[] = [];
+    markedTextEnd: Marker[] = [];
     right: number;
     row: Row;
     textX: number;

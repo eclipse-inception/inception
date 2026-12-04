@@ -16,8 +16,8 @@
  * limitations under the License.
  */
 
-import { MProgress } from './MProgress';
-import { RLogMessage } from './RLogMessage';
+import type { MProgress } from './MProgress';
+import type { RLogMessage } from './RLogMessage';
 
 export interface MTaskStateUpdate {
     timestamp: number;

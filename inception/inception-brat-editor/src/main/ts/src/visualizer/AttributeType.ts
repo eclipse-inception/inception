@@ -38,7 +38,7 @@
  * SOFTWARE.
  */
 
-import { ColorCode } from '../protocol/Protocol';
+import type { ColorCode } from '../protocol/Protocol';
 
 /**
  * Class currently defined only for documentation purposes

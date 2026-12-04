@@ -18,7 +18,7 @@
      */
 
     import { onMount, onDestroy } from 'svelte';
-    import { Client, Stomp, StompSubscription } from '@stomp/stompjs';
+    import { Client, Stomp, type StompSubscription } from '@stomp/stompjs';
 
     interface RRecommenderLogMessage {
         level: 'INFO' | 'WARN' | 'ERROR';
@@ -88,7 +88,7 @@
                 feedbackPanelExtension.addErrorToFeedbackPanel(msgBody.message);
                 break;
             case 'WARN':
-                feedbackPanelExtension.addEWarningToFeedbackPanel(msgBody.message);
+                feedbackPanelExtension.addWarningToFeedbackPanel(msgBody.message);
                 break;
             case 'INFO':
                 feedbackPanelExtension.addInfoToFeedbackPanel(msgBody.message);

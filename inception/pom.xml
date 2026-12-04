@@ -1088,6 +1088,21 @@
                   <arguments>run format:check</arguments>
                 </configuration>
               </execution>
+              <!--
+                esbuild and vitest strip the types without checking them, so this is the only step
+                that does. Modules without TypeScript sources (only SCSS) define no typecheck
+                script and are skipped.
+              -->
+              <execution>
+                <id>bun typecheck</id>
+                <goals>
+                  <goal>bun</goal>
+                </goals>
+                <phase>test</phase>
+                <configuration>
+                  <arguments>run --if-present typecheck</arguments>
+                </configuration>
+              </execution>
             </executions>
           </plugin>
           <plugin>

@@ -41,7 +41,7 @@ let currentFocusPage: number;
 let pagechangeEventCounter: number;
 
 let data: AnnotatedText | undefined;
-let popover: AnnotationDetailPopOver;
+let popover: ReturnType<typeof mount>;
 
 export async function initPdfAnno(ajax: DiamAjax): Promise<void> {
     globalThis.globalEvent = new EventEmitter();

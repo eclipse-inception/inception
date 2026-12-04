@@ -13,6 +13,7 @@
     "build": "node build.mjs",
     "test": "vitest run --reporter=default --reporter=junit --outputFile=\"../../../target/surefire-reports/vitest-test-report.xml\"",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p . && svelte-check --tsconfig ./tsconfig.json --threshold error",
     "format": "prettier --write \"**/*.{js,ts,svelte,css,scss,json}\"",
     "format:check": "prettier --check \"**/*.{js,ts,svelte,css,scss,json}\""
   },
@@ -42,6 +43,7 @@
     "prettier-plugin-svelte": "${prettier-plugin-svelte.version}",
     "sass": "${sass.version}",
     "svelte": "${svelte.version}",
+    "svelte-check": "${svelte-check.version}",
     "svelte-preprocess": "${svelte-preprocess.version}",
     "@sveltejs/vite-plugin-svelte": "${sveltejs-vite-plugin-svelte.version}",
     "temp-write": "${temp-write.version}",

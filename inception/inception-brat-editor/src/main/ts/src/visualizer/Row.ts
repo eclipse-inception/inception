@@ -37,7 +37,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import { SVGTypeMapping, Svg } from '@svgdotjs/svg.js';
+import { type SVGTypeMapping, Svg } from '@svgdotjs/svg.js';
 import { Chunk } from './Chunk';
 
 export class Row {

@@ -18,7 +18,7 @@
      */
 
     import { onMount, onDestroy } from 'svelte';
-    import { Client, Stomp, IFrame } from '@stomp/stompjs';
+    import { Client, Stomp, type IFrame } from '@stomp/stompjs';
 
     interface RExportLogMessage {
         level: 'INFO' | 'WARN' | 'ERROR';
@@ -117,7 +117,7 @@
     }
 
     export function download(item: MProjectExportStateUpdate): void {
-        window.location = item.url + '/data';
+        window.location.href = item.url + '/data';
     }
 
     export function cancel(task: MProjectExportStateUpdate): void {
@@ -174,7 +174,7 @@
                                     type="button"
                                     class="btn-close"
                                     aria-label="Close"
-                                    onclick={cancel(item)}
+                                    onclick={() => cancel(item)}
                                 ></button>
                             </div>
                         {/if}
@@ -207,7 +207,7 @@
                                     type="button"
                                     class="btn-close float-end"
                                     aria-label="Close"
-                                    onclick={closeMessages(item)}
+                                    onclick={() => closeMessages(item)}
                                 ></button>
                             </div>
                             <div
@@ -245,7 +245,7 @@
                                 {item.latestMessage.message}
                                 {#if item.messageCount > 1 && item.state !== 'RUNNING'}
                                     <span
-                                        onclick={loadMessages(item)}
+                                        onclick={() => loadMessages(item)}
                                         class="float-end badge rounded-pill bg-light text-dark"
                                         style="cursor: pointer;"
                                     >

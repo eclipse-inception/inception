@@ -10,6 +10,7 @@
     "build": "node build.mjs",
     "test": "vitest run --reporter=junit --outputFile=\"../../../target/surefire-reports/vitest-test-report.xml\"",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p .",
     "format": "prettier --write \"**/*.{js,ts,css,scss,json,md,html}\"",
     "format:check": "prettier --check \"**/*.{js,ts,css,scss,json,md,html}\""
   },

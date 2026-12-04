@@ -21,7 +21,13 @@ import { type CompactComment, unpackCompactComments } from './CompactComment';
 
 it('Unpacking works', async () => {
     const doc = new AnnotatedText();
-    const ann = new Span({ vid: 'T1', layer: undefined, offsets: [[0, 1]] });
+    const ann = new Span({
+        document: doc,
+        vid: 'T1',
+        layer: undefined,
+        offsets: [[0, 1]],
+        hideScore: false,
+    });
     doc.addAnnotation(ann);
     const input: CompactComment[] = [
         ['info comment 1'],

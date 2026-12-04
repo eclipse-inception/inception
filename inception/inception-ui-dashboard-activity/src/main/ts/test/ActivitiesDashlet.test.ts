@@ -35,11 +35,14 @@ const mockActivities = [
 
 beforeEach(() => {
     // Mock global fetch before each test
-    global.fetch = vi.fn(() =>
-        Promise.resolve({
-            ok: true,
-            json: () => Promise.resolve(mockActivities),
-        })
+    vi.stubGlobal(
+        'fetch',
+        vi.fn(() =>
+            Promise.resolve({
+                ok: true,
+                json: () => Promise.resolve(mockActivities),
+            })
+        )
     );
 });
 

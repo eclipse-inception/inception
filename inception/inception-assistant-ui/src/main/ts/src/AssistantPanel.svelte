@@ -35,6 +35,7 @@
         MGroupItem,
         MGroupGroup,
         MGroupSingle,
+        MPanelMessage,
     } from './AssistantPanelModels';
 
     interface Props {
@@ -60,7 +61,7 @@
     let chatContainer = null;
     let autoScroll = true;
 
-    let messages: MChatMessage[] = $state([]);
+    let messages: MPanelMessage[] = $state([]);
     let messageInput;
     let waitingForResponse = $state(false);
 
@@ -403,7 +404,7 @@
                 destination: '/app' + topicChannel,
                 headers: {
                     user: dataOwner,
-                    document: documentId,
+                    document: String(documentId),
                 },
                 body: message,
             });
@@ -420,13 +421,13 @@
         }
     }
 
-    function toggleCollapse(message: MChatMessage) {
+    function toggleCollapse(message: MPanelMessage) {
         messages = messages.map((m) =>
             m.id === message.id ? { ...m, collapsed: !m.collapsed } : m
         );
     }
 
-    function toggleCollapseThinking(message: MChatMessage) {
+    function toggleCollapseThinking(message: MPanelMessage) {
         messages = messages.map((m) =>
             m.id === message.id ? { ...m, thinkingCollapsed: !m.thinkingCollapsed } : m
         );

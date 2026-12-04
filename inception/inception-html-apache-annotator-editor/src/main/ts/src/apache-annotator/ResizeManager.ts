@@ -31,8 +31,8 @@ export class ResizeManager {
     private ajax: DiamAjax;
 
     private id?: VID;
-    private beginHandle: AnnotationResizeHandle;
-    private endHandle: AnnotationResizeHandle;
+    private beginHandle: ReturnType<typeof mount>;
+    private endHandle: ReturnType<typeof mount>;
     private hideTimer?: number;
 
     // eslint-disable-next-line no-undef

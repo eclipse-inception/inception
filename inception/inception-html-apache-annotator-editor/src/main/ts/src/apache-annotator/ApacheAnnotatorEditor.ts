@@ -61,8 +61,8 @@ export class ApacheAnnotatorEditor implements AnnotationEditor {
     private root: Element;
     private vis: ApacheAnnotatorVisualizer;
     private selector: ApacheAnnotatorSelector;
-    private toolbar: ApacheAnnotatorToolbar;
-    private popover: AnnotationDetailPopOver;
+    private toolbar: ReturnType<typeof mount>;
+    private popover: ReturnType<typeof mount>;
     private sectionSelector: string;
     private horizSplitPane: HTMLElement;
     private documentStructureNavigator: ReturnType<typeof mount> | undefined;
@@ -335,7 +335,7 @@ export class ApacheAnnotatorEditor implements AnnotationEditor {
         }
     }
 
-    private createToolbar(): ApacheAnnotatorToolbar {
+    private createToolbar(): ReturnType<typeof mount> {
         // Svelte components are appended to the target element. However, we want the toolbar to come
         // first in the DOM, so we first create a container element and prepend it to the body.
         const toolbarContainer = this.root.ownerDocument.createElement('div');

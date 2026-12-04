@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-import { Offsets } from '@inception-project/inception-js-api';
+import type { Offsets } from '@inception-project/inception-js-api';
 
 export type VID = string | number;
 export type CommentType =
@@ -75,7 +75,7 @@ export type MarkerDto = AnnotationMarkerDto | SentenceMarkerDto | TextMarkerDto;
  *
  * @see
  */
-export type RoleDto = [type: number, target: VID];
+export type RoleDto = [type: string, target: VID];
 
 export type EntityDto = [
     id: VID,

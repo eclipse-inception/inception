@@ -17,8 +17,9 @@
  */
 import type { VID } from '..';
 import { AnnotationMarker } from '..';
+import type { MarkerType } from '../Marker';
 
-export type CompactAnnotationMarker = [type: string, vid: Array<VID>];
+export type CompactAnnotationMarker = [type: MarkerType, vid: Array<VID>];
 
 export function unpackCompactAnnotationMarker(raw: CompactAnnotationMarker): AnnotationMarker {
     const cooked = new AnnotationMarker();

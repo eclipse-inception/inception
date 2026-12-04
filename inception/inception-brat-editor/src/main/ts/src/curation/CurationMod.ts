@@ -17,7 +17,7 @@
  */
 import { Dispatcher } from '../dispatcher/Dispatcher';
 import { DocumentData } from '../visualizer/DocumentData';
-import { DiamAjax } from '@inception-project/inception-js-api';
+import type { DiamAjax } from '@inception-project/inception-js-api';
 
 export class CurationMod {
     private data: DocumentData;

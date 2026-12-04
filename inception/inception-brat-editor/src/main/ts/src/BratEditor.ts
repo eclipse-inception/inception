@@ -41,7 +41,7 @@ export class BratEditor implements AnnotationEditor {
     visualizer: Visualizer;
     resizer: ResizeManager;
     resizeObserver: ResizeObserver;
-    popover: AnnotationDetailPopOver;
+    popover: ReturnType<typeof mount>;
     private viewportSyncHub?: ViewportSyncPeer;
     private viewportSyncId?: string;
 

@@ -47,7 +47,7 @@
     interface ActivitySummaryItem {
         event: string;
         count: number;
-        subsumed: Iterable<String>;
+        subsumed?: Iterable<string>;
     }
 
     dayjs.extend(relativeTime);
