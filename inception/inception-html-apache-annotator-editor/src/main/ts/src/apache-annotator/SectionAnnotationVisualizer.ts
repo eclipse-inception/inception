@@ -107,7 +107,7 @@ export class SectionAnnotationVisualizer {
         // const rootRect = root.getBoundingClientRect()
         // const scrollY = (root.scrollTop || 0) - rootRect.top
         const scrollY = getScrollY(root);
-        let rootTop = getTop(root);
+        const rootTop = getTop(root);
         let lastSectionPanelBottom = rootTop;
         performance.mark('end-ensure-panel-visibility-init');
         performance.measure(
@@ -124,7 +124,7 @@ export class SectionAnnotationVisualizer {
         spacers.forEach((spacer) => {
             const sectionId = spacer.getAttribute('data-iaa-applies-to');
             if (sectionId) {
-                var section = this.root.ownerDocument.getElementById(sectionId);
+                const section = this.root.ownerDocument.getElementById(sectionId);
                 if (section) {
                     sectionSpacersMap.set(sectionId, spacer);
                     spacerRectMap.set(sectionId, spacer.getBoundingClientRect());
@@ -288,7 +288,7 @@ export class SectionAnnotationVisualizer {
             const panel = annotationPanelsByVid.get(vid);
             if (!panel) continue;
 
-            let span = doc.spans.get(vid);
+            const span = doc.spans.get(vid);
             if (span) {
                 panel.appendChild(this.createAnnotationPanelItem(span, selectedAnnotationVids));
             }

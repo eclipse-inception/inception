@@ -71,9 +71,7 @@ export function enumerateDiffUnits(root: Element, ignoreSelector?: string): Diff
 
         const element = node as Element;
         const display =
-            ignored || element === root
-                ? undefined
-                : view.getComputedStyle(element).display;
+            ignored || element === root ? undefined : view.getComputedStyle(element).display;
         const ignoredHere = ignored || display === 'none' || isIgnored(element, ignoreSelector);
         const start = offset;
         let containsBlock = false;

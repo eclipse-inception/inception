@@ -289,7 +289,8 @@
     <sass.version>^1.108.2</sass.version>
     <stomp-stompjs.version>^7.2.1</stomp-stompjs.version>
     <diff.version>^8.0.2</diff.version>
-    <svelte.version>^5.57.3</svelte.version>
+    <svelte.version>^5.60.2</svelte.version>
+    <svelte-check.version>^4.7.9</svelte-check.version>
     <svelte-preprocess.version>^6.0.5</svelte-preprocess.version>
     <sveltejs-vite-plugin-svelte.version>~7.3.2</sveltejs-vite-plugin-svelte.version>
     <svgdotjs-svg-js.version>^3.2.8</svgdotjs-svg-js.version>

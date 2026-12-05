@@ -25,6 +25,9 @@
     interface Props {
         highlight?: Element;
         position: 'begin' | 'end';
+        handle?: HTMLSpanElement;
+        marker?: HTMLSpanElement;
+        dragging?: boolean;
     }
 
     let {
@@ -213,7 +216,6 @@
     style:height="{markerHeight}px"
 ></span>
 
-<!-- svelte-ignore css_unused_selector -->
 <style lang="scss">
     .handle {
         position: absolute;

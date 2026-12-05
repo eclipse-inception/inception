@@ -70,7 +70,7 @@ export class AnnotatorUI {
     private svg: Svg;
     private dispatcher: Dispatcher;
 
-    private svgPosition?: Coordinates;
+    private svgPosition?: JQuery.Coordinates;
 
     private clickCount = 0;
     private clickTimer: number | null = null;
@@ -340,12 +340,10 @@ export class AnnotatorUI {
         const noNumArcType = this.arcOptions && this.arcOptions.type;
 
         spanDesc.arcs.map((possibleArc) => {
-            if (
-                !(
-                    (this.arcOptions && possibleArc.type === noNumArcType) ||
-                    !(this.arcOptions && this.arcOptions.old_target)
-                )
-            ) {
+            if (!(
+                (this.arcOptions && possibleArc.type === noNumArcType) ||
+                !(this.arcOptions && this.arcOptions.old_target)
+            )) {
                 return undefined;
             }
 
@@ -455,10 +453,10 @@ export class AnnotatorUI {
             if (
                 this.lastStartRec != null &&
                 this.lastStartRec.x === startRec.x &&
-                this.lastStartRec.y == startRec.y &&
+                this.lastStartRec.y === startRec.y &&
                 this.lastEndRec != null &&
-                this.lastEndRec.x == endRec.x &&
-                this.lastEndRec.y == endRec.y
+                this.lastEndRec.x === endRec.x &&
+                this.lastEndRec.y === endRec.y
             ) {
                 return;
             }
@@ -482,29 +480,29 @@ export class AnnotatorUI {
                 );
             } else {
                 if (
-                    startRec.x != this.lastStartRec.x &&
-                    endRec.x != this.lastEndRec.x &&
-                    (startRec.y != this.lastStartRec.y || endRec.y != this.lastEndRec.y)
+                    startRec.x !== this.lastStartRec.x &&
+                    endRec.x !== this.lastEndRec.x &&
+                    (startRec.y !== this.lastStartRec.y || endRec.y !== this.lastEndRec.y)
                 ) {
                     if (startRec.y < this.lastStartRec.y) {
-                        this.selRect[0].setAttributeNS(null, 'width', this.lastStartRec.width);
+                        this.selRect[0].setAttributeNS(
+                            null,
+                            'width',
+                            String(this.lastStartRec.width)
+                        );
                         this.lastEndRec = this.lastStartRec;
                     } else if (endRec.y > this.lastEndRec.y) {
-                        this.selRect[this.selRect.length - 1].setAttributeNS(
+                        const lastRect = this.selRect[this.selRect.length - 1];
+                        lastRect.setAttributeNS(
                             null,
                             'x',
-                            parseFloat(
-                                this.selRect[this.selRect.length - 1].getAttributeNS(null, 'x')
-                            ) +
-                                parseFloat(
-                                    this.selRect[this.selRect.length - 1].getAttributeNS(
-                                        null,
-                                        'width'
-                                    )
-                                ) -
-                                this.lastEndRec.width
+                            String(
+                                parseFloat(lastRect.getAttributeNS(null, 'x')) +
+                                    parseFloat(lastRect.getAttributeNS(null, 'width')) -
+                                    this.lastEndRec.width
+                            )
                         );
-                        this.selRect[this.selRect.length - 1].setAttributeNS(null, 'width', 0);
+                        lastRect.setAttributeNS(null, 'width', '0');
                         this.lastStartRec = this.lastEndRec;
                     }
                 }
@@ -564,8 +562,8 @@ export class AnnotatorUI {
                                     parseFloat(activeSelRect.getAttributeNS(null, 'width')) -
                                     startRec.x;
                             }
-                            activeSelRect.setAttributeNS(null, 'x', startRec.x);
-                            activeSelRect.setAttributeNS(null, 'y', startRec.y);
+                            activeSelRect.setAttributeNS(null, 'x', String(startRec.x));
+                            activeSelRect.setAttributeNS(null, 'y', String(startRec.y));
                             activeSelRect.setAttributeNS(null, 'width', rw.toString());
                         } else {
                             const rw =
@@ -586,18 +584,22 @@ export class AnnotatorUI {
                             lastSel.setAttributeNS(
                                 null,
                                 'width',
-                                parseFloat(lastSel.getAttributeNS(null, 'x')) +
-                                    parseFloat(lastSel.getAttributeNS(null, 'width')) -
-                                    endBox.x
+                                String(
+                                    parseFloat(lastSel.getAttributeNS(null, 'x')) +
+                                        parseFloat(lastSel.getAttributeNS(null, 'width')) -
+                                        endBox.x
+                                )
                             );
-                            lastSel.setAttributeNS(null, 'x', endBox.x);
+                            lastSel.setAttributeNS(null, 'x', String(endBox.x));
                         } else {
                             lastSel.setAttributeNS(
                                 null,
                                 'width',
-                                startBox.x +
-                                    startBox.width -
-                                    parseFloat(lastSel.getAttributeNS(null, 'x'))
+                                String(
+                                    startBox.x +
+                                        startBox.width -
+                                        parseFloat(lastSel.getAttributeNS(null, 'x'))
+                                )
                             );
                         }
                         let rx = 0;
@@ -639,16 +641,16 @@ export class AnnotatorUI {
                             parseFloat(activeSelRect.getAttributeNS(null, 'x')) +
                             parseFloat(activeSelRect.getAttributeNS(null, 'width')) -
                             startRec.x;
-                        activeSelRect.setAttributeNS(null, 'x', startRec.x);
-                        activeSelRect.setAttributeNS(null, 'y', startRec.y);
-                        activeSelRect.setAttributeNS(null, 'width', rw);
+                        activeSelRect.setAttributeNS(null, 'x', String(startRec.x));
+                        activeSelRect.setAttributeNS(null, 'y', String(startRec.y));
+                        activeSelRect.setAttributeNS(null, 'width', rw.toString());
                     } else {
                         // If the end moved then simple change the width
                         const rw =
                             endRec.x +
                             endRec.width -
                             parseFloat(activeSelRect.getAttributeNS(null, 'x'));
-                        activeSelRect.setAttributeNS(null, 'width', rw);
+                        activeSelRect.setAttributeNS(null, 'width', rw.toString());
                     }
                 }
             }
@@ -725,7 +727,7 @@ export class AnnotatorUI {
         if (evt.ctrlKey) return;
 
         const sel = window.getSelection();
-        let offsets = evt.shiftKey
+        const offsets = evt.shiftKey
             ? this.visualizer.selectionToPoint(sel)
             : this.visualizer.selectionToOffsets(sel);
 

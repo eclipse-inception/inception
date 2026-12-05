@@ -42,8 +42,8 @@ import type { Dispatcher } from '../dispatcher/Dispatcher';
 import { INSTANCE as Configuration } from '../configuration/Configuration';
 
 import { DocumentData } from '../visualizer/DocumentData';
-import { RelationTypeDto, EntityTypeDto, VID } from '../protocol/Protocol';
-import { DiamAjax, Offsets } from '@inception-project/inception-js-api';
+import type { RelationTypeDto, EntityTypeDto, VID } from '../protocol/Protocol';
+import type { DiamAjax, Offsets } from '@inception-project/inception-js-api';
 import { Entity } from '../visualizer/Entity';
 import { AttributeType } from '../visualizer/AttributeType';
 
@@ -74,7 +74,7 @@ export class VisualizerUI {
     }
 
     // BEGIN WEBANNO EXTENSION - #1697 - Explicit UI for accepting/recejcting recommendations
-    displayButtonsTimer: number | undefined = undefined;
+    displayButtonsTimer: ReturnType<typeof setTimeout> | undefined = undefined;
     buttonsShown = false;
     acceptAction(evt: MouseEvent, offsets, editedSpan, id) {
         evt.preventDefault();
@@ -150,7 +150,7 @@ export class VisualizerUI {
     }
 
     hideSpanButtons() {
-        if ($('#span_btns_wrapper:hover').length != 0) {
+        if ($('#span_btns_wrapper:hover').length !== 0) {
             return;
         }
         clearTimeout(this.displayButtonsTimer);
@@ -178,7 +178,7 @@ export class VisualizerUI {
         }
     }
 
-    resizerTimeout: number;
+    resizerTimeout: ReturnType<typeof setTimeout>;
     onResize(evt: Event) {
         if (!evt || evt.target === window) {
             clearTimeout(this.resizerTimeout);

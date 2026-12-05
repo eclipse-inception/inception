@@ -35,6 +35,7 @@
         MGroupItem,
         MGroupGroup,
         MGroupSingle,
+        MPanelMessage,
     } from './AssistantPanelModels';
 
     interface Props {
@@ -60,7 +61,7 @@
     let chatContainer = null;
     let autoScroll = true;
 
-    let messages: MChatMessage[] = $state([]);
+    let messages: MPanelMessage[] = $state([]);
     let messageInput;
     let waitingForResponse = $state(false);
 
@@ -403,7 +404,7 @@
                 destination: '/app' + topicChannel,
                 headers: {
                     user: dataOwner,
-                    document: documentId,
+                    document: String(documentId),
                 },
                 body: message,
             });
@@ -420,13 +421,13 @@
         }
     }
 
-    function toggleCollapse(message: MChatMessage) {
+    function toggleCollapse(message: MPanelMessage) {
         messages = messages.map((m) =>
             m.id === message.id ? { ...m, collapsed: !m.collapsed } : m
         );
     }
 
-    function toggleCollapseThinking(message: MChatMessage) {
+    function toggleCollapseThinking(message: MPanelMessage) {
         messages = messages.map((m) =>
             m.id === message.id ? { ...m, thinkingCollapsed: !m.thinkingCollapsed } : m
         );
@@ -452,13 +453,11 @@
 
 <div bind:this={element} class="d-flex flex-column flex-content chat">
     <div class="scrolling flex-content px-3 py-1" bind:this={chatContainer} onscroll={handleScroll}>
-        {#each grouped as item}
+        {#each grouped as item (item.type === 'single' ? item.message.id : item.id)}
             {#if item.type === 'single'}
                 {@const message = item.message}
                 {@const thinking = renderThinking(message)}
 
-                <!-- svelte-ignore a11y_click_events_have_key_events -->
-                <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
                 <div
                     class="message"
                     data-id={message.id}
@@ -557,7 +556,7 @@
                     {/if}
 
                     {#if !isGroupCollapsed(item.id)}
-                        {#each item.messages as message}
+                        {#each item.messages as message (message.id)}
                             {@const thinking = renderThinking(message)}
 
                             <div
@@ -619,7 +618,6 @@
     </div>
 </div>
 
-<!-- svelte-ignore css_unused_selector -->
 <style lang="scss">
     .chat {
         background-color: var(--bs-secondary-bg);

@@ -16,6 +16,7 @@
  * limitations under the License.
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import type { DocumentStructureStrategy } from '@inception-project/inception-js-api';
 import { TeiDocumentStructure } from './TeiDocumentStructure';
 
 let container: HTMLElement;
@@ -65,7 +66,8 @@ describe('TeiDocumentStructure', () => {
                 el('div', el('head', 'A'), el('p', 'x'), el('div', el('head', 'B'), el('p', 'y')))
             );
             const before = container.innerHTML;
-            new TeiDocumentStructure().preprocess(container);
+            const strategy: DocumentStructureStrategy = new TeiDocumentStructure();
+            strategy.preprocess(container);
             expect(container.innerHTML).toBe(before);
         });
     });

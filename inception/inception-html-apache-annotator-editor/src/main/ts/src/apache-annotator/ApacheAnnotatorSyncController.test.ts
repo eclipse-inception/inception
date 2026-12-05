@@ -18,6 +18,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
     buildDocumentStructure,
+    type DocumentStructureStrategy,
     type SectionTop,
     type TocLevel,
     type ViewportScrollPosition,
@@ -292,11 +293,12 @@ describe('buildSyncRegions', () => {
     });
 
     // A minimal structure strategy: sections are <sec> elements; the key is their data-key attr.
-    const strategy = {
+    const strategy: DocumentStructureStrategy = {
         sectionSelector: 'sec',
         preprocess: () => {},
         extractTitle: (s: Element) => s.getAttribute('data-title') ?? undefined,
         extractKey: (s: Element) => s.getAttribute('data-key') ?? undefined,
+        scrollTarget: (s: Element) => s,
     };
 
     function sec(text: string, key: string | undefined, ...children: Node[]): HTMLElement {
@@ -1250,11 +1252,12 @@ describe('getDiffSource', () => {
 
     afterEach(() => container.remove());
 
-    const strategy = {
+    const strategy: DocumentStructureStrategy = {
         sectionSelector: 'sec',
         preprocess: () => {},
         extractTitle: (s: Element) => s.getAttribute('data-key') ?? undefined,
         extractKey: (s: Element) => s.getAttribute('data-key') ?? undefined,
+        scrollTarget: (s: Element) => s,
     };
 
     it('marks the sections whose keys the structure reports as generated', () => {

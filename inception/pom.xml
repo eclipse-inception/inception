@@ -927,10 +927,10 @@
         <ts-link-phase>package</ts-link-phase>
         <ts-pack-phase>package</ts-pack-phase>
         <!--
-          ESLint and Prettier only report for now, until the findings that piled up while they did
-          not run are cleared. Set to false to make them fail the build.
+          ESLint and Prettier findings fail the build. Pass -Dts-lint-failure-ignore=true to only
+          report them, e.g. while working on code that does not lint yet.
         -->
-        <ts-lint-failure-ignore>true</ts-lint-failure-ignore>
+        <ts-lint-failure-ignore>false</ts-lint-failure-ignore>
       </properties>
       <build>
         <plugins>
@@ -1086,6 +1086,21 @@
                 <configuration>
                   <testFailureIgnore>${ts-lint-failure-ignore}</testFailureIgnore>
                   <arguments>run format:check</arguments>
+                </configuration>
+              </execution>
+              <!--
+                esbuild and vitest strip the types without checking them, so this is the only step
+                that does. Modules without TypeScript sources (only SCSS) define no typecheck
+                script and are skipped.
+              -->
+              <execution>
+                <id>bun typecheck</id>
+                <goals>
+                  <goal>bun</goal>
+                </goals>
+                <phase>test</phase>
+                <configuration>
+                  <arguments>run --if-present typecheck</arguments>
                 </configuration>
               </execution>
             </executions>

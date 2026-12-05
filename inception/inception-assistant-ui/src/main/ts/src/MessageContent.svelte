@@ -43,6 +43,7 @@
         </div>
         {#if !message.thinkingCollapsed}
             <div class="message-thinking-body">
+                <!-- eslint-disable-next-line svelte/no-at-html-tags -- renderThinking() sanitizes with DOMPurify; the reference badges added afterwards carry only an escaped title, the message UUID and a reference id matched by [\w-]+ -->
                 {@html thinkingHtml}
             </div>
         {/if}
@@ -82,6 +83,7 @@
             {#if message['@type'] === 'textMessage'}
                 {#if message.content}
                     <div class="message-body" class:dots={!message.done} onclick={onClickHandler}>
+                        <!-- eslint-disable-next-line svelte/no-at-html-tags -- renderContent() sanitizes with DOMPurify; the reference badges added afterwards carry only an escaped title, the message UUID and a reference id matched by [\w-]+ -->
                         {@html renderContent(message)}
                     </div>
                 {/if}

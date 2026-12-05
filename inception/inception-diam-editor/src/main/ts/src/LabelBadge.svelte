@@ -67,7 +67,6 @@
     }
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events -->
 {#if annotation.vid.toString().startsWith("rec:")}
     {@const decorations = renderDecorations(data, annotation)}
     <div class="btn-group mb-1 ms-0 btn-group-recommendation bg-body" role="group">

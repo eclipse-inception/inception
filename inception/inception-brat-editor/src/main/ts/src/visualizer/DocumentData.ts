@@ -46,7 +46,7 @@ import { Sizes } from './Sizes';
 import { Entity } from './Entity';
 import { Text as SVGText } from '@svgdotjs/svg.js';
 import { Comment } from './Comment';
-import { VID } from '../protocol/Protocol';
+import type { VID } from '../protocol/Protocol';
 
 /**
  * Document data prepared for rendering. The JSON data we get from the server is converted into

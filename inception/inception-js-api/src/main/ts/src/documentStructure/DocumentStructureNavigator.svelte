@@ -29,6 +29,7 @@
 
     let { documentContainer, structure, tocRoot }: Props = $props();
     let observer: IntersectionObserver | undefined;
+    // eslint-disable-next-line svelte/prefer-svelte-reactivity -- only read by the intersection observer callback, never rendered
     let observeTargetToLevel = new Map<Element, TocLevel>();
 
     function collectObserveTargets(level: TocLevel) {

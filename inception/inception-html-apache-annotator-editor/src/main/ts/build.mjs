@@ -53,7 +53,7 @@ const defaults = {
     sassPlugin(),
     esbuildSvelte({
       compilerOptions: { 
-        dev: dev,
+        dev,
       },
       preprocess: sveltePreprocess(),
       filterWarnings: (warning) => {

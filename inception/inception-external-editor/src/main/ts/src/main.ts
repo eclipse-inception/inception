@@ -19,4 +19,8 @@ import { ExternalEditorFactory } from './ExternalEditorFactory';
 
 const INSTANCE = new ExternalEditorFactory();
 
+// esbuild makes the instance itself the ExternalEditor global, which the Java side calls
+// directly (getOrInitialize, destroy, viewportSync). TypeScript only allows export = when
+// compiling to CommonJS.
+// @ts-expect-error TS1203
 export = INSTANCE;

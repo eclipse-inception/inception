@@ -47,7 +47,7 @@
     interface ActivitySummaryItem {
         event: string;
         count: number;
-        subsumed: Iterable<String>;
+        subsumed?: Iterable<string>;
     }
 
     dayjs.extend(relativeTime);
@@ -204,6 +204,7 @@
             return [];
         }
 
+        // eslint-disable-next-line svelte/prefer-svelte-reactivity -- local helper, filled here and never mutated after being returned
         const otherEvents = new Set<String>();
         const eventTypeAggregator = {};
         let otherCount = 0;
@@ -314,15 +315,18 @@
                 class="btn btn-sm btn-outline-secondary"
                 onclick={decreaseYear}
                 style:visibility={year > 1980 ? 'visible' : 'hidden'}
-                ><i class="fas fa-chevron-left"></i> {year - 1}</button
             >
+                <i class="fas fa-chevron-left"></i>
+                {year - 1}
+            </button>
             <h3 class="m-0 p-0">{year}</h3>
             <button
                 class="btn btn-sm btn-outline-secondary"
                 onclick={increaseYear}
                 style:visibility={year < 3000 ? 'visible' : 'hidden'}
-                >{year + 1} <i class="fas fa-chevron-right"></i></button
             >
+                {year + 1} <i class="fas fa-chevron-right"></i>
+            </button>
         </div>
         <div class="d-flex justify-content-center overflow-auto">
             <div>
@@ -330,7 +334,7 @@
                     <tbody>
                         <tr>
                             <td></td>
-                            {#each { length: 53 } as _, week}
+                            {#each { length: 53 } as _, week (week)}
                                 {@const monthStartingInWeek = getMonthStartingInWeek(week)}
                                 {#if monthStartingInWeek}
                                     <td class="col-legend text-nowrap">{monthStartingInWeek}</td>
@@ -339,7 +343,7 @@
                                 {/if}
                             {/each}
                         </tr>
-                        {#each { length: 7 } as _, dayOfWeek}
+                        {#each { length: 7 } as _, dayOfWeek (dayOfWeek)}
                             <tr>
                                 {#if dayOfWeek === 0 || dayOfWeek === 1 || dayOfWeek === 3 || dayOfWeek === 5}
                                     <td
@@ -359,9 +363,8 @@
                                         {/if}
                                     </td>
                                 {/if}
-                                {#each { length: 53 } as _, week}
+                                {#each { length: 53 } as _, week (week)}
                                     {@const item = getActivity(week, dayOfWeek)}
-                                    <!-- svelte-ignore a11y_click_events_have_key_events -->
                                     <td
                                         class="cell"
                                         class:highlight={!item?.outOfRange &&
@@ -464,14 +467,14 @@
         </div>
     {:else if processedSummaryData}
         <div class="list-group m-2">
-            {#each Object.entries(processedSummaryData.perDocumentItems).sort( ([a], [b]) => a.localeCompare(b) ) as [document, items]}
+            {#each Object.entries(processedSummaryData.perDocumentItems).sort( ([a], [b]) => a.localeCompare(b) ) as [document, items] (document)}
                 <div class="list-group-item d-flex justify-content-between align-items-start">
                     <div class="ms-1 me-auto">
                         <div class="fw-bold text-break">
                             <i class="far fa-file"></i>
                             {document}
                         </div>
-                        {#each items || [] as item}
+                        {#each items || [] as item (item.event)}
                             <div
                                 class="ms-3 me-auto small"
                                 title={Array.from(item?.subsumed || []).join(', ')}
@@ -487,7 +490,7 @@
                 <div class="list-group-item d-flex justify-content-between align-items-start">
                     <div class="ms-1 me-auto">
                         <div class="fw-bold text-break">Project-level activities</div>
-                        {#each processedSummaryData.globalItems || [] as item}
+                        {#each processedSummaryData.globalItems || [] as item (item.event)}
                             <div
                                 class="ms-3 me-auto small"
                                 title={Array.from(item?.subsumed || []).join(', ')}

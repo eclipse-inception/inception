@@ -38,10 +38,13 @@ import type { SegmenterAdapter } from './visualizer/SegmenterAnalysis';
 
 export class BratEditor implements AnnotationEditor {
     dispatcher: Dispatcher;
+    ajax: Ajax;
     visualizer: Visualizer;
+    visualizerUI: VisualizerUI;
+    annotatorUI: AnnotatorUI;
     resizer: ResizeManager;
     resizeObserver: ResizeObserver;
-    popover: AnnotationDetailPopOver;
+    popover: ReturnType<typeof mount>;
     private viewportSyncHub?: ViewportSyncPeer;
     private viewportSyncId?: string;
 
@@ -49,12 +52,12 @@ export class BratEditor implements AnnotationEditor {
         const markupId = element.getAttribute('id');
 
         this.dispatcher = new Dispatcher();
-        new Ajax(this.dispatcher, markupId, props.diamAjaxCallbackUrl);
+        this.ajax = new Ajax(this.dispatcher, markupId, props.diamAjaxCallbackUrl);
 
         // Initialize platform `Intl.Segmenter` adapter per-editor and inject
         // it into the Visualizer instance. This keeps adapter lifecycle with
         // the editor and avoids global/static state.
-        let segmenterAdapter: SegmenterAdapter | undefined = undefined;
+        let segmenterAdapter: SegmenterAdapter | undefined;
         try {
             if (typeof Intl !== 'undefined' && Intl.Segmenter) {
                 const seg = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
@@ -79,8 +82,8 @@ export class BratEditor implements AnnotationEditor {
         }
 
         this.visualizer = new Visualizer(this.dispatcher, markupId, segmenterAdapter);
-        new VisualizerUI(this.dispatcher, ajax);
-        new AnnotatorUI(this.dispatcher, this.visualizer, ajax);
+        this.visualizerUI = new VisualizerUI(this.dispatcher, ajax);
+        this.annotatorUI = new AnnotatorUI(this.dispatcher, this.visualizer, ajax);
         this.dispatcher.post('init');
 
         // Ensure that the visualizer is resized when the container element size changes, e.g. when

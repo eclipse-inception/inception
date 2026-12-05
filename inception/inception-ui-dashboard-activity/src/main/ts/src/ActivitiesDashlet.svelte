@@ -67,7 +67,7 @@
         </div>
     {:else}
         <ul class="list-group list-group-flush scrolling flex-content flex-v-container">
-            {#each activities as activity}
+            {#each activities as activity (activity.id)}
                 <li class="list-group-item">
                     <span class="badge bg-secondary float-end">
                         {activity.type}

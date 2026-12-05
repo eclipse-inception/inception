@@ -33,7 +33,7 @@ const WRAPPER_SELECTOR = `${WRAPPER_TAG}[${WRAPPER_ATTR}]`;
  * distinguishes our wrapper from an unrelated {@code <sec-wrap>} that some other
  * markup might contain. Equivalent to matching {@link WRAPPER_SELECTOR}.
  */
-function isSyntheticWrapper(node: Node | null): node is Element {
+function isSyntheticWrapper(node: Node | null): boolean {
     return (
         node != null &&
         node.nodeType === Node.ELEMENT_NODE &&

@@ -38,8 +38,8 @@
  * SOFTWARE.
  */
 
-import { Offsets } from '@inception-project/inception-js-api';
-import { VID } from '../protocol/Protocol';
+import type { Offsets } from '@inception-project/inception-js-api';
+import type { VID } from '../protocol/Protocol';
 import { Arc } from './Arc';
 import { Comment } from './Comment';
 import { Fragment } from './Fragment';
@@ -160,7 +160,7 @@ export class Entity {
      *
      * @returns the copy.
      */
-    copy(id: string): Entity {
+    copy(id: VID): Entity {
         const span = Object.assign(
             (new Entity(id, undefined, this.unsegmentedOffsets.slice(), undefined), this)
         ); // clone

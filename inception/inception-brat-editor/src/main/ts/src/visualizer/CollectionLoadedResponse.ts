@@ -38,8 +38,8 @@
  * SOFTWARE.
  */
 
-import { EntityTypeDto, RelationTypeDto } from '../protocol/Protocol';
-import { VisualOptions } from './VisualOptions';
+import type { EntityTypeDto, RelationTypeDto } from '../protocol/Protocol';
+import type { VisualOptions } from './VisualOptions';
 
 /**
  * Class currently defined only for documentation purposes

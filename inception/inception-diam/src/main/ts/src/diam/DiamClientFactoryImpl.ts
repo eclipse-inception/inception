@@ -17,7 +17,10 @@
  */
 import { DiamWebsocketImpl } from './DiamWebsocketImpl';
 import { DiamAjaxImpl } from './DiamAjaxImpl';
-import { DiamAjaxConnectOptions, DiamClientFactory } from '@inception-project/inception-js-api';
+import type {
+    DiamAjaxConnectOptions,
+    DiamClientFactory,
+} from '@inception-project/inception-js-api';
 
 export class DiamClientFactoryImpl implements DiamClientFactory {
     createWebsocketClient(): DiamWebsocketImpl {

@@ -39,7 +39,7 @@ export function stripMarkdown(text: string): string {
     } catch (e) {
         // Log the exception before falling back so we have visibility in browsers
         // or test environments when DOM parsing fails.
-        // eslint-disable-next-line no-console
+
         console.warn('stripMarkdown: DOM parsing failed, falling back to tag-stripping.', e);
     }
 

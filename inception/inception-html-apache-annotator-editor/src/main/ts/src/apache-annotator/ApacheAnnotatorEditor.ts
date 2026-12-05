@@ -50,7 +50,6 @@ import {
     distinctHighlightStack,
     isPointOnInlineLabel,
     compileNsSelector,
-    closestWithMatcher,
     type SelectionLike,
     expandSelectionOverProtectedElements,
 } from './Utilities';
@@ -61,8 +60,8 @@ export class ApacheAnnotatorEditor implements AnnotationEditor {
     private root: Element;
     private vis: ApacheAnnotatorVisualizer;
     private selector: ApacheAnnotatorSelector;
-    private toolbar: ApacheAnnotatorToolbar;
-    private popover: AnnotationDetailPopOver;
+    private toolbar: ReturnType<typeof mount>;
+    private popover: ReturnType<typeof mount>;
     private sectionSelector: string;
     private horizSplitPane: HTMLElement;
     private documentStructureNavigator: ReturnType<typeof mount> | undefined;
@@ -259,7 +258,7 @@ export class ApacheAnnotatorEditor implements AnnotationEditor {
         let origin = 0;
         let totalWidth = 0;
         let leftStartWidth = 0;
-        let glass: HTMLElement | undefined = undefined;
+        let glass: HTMLElement | undefined;
         let currentDelta = 0;
 
         divider.classList.add('iaa-divider');
@@ -288,7 +287,7 @@ export class ApacheAnnotatorEditor implements AnnotationEditor {
                 let relativeWidth =
                     Math.max(0, Math.min(leftStartWidth + delta, totalWidth)) / totalWidth;
                 relativeWidth = Math.max(0.1, Math.min(0.9, relativeWidth));
-                let leftWidth = relativeWidth * totalWidth;
+                const leftWidth = relativeWidth * totalWidth;
                 leftPane.style.width = `${leftWidth}px`;
                 leftPane.style.minWidth = `${leftWidth}px`;
                 leftPane.style.maxWidth = `${leftWidth}px`;
@@ -335,7 +334,7 @@ export class ApacheAnnotatorEditor implements AnnotationEditor {
         }
     }
 
-    private createToolbar(): ApacheAnnotatorToolbar {
+    private createToolbar(): ReturnType<typeof mount> {
         // Svelte components are appended to the target element. However, we want the toolbar to come
         // first in the DOM, so we first create a container element and prepend it to the body.
         const toolbarContainer = this.root.ownerDocument.createElement('div');

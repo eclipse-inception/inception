@@ -98,6 +98,10 @@ import { INSTANCE as Util } from '../util/Util';
 import {
     AnnotationOutEvent,
     AnnotationOverEvent,
+    type AnnotatedText,
+    type Annotation,
+    type Comment,
+    type Layer,
     type Offsets,
     type ViewportScrollPosition,
     type ViewportScrollTarget,
@@ -112,7 +116,6 @@ import {
     findClosestChunkElement,
 } from './DomUtils';
 import { fastTranslate, fastTranslateGroup } from './SvgUtils';
-declare const $: JQueryStatic;
 
 const TRACE_VISUALIZER = false;
 
@@ -773,21 +776,19 @@ export class Visualizer {
     /**
      * @deprecated Triggers are not used by INCEptION
      */
-    buildSpansFromTriggers(
-        triggers: Array<TriggerDto>
-    ): Record<string, [Entity, Array<EventDesc>]> {
+    buildSpansFromTriggers(triggers: Array<TriggerDto>): Record<string, [Entity, Array<Entity>]> {
         if (!triggers || !this.data) {
             return {};
         }
 
-        const triggerHash: Record<string, [Entity, Array<EventDesc>]> = {};
+        const triggerHash: Record<string, [Entity, Array<Entity>]> = {};
         for (const trigger of triggers) {
             //                          (id,         type,       offsets,    generalType)
             const triggerSpan = new Entity(trigger[0], trigger[1], trigger[2], TRIGGER);
 
             triggerSpan.splitMultilineOffsets(this.data.text);
 
-            triggerHash[trigger[0]] = [triggerSpan, []]; // triggerSpan, eventlist
+            triggerHash[trigger[0]] = [triggerSpan, []]; // triggerSpan, copies of it per event
         }
 
         return triggerHash;
@@ -799,7 +800,7 @@ export class Visualizer {
     private buildEventDescsFromTriggers(
         docData: DocumentData,
         sourceData: SourceData,
-        triggerHash: Record<string, [Entity, Array<EventDesc>]>
+        triggerHash: Record<string, [Entity, Array<Entity>]>
     ) {
         if (!triggerHash) {
             return;
@@ -860,7 +861,10 @@ export class Visualizer {
             for (let i = 1; i < len; i++) {
                 const id = okEquivSpans[i - 1];
                 const tiggerId = okEquivSpans[i - 1];
-                const roles: Array<RoleDto> = [[parseInt(equiv[1]), okEquivSpans[i]]];
+                // equiv[1] is always 'Equiv', so parseInt yields NaN here
+                const roles: Array<RoleDto> = [
+                    [parseInt(equiv[1]) as unknown as string, okEquivSpans[i]],
+                ];
                 const eventDesc = (eventDescs[equiv[0] + '*' + i] = new EventDesc(
                     id,
                     tiggerId,
@@ -1188,7 +1192,7 @@ export class Visualizer {
             // buildChunksFromTokenOffsets
             if (fragment.span.id === 'rel:0-before' || fragment.span.id === 'rel:1-after') continue;
 
-            let chunk = chunks.find((c) => overlapping(c.from, c.to, fragment.from, fragment.to));
+            const chunk = chunks.find((c) => overlapping(c.from, c.to, fragment.from, fragment.to));
 
             if (!chunk) {
                 console.warn('Could not find chunk for fragment', fragment);
@@ -1593,7 +1597,7 @@ export class Visualizer {
      * Get the fragment annotation text sizes.
      */
     private calculateFragmentTextMeasures(docData: DocumentData): Measurements {
-        const fragmentTexts = {};
+        const fragmentTexts: Record<string, boolean> = {};
 
         let noSpans = true;
         if (docData.spans) {
@@ -1885,7 +1889,7 @@ export class Visualizer {
         chunks: Chunk[],
         maxTextWidth: number
     ): [Row[], number[], MarkedTextHighlight[]] {
-        let rowCtx: RowRenderContext = {
+        const rowCtx: RowRenderContext = {
             currentX: 0,
             fragmentHeights: [],
             rowIndex: 0,
@@ -1894,7 +1898,7 @@ export class Visualizer {
             sentenceNumber: sourceData.sentence_number_offset,
             rows: [],
             openTextHighlights: {},
-            maxTextWidth: maxTextWidth,
+            maxTextWidth,
             markedTextHighlights: [],
         };
 
@@ -1950,7 +1954,7 @@ export class Visualizer {
         chunk.group = this.svg.group().addTo(rowCtx.row.group);
         chunk.highlightGroup = this.svg.group().addClass('chunk-highlights').addTo(chunk.group);
 
-        let chunkCtx: ChunkRenderContext = {
+        const chunkCtx: ChunkRenderContext = {
             y: 0,
             hasLeftArcs: false,
             hasRightArcs: false,
@@ -2574,7 +2578,6 @@ export class Visualizer {
                 // and a right-to-left traversal.
                 orderedIdx.sort(lrChunkComp);
 
-                // eslint-disable-next-line no-lone-blocks
                 {
                     let openFragments: Fragment[] = [];
                     for (let i = 0; i < orderedIdx.length; i++) {
@@ -2597,7 +2600,6 @@ export class Visualizer {
                 // re-sort for right-to-left traversal by end position
                 orderedIdx.sort(rlChunkComp);
 
-                // eslint-disable-next-line no-lone-blocks
                 {
                     let openFragments: Fragment[] = [];
                     for (let i = 0; i < orderedIdx.length; i++) {
@@ -3052,7 +3054,7 @@ export class Visualizer {
                 shadowGroup = this.svg.group().addTo(arcGroup);
             }
 
-            let { textStart, textEnd } = this.renderArcLabel(
+            const { textStart, textEnd } = this.renderArcLabel(
                 docData,
                 arc,
                 to,
@@ -3135,7 +3137,7 @@ export class Visualizer {
                 }
             };
 
-            let pathLeft = this.makeLeftArcSegmentPath(
+            const pathLeft = this.makeLeftArcSegmentPath(
                 left,
                 textStart,
                 arrowAtLabelAdjust,
@@ -3159,7 +3161,7 @@ export class Visualizer {
             arrowType = arrows[arrowName];
             arrowDecl = arrowType && 'url(#' + arrowType + ')';
 
-            let pathRight = this.makeRightArcSegmentPath(
+            const pathRight = this.makeRightArcSegmentPath(
                 right,
                 textEnd,
                 arrowAtLabelAdjust,
@@ -3192,7 +3194,7 @@ export class Visualizer {
         arc: Arc
     ) {
         const arrowEnd = textEnd + arrowAtLabelAdjust;
-        let path: PathCommand[] = [['M', arrowEnd, -height]];
+        const path: PathCommand[] = [['M', arrowEnd, -height]];
         if (rowIndex !== rightRow || right.span.id === 'rel:1-after') {
             // Render straight line pointing to the end of the row
             path.push(['L', to, -height]);
@@ -3274,10 +3276,7 @@ export class Visualizer {
         arc: Arc
     ) {
         const arrowStart = textStart - arrowAtLabelAdjust;
-        if (isNaN(arrowStart)) {
-            debugger;
-        }
-        let path: PathCommand[] = [['M', arrowStart, -height]];
+        const path: PathCommand[] = [['M', arrowStart, -height]];
         if (rowIndex !== leftRow || left.span.id === 'rel:0-before') {
             // Render straight line pointing to the start of the row
             path.push(['L', from, -height]);
@@ -4081,7 +4080,13 @@ export class Visualizer {
         this.triggerRender();
     }
 
-    onMouseOutSpan(evt: MouseEvent) {
+    // The annotations sent with the over/out events are stand-ins for the popover, which only reads
+    // the vid, the layer name and the comments. brat passes its type name as the layer id.
+    private fakeLayer(id: string, name: string): Layer {
+        return { id, name } as unknown as Layer;
+    }
+
+    onMouseOutSpan(evt: JQuery.MouseEventBase) {
         if (!this.data) return;
 
         const target = $(evt.target);
@@ -4097,18 +4102,18 @@ export class Visualizer {
                 new AnnotationOutEvent(
                     {
                         vid: id,
-                        layer: {
-                            id: span.type,
-                            name: Util.spanDisplayForm(this.entityTypes, span.type),
-                        },
-                    },
+                        layer: this.fakeLayer(
+                            span.type,
+                            Util.spanDisplayForm(this.entityTypes, span.type)
+                        ),
+                    } as Annotation,
                     evt.originalEvent
                 )
             );
         }
     }
 
-    onMouseOverSpan(evt: MouseEvent) {
+    onMouseOverSpan(evt: JQuery.MouseEventBase) {
         if (!this.data) return;
 
         const target = $(evt.target);
@@ -4122,17 +4127,18 @@ export class Visualizer {
         if (evt.target) {
             const fakeSpan = new Span();
             fakeSpan.vid = id;
-            fakeSpan.document = { text: this.data.text };
-            fakeSpan.layer = {
-                id: span.type,
-                name: Util.spanDisplayForm(this.entityTypes, span.type),
-            };
+            fakeSpan.document = { text: this.data.text } as AnnotatedText;
+            fakeSpan.layer = this.fakeLayer(
+                span.type,
+                Util.spanDisplayForm(this.entityTypes, span.type)
+            );
             if (span.comment) {
-                if (span.comment.type === 'AnnotationError') {
-                    fakeSpan.comments = [{ type: 'error', comment: span.comment.text }];
-                } else {
-                    fakeSpan.comments = [{ type: 'info', comment: span.comment.text }];
-                }
+                fakeSpan.comments = [
+                    {
+                        type: span.comment.type === 'AnnotationError' ? 'error' : 'info',
+                        comment: span.comment.text,
+                    } as Comment,
+                ];
             }
             evt.target.dispatchEvent(new AnnotationOverEvent(fakeSpan, evt.originalEvent));
         }
@@ -4212,7 +4218,7 @@ export class Visualizer {
         this.highlight.push(highlightBox);
     }
 
-    onMouseOutArc(evt: MouseEvent) {
+    onMouseOutArc(evt: JQuery.MouseEventBase) {
         if (!this.data) return;
 
         const target = $(evt.target);
@@ -4241,7 +4247,10 @@ export class Visualizer {
                 );
                 evt.target.dispatchEvent(
                     new AnnotationOutEvent(
-                        { vid: arcId, layer: { id: role, name: labelText } },
+                        {
+                            vid: arcId,
+                            layer: this.fakeLayer(role, labelText),
+                        } as Annotation,
                         evt.originalEvent
                     )
                 );
@@ -4249,18 +4258,13 @@ export class Visualizer {
         }
     }
 
-    onMouseOverArc(evt: MouseEvent) {
+    onMouseOverArc(evt: JQuery.MouseEventBase) {
         if (!this.data) return;
 
         const target = $(evt.target);
         const originSpanId = target.attr('data-arc-origin');
         const targetSpanId = target.attr('data-arc-target');
         const role = target.attr('data-arc-role');
-        const symmetric =
-            this.relationTypes &&
-            this.relationTypes[role] &&
-            this.relationTypes[role].properties &&
-            this.relationTypes[role].properties.symmetric;
 
         // NOTE: no commentText, commentType for now
         /** @type {string} */ const arcEventDescId: string = target.attr('data-arc-ed');
@@ -4297,13 +4301,14 @@ export class Visualizer {
                     role,
                     this.relationTypes
                 );
-                fakeRelation.layer = { id: role, name: labelText };
+                fakeRelation.layer = this.fakeLayer(role, labelText);
                 if (commentText) {
-                    if (commentType === 'AnnotationError') {
-                        fakeRelation.comments = [{ type: 'error', comment: commentText }];
-                    } else {
-                        fakeRelation.comments = [{ type: 'info', comment: commentText }];
-                    }
+                    fakeRelation.comments = [
+                        {
+                            type: commentType === 'AnnotationError' ? 'error' : 'info',
+                            comment: commentText,
+                        } as Comment,
+                    ];
                 }
                 evt.target.dispatchEvent(new AnnotationOverEvent(fakeRelation, evt.originalEvent));
             }
@@ -4325,7 +4330,7 @@ export class Visualizer {
             });
     }
 
-    onMouseOverSentence(evt: MouseEvent) {
+    onMouseOverSentence(evt: JQuery.MouseEventBase) {
         if (!this.data || !(evt.target instanceof Element)) return;
 
         const id = evt.target.getAttribute('data-sent');
@@ -4335,18 +4340,18 @@ export class Visualizer {
                 if (evt.target) {
                     const fakeSpan = new Span();
                     fakeSpan.vid = comment.id;
-                    fakeSpan.document = { text: this.data.text };
+                    fakeSpan.document = { text: this.data.text } as AnnotatedText;
                     fakeSpan.layer = {
                         id: 0,
                         name: Util.spanDisplayForm(this.entityTypes, comment.type),
-                    };
+                    } as Layer;
                     evt.target.dispatchEvent(new AnnotationOverEvent(fakeSpan, evt.originalEvent));
                 }
             }
         }
     }
 
-    onMouseOver(evt: MouseEvent) {
+    onMouseOver(evt: JQuery.MouseEventBase) {
         if (!(evt.target instanceof Element)) return;
 
         const target = evt.target;
@@ -4365,7 +4370,7 @@ export class Visualizer {
         }
     }
 
-    onMouseOut(evt: MouseEvent) {
+    onMouseOut(evt: JQuery.MouseEventBase) {
         if (!(evt.target instanceof Element)) return;
 
         const target = evt.target;
@@ -4937,13 +4942,15 @@ export class Visualizer {
         while (
             selectedFrom < selectedTo &&
             ' \n\t'.indexOf(this.data.text.substr(selectedFrom, 1)) !== -1
-        )
+        ) {
             selectedFrom++;
+        }
         while (
             selectedFrom < selectedTo &&
             ' \n\t'.indexOf(this.data.text.substr(selectedTo - 1, 1)) !== -1
-        )
+        ) {
             selectedTo--;
+        }
 
         return [selectedFrom, selectedTo];
     }

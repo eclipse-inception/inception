@@ -208,7 +208,7 @@
     <div class="flex-content fit-child-snug">
         {#if groups || groups?.length}
             <ul class="scrolling flex-content list-group list-group-flush">
-                {#each groups as group}
+                {#each groups as group (group.label)}
                     <li class="list-group-item py-0 px-0 border-0">
                         <!-- svelte-ignore a11y_click_events_have_key_events -->
                         <div
@@ -223,7 +223,7 @@
                         </div>
                         <ul class="px-0 list-group list-group-flush" class:d-none={group.collapsed}>
                             {#if filteredAndSortedAnnotations[group.label]}
-                                {#each filteredAndSortedAnnotations[group.label] as ann}
+                                {#each filteredAndSortedAnnotations[group.label] as ann (ann.vid)}
                                     <!-- svelte-ignore a11y_mouse_events_have_key_events -->
                                     <li
                                         class="list-group-item list-group-item-action p-0 d-flex"

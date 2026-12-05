@@ -15,7 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {
+import type {
     Annotation,
     DiamAjax,
     Offsets,
@@ -141,7 +141,7 @@ export class DiamAjaxImpl implements DiamAjax {
     }
 
     createRelationAnnotation(originSpanId: VID, targetSpanId: VID, evt: MouseEvent): void {
-        let { clientX, clientY, overlay } = this.calculateClientPosition(evt);
+        const { clientX, clientY, overlay } = this.calculateClientPosition(evt);
 
         DiamAjaxImpl.performAjaxCall(() => {
             new Promise<void>((resolve, reject) => {
@@ -446,7 +446,7 @@ export class DiamAjaxImpl implements DiamAjax {
     }
 
     openContextMenu(id: VID, evt: MouseEvent): void {
-        let { clientX, clientY, overlay } = this.calculateClientPosition(evt);
+        const { clientX, clientY, overlay } = this.calculateClientPosition(evt);
 
         DiamAjaxImpl.performAjaxCall(() => {
             new Promise<void>((resolve, reject) => {
@@ -490,7 +490,7 @@ export class DiamAjaxImpl implements DiamAjax {
         let clientX = evt.clientX;
         let clientY = evt.clientY;
 
-        let overlay: HTMLElement | undefined = undefined;
+        let overlay: HTMLElement | undefined;
 
         // If the editor is in an IFrame, we need to adjust the coordinates.
         // We also need to ensure that clicks outside the context menu are not

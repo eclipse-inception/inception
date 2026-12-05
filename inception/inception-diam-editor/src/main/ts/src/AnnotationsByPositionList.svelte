@@ -98,7 +98,7 @@
     <div class="flex-content fit-child-snug">
         {#if sortedSpanOffsets || sortedSpanOffsets?.length}
             <ul class="scrolling flex-content list-group list-group-flush">
-                {#each sortedSpanOffsets as offsets}
+                {#each sortedSpanOffsets as offsets (`${offsets}`)}
                     {@const spans = groupedSpans[`${offsets}`]}
                     {@const firstSpan = spans[0]}
                     <!-- svelte-ignore a11y_mouse_events_have_key_events -->
@@ -109,7 +109,7 @@
                             onclick={() => scrollToSpan(firstSpan)}
                         >
                             <div class="float-end labels">
-                                {#each spans as span}
+                                {#each spans as span (span.vid)}
                                     <span
                                         onmouseover={(ev) =>
                                             mouseOverAnnotation(ev, span)}
@@ -130,7 +130,7 @@
 
                     {@const relations = groupedRelations[`${offsets}`]}
                     {#if relations}
-                        {#each relations as relation}
+                        {#each relations as relation (relation.vid)}
                             {@const target = relation.arguments[1].target}
                             <!-- svelte-ignore a11y_mouse_events_have_key_events -->
                             <li

@@ -1,4 +1,4 @@
-import { VID } from '@inception-project/inception-js-api';
+import type { VID } from '@inception-project/inception-js-api';
 
 /*
  * ## INCEpTION ##

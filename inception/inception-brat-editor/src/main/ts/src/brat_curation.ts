@@ -40,7 +40,6 @@ function brat(
 
         const element = Wicket.$(markupId);
 
-        // eslint-disable-next-line no-new
         mount(AnnotationDetailPopOver, {
             target: document.body,
             props: {
@@ -53,4 +52,7 @@ function brat(
     });
 }
 
+// esbuild makes the function itself the BratCuration global, which the Java side calls directly
+// (BratSuggestionVisualizer). TypeScript only allows export = when compiling to CommonJS.
+// @ts-expect-error TS1203
 export = brat;

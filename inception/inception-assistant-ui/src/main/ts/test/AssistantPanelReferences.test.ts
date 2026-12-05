@@ -22,7 +22,6 @@ import {
     findReferencesInText,
     formatReferenceTitle,
     refIdReplacementPattern,
-    docIdReplacementPattern,
 } from '../src/AssistantPanelReferences';
 import type { MChatMessage, MReference } from '../src/AssistantPanelModels';
 

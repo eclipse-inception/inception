@@ -17,8 +17,9 @@
  */
 import type { Offsets } from '..';
 import { TextMarker } from '..';
+import type { MarkerType } from '../Marker';
 
-export type CompactTextMarker = [type: string, offsets: Array<Offsets>];
+export type CompactTextMarker = [type: MarkerType, offsets: Array<Offsets>];
 
 export function unpackCompactTextMarker(raw: CompactTextMarker): TextMarker {
     const cooked = new TextMarker();

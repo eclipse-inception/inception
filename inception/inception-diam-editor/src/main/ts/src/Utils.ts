@@ -15,15 +15,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {
-    AnnotatedText,
-    Annotation,
-    Layer,
-    Offsets,
-    Relation,
-    Span,
-    VID,
-} from '@inception-project/inception-js-api';
+import { AnnotatedText, Layer, Relation, Span } from '@inception-project/inception-js-api';
+import type { Annotation, Offsets, VID } from '@inception-project/inception-js-api';
 import { compareOffsets } from '@inception-project/inception-js-api';
 
 export const ERROR_LABEL = '🔴';
@@ -59,38 +52,26 @@ export function renderLabel(data: AnnotatedText, ann?: Annotation): string {
     return label;
 }
 
+const LABEL_COLLATOR = new Intl.Collator(undefined, { usage: 'sort', sensitivity: 'variant' });
+
 export function uniqueLayers(data: AnnotatedText): Layer[] {
     if (!data) return [];
 
-    const sortedLayersWithDuplicates = Array.from(data.annotations(), (ann) => ann.layer).sort(
-        (a, b) => a.name.localeCompare(b.name, undefined, { usage: 'sort', sensitivity: 'variant' })
+    // Layers are de-duplicated by identity before sorting because several layers may share the
+    // same name and would then not necessarily end up next to each other after sorting
+    return Array.from(new Set(Array.from(data.annotations(), (ann) => ann.layer))).sort((a, b) =>
+        LABEL_COLLATOR.compare(a.name, b.name)
     );
-
-    const sortedLayers: Layer[] = [];
-    for (let i = 0; i < sortedLayersWithDuplicates.length; i++) {
-        if (i === 0 || sortedLayersWithDuplicates[i - 1] !== sortedLayersWithDuplicates[i]) {
-            sortedLayers.push(sortedLayersWithDuplicates[i]);
-        }
-    }
-
-    return sortedLayers;
 }
 
 export function uniqueLabels(data: AnnotatedText): string[] {
     if (!data) return [];
 
-    const sortedLabelsWithDuplicates = Array.from(data.annotations(), (ann) =>
-        renderLabel(data, ann)
-    ).sort((a, b) => a.localeCompare(b, undefined, { usage: 'sort', sensitivity: 'variant' }));
-
-    const sortedLabels: string[] = [];
-    for (let i = 0; i < sortedLabelsWithDuplicates.length; i++) {
-        if (i === 0 || sortedLabelsWithDuplicates[i - 1] !== sortedLabelsWithDuplicates[i]) {
-            sortedLabels.push(sortedLabelsWithDuplicates[i]);
-        }
-    }
-
-    return sortedLabels;
+    // Labels are de-duplicated before sorting because the collator may consider different
+    // strings (e.g. differently normalized Unicode) equal and not keep identical ones adjacent
+    return Array.from(
+        new Set(Array.from(data.annotations(), (ann) => renderLabel(data, ann)))
+    ).sort(LABEL_COLLATOR.compare);
 }
 
 export function uniqueOffsets(data: AnnotatedText): Offsets[] {

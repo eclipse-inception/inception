@@ -49,7 +49,7 @@ const defaults = {
   plugins: [
     sassPlugin(),
     esbuildSvelte({
-      compilerOptions: { dev: dev },
+      compilerOptions: { dev },
       preprocess: sveltePreprocess(),
       filterWarnings: (warning) => {
         // Ignore warnings about unused CSS selectors in Svelte components which appear as we import
