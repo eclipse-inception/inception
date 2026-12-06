@@ -45,6 +45,7 @@ import de.tudarmstadt.ukp.inception.testscenarios.recommender.RecommenderScenari
 import de.tudarmstadt.ukp.inception.testscenarios.searchbulk.SearchBulkScenarioInitializer;
 import de.tudarmstadt.ukp.inception.testscenarios.scrollsync.ScrollSyncScenarioInitializer;
 import de.tudarmstadt.ukp.inception.testscenarios.splitview.SplitViewScenarioInitializer;
+import de.tudarmstadt.ukp.inception.testscenarios.tei.TeiDocumentsScenarioInitializer;
 import de.tudarmstadt.ukp.inception.testscenarios.urlfragment.UrlFragmentScenarioInitializer;
 import de.tudarmstadt.ukp.inception.testscenarios.userguide.UserGuideScenarioInitializer;
 import de.tudarmstadt.ukp.inception.testscenarios.workload.DynamicWorkloadScenarioInitializer;
@@ -221,5 +222,12 @@ public class InceptionTestScenariosAutoConfiguration
     {
         return new ScrollSyncScenarioInitializer(aDocumentService, aProjectService, aUserService,
                 aScenarioAccountService);
+    }
+
+    @Bean
+    public TeiDocumentsScenarioInitializer teiDocumentsScenarioInitializer(
+            DocumentService aDocumentService, ProjectService aProjectService, UserDao aUserService)
+    {
+        return new TeiDocumentsScenarioInitializer(aDocumentService, aProjectService, aUserService);
     }
 }
