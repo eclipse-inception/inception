@@ -42,6 +42,7 @@ jobs:
           auth.docker.io:443
           build.shibboleth.net:443
           cdn.playwright.dev:443
+          central.sonatype.com:443
           cdn01.quay.io:443
           docker-images-prod.s3.amazonaws.com:443
           docker-images-prod.s3.dualstack.us-east-1.amazonaws.com:443
@@ -77,7 +78,6 @@ jobs:
           storage.googleapis.com:443
           www.eclipse.org:443
           www.ims.uni-stuttgart.de:443
-          zoidberg.ukp.informatik.tu-darmstadt.de:443
 
     - name: Allocate swap space
       # Headroom for the Linux build, which pairs 15 GB of RAM with only 3 GB of swap
@@ -128,9 +128,12 @@ jobs:
         java-version: ${{ matrix.jdk }}
         distribution: 'temurin'
         check-latest: true
-        server-id: ukp-oss-snapshots
+        server-id: central
         server-username-env-var: MAVEN_USERNAME
         server-password-env-var: MAVEN_PASSWORD
+        # The project key signs the snapshots; only imported in the job that publishes them
+        gpg-private-key: ${{ (matrix.os == 'ubuntu-24.04-arm' && github.event_name == 'push') && secrets.GPG_PRIVATE_KEY || '' }}
+        gpg-passphrase: MAVEN_GPG_PASSPHRASE
 
     - name: Set up Maven
       uses: stCarolas/setup-maven@v5.1
@@ -192,9 +195,10 @@ jobs:
       if: matrix.os == 'ubuntu-24.04-arm' && github.event_name == 'push'
       env:
         # `MAVEN_USERNAME` and `MAVEN_PASSWORD` are used in `~/.m2/settings.xml` created by `setup-java` action
-        MAVEN_USERNAME: ${{ secrets.UKP_MAVEN_USER }}
-        MAVEN_PASSWORD: ${{ secrets.UKP_MAVEN_TOKEN }}
-      run: mvn --show-version --batch-mode --errors --fail-at-end --no-transfer-progress -DdeployAtEnd=true clean deploy -Pci-docker-cleanup
+        MAVEN_USERNAME: ${{ secrets.CENTRAL_SONATYPE_TOKEN_USERNAME }}
+        MAVEN_PASSWORD: ${{ secrets.CENTRAL_SONATYPE_TOKEN_PASSWORD }}
+        MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+      run: mvn --show-version --batch-mode --errors --fail-at-end --no-transfer-progress clean deploy -Pci-docker-cleanup,publish-to-central
 
     - name: Check dependency licenses
       # Report only: the result depends on external services (Eclipse IP database, ClearlyDefined),

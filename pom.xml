@@ -59,16 +59,12 @@
     <tag>inception-41.0</tag>
   </scm>
 
-  <distributionManagement>
-    <repository>
-      <id>ukp-oss</id>
-      <url>https://zoidberg.ukp.informatik.tu-darmstadt.de/artifactory/public-ukp-releases-local</url>
-    </repository>
-    <snapshotRepository>
-      <id>ukp-oss-snapshots</id>
-      <url>https://zoidberg.ukp.informatik.tu-darmstadt.de/artifactory/public-ukp-snapshots-local</url>
-    </snapshotRepository>
-  </distributionManagement>
+  <developers>
+    <developer>
+      <organization>Eclipse INCEpTION</organization>
+      <organizationUrl>https://projects.eclipse.org/projects/technology.inception</organizationUrl>
+    </developer>
+  </developers>
 
   <properties>
     <!--
@@ -356,6 +352,34 @@
             -->
           </configuration>
         </plugin>
+        <plugin>
+          <groupId>org.sonatype.central</groupId>
+          <artifactId>central-publishing-maven-plugin</artifactId>
+          <version>0.12.0</version>
+          <configuration>
+            <publishingServerId>central</publishingServerId>
+            <deploymentName>${product.formal.name} ${project.version}</deploymentName>
+            <centralSnapshotsUrl>https://central.sonatype.com/repository/maven-snapshots/</centralSnapshotsUrl>
+            <!-- Releases are only staged; release-maven-staging.yml publishes or drops them -->
+            <autoPublish>false</autoPublish>
+            <waitUntil>validated</waitUntil>
+            <excludeArtifacts>
+              <!--
+                Only what others may legitimately depend on goes to Central. Left out: the build
+                tooling, the distribution modules, which package the downloads (container image,
+                MSI, DMGs), the example and the test scenarios. The plugin does not honour
+                maven.deploy.skip, which inception-dist-docker sets.
+              -->
+              <excludeArtifact>inception-build</excludeArtifact>
+              <excludeArtifact>inception-build-legal</excludeArtifact>
+              <excludeArtifact>inception-dist-docker</excludeArtifact>
+              <excludeArtifact>inception-dist-macos</excludeArtifact>
+              <excludeArtifact>inception-dist-win</excludeArtifact>
+              <excludeArtifact>inception-example-imls-data-majority</excludeArtifact>
+              <excludeArtifact>inception-test-scenarios</excludeArtifact>
+            </excludeArtifacts>
+          </configuration>
+        </plugin>
       </plugins>
     </pluginManagement>
     <plugins>
@@ -384,6 +408,40 @@
   </build>
 
   <profiles>
+    <profile>
+      <!--
+        Publishes to Maven Central under the org.eclipse.inception namespace and signs the
+        artifacts with the project key. `deploy` sends snapshots to the Central snapshot
+        repository and uploads releases as a deployment to the Central Portal, where they stay
+        staged until published or dropped with release-maven-staging.yml.
+
+        The Central token and the project key exist only as organisation secrets, so this runs in
+        GitHub Actions (maven.yml for snapshots, release-maven.yml for releases), not locally.
+      -->
+      <id>publish-to-central</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <extensions>true</extensions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>sign-artifacts</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>sign</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
     <profile>
       <!--
         Checks the licenses of all third-party dependencies of the reactor against the Eclipse

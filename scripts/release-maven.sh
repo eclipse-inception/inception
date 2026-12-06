@@ -18,6 +18,11 @@
 
 # Runs the Maven release. Maven prompts for the versions as usual.
 #
+# release:perform builds the tag in target/checkout and installs it locally, where the other
+# release steps pick it up, but does not deploy: the artifacts are staged on Maven Central by the
+# release-maven.yml workflow, which holds the credentials and the signing key, and published with
+# release-maven-staging.yml.
+#
 # Usage: release-maven.sh [--dry-run]
 
 set -euo pipefail
@@ -26,14 +31,15 @@ set -euo pipefail
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/release-functions.shlib"
 
 MVN_ARGS=(release:prepare release:perform
-  -Darguments=-DskipTests\ -DretryFailedDeploymentCount=3)
+  -Dgoals=install
+  -Darguments=-DskipTests)
 
 case "${1:-}" in
   -h|--help|help) info "Usage: release-maven.sh [--dry-run]"; exit 0 ;;
 esac
 
-info '  mvn release:prepare release:perform \'
-info '    -Darguments="-DskipTests -DretryFailedDeploymentCount=3"'
+info '  mvn release:prepare release:perform -Dgoals=install \'
+info '    -Darguments="-DskipTests"'
 info ""
 # When Maven asks for the next development version after a beta, its suggestion
 # (e.g. 41.0-beta-3-SNAPSHOT) is not what this project uses: development goes
@@ -52,4 +58,7 @@ cd "$PROJECT_ROOT"
 mvn "${MVN_ARGS[@]}"
 
 info ""
+info "Stage the Maven artifacts on Maven Central from the release tag, then publish them:"
+info "  gh workflow run release-maven.yml -f tag=inception-<version>"
+info "  gh workflow run release-maven-staging.yml -f action=publish -f deployment-id=<id>"
 info "Now check: release.sh status <version>"

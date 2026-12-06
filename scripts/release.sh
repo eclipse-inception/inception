@@ -73,7 +73,9 @@ working copy. `status` and `draft` read that version too when none is given.
 "Not checked by this script" in its output.
 
 `maven` runs release:prepare and release:perform; Maven prompts for the
-versions as usual.
+versions as usual. release:perform only installs locally: the Maven artifacts
+are staged on Maven Central by the release-maven.yml workflow on the tag and
+published with release-maven-staging.yml.
 
 `docker` derives the image name from the version: betas go to
 inception-snapshots, final releases to inception.
