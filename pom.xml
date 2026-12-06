@@ -357,7 +357,11 @@
           <artifactId>central-publishing-maven-plugin</artifactId>
           <version>0.12.0</version>
           <configuration>
-            <publishingServerId>central</publishingServerId>
+            <!--
+              Not "central": Maven 3.10 scopes the credentials of that id to repo.maven.apache.org
+              and withholds them from central.sonatype.com (HTTP 401 on deploy)
+            -->
+            <publishingServerId>central-portal</publishingServerId>
             <deploymentName>${product.formal.name} ${project.version}</deploymentName>
             <centralSnapshotsUrl>https://central.sonatype.com/repository/maven-snapshots/</centralSnapshotsUrl>
             <!-- Releases are only staged; release-maven-staging.yml publishes or drops them -->

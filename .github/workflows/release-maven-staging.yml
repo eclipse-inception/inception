@@ -54,7 +54,7 @@ jobs:
         java-version: 25
         distribution: 'temurin'
         check-latest: true
-        server-id: central
+        server-id: central-portal
         server-username-env-var: MAVEN_USERNAME
         server-password-env-var: MAVEN_PASSWORD
 
@@ -73,7 +73,7 @@ jobs:
         DEPLOYMENT_ID: ${{ inputs.deployment-id }}
       run: |
         set -euo pipefail
-        mvn_args=(--batch-mode --errors --no-transfer-progress --non-recursive -Dcentral.bearerCreate=true)
+        mvn_args=(--batch-mode --errors --no-transfer-progress --non-recursive -Dcentral.bearerCreate=true -Dcentral.serverId=central-portal)
         case "$ACTION" in
           list)
             mvn "${mvn_args[@]}" "$CENTRAL_STAGING_PLUGIN:rc-list" -Dcentral.namespace=org.eclipse.inception
