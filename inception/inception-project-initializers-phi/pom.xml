@@ -19,7 +19,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+    <groupId>org.eclipse.inception</groupId>
     <artifactId>inception-app</artifactId>
     <version>43.0-SNAPSHOT</version>
   </parent>
@@ -29,87 +29,87 @@
 
   <dependencies>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-layer-span-api</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-model</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-project-api</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-schema-api</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-api-annotation</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-support</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-recommendation-api</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-recommendation</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-imls-stringmatch</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-imls-opennlp</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-project-initializers</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-json</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-brat-editor</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-documents-api</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-security</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-preferences</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-export</artifactId>
       <version>${project.version}</version>
     </dependency>

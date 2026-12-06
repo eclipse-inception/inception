@@ -18,7 +18,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+    <groupId>org.eclipse.inception</groupId>
     <artifactId>inception</artifactId>
     <version>43.0-SNAPSHOT</version>
   </parent>
@@ -51,7 +51,7 @@
   <dependencyManagement>
     <dependencies>
       <dependency>
-        <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+        <groupId>org.eclipse.inception</groupId>
         <artifactId>inception-dependencies</artifactId>
         <version>43.0-SNAPSHOT</version>
         <type>pom</type>
@@ -145,7 +145,7 @@
     </dependency>
     
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-test-dependencies</artifactId>
       <version>${project.version}</version>
       <type>pom</type>
@@ -521,7 +521,7 @@
             <!--
               - Common test dependencies
             -->
-            <dependency>de.tudarmstadt.ukp.inception.app:inception-test-dependencies</dependency>
+            <dependency>org.eclipse.inception:inception-test-dependencies</dependency>
 <!--            <dependency>com.squareup.okhttp3:mockwebserver</dependency>-->
 <!--            <dependency>com.squareup.okhttp3:okhttp</dependency>-->
 <!--            <dependency>com.squareup.okio:okio</dependency>-->
@@ -853,7 +853,7 @@
               <inherited>true</inherited>
               <dependencies>
                 <dependency>
-                  <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+                  <groupId>org.eclipse.inception</groupId>
                   <artifactId>inception-build</artifactId>
                   <version>${project.version}</version>
                 </dependency>

@@ -19,7 +19,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+    <groupId>org.eclipse.inception</groupId>
     <artifactId>inception-app</artifactId>
     <version>43.0-SNAPSHOT</version>
   </parent>
@@ -29,67 +29,67 @@
 
   <dependencies>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-documents-api</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-annotation-storage-api</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-api-render</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-api-editor</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-model</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-support</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-diam</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-external-editor</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-html</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-tei</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-xml</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-preferences</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-export-api</artifactId>
       <version>${project.version}</version>
     </dependency>
@@ -137,9 +137,9 @@
           <configuration>
             <ignoredDependencies>
               <!-- Inlined constants are required for building but cannot be detected afterwards  -->
-              <ignoredDependency>de.tudarmstadt.ukp.inception.app:inception-io-html</ignoredDependency>
-              <ignoredDependency>de.tudarmstadt.ukp.inception.app:inception-io-xml</ignoredDependency>
-              <ignoredDependency>de.tudarmstadt.ukp.inception.app:inception-io-tei</ignoredDependency>
+              <ignoredDependency>org.eclipse.inception:inception-io-html</ignoredDependency>
+              <ignoredDependency>org.eclipse.inception:inception-io-xml</ignoredDependency>
+              <ignoredDependency>org.eclipse.inception:inception-io-tei</ignoredDependency>
             </ignoredDependencies>
           </configuration>
         </plugin>
