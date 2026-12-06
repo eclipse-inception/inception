@@ -2,7 +2,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+    <groupId>org.eclipse.inception</groupId>
     <artifactId>inception-app</artifactId>
     <version>43.0-SNAPSHOT</version>
   </parent>

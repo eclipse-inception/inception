@@ -155,7 +155,7 @@ jobs:
         # the reactor did not build
         path: |
           ~/.m2/repository
-          !~/.m2/repository/de/tudarmstadt/ukp/inception
+          !~/.m2/repository/org/eclipse/inception
         key: maven-${{ runner.os }}-${{ runner.arch }}-${{ steps.maven-cache-week.outputs.week }}-${{ hashFiles('**/pom.xml') }}
         restore-keys: |
           maven-${{ runner.os }}-${{ runner.arch }}-${{ steps.maven-cache-week.outputs.week }}-

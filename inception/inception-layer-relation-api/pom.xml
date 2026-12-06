@@ -18,7 +18,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+    <groupId>org.eclipse.inception</groupId>
     <artifactId>inception-app</artifactId>
     <version>43.0-SNAPSHOT</version>
   </parent>
@@ -28,37 +28,37 @@
 
   <dependencies>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-curation-api</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-model</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-schema-api</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-api-annotation</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-model-vdoc</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-support</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-api-render</artifactId>
       <version>${project.version}</version>
     </dependency>

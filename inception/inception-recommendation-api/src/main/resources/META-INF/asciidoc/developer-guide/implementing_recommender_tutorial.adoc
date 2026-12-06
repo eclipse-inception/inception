@@ -42,7 +42,7 @@ the version of the dependency entry you just created to the version you find in 
 <dependencies>
 …
     <dependency>
-        <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+        <groupId>org.eclipse.inception</groupId>
         <artifactId>inception-imls-data-majority</artifactId>
         <version>{revnumber}</version>
     </dependency>

@@ -24,7 +24,7 @@
     <version>38</version>
   </parent>
 
-  <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+  <groupId>org.eclipse.inception</groupId>
   <artifactId>inception</artifactId>
   <version>43.0-SNAPSHOT</version>
   <packaging>pom</packaging>
@@ -437,7 +437,7 @@
               <configuration>
                 <includeScope>runtime</includeScope>
                 <!-- The reactor modules themselves are not third-party content -->
-                <excludeGroupIds>de.tudarmstadt.ukp.inception.app</excludeGroupIds>
+                <excludeGroupIds>org.eclipse.inception</excludeGroupIds>
               </configuration>
             </plugin>
           </plugins>

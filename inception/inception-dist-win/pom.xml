@@ -2,7 +2,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+    <groupId>org.eclipse.inception</groupId>
     <artifactId>inception-app</artifactId>
     <version>43.0-SNAPSHOT</version>
     <relativePath>..</relativePath>
@@ -14,7 +14,7 @@
 
   <dependencies>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-app-webapp</artifactId>
       <version>${project.version}</version>
       <type>jar</type>
@@ -244,7 +244,7 @@
             </executions>
             <dependencies>
               <dependency>
-                <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+                <groupId>org.eclipse.inception</groupId>
                 <artifactId>inception-build-legal</artifactId>
                 <version>${project.version}</version>
               </dependency>

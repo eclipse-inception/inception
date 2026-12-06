@@ -19,7 +19,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+    <groupId>org.eclipse.inception</groupId>
     <artifactId>inception-app</artifactId>
     <version>43.0-SNAPSHOT</version>
     <relativePath>..</relativePath>
@@ -42,291 +42,291 @@
 
     <!-- INCEPTION - CORE DEPENDENCIES -->
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-model</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-documents</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-guidelines</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-ui-core</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-ui-dashboard</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-ui-dashboard-activity</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-ui-scheduling</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-doc</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-feature-bool</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-feature-link</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-feature-lookup</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-feature-number</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-feature-string</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-image</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-ui-project</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-ui-annotation</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-ui-curation</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-ui-refdoc</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-curation</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-ui-tagsets</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-processing</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-project-api</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-search-core</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-kb</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-scheduling</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-project-initializers</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-project-initializers-basic</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-project-initializers-doclabeling</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-project-initializers-phi</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-project-initializers-sentencelabeling</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-project-initializers-ud</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-project-initializers-wikidatalinking</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-support</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-support-standalone</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-ui-agreement</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-remote</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-security</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-documents-api</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-telemetry</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-workload-ui</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-workload-matrix</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-workload-dynamic</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-sharing</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-project-export</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-recommendation-api</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-export-api</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-schema-api</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-diag</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-layer-behavior</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-layer-chain</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-layer-docmetadata</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-layer-relation</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-layer-span</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-layer-span-api</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-pivot</artifactId>
       <version>${project.version}</version>
     </dependency>
 
     <!-- INCEPTION - KNOWLEDGE BASE SUPPORT -->
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-ui-kb</artifactId>
       <version>${project.version}</version>
     </dependency>
 
     <!-- INCEPTION - CONCEPT LINKING FUNCTIONALITY -->
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-concept-linking</artifactId>
       <version>${project.version}</version>
       <exclusions>
@@ -343,259 +343,259 @@
     
     <!-- INCEPTION - ANNOTATION RECOMMENDATION FUNCTIONALITY -->
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-recommendation</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-imls-external</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-imls-elg</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-imls-hf</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-imls-ollama</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-imls-azureai-openai</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-imls-chatgpt</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-imls-opennlp</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-imls-stringmatch</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-imls-weblicht</artifactId>
       <version>${project.version}</version>
     </dependency>
 
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-assistant-api</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-assistant</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-assistant-ui</artifactId>
       <version>${project.version}</version>
     </dependency>
 
     <!-- INCEPTION - ACTIVE LEARNING FUNCTIONALITY -->
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-active-learning</artifactId>
       <version>${project.version}</version>
     </dependency>
 
     <!-- INCEPTION - IN-PROJECT SEARCH FUNCTIONALITY -->
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-ui-search</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-search-mtas</artifactId>
       <version>${project.version}</version>
     </dependency>
 
     <!-- INCEPTION - IN-PROJECT SEARCH FUNCTIONALITY -->
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-ui-external-search</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-external-search-opensearch</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-external-search-solr</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-external-search-pubannotation</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-external-search-pubmed</artifactId>
       <version>${project.version}</version>
     </dependency>
 
     <!-- INCEPTION - EVENT LOG -->
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-log</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-log-api</artifactId>
       <version>${project.version}</version>
     </dependency>
 
     <!-- INCEPTION - EDITORS -->
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-brat-editor</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-diam</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-diam-editor</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-external-editor</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-html-apache-annotator-editor</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-pdf-editor2</artifactId>
       <version>${project.version}</version>
     </dependency>
 
     <!-- VERSIONING -->
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-versioning</artifactId>
       <version>${project.version}</version>
     </dependency>
     
     <!-- INCEPTION - SPRING WEBSOCKET -->
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-websocket</artifactId>
       <version>${project.version}</version>
     </dependency>
 
     <!-- READER/WRITER DEPENDENCIES -->
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-bioc</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-brat</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-conll</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-docx</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-imscwb</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-html</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-intertext</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-json</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-nif</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-pdf</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-perseus</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-rdf</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-tcf</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-tei</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-text</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-webanno-tsv</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-io-xmi</artifactId>
       <version>${project.version}</version>
     </dependency>
@@ -886,7 +886,7 @@
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-testing</artifactId>
       <version>${project.version}</version>
       <scope>test</scope>
@@ -1145,115 +1145,115 @@
                 - Detection of this dependency is flickering. We need it for a menu-item. So
                 - for the moment, completely ignore it in the dependency checking.
                 -->
-              <ignoredDependency>de.tudarmstadt.ukp.inception.app:inception-ui-project</ignoredDependency>
+              <ignoredDependency>org.eclipse.inception:inception-ui-project</ignoredDependency>
             </ignoredDependencies>
             <ignoredUsedUndeclaredDependencies>
               <ignoredUsedUndeclaredDependency>org.apache.tomcat.embed:tomcat-embed-core</ignoredUsedUndeclaredDependency>
             </ignoredUsedUndeclaredDependencies>
             <ignoredNonTestScopedDependencies>
-              <dependency>de.tudarmstadt.ukp.inception.app:inception-model</dependency>
-              <dependency>de.tudarmstadt.ukp.inception.app:inception-project</dependency>
-              <dependency>de.tudarmstadt.ukp.inception.app:inception-project-api</dependency>
-              <dependency>de.tudarmstadt.ukp.inception.app:inception-project-initializers</dependency>
-              <dependency>de.tudarmstadt.ukp.inception.app:inception-project-export</dependency>
-              <dependency>de.tudarmstadt.ukp.inception.app:inception-recommendation-api</dependency>
-              <dependency>de.tudarmstadt.ukp.inception.app:inception-layer-span-api</dependency>
-              <dependency>de.tudarmstadt.ukp.inception.app:inception-export-api</dependency>
-              <dependency>de.tudarmstadt.ukp.inception.app:inception-schema-api</dependency>
-              <dependency>de.tudarmstadt.ukp.inception.app:inception-documents</dependency>
-              <dependency>de.tudarmstadt.ukp.inception.app:inception-log</dependency>
-              <dependency>de.tudarmstadt.ukp.inception.app:inception-log-api</dependency>
+              <dependency>org.eclipse.inception:inception-model</dependency>
+              <dependency>org.eclipse.inception:inception-project</dependency>
+              <dependency>org.eclipse.inception:inception-project-api</dependency>
+              <dependency>org.eclipse.inception:inception-project-initializers</dependency>
+              <dependency>org.eclipse.inception:inception-project-export</dependency>
+              <dependency>org.eclipse.inception:inception-recommendation-api</dependency>
+              <dependency>org.eclipse.inception:inception-layer-span-api</dependency>
+              <dependency>org.eclipse.inception:inception-export-api</dependency>
+              <dependency>org.eclipse.inception:inception-schema-api</dependency>
+              <dependency>org.eclipse.inception:inception-documents</dependency>
+              <dependency>org.eclipse.inception:inception-log</dependency>
+              <dependency>org.eclipse.inception:inception-log-api</dependency>
             </ignoredNonTestScopedDependencies>
             <usedDependencies>
               <!-- INCEpTION backend modules - used via Spring -->
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-assistant</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-assistant-ui</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-guidelines</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-image</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-concept-linking</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-recommendation</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-imls-azureai-openai</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-imls-chatgpt</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-imls-elg</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-imls-external</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-imls-hf</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-imls-ollama</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-imls-opennlp</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-imls-stringmatch</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-imls-weblicht</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-ui-search</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-ui-external-search</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-search-mtas</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-external-search-opensearch</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-external-search-solr</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-external-search-pubannotation</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-external-search-pubmed</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-active-learning</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-curation</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-workload-ui</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-workload-dynamic</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-workload-matrix</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-ui-kb</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-ui-tagsets</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-ui-curation</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-ui-refdoc</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-ui-agreement</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-ui-annotation</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-ui-dashboard-activity</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-ui-scheduling</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-diag</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-diam</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-diam-editor</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-sharing</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-versioning</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-websocket</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-feature-link</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-layer-behavior</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-layer-chain</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-layer-docmetadata</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-layer-relation</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-layer-span</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-feature-bool</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-feature-link</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-feature-lookup</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-feature-number</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-feature-string</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-processing</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-project-initializers-basic</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-project-initializers-doclabeling</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-project-initializers-phi</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-project-initializers-sentencelabeling</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-project-initializers-ud</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-project-initializers-wikidatalinking</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-pivot</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-assistant</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-assistant-ui</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-guidelines</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-image</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-concept-linking</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-recommendation</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-imls-azureai-openai</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-imls-chatgpt</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-imls-elg</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-imls-external</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-imls-hf</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-imls-ollama</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-imls-opennlp</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-imls-stringmatch</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-imls-weblicht</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-ui-search</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-ui-external-search</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-search-mtas</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-external-search-opensearch</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-external-search-solr</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-external-search-pubannotation</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-external-search-pubmed</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-active-learning</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-curation</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-workload-ui</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-workload-dynamic</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-workload-matrix</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-ui-kb</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-ui-tagsets</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-ui-curation</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-ui-refdoc</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-ui-agreement</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-ui-annotation</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-ui-dashboard-activity</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-ui-scheduling</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-diag</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-diam</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-diam-editor</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-sharing</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-versioning</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-websocket</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-feature-link</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-layer-behavior</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-layer-chain</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-layer-docmetadata</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-layer-relation</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-layer-span</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-feature-bool</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-feature-link</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-feature-lookup</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-feature-number</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-feature-string</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-processing</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-project-initializers-basic</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-project-initializers-doclabeling</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-project-initializers-phi</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-project-initializers-sentencelabeling</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-project-initializers-ud</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-project-initializers-wikidatalinking</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-pivot</usedDependency>
               <!-- INCEpTION annotation editor modules - used via Spring -->
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-brat-editor</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-external-editor</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-html-apache-annotator-editor</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-pdf-editor2</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-brat-editor</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-external-editor</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-html-apache-annotator-editor</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-pdf-editor2</usedDependency>
               <!-- INCEpTION IO Modules - used via Spring -->
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-io-bioc</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-io-brat</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-io-conll</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-io-docx</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-io-imscwb</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-io-html</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-io-intertext</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-io-json</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-io-nif</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-io-pdf</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-io-perseus</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-io-rdf</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-io-tcf</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-io-tei</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-io-text</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-io-webanno-tsv</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-io-xmi</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-io-bioc</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-io-brat</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-io-conll</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-io-docx</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-io-imscwb</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-io-html</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-io-intertext</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-io-json</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-io-nif</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-io-pdf</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-io-perseus</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-io-rdf</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-io-tcf</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-io-tei</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-io-text</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-io-webanno-tsv</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-io-xmi</usedDependency>
               <!-- Documentation modules - needed but no Java dependency -->
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-doc</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-doc</usedDependency>
               <!-- WebAnno backend modules - used via Spring -->
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-remote</usedDependency>
-              <usedDependency>de.tudarmstadt.ukp.inception.app:inception-telemetry</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-remote</usedDependency>
+              <usedDependency>org.eclipse.inception:inception-telemetry</usedDependency>
               <!-- JDBC drivers and database stuff - used via reflection -->
               <usedDependency>org.hibernate.orm:hibernate-core</usedDependency>
               <usedDependency>org.hsqldb:hsqldb</usedDependency>
@@ -1487,7 +1487,7 @@
             </executions>
             <dependencies>
               <dependency>
-                <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+                <groupId>org.eclipse.inception</groupId>
                 <artifactId>inception-boot-loader</artifactId>
                 <version>${project.version}</version>
               </dependency>
@@ -1592,7 +1592,7 @@
             </executions>
             <dependencies>
               <dependency>
-                <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+                <groupId>org.eclipse.inception</groupId>
                 <artifactId>inception-build-legal</artifactId>
                 <version>${project.version}</version>
               </dependency>
@@ -1744,7 +1744,7 @@
       <id>test-scenarios</id>
       <dependencies>
         <dependency>
-          <groupId>de.tudarmstadt.ukp.inception.app</groupId>
+          <groupId>org.eclipse.inception</groupId>
           <artifactId>inception-test-scenarios</artifactId>
           <version>${project.version}</version>
         </dependency>
@@ -1757,7 +1757,7 @@
               <artifactId>maven-dependency-plugin</artifactId>
               <configuration>
                 <usedDependencies combine.children="append">
-                  <usedDependency>de.tudarmstadt.ukp.inception.app:inception-test-scenarios</usedDependency>
+                  <usedDependency>org.eclipse.inception:inception-test-scenarios</usedDependency>
                 </usedDependencies>
               </configuration>
             </plugin>
