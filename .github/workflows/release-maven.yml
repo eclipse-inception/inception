@@ -1,0 +1,79 @@
+# Stages the Maven artifacts of a release on Maven Central. Run it on the release tag after
+# release:prepare has pushed it (`release.sh maven`). The Central token and the project signing key
+# exist only as organisation secrets, so this cannot be done from a maintainer's machine.
+#
+# The deployment stops once Central has validated it; nothing is public yet. Publish or drop it with
+# release-maven-staging.yml, using the deployment ID from the log of this workflow.
+
+name: Stage release on Maven Central
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to stage, e.g. inception-43.0"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-maven-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Harden Runner
+      uses: step-security/harden-runner@v2.23.0
+      with:
+        egress-policy: audit
+
+    - name: Checkout release tag
+      uses: actions/checkout@v7.0.1
+      with:
+        ref: refs/tags/${{ inputs.tag }}
+
+    - name: Set up JDK 25
+      uses: actions/setup-java@v6.3.0
+      with:
+        java-version: 25
+        distribution: 'temurin'
+        check-latest: true
+        server-id: central
+        server-username-env-var: MAVEN_USERNAME
+        server-password-env-var: MAVEN_PASSWORD
+        gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+        gpg-passphrase: MAVEN_GPG_PASSPHRASE
+
+    - name: Set up Maven
+      uses: stCarolas/setup-maven@v5.1
+      with:
+        maven-version: 3.10.2
+
+    - name: Check that the tag is a release version
+      shell: bash
+      run: |
+        set -euo pipefail
+        version=$(mvn --batch-mode --quiet --no-transfer-progress help:evaluate -Dexpression=project.version -DforceStdout)
+        echo "Version: $version"
+        if [[ "$version" == *-SNAPSHOT ]]; then
+          echo "::error::$version is not a release version"
+          exit 1
+        fi
+
+    - name: Stage on Maven Central
+      shell: bash
+      env:
+        # `MAVEN_USERNAME` and `MAVEN_PASSWORD` are used in `~/.m2/settings.xml` created by `setup-java` action
+        MAVEN_USERNAME: ${{ secrets.CENTRAL_SONATYPE_TOKEN_USERNAME }}
+        MAVEN_PASSWORD: ${{ secrets.CENTRAL_SONATYPE_TOKEN_PASSWORD }}
+        MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+      run: |
+        mvn --show-version --batch-mode --errors --no-transfer-progress \
+          -DskipTests \
+          -Pdkpro-release,publish-to-central \
+          clean deploy

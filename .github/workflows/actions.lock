@@ -17,6 +17,16 @@ workflows:
         - 'mikepenz/action-junit-report@v6.7.1'
         - 'stcarolas/setup-maven@v5.1'
         - 'step-security/harden-runner@v2.23.0'
+    '.github/workflows/release-maven-staging.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-java@v6.3.0'
+        - 'stcarolas/setup-maven@v5.1'
+        - 'step-security/harden-runner@v2.23.0'
+    '.github/workflows/release-maven.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-java@v6.3.0'
+        - 'stcarolas/setup-maven@v5.1'
+        - 'step-security/harden-runner@v2.23.0'
     '.github/workflows/verify-lockfile.yml':
         - 'actions/checkout@v7.0.1'
         - 'step-security/harden-runner@v2.23.0'

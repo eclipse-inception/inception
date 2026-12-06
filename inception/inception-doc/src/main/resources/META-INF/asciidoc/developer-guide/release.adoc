@@ -2,10 +2,13 @@
 
 == Prerequisites
 
-When releasing and publishing the resulting artifact, make sure that you actually have the rights
-to publish new artifacts to the target repository. See e.g.
-https://maven.apache.org/settings.html#Servers[the Maven documentation authentication] 
-for more information on how to do this. Additionally, this documentation assumes that you have write permissions
+The Maven artifacts are published to Maven Central under the `org.eclipse.inception` namespace by
+GitHub Actions, using the Central token and the project signing key that the Eclipse Foundation
+provides as organisation secrets. Snapshots are published by the CI build of the `main` and release
+branches. Releases are staged by the *Stage release on Maven Central* workflow (`release-maven.yml`)
+and published by the *Publish or drop staged release on Maven Central* workflow
+(`release-maven-staging.yml`). You need
+permission to run workflows in the repository. Additionally, this documentation assumes that you have write permissions
 to the protected `main` branch and to the protected maintenance branches.
 
 == Branching model
@@ -68,7 +71,9 @@ Do this when you want to do a feature release.
 . Check that the release branch depends on the right WebAnno release or update it in the top-level `pom.xml` (properties -> `webanno.version`).
 . Check that the JDK version you are using corresponds to the minimum Java version specified in the system requirements section of the documentation. Building against a newer version might create a release that will not run on the minimum required version because usages of APIs not available in the minimum version may not be detected. You can check the JDK version that Maven is using with `mvn -version` and change it (temporarily) by setting `JAVA_HOME` to the path of the JDK version you need: `export JAVA_HOME="/path/to/jvm"`.
 . Run `mvn release:prepare`; this step will ask you for the release version (e.g. `0.9.0`) for the tag to be created (e.g. `inception-app-0.9.0`), and for the new development version (e.g. `0.10.0-SNAPSHOT`). After that, it will update the version (push), build the code, and create a tag (push).
-. Run `mvn release:perform`; this will check out the created tag into the folder `target/checkout` and build the release artifacts there.
+. Run `mvn release:perform -Dgoals=install`; this will check out the created tag into the folder `target/checkout` and build the release artifacts there. It does not deploy anything.
+. Stage the Maven artifacts on Maven Central by running the *Stage release on Maven Central* workflow on the tag, e.g. `gh workflow run release-maven.yml -f tag=inception-0.9.0`. It uploads the artifacts as a deployment and waits until Central has validated it; nothing is public yet. The deployment ID is in the log of the workflow.
+. Publish the staged deployment with the *Publish or drop staged release on Maven Central* workflow, e.g. `gh workflow run release-maven-staging.yml -f action=publish -f deployment-id=<id>`. Use `action=list` to see the staged deployments and `action=drop` to discard one. A release published on Maven Central cannot be removed again.
 . Immediately after the release, again merge the released branch into the
   `main` branch, using e.g. `git checkout main` and `git merge -s ours 0.9.x` and `git push`. 
   Doing this second merge does not actually change anything in the `main` branch. 

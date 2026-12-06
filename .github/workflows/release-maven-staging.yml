@@ -1,0 +1,92 @@
+# Lists the deployments staged on Maven Central by release-maven.yml, and publishes or drops one of
+# them. The Central Portal UI is not available to the project, only the Central token, so this goes
+# through the Central Publisher API with the Eclipse CBI central-staging-plugins.
+#
+# A published release cannot be removed from Maven Central again.
+
+name: Publish or drop staged release on Maven Central
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        required: true
+        type: choice
+        options:
+          - list
+          - publish
+          - drop
+        default: list
+      deployment-id:
+        description: "Deployment ID, from the log of the staging workflow or from 'list' (not needed for 'list')"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-maven-staging
+  cancel-in-progress: false
+
+env:
+  CENTRAL_STAGING_PLUGIN: org.eclipse.cbi.central:central-staging-plugins:1.4.8
+
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Harden Runner
+      uses: step-security/harden-runner@v2.23.0
+      with:
+        egress-policy: audit
+
+    # The publish and drop goals require a project; the root POM is enough (run non-recursively)
+    - name: Checkout repository
+      uses: actions/checkout@v7.0.1
+
+    - name: Set up JDK 25
+      uses: actions/setup-java@v6.3.0
+      with:
+        java-version: 25
+        distribution: 'temurin'
+        check-latest: true
+        server-id: central
+        server-username-env-var: MAVEN_USERNAME
+        server-password-env-var: MAVEN_PASSWORD
+
+    - name: Set up Maven
+      uses: stCarolas/setup-maven@v5.1
+      with:
+        maven-version: 3.10.2
+
+    - name: Run ${{ inputs.action }}
+      shell: bash
+      env:
+        # `MAVEN_USERNAME` and `MAVEN_PASSWORD` are used in `~/.m2/settings.xml` created by `setup-java` action
+        MAVEN_USERNAME: ${{ secrets.CENTRAL_SONATYPE_TOKEN_USERNAME }}
+        MAVEN_PASSWORD: ${{ secrets.CENTRAL_SONATYPE_TOKEN_PASSWORD }}
+        ACTION: ${{ inputs.action }}
+        DEPLOYMENT_ID: ${{ inputs.deployment-id }}
+      run: |
+        set -euo pipefail
+        mvn_args=(--batch-mode --errors --no-transfer-progress --non-recursive -Dcentral.bearerCreate=true)
+        case "$ACTION" in
+          list)
+            mvn "${mvn_args[@]}" "$CENTRAL_STAGING_PLUGIN:rc-list" -Dcentral.namespace=org.eclipse.inception
+            ;;
+          publish|drop)
+            if ! [[ "$DEPLOYMENT_ID" =~ ^[0-9a-fA-F-]+$ ]]; then
+              echo "::error::'$ACTION' needs the deployment ID of a staged deployment"
+              exit 1
+            fi
+            # Drop only removes failed deployments unless told otherwise
+            extra=()
+            [ "$ACTION" = drop ] && extra=(-Dcentral.removeFailedOnly=false)
+            mvn "${mvn_args[@]}" "$CENTRAL_STAGING_PLUGIN:rc-$ACTION" \
+              -Dcentral.deploymentId="$DEPLOYMENT_ID" "${extra[@]}"
+            ;;
+        esac
