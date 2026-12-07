@@ -3,7 +3,7 @@
 This module builds the INCEpTION Docker image. It is excluded from a normal
 reactor build and only included when the `dist-docker` profile is active. If you
 build only this module, make sure that you have previously built the entire
-project so that the latest `inception-app-webapp` standalone artifact is
+project so that the latest `inception-dist-jar` standalone artifact is
 available in your local Maven repository.
 
 Two profiles control the build:

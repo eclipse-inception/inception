@@ -40,7 +40,7 @@
   <dependencies>
     <dependency>
       <groupId>org.eclipse.inception</groupId>
-      <artifactId>inception-app-webapp</artifactId>
+      <artifactId>inception-dist-jar</artifactId>
       <version>${project.version}</version>
       <classifier>standalone</classifier>
     </dependency>
@@ -86,7 +86,7 @@
                         <dependencySets>
                           <dependencySet>
                             <includes>
-                              <include>org.eclipse.inception:inception-app-webapp</include>
+                              <include>org.eclipse.inception:inception-dist-jar:jar:standalone</include>
                             </includes>
                             <useTransitiveFiltering>false</useTransitiveFiltering>
                             <outputDirectory>.</outputDirectory>

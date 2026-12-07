@@ -319,6 +319,7 @@
     <module>inception-assistant-ui</module>
     <!-- Application -->
     <module>inception-app-webapp</module>
+    <module>inception-dist-jar</module>
     <module>inception-dist-macos</module>
     <module>inception-dist-docker</module>
     <module>inception-dist-win</module>
@@ -671,6 +672,11 @@
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-war-plugin</artifactId>
           <version>3.5.1</version>
+        </plugin>
+        <plugin>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-maven-plugin</artifactId>
+          <version>${spring.boot.version}</version>
         </plugin>
         <plugin>
           <groupId>io.fabric8</groupId>

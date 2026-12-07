@@ -78,7 +78,7 @@ Do this when you want to do a feature release.
   `main` branch, using e.g. `git checkout main` and `git merge -s ours 0.9.x` and `git push`. 
   Doing this second merge does not actually change anything in the `main` branch. 
   However, it ensures that the updates to the version number in the released_branch (e.g.  `0.9.x`) will not make it to the `main` branch.
-. The released jar is now in `target/checkout/inception-app-webapp/target/` (*not* in `inception-app-webapp/target/`), look for the standalone jar.
+. The released jar is now in `target/checkout/inception-dist-jar/target/` (*not* in `inception-dist-jar/target/`), look for the standalone jar.
 
 == Making the release available
 
