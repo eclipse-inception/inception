@@ -247,7 +247,7 @@ jobs:
       uses: actions/upload-artifact@v7.0.2
       with:
         name: build-artifacts
-        path: inception/inception-app-webapp/target/eclipse-inception-incubation-*-standalone.jar
+        path: inception/inception-dist-jar/target/eclipse-inception-incubation-*-standalone.jar
 
     - name: Capture RAT reports
       if: failure()

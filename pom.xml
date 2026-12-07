@@ -377,6 +377,7 @@
               <excludeArtifact>inception-build</excludeArtifact>
               <excludeArtifact>inception-build-legal</excludeArtifact>
               <excludeArtifact>inception-dist-docker</excludeArtifact>
+              <excludeArtifact>inception-dist-jar</excludeArtifact>
               <excludeArtifact>inception-dist-macos</excludeArtifact>
               <excludeArtifact>inception-dist-win</excludeArtifact>
               <excludeArtifact>inception-example-imls-data-majority</excludeArtifact>
@@ -457,12 +458,12 @@
         The results are written to target/dash/summary. Add -Ddash.fail=true to fail the build if
         any dependency requires review.
 
-        In inception-app-webapp, the same profile instead checks exactly what ships: the
+        In inception-dist-jar, the same profile instead checks exactly what ships: the
         components in the DEPENDENCIES file generated for the standalone jar, including the npm
         packages and the code bundled into libraries. It fails on any component that is not
         approved or whose license differs from ours:
 
-          mvn -Pdash-licenses -DskipTests package -pl inception/inception-app-webapp
+          mvn -Pdash-licenses -DskipTests package -pl inception/inception-dist-jar
 
         Both need network access to the Eclipse API and ClearlyDefined, so they are run by hand.
       -->

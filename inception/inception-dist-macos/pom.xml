@@ -17,8 +17,6 @@
       <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-app-webapp</artifactId>
       <version>${project.version}</version>
-      <type>jar</type>
-      <classifier>lib</classifier>
     </dependency>
   </dependencies>
 
@@ -175,7 +173,7 @@
                     <argument>${mac.signing.identity}</argument>
                     <argument>${project.build.directory}/jpackage-input</argument>
                     <argument>${project.build.directory}/jpackage-aarch64</argument>
-                    <argument>inception-app-webapp-${project.version}-lib.jar</argument>
+                    <argument>inception-app-webapp-${project.version}.jar</argument>
                     <argument>de.tudarmstadt.ukp.inception.INCEpTION</argument>
                     <argument>${parsedVersion.majorVersion}.${parsedVersion.minorVersion}</argument>
                     <argument>${project.build.directory}/icon.icns</argument>
@@ -244,7 +242,7 @@
                     <argument>${mac.signing.identity}</argument>
                     <argument>${project.build.directory}/jpackage-input</argument>
                     <argument>${project.build.directory}/jpackage-aarch64</argument>
-                    <argument>inception-app-webapp-${project.version}-lib.jar</argument>
+                    <argument>inception-app-webapp-${project.version}.jar</argument>
                     <argument>de.tudarmstadt.ukp.inception.INCEpTION</argument>
                     <argument>${parsedVersion.majorVersion}.${parsedVersion.minorVersion}</argument>
                     <argument>${project.build.directory}/icon.icns</argument>
@@ -268,7 +266,7 @@
                     <argument>${mac.signing.identity}</argument>
                     <argument>${project.build.directory}/jpackage-input</argument>
                     <argument>${project.build.directory}/jpackage-x86_64</argument>
-                    <argument>inception-app-webapp-${project.version}-lib.jar</argument>
+                    <argument>inception-app-webapp-${project.version}.jar</argument>
                     <argument>de.tudarmstadt.ukp.inception.INCEpTION</argument>
                     <argument>${parsedVersion.majorVersion}.${parsedVersion.minorVersion}</argument>
                     <argument>${project.build.directory}/icon.icns</argument>
@@ -337,7 +335,7 @@
                     <argument>${mac.signing.identity}</argument>
                     <argument>${project.build.directory}/jpackage-input</argument>
                     <argument>${project.build.directory}/jpackage-x86_64</argument>
-                    <argument>inception-app-webapp-${project.version}-lib.jar</argument>
+                    <argument>inception-app-webapp-${project.version}.jar</argument>
                     <argument>de.tudarmstadt.ukp.inception.INCEpTION</argument>
                     <argument>${parsedVersion.majorVersion}.${parsedVersion.minorVersion}</argument>
                     <argument>${project.build.directory}/icon.icns</argument>

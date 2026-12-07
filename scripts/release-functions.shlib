@@ -57,6 +57,7 @@ fi
 MACOS_TARGET="$BUILD_ROOT/inception/inception-dist-macos/target"
 WIN_TARGET="$BUILD_ROOT/inception/inception-dist-win/target"
 WEBAPP_TARGET="$BUILD_ROOT/inception/inception-app-webapp/target"
+DIST_JAR_TARGET="$BUILD_ROOT/inception/inception-dist-jar/target"
 
 # ---------------------------------------------------------------------------
 # Output helpers
@@ -188,15 +189,15 @@ expected_artifacts() {
     "$WIN_TARGET/jpackage-x86_64/eclipse-inception-incubation-$base-x86_64.msi" \
     "eclipse-inception-incubation-$base-x86_64.msi"
   printf 'Executable JAR|%s|%s\n' \
-    "$WEBAPP_TARGET/eclipse-inception-incubation-$version-standalone.jar" \
+    "$DIST_JAR_TARGET/eclipse-inception-incubation-$version-standalone.jar" \
     "eclipse-inception-incubation-$version-standalone.jar"
   printf 'JAR signature|%s|%s\n' \
-    "$WEBAPP_TARGET/eclipse-inception-incubation-$version-standalone.jar.asc" \
+    "$DIST_JAR_TARGET/eclipse-inception-incubation-$version-standalone.jar.asc" \
     "eclipse-inception-incubation-$version-standalone.jar.asc"
   # Written by the legal documentation generator; the same SBOM is inside the
   # jar as META-INF/sbom.spdx.json.
   printf 'SBOM (SPDX)|%s|%s\n' \
-    "$WEBAPP_TARGET/eclipse-inception-incubation-$version-standalone.spdx.json" \
+    "$DIST_JAR_TARGET/eclipse-inception-incubation-$version-standalone.spdx.json" \
     "eclipse-inception-incubation-$version-standalone.spdx.json"
 
   # The generated example scripts, so users can grab a compose file pinned to
