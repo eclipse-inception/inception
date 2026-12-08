@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://eclipse-inception.github.io/">
-    <img width="471" style="max-width:50%;" src="inception/inception-doc/src/main/resources/META-INF/asciidoc/inception-logo.png"  alt="INCEpTION Logo"/>
+    <img width="480" style="max-width:100%;" src="inception/inception-support/src/main/resources/de/tudarmstadt/ukp/inception/support/about/splash.svg" alt="Eclipse INCEpTION Logo"/>
   </a>
   <p>
     Multi-layer text annotation with knowledge-base entity linking and machine-assisted suggestions.
