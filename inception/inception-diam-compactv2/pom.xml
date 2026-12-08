@@ -22,7 +22,7 @@
   <parent>
     <artifactId>inception-app</artifactId>
     <groupId>de.tudarmstadt.ukp.inception.app</groupId>
-    <version>42.6</version>
+    <version>42.7-SNAPSHOT</version>
   </parent>
 
   <artifactId>inception-diam-compactv2</artifactId>
