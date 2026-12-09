@@ -808,13 +808,13 @@
     },
     {
       "name": "BCEL",
-      "versionInfo": "6.12.0",
+      "versionInfo": "6.14.1",
       "originator": "Organization: The Apache Software Foundation",
       "homepage": "https://commons.apache.org/proper/commons-bcel/",
       "downloadLocation": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "licenseConcluded": "Apache-2.0",
-      "licenseComments": "tomcat-embed-core includes the parts of BCEL it uses in org/apache/tomcat/util/bcel, with the ASF's Apache License 2.0 headers. Tomcat 11.0.29's MERGE.txt records rel/commons-bcel-6.12.0 as the last merged upstream tag, with unused code removed.",
+      "licenseComments": "tomcat-embed-core includes the parts of BCEL it uses in org/apache/tomcat/util/bcel, with the ASF's Apache License 2.0 headers. Tomcat 11.0.30's MERGE.txt records rel/commons-bcel-6.14.1 as the last merged upstream tag, with unused code removed.",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
@@ -824,7 +824,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.29"
+          "referenceLocator": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.30"
         }
       ],
       "hasFiles": [
@@ -1098,7 +1098,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.29"
+          "referenceLocator": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.30"
         }
       ],
       "hasFiles": [
@@ -1117,7 +1117,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.29"
+          "referenceLocator": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.30"
         }
       ],
       "hasFiles": [
@@ -1136,7 +1136,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.29"
+          "referenceLocator": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.30"
         }
       ],
       "hasFiles": [
