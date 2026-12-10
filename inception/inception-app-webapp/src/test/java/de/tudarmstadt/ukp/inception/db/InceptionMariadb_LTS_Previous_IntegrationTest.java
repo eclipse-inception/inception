@@ -35,7 +35,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 class InceptionMariadb_LTS_Previous_IntegrationTest
 {
     @SuppressWarnings("resource")
-    static final MariaDBContainer<?> dbContainer = new MariaDBContainer<>("mariadb:11.8.9") //
+    static final MariaDBContainer<?> dbContainer = new MariaDBContainer<>("mariadb:11.8.10") //
             .withDatabaseName("testdb") //
             .withUsername("test") //
             .withPassword("test");
