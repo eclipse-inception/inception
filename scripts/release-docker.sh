@@ -37,8 +37,8 @@ done
 
 # Build from target/checkout, not from the working tree: the image tag comes from
 # ${project.version}, so building here would push <version>-SNAPSHOT from the
-# development poms. The checkout is the tag release:perform checked out, which is
-# what carries the released version - so the version is not a parameter, it is
+# development poms. The checkout is the release tag, configured by `release.sh
+# maven` to build the released version - so the version is not a parameter, it is
 # whatever that tree says it is.
 build_dir="$PROJECT_ROOT/target/checkout"
 [ -d "$build_dir" ] || die "\

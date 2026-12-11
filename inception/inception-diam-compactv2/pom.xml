@@ -22,7 +22,7 @@
   <parent>
     <artifactId>inception-app</artifactId>
     <groupId>org.eclipse.inception</groupId>
-    <version>43.0-SNAPSHOT</version>
+    <version>${revision}</version>
   </parent>
 
   <artifactId>inception-diam-compactv2</artifactId>

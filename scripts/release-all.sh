@@ -69,7 +69,7 @@ dry_args=()
 if [ "$dry_run" -eq 1 ]; then
   dry_args=(--dry-run)
   # Everything after maven reads the version from target/checkout, which only
-  # exists once release:perform has run. Without it a dry run can only show the
+  # exists once the maven step has run. Without it a dry run can only show the
   # first step, so say that instead of failing four times over.
   if ! version_from_checkout >/dev/null 2>&1; then
     info "${C_YELLOW}No target/checkout yet${C_RESET} - the steps after maven derive the"

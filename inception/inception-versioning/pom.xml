@@ -20,7 +20,7 @@
   <parent>
     <groupId>org.eclipse.inception</groupId>
     <artifactId>inception-app</artifactId>
-    <version>43.0-SNAPSHOT</version>
+    <version>${revision}</version>
   </parent>
   <artifactId>inception-versioning</artifactId>
   <name>INCEpTION - Versioning</name>

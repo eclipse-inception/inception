@@ -1,6 +1,11 @@
 # Stages the Maven artifacts of a release on Maven Central. Run it on the release tag after
-# release:prepare has pushed it (`release.sh maven`). The Central token and the project signing key
-# exist only as organisation secrets, so this cannot be done from a maintainer's machine.
+# `release.sh maven` has pushed it. The Central token and the project signing key exist only as
+# organisation secrets, so this cannot be done from a maintainer's machine.
+#
+# The POMs in the tag still carry the development version (${revision}, e.g. 43.0-SNAPSHOT). The
+# release version comes from the tag name and is passed as -Drevision, together with the commit
+# date as project.build.outputTimestamp, so that the build is the same as the local one in
+# target/checkout and reproducible.
 #
 # The deployment stops once Central has validated it; nothing is public yet. Publish or drop it with
 # release-maven-staging.yml, using the deployment ID from the log of this workflow.
@@ -54,16 +59,27 @@ jobs:
       with:
         maven-version: 3.10.2
 
-    - name: Check that the tag is a release version
+    - name: Determine the release version
       shell: bash
+      env:
+        TAG: ${{ inputs.tag }}
       run: |
         set -euo pipefail
-        version=$(mvn --batch-mode --quiet --no-transfer-progress help:evaluate -Dexpression=project.version -DforceStdout)
-        echo "Version: $version"
-        if [[ "$version" == *-SNAPSHOT ]]; then
-          echo "::error::$version is not a release version"
+        version="${TAG#inception-}"
+        revision=$(mvn --batch-mode --quiet --no-transfer-progress help:evaluate -Dexpression=revision -DforceStdout)
+        echo "Version: $version (from $revision)"
+        if [[ "$TAG" != inception-* || -z "$version" || "$version" == *-SNAPSHOT ]]; then
+          echo "::error::$TAG is not a release tag"
           exit 1
         fi
+        # 43.0 and 43.0-beta-1 are built from 43.0-SNAPSHOT. Anything else means the default
+        # revision was not bumped after the previous release, or the tag is on the wrong commit.
+        if [[ "${version%%-beta*}" != "${revision%-SNAPSHOT}" ]]; then
+          echo "::error::Release $version does not match the development version $revision"
+          exit 1
+        fi
+        echo "RELEASE_VERSION=$version" >> "$GITHUB_ENV"
+        echo "RELEASE_TIMESTAMP=$(git log -1 --format=%cI)" >> "$GITHUB_ENV"
 
     - name: Stage on Maven Central
       shell: bash
@@ -75,5 +91,7 @@ jobs:
       run: |
         mvn --show-version --batch-mode --errors --no-transfer-progress \
           -DskipTests \
+          "-Drevision=$RELEASE_VERSION" \
+          "-Dproject.build.outputTimestamp=$RELEASE_TIMESTAMP" \
           -Pdkpro-release,publish-to-central \
           clean deploy

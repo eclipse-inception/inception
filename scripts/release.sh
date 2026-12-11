@@ -43,7 +43,7 @@ Release helper for INCEpTION.
 
 Usage:
   release.sh status [version]     Show what is done and what is still missing
-  release.sh maven                Run the Maven release (prepare + perform)
+  release.sh maven                Tag the release and build it in target/checkout
   release.sh macos                Build and notarize the macOS DMGs
   release.sh docker               Build and push the Docker image
   release.sh windows              Build the Windows MSI on CI and fetch it
@@ -56,7 +56,7 @@ Subcommands are separate scripts in the same directory and can also be called
 directly:
 
   release-status.sh [version]
-  release-maven.sh [--dry-run]
+  release-maven.sh [version] [--dry-run]
   release-macos.sh [--dry-run]
   release-docker.sh [--dry-run]
   release-windows.sh [--rebuild] [--dry-run]
@@ -65,17 +65,19 @@ directly:
   release-all.sh [--from <step>] [--dry-run]
 
 `macos`, `docker` and `windows` take the version from target/checkout - the tag
-release:perform checks out - because artifact names come from the pom version and
-the working tree is still on a SNAPSHOT. Run them after `maven`, in the same
+`maven` checks out and configures to build the release version - because artifact
+names come from the project version and the working tree builds the SNAPSHOT. Run them after `maven`, in the same
 working copy. `status` and `draft` read that version too when none is given.
 
 `status` is read-only; the checklist items it cannot verify are listed under
 "Not checked by this script" in its output.
 
-`maven` runs release:prepare and release:perform; Maven prompts for the
-versions as usual. release:perform only installs locally: the Maven artifacts
-are staged on Maven Central by the release-maven.yml workflow on the tag and
-published with release-maven-staging.yml.
+`maven` tags HEAD with the release version (asked for, or given as an argument
+to release-maven.sh) and builds the tag in target/checkout with
+-Drevision=<version>. The poms keep the development version; nothing is
+committed. It only installs locally: the Maven artifacts are staged on Maven
+Central by the release-maven.yml workflow on the tag and published with
+release-maven-staging.yml.
 
 `docker` derives the image name from the version: betas go to
 inception-snapshots, final releases to inception.

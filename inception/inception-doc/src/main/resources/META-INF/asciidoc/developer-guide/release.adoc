@@ -4,146 +4,176 @@
 
 The Maven artifacts are published to Maven Central under the `org.eclipse.inception` namespace by
 GitHub Actions, using the Central token and the project signing key that the Eclipse Foundation
-provides as organisation secrets. Snapshots are published by the CI build of the `main` and release
-branches. Releases are staged by the *Stage release on Maven Central* workflow (`release-maven.yml`)
-and published by the *Publish or drop staged release on Maven Central* workflow
-(`release-maven-staging.yml`). You need
-permission to run workflows in the repository. Additionally, this documentation assumes that you have write permissions
-to the protected `main` branch and to the protected maintenance branches.
+provides as organisation secrets.
+Snapshots are published by the CI build of the `main` and `release/...` branches.
+Releases are staged by the *Stage release on Maven Central* workflow (`release-maven.yml`) and published by the *Publish or drop staged release on Maven Central* workflow (`release-maven-staging.yml`).
+
+
+[[sect_release_versions]]
+== Versions
+
+The project version is defined once, as the `revision` property in the root `pom.xml`.
+Every module refers to it as `${revision}`:
+
+[source,xml]
+----
+<!-- root pom.xml -->
+<version>${revision}</version>
+<properties>
+  <revision>43.0-SNAPSHOT</revision>
+</properties>
+
+<!-- every module -->
+<parent>
+  <groupId>org.eclipse.inception</groupId>
+  <artifactId>inception-app</artifactId>
+  <version>${revision}</version>
+</parent>
+----
+
+The default is always the development version of the branch, so that IDE and local builds produce the artifacts that downstream projects expect.
+A release is the same commit built with the release version on the command line, e.g. `mvn -Drevision=43.0 install`; the POMs are not changed.
+The `flatten-maven-plugin` writes the concrete version into the POMs that are installed and deployed.
+
+A release version must match the development version it is built from: `43.0` and `43.0-beta-1` are built from `43.0-SNAPSHOT`.
+The release script and the staging workflow refuse anything else, which catches a default that was not bumped after the previous release.
+
+Bump the default in a pull request that changes the one line in the root `pom.xml`:
+
+* on `main`, to the next feature version when a maintenance branch is created (e.g. `43.0-SNAPSHOT` -> `44.0-SNAPSHOT`),
+* on a maintenance branch, after each release from it (e.g. `43.0-SNAPSHOT` -> `43.1-SNAPSHOT` after
+  `43.0`, `43.1-SNAPSHOT` -> `43.2-SNAPSHOT` after `43.1`),
+* not after a beta: `43.0-beta-2` is built from `43.0-SNAPSHOT` as well.
+
+When a maintenance branch is merged into `main`, the `<revision>` line can conflict; keep the
+version of `main`.
+
+[[sect_release_reproducible_builds]]
+== Reproducible builds
+
+Release builds pin `project.build.outputTimestamp` to the commit date of the release tag.
+The timestamps in the archives, the build time shown in the application (`inception.build.timestamp`) and the copyright year in `NOTICE.txt` all derive from it, so rebuilding a release tag produces the same Maven artifacts and the same standalone jar.
+The DMGs, the MSI and the Docker image are not reproducible.
+
+To check a build, run the same release build twice and compare the second against the artifacts installed by the first:
+
+[source,bash]
+----
+mvn -Drevision=43.0-test -Dproject.build.outputTimestamp=2026-01-01T00:00:00Z \
+  -DskipTests clean install
+mvn -Drevision=43.0-test -Dproject.build.outputTimestamp=2026-01-01T00:00:00Z \
+  -DskipTests clean verify artifact:compare \
+  -Dreference.repo=file://$HOME/.m2/repository
+----
+
+`artifact:check-buildplan` lists plugins in the build that are known not to build reproducibly.
 
 == Branching model
 
-INCEpTION uses a branching model where the development towards the next feature release happens on the
-`main`. Additionally, there are *maintenance* (also called *stable*) branches for all past feature 
-releases which are used to create bugfix releases when necessary (`0.1.x`, `0.2.x`, `0.3.x` etc.). 
+INCEpTION uses a branching model where the development towards the next feature release happens on `main`.
+Additionally, there are *maintenance* branches for past feature releases, which are used to create bugfix releases when necessary (`release/41.x`, `release/42.x`, etc.).
 
-To prepare a new feature release, we first create a maintenance branch from `main`. Assuming the current
-development version on the `main` branch is `0.8.0-SNAPSHOT`, we create a maintenance branch by the name
-`0.8.x`. After this, the version on the `main` branch must be manually updated to the next feature version,
-typically by increasing the second digit of the version (e.g. `0.8.0-SNAPSHOT` becomes `0.9.0-SNAPSHOT`).
+To prepare a new feature release, we first create a maintenance branch from `main`.
+Assuming the current development version on the `main` branch is `43.0-SNAPSHOT`, we create a maintenance branch by the name `release/43.x`.
+After this, the version on the `main` branch must be updated to the next feature version by increasing the first number of the version (e.g. `43.0-SNAPSHOT` becomes `44.0-SNAPSHOT`), see <<sect_release_versions>>.
 
-The process of doing the initial feature release on a new maintenance branch (e.g. for version `0.8.0`) is 
-largely the same then as for performing a bugfix release (e.g. for version `0.8.1`) as described in the next section.
+The process of doing the initial feature release on a new maintenance branch (e.g. for version `43.0`) is largely the same as for performing a bugfix release (e.g. for version `43.1`) as described in the next section.
+For a bugfix release, the second number of the version is increased (e.g. from `43.0` to `43.1`).
 
-Changes are usually not committed directly to the `main` or maintenance branches. Instead we work with
-*feature* branches. Feature branches for new enhancements or refactorings are normally made from the 
-`main` branch. Feature branches for bugfixes are made from a maintenance branch (unless the bug only 
-exists on the `main` branch or is too difficult to fix without extensive refactoring and risk of 
-breaking other things). After accepting a pull request for a bugfix to a maintenance branch, a developer
-with write access to the `main` branch should regularly merge the maintenance branch into the `main` branch
-to have the fix both in maintenance and `main`. From time to time, a new bugfix release is made. Here, the third digit
-of the version is increased (e.g. from `0.8.0` to `0.8.1`). 
-
-The first digit of the version can be increased to indicate e.g. major improvements, major technological
-changes or incompatible changes. This is done only very rarely (maybe once every 1-3 years). 
+Changes are usually not committed directly to the `main` or maintenance branches.
+Instead we work with *feature* branches.
+Feature branches for new enhancements or refactorings are normally made from the `main` branch.
+Feature branches for bugfixes are made from a maintenance branch (unless the bug only exists on the `main` branch or is too difficult to fix without extensive refactoring and risk of breaking other things).
+After accepting a pull request for a bugfix to a maintenance branch, a developer with write access to the `main` branch should regularly merge the maintenance branch into the `main` branch to have the fix both in maintenance and `main`.
 
 == Release steps
 
-For the sake of this guide, we assume that `0.8.x`
-is the most recent maintenance branch.
+For the sake of this guide, we assume that `release/43.x` is the most recent maintenance branch.
 
-For these steps, we assume push permissions to the `main` branch. If these are not given, pull
-requests have to be used for the relevant steps. For pull requests the target branch will need to be branched first 
-and then other branches can be merged into it. E.g. for a bugfix release as a first step the bugfix branch needs to be merged into `main`
-to transfer bugfixes to the development version. In this case, you need to create a new branch from the `main` branch, then merge branch `0.8.x`
-into this new branch and finally create the pull request to merge this new branch into `main`.
-
+For these steps, we assume push permissions to the `main` branch.
+If these are not given, pull requests have to be used for the relevant steps.
+E.g. for a bugfix release as a first step the maintenance branch needs to be merged into `main` to transfer bugfixes to the development version.
+In this case, you need to create a new branch from the `main` branch, then merge branch `release/43.x` into this new branch and finally create the pull request to merge this new branch into `main`.
 
 == Bugfix release preparations
 
 Do this when you want to do a bugfix release.
 
-. Create a bugfix release issue in the INCEpTION Github issue tracker
+. Create a bugfix release issue in the INCEpTION GitHub issue tracker
 . Checkout the `main` branch: e.g. `git checkout main`
-. Merge the maintenance into the `main` branch; this makes sure that all bugfixes are
-  also applied to `main`: e.g. `git merge 0.8.x` and then `git push`
-. Checkout the maintenance branch of which you want to make a bugfix release, by e.g. `git checkout 0.8.x`
+. Merge the maintenance branch into the `main` branch; this makes sure that all bugfixes are
+  also applied to `main`: e.g. `git merge release/43.x` and then `git push`
+. Checkout the maintenance branch of which you want to make a bugfix release, by e.g. `git checkout release/43.x`
 
 == Feature release preparations
 
 Do this when you want to do a feature release.
 
 . Checkout `main` and make sure that you pulled the most recent version of it
-. Create a new branch from `main` and name it according to the new version with the last digit (the bugfix part of the version) being `x`, by e.g. `git checkout -b 0.9.x`
+. Create a new branch from `main` and name it after the new version with `x` as the bugfix part, e.g. `git checkout -b release/43.x`
 
 == Running the release process
 
-. Check that the release branch depends on the right WebAnno release or update it in the top-level `pom.xml` (properties -> `webanno.version`).
+`scripts/release.sh` runs the release in steps; `scripts/release.sh --help` describes them.
+`scripts/release.sh all` runs them all in order and stops at the first failure, and `scripts/release.sh status <version>` shows what is done and what is missing.
+
 . Check that the JDK version you are using corresponds to the minimum Java version specified in the system requirements section of the documentation. Building against a newer version might create a release that will not run on the minimum required version because usages of APIs not available in the minimum version may not be detected. You can check the JDK version that Maven is using with `mvn -version` and change it (temporarily) by setting `JAVA_HOME` to the path of the JDK version you need: `export JAVA_HOME="/path/to/jvm"`.
-. Run `mvn release:prepare`; this step will ask you for the release version (e.g. `0.9.0`) for the tag to be created (e.g. `inception-app-0.9.0`), and for the new development version (e.g. `0.10.0-SNAPSHOT`). After that, it will update the version (push), build the code, and create a tag (push).
-. Run `mvn release:perform -Dgoals=install`; this will check out the created tag into the folder `target/checkout` and build the release artifacts there. It does not deploy anything.
-. Stage the Maven artifacts on Maven Central by running the *Stage release on Maven Central* workflow on the tag, e.g. `gh workflow run release-maven.yml -f tag=inception-0.9.0`. It uploads the artifacts as a deployment and waits until Central has validated it; nothing is public yet. The deployment ID is in the log of the workflow.
+. Run `scripts/release.sh maven` (or `scripts/release-maven.sh 43.1`); it asks for the release version (e.g. `43.1`) and checks it against the development version (see <<sect_release_versions>>). It tags `HEAD` (e.g. `inception-43.1`), pushes the tag, clones the tag into `target/checkout` and builds the release artifacts there with `-Drevision=43.1` and the commit date as `project.build.outputTimestamp`. Both are also written into `target/checkout/.mvn/maven.config`, so any later build in that folder builds the release version as well. It does not deploy anything and makes no commits.
+. Stage the Maven artifacts on Maven Central by running the *Stage release on Maven Central* workflow on the tag, e.g. `gh workflow run release-maven.yml -f tag=inception-43.1`. It uploads the artifacts as a deployment and waits until Central has validated it; nothing is public yet. The deployment ID is in the log of the workflow.
 . Publish the staged deployment with the *Publish or drop staged release on Maven Central* workflow, e.g. `gh workflow run release-maven-staging.yml -f action=publish -f deployment-id=<id>`. Use `action=list` to see the staged deployments and `action=drop` to discard one. A release published on Maven Central cannot be removed again.
-. Immediately after the release, again merge the released branch into the
-  `main` branch, using e.g. `git checkout main` and `git merge -s ours 0.9.x` and `git push`. 
-  Doing this second merge does not actually change anything in the `main` branch. 
-  However, it ensures that the updates to the version number in the released_branch (e.g.  `0.9.x`) will not make it to the `main` branch.
-. The released jar is now in `target/checkout/inception-dist-jar/target/` (*not* in `inception-dist-jar/target/`), look for the standalone jar.
+. Bump the development version of the released branch in a pull request (e.g. `43.1-SNAPSHOT` -> `43.2-SNAPSHOT`), unless the release was a beta, see <<sect_release_versions>>.
+. The released standalone jar is now in `target/checkout/inception/inception-dist-jar/target/` (*not* in `inception/inception-dist-jar/target/`).
 
 == Making the release available
 
-[arabic]
-. Sign the standalone jar using `gpg --detach-sign --armor`. This creates the signature in a separate file. Attach both files to
-the link:https://github.com/eclipse-inception/inception/releases[GitHub release] that
-you are currently preparing. GitHub automatically creates a stub release for every tag
-and the Maven release process has automatically created such a tag for your release. The issues
-that were solved with this release can be found by filtering issues by milestones.
+. Sign the standalone jar with `gpg --detach-sign --armor`, which writes the signature next to it as a `.asc` file. The release scripts expect it there.
+. Build the remaining release artifacts from `target/checkout` and create the GitHub release:
+** `scripts/release.sh macos` builds, signs and notarizes the macOS DMGs. It needs the signing identity and notarization profile from the `macos-signing` profile in your `~/.m2/settings.xml`.
+** `scripts/release.sh windows` builds the Windows MSI with the *Build Windows MSI* workflow on the tag and downloads it.
+** `scripts/release.sh docker` builds and pushes the container image, see <<sect_release_container_image>>.
+** `scripts/release.sh draft` creates the GitHub release as a draft, with the generated changelog.
+** `scripts/release.sh upload` attaches the artifacts to the draft. It can be re-run as artifacts become available.
+. Review the draft on the link:https://github.com/eclipse-inception/inception/releases[releases page] and publish it. The issues that were solved with this release can be found by filtering issues by milestones.
 
 == Update GitHub milestones
 
-After the release you will need to close the respective milestone on Github to prevent further issues or pull requests being assigned to it.
+After the release you will need to close the respective milestone on GitHub to prevent further issues or pull requests being assigned to it.
 
 == Deploy the new release
 
-In order to deploy the new version, see the <<admin-guide.adoc#sect_upgrade,upgrade process>> 
-in the Administrator Guide. After the new version was successfully deployed, the footer on the webpage 
-of the running inception instance will show the release version.
+In order to deploy the new version, see the <<admin-guide.adoc#sect_upgrade,upgrade process>> in the Administrator Guide.
+After the new version was successfully deployed, the footer on the webpage of the running inception instance will show the release version.
 
 == Updating documentation
 
-Checkout or go into the `eclipse-inception.github.io` repository and
-create a new branch. In order to publish the documentation for this new
-release, copy the data from the INCEpTION repository that was just
-released under
-`target/checkout/inception-app-webapp/target/generated-docs` into a
-version folder under `releases/{version}/docs` in the documentation
-repository. Also update the `_data/releases.yml` file. Create a pull
-request for this as well.
+Checkout or go into the `eclipse-inception.github.io` repository and create a new branch.
+In order to publish the documentation for this new release, copy the data from the INCEpTION repository that was just released under `target/checkout/inception/inception-app-webapp/target/generated-docs` into a version folder under `releases/{version}/docs` in the documentation repository.
+Also update the `_data/releases.yml` file. Create a pull request for this as well.
 
-== Publish to GitHub Packages
+[[sect_release_container_image]]
+== Publish the container image
 
-Make sure that you configured your docker user in your Maven settings:
+Final releases go to `ghcr.io/eclipse-inception/inception`, betas to `ghcr.io/eclipse-inception/inception-snapshots`.
+Your GitHub account needs push rights to these packages, and Docker needs to be logged in to the registry: `docker login ghcr.io`, using a personal access token with the `write:packages` scope as the password.
 
-[source,xml]
+`scripts/release.sh docker` builds the image for `linux/amd64` and `linux/arm64` from `target/checkout` and pushes it to the right repository for the version.
+To do the same by hand, e.g. for an older release, check out the release tag, build it, then push the image from the `inception-dist-docker` module only:
+
+[source,bash]
 ----
-<server>
-  <id>docker.io</id>
-  <username>user</username>
-  <password>password</password>
-</server>
+mvn -Drevision=43.1 -DskipTests clean install
+mvn -pl :inception-dist-docker -Pdist-docker,release-docker clean deploy \
+  -Drevision=43.1 -Ddocker.image.name=ghcr.io/eclipse-inception/inception
 ----
 
-Also, your user needs to have push rights to the `ghcr.io/eclipse-inception` GitHub package repository.
-If you have just made a release, change to `target/checkout/inception-dist-docker`. Otherwise check out the release
-tag e.g. via `git checkout tags/inception-app-0.18.0`.
-Make sure that in the top-level POM, the version is set to a release version (no snapshot suffix).
-Then go to the `inception-dist-docker` module folder and there run the following commands:
-
-[source,xml]
-----
-mvn -Pdocker clean docker:build -Ddocker.image.name="ghcr.io/eclipse-inception/inception"
-mvn -Pdocker docker:push -Ddocker.image.name="ghcr.io/eclipse-inception/inception"
-----
-
-After successfully publishing, the GitHub package repository will show your released
-version as the latest version.
+After successfully publishing, the GitHub package will show your released version as the latest version.
 
 == Aborting and re-running a release
 
-If for some reason the release process failed, re-run the maven command during which the process was aborted 
-(i.e. `mvn release:prepare` or `mvn release:perform`). Maven should repeat any failed steps of the respective process.
+The release script can be re-run: it reuses a release tag that already points at `HEAD` and
+recreates `target/checkout` each time.
 
-If you need to abort the release process use `mvn release:rollback`. However, in this case, you also need to check
-if the release tag was already created. You then might need to manually remove it. You might also need to revert the commits 
-that were created during the release to re-set the version to the previous state. 
-This can be done with `git revert <commit>`.
+To abort a release before anything was staged or published, delete the tag locally and on the
+remote (`git tag -d inception-43.1` and `git push origin :refs/tags/inception-43.1`).
+There are no release commits to revert.
+Drop a staged deployment on Maven Central with `gh workflow run release-maven-staging.yml -f action=drop -f deployment-id=<id>`.
