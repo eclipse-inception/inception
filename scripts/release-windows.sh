@@ -49,8 +49,8 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-# Like macos and docker, the version comes from the checkout release:perform left
-# behind rather than from an argument - there is one release in flight at a time.
+# Like macos and docker, the version comes from the checkout `release.sh maven`
+# left behind rather than from an argument - there is one release in flight at a time.
 version="$(version_from_checkout)" || die "\
 No target/checkout - run the Maven release first (release.sh maven).
 The MSI is built from the release tag recorded there."

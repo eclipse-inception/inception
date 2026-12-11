@@ -20,13 +20,21 @@
   <parent>
     <groupId>org.eclipse.inception</groupId>
     <artifactId>inception</artifactId>
-    <version>43.0-SNAPSHOT</version>
+    <version>${revision}</version>
     <relativePath>../../pom.xml</relativePath>
   </parent>
 
   <artifactId>inception-bom</artifactId>
   <name>INCEpTION - BOM</name>
   <packaging>pom</packaging>
+
+  <properties>
+    <!--
+      bom-builder replaces this module's POM with the generated BOM, which already carries the
+      concrete version and no parent. Flattening runs after it and would put this POM back.
+    -->
+    <flatten.skip>true</flatten.skip>
+  </properties>
 
   <build>
     <plugins>

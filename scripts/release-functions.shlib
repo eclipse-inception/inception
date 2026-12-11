@@ -44,10 +44,11 @@ PAGES_RELEASES_YML="_data/releases.yml"
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 
-# Release artifacts are built from target/checkout (the tag release:perform
-# checks out), because their names come from ${project.version} and the working
-# tree is still on a SNAPSHOT. Fall back to the working tree so a hand-made
-# local build is still found.
+# Release artifacts are built from target/checkout (the release tag, checked out
+# by `release.sh maven` and configured to build the release version), because
+# their names come from ${project.version} and the working tree builds the
+# SNAPSHOT. Fall back to the working tree so a hand-made local build is still
+# found.
 if [ -d "$PROJECT_ROOT/target/checkout/inception" ]; then
   BUILD_ROOT="$PROJECT_ROOT/target/checkout"
 else
@@ -98,24 +99,40 @@ file_size() {
 # The git tag used for a given version.
 tag_for() { printf 'inception-%s\n' "$1"; }
 
-# The project version from a pom. The first <version> inside the project's own
-# <artifactId>..<packaging> block; the one before it belongs to the parent.
-pom_version() {
-  sed -n '/<artifactId>inception<\/artifactId>/,/<packaging>/p' "$1" 2>/dev/null \
-    | sed -n 's|.*<version>\(.*\)</version>.*|\1|p' | tail -1
+# The development version in a root pom: the default of ${revision}, e.g.
+# 43.0-SNAPSHOT. The poms carry no other version; a release is the same commit
+# built with -Drevision=<version>.
+pom_revision() {
+  sed -n 's|.*<revision>\(.*\)</revision>.*|\1|p' "$1" 2>/dev/null | head -1
 }
 
-# release:perform checks the tag out into target/checkout, leaving a tree whose
-# poms carry the released version. It survives the release (release.properties
-# does not - perform deletes it on success), so it is the best guess at "the
-# version I just released" when none is given.
-RELEASE_CHECKOUT_POM="$PROJECT_ROOT/target/checkout/pom.xml"
+# A release version has to be built from the development version it releases:
+# 43.0 and 43.0-beta-1 from 43.0-SNAPSHOT. Catches a forgotten bump of the
+# default revision after a release (releasing 43.2 from 43.1-SNAPSHOT) before
+# anything is tagged or published. release-maven.yml applies the same rule.
+check_release_version() {
+  local version="$1" revision="$2"
+  case "$version" in
+    ''|*-SNAPSHOT) die "'$version' is not a release version." ;;
+  esac
+  [ "$(base_version_for "$version")" = "${revision%-SNAPSHOT}" ] || die "\
+Release $version does not match the development version $revision.
+Bump <revision> in the root pom.xml first (in a pull request), or release a matching version."
+}
+
+# `release.sh maven` checks the tag out into target/checkout and appends
+# -Drevision=<version> to the checkout's .mvn/maven.config, so that every build
+# there - also the later macos and docker steps - builds the release version. The
+# checkout survives the release, so it is the best guess at "the version I just
+# released" when none is given.
+RELEASE_CHECKOUT_MAVEN_CONFIG="$PROJECT_ROOT/target/checkout/.mvn/maven.config"
 
 version_from_checkout() {
-  [ -f "$RELEASE_CHECKOUT_POM" ] || return 1
-  local v; v="$(pom_version "$RELEASE_CHECKOUT_POM")"
-  # A SNAPSHOT there means the checkout is stale or from an aborted run, not a
-  # released version -- better to say nothing than to report on the wrong one.
+  [ -f "$RELEASE_CHECKOUT_MAVEN_CONFIG" ] || return 1
+  local v
+  v="$(sed -n 's|^-Drevision=||p' "$RELEASE_CHECKOUT_MAVEN_CONFIG" | tail -1)"
+  # No version, or a SNAPSHOT, means the checkout is stale or from an aborted
+  # run, not a release -- better to say nothing than to report on the wrong one.
   case "$v" in
     ''|*-SNAPSHOT) return 1 ;;
     *) printf '%s\n' "$v" ;;

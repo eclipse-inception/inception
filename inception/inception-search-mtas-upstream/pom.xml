@@ -4,7 +4,7 @@
   <parent>
     <groupId>org.eclipse.inception</groupId>
     <artifactId>inception-app</artifactId>
-    <version>43.0-SNAPSHOT</version>
+    <version>${revision}</version>
   </parent>
 
   <artifactId>inception-search-mtas-upstream</artifactId>
@@ -168,7 +168,7 @@
               <Specification-version>${project.version}</Specification-version>
               <Specification-groupId>${project.groupId}</Specification-groupId>
               <Specification-artifactId>${project.artifactId}</Specification-artifactId>
-              <Specification-timestamp>${maven.build.timestamp}</Specification-timestamp>
+              <Specification-timestamp>${inception.build.timestamp}</Specification-timestamp>
             </manifestEntries>
           </archive>
         </configuration>
