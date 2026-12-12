@@ -578,7 +578,7 @@ hpo:
       The Human Phenotype Ontology (HPO) project provides an ontology of medically relevant phenotypes, 
       disease-phenotype annotations, and the algorithms that operate on these. 
 
-      Find out more at [http://www.human-phenotype-ontology.org](http://www.human-phenotype-ontology.org).
+      Find out more at [https://hpo.jax.org/](https://hpo.jax.org/).
 
       **Attribution:** INCEpTION does not ship the HPO; the ontology is downloaded from the HPO
       project when you add this knowledge base, and its terms of use apply to you.
