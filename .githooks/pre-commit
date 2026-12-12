@@ -26,13 +26,15 @@ printf '%s\n' "$MODULES" | tr ',' '\n' | sed 's/^/  - /'
 REPO_ROOT=$(git rev-parse --show-toplevel)
 cd "$REPO_ROOT"
 
+# Spotless is called by its full coordinates: Central publishes no group metadata for
+# com.diffplug.spotless, so Maven 4 cannot resolve the "spotless:" prefix.
 if ! mvn -B -q -Dstyle.color=never -Dlibrary.jansi.path=/dev/null \
         -pl "$MODULES" -Pspotless,checkstyle \
-        spotless:check checkstyle:check; then
+        com.diffplug.spotless:spotless-maven-plugin:check checkstyle:check; then
     cat >&2 <<'EOF'
 
 [pre-commit] Verification failed.
-  - Run `mvn -Pspotless spotless:apply` to auto-fix formatting.
+  - Run `mvn -Pspotless com.diffplug.spotless:spotless-maven-plugin:apply` to auto-fix formatting.
   - Re-stage the changes and commit again.
   - To bypass this hook for an in-progress commit, use `git commit --no-verify`.
 EOF
