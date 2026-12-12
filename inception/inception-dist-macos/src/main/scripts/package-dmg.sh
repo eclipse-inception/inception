@@ -21,8 +21,8 @@
 #
 #   app-image: builds the app in the destination dir, unsigned, for the
 #              legal documentation to be generated from
-#   dmg:       builds and signs the app again from the same input and packs it
-#              into the DMG, with the legal documentation from
+#   dmg:       builds the app again from the same input, signs it if a signing
+#              identity is given, and packs it into the DMG, with the legal documentation from
 #              <destination dir>/legal next to it in the DMG window and inside
 #              the app (Contents/legal), so that it stays with the app once it
 #              has been copied to the Applications folder
@@ -35,7 +35,8 @@
 #   1: step (app-image | dmg)
 #   2: target arch (aarch64 | x86_64)
 #   3: JDK home for target arch (may be empty -> resolve from JAVA_HOME or skip)
-#   4: signing identity
+#   4: signing identity (may be empty -> unsigned: jpackage signs the app ad
+#      hoc, the DMG stays unsigned, and neither can be notarized)
 #   5: input dir (jpackage-input)
 #   6: destination dir
 #   7: main jar
@@ -87,11 +88,6 @@ esac
 case "$SIGNING_IDENTITY" in
   '${'*'}') SIGNING_IDENTITY='' ;;
 esac
-
-if [ -z "$SIGNING_IDENTITY" ]; then
-  echo "ERROR: No valid 'mac.signing.identity' configured. Pass it via -Dmac.signing.identity=\"Developer ID Application: …\" or set it in ~/.m2/settings.xml."
-  exit 1
-fi
 
 # Normalize host arch reported by uname -m to the values jpackage uses.
 HOST_ARCH=$(uname -m)
@@ -188,24 +184,33 @@ cp "$DMG_SOURCES/dmg-setup.scpt" "$RESOURCE_DIR/$APP_NAME-dmg-setup.scpt"
 # with an unsigned image leaves it ad-hoc signed only) lacks app/.package, the
 # launcher's per-user configuration support, which jpackage adds only to an app
 # it builds itself.
+if [ -n "$SIGNING_IDENTITY" ]; then
+  set -- \
+    --mac-sign \
+    --mac-signing-key-user-name "$SIGNING_IDENTITY" \
+    --mac-entitlements "$ENTITLEMENTS"
+else
+  echo "No 'mac.signing.identity' configured - building an unsigned DMG (app signed ad hoc)."
+  set --
+fi
 jpackage_app \
   --type dmg \
   --dest "$DEST_DIR" \
   --resource-dir "$RESOURCE_DIR" \
   --mac-dmg-content "$LEGAL_DIR" \
   --app-content "$LEGAL_DIR" \
-  --mac-sign \
-  --mac-signing-key-user-name "$SIGNING_IDENTITY" \
-  --mac-entitlements "$ENTITLEMENTS"
+  "$@"
 
 # jpackage names the DMG after the application and the version only; the
 # download name adds the incubation status and the architecture. The DMGs were
-# deleted above, so the one found here is the one just built. Then codesign the
-# DMG itself: jpackage signs the .app inside the DMG but leaves the DMG
-# container unsigned, which Gatekeeper/notarization requires.
+# deleted above, so the one found here is the one just built. When signing,
+# codesign the DMG itself as well: jpackage signs the .app inside the DMG but
+# leaves the DMG container unsigned, which Gatekeeper/notarization requires.
 for f in "$DEST_DIR"/*.dmg; do
   mv "$f" "$DMG"
 done
-echo "Signing DMG: $DMG"
-codesign --sign "$SIGNING_IDENTITY" --timestamp "$DMG"
+if [ -n "$SIGNING_IDENTITY" ]; then
+  echo "Signing DMG: $DMG"
+  codesign --sign "$SIGNING_IDENTITY" --timestamp "$DMG"
+fi
 echo "Wrote $DMG"

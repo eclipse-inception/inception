@@ -2,7 +2,7 @@
 # not covered by the lockfile at all, or when a locked pin no longer verifies upstream.
 #
 # The runner itself only checks workflows that are already in the lockfile, and only when they run.
-# This check also covers workflows that don't run on pull requests (dist-win.yml) and new workflows
+# This check also covers workflows that don't run on pull requests (release.yml) and new workflows
 # that were never locked, which would otherwise run on their mutable tags without any warning.
 #
 # After changing any "uses:", run "gh actions-lock" and commit the updated lockfile.

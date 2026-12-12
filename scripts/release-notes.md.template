@@ -9,6 +9,10 @@ INCEpTION is an extensible web-based collaborative environment for text annotati
 
 The new version can be downloaded from our website [3] or is available as docker images from GitHub [8].
 
+The macOS installers are not notarized by Apple at the moment. When macOS refuses to open INCEpTION the first time, go to *System Settings* > *Privacy & Security* and choose *Open Anyway*.
+
+The `SHA512SUMS` file lists the checksums of all downloads. The standalone JAR is signed with the project key (`.asc`).
+
 
 ### Important upgrade notes
 

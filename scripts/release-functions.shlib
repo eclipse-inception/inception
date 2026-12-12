@@ -16,16 +16,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Shared definitions for the release helper scripts.
+# Shared definitions for the release scripts and the release workflows.
 #
-# Sourced, not executed: `release.sh` and the per-subcommand scripts each pull
-# this in so that the notion of what a release consists of - the expected
-# artifacts, the version rules, the output helpers - exists in exactly one
-# place. Sourcing rather than duplicating is deliberate: the beta rules below
-# are easy to get subtly wrong in a second copy.
-#
-# Anything used by more than one subcommand belongs here. Anything used by
-# exactly one belongs in that subcommand's script.
+# Sourced, not executed: release-status.sh, release-notes.sh and the release
+# and publish workflows each pull this in, so that the notion of what a release
+# consists of - the expected assets, the version rules, the image repository -
+# exists in exactly one place. The beta rules below are easy to get subtly
+# wrong in a second copy.
+
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
@@ -39,26 +37,8 @@ PAGES_RELEASES_YML="_data/releases.yml"
 
 # Resolve the project root from *this file's* location, so it is correct no
 # matter which script sourced it or what the current working directory is.
-# BASH_SOURCE[0] is this library even when sourced, which is what we want:
-# every release script lives in the same scripts/ directory.
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
-
-# Release artifacts are built from target/checkout (the release tag, checked out
-# by `release.sh maven` and configured to build the release version), because
-# their names come from ${project.version} and the working tree builds the
-# SNAPSHOT. Fall back to the working tree so a hand-made local build is still
-# found.
-if [ -d "$PROJECT_ROOT/target/checkout/inception" ]; then
-  BUILD_ROOT="$PROJECT_ROOT/target/checkout"
-else
-  BUILD_ROOT="$PROJECT_ROOT"
-fi
-
-MACOS_TARGET="$BUILD_ROOT/inception/inception-dist-macos/target"
-WIN_TARGET="$BUILD_ROOT/inception/inception-dist-win/target"
-WEBAPP_TARGET="$BUILD_ROOT/inception/inception-app-webapp/target"
-DIST_JAR_TARGET="$BUILD_ROOT/inception/inception-dist-jar/target"
 
 # ---------------------------------------------------------------------------
 # Output helpers
@@ -72,7 +52,6 @@ else
 fi
 
 info() { printf '%s\n' "$*"; }
-warn() { printf '%s\n' "${C_YELLOW}WARNING:${C_RESET} $*" >&2; }
 die() { printf '%s\n' "${C_RED}ERROR:${C_RESET} $*" >&2; exit 1; }
 
 # Status markers. Deliberately ASCII-safe words rather than symbols only, so
@@ -89,13 +68,6 @@ require_tool() {
   command -v "$1" >/dev/null 2>&1 || die "Required tool '$1' not found in PATH."
 }
 
-# Print the size of a file in a human readable form, or nothing if absent.
-file_size() {
-  if [ -f "$1" ]; then
-    du -h "$1" | awk '{print $1}'
-  fi
-}
-
 # The git tag used for a given version.
 tag_for() { printf 'inception-%s\n' "$1"; }
 
@@ -109,55 +81,18 @@ pom_revision() {
 # A release version has to be built from the development version it releases:
 # 43.0 and 43.0-beta-1 from 43.0-SNAPSHOT. Catches a forgotten bump of the
 # default revision after a release (releasing 43.2 from 43.1-SNAPSHOT) before
-# anything is tagged or published. release-maven.yml applies the same rule.
+# anything is tagged or published.
 check_release_version() {
   local version="$1" revision="$2"
-  case "$version" in
-    ''|*-SNAPSHOT) die "'$version' is not a release version." ;;
-  esac
+  is_release_version "$version" || die "\
+'$version' is not a release version (e.g. 43.0, 43.1 or 43.0-beta-1)."
   [ "$(base_version_for "$version")" = "${revision%-SNAPSHOT}" ] || die "\
 Release $version does not match the development version $revision.
 Bump <revision> in the root pom.xml first (in a pull request), or release a matching version."
 }
 
-# `release.sh maven` checks the tag out into target/checkout and appends
-# -Drevision=<version> to the checkout's .mvn/maven.config, so that every build
-# there - also the later macos and docker steps - builds the release version. The
-# checkout survives the release, so it is the best guess at "the version I just
-# released" when none is given.
-RELEASE_CHECKOUT_MAVEN_CONFIG="$PROJECT_ROOT/target/checkout/.mvn/maven.config"
-
-version_from_checkout() {
-  [ -f "$RELEASE_CHECKOUT_MAVEN_CONFIG" ] || return 1
-  local v
-  v="$(sed -n 's|^-Drevision=||p' "$RELEASE_CHECKOUT_MAVEN_CONFIG" | tail -1)"
-  # No version, or a SNAPSHOT, means the checkout is stale or from an aborted
-  # run, not a release -- better to say nothing than to report on the wrong one.
-  case "$v" in
-    ''|*-SNAPSHOT) return 1 ;;
-    *) printf '%s\n' "$v" ;;
-  esac
-}
-
-# The checkout is not cleaned up between releases, so it can be left over from an
-# earlier one - and an earlier version reads as perfectly valid, which would
-# quietly push or attach artifacts for the wrong release.
-#
-# Comparing against the working tree's version does not work: right after
-# releasing 41.2 the tree is legitimately on 41.3-SNAPSHOT, so any "tree has moved
-# on" rule fires on every correct run. What actually distinguishes a stale
-# checkout is that its version is already published on GitHub.
-#
-# A warning, not an error: re-running a step against the release just made is
-# legitimate, and only the caller knows which they meant.
-warn_if_checkout_published() {
-  local v="$1" state
-  state="$(gh release view "$(tag_for "$v")" --repo "$REPO" --json isDraft \
-    --jq '.isDraft' 2>/dev/null)" || return 0
-  [ "$state" = "false" ] || return 0
-  warn "target/checkout is for $v, which is already published."
-  warn "If you meant to release a newer version, run 'release.sh maven' first."
-}
+# 43.0, 43.1 or 43.0-beta-1; not a snapshot or any other qualifier.
+is_release_version() { [[ "$1" =~ ^[0-9]+\.[0-9]+(-beta-[0-9]+)?$ ]]; }
 
 # Native installers are named after the base version *without* any beta
 # suffix, e.g. the inception-41.0-beta-2 release contains
@@ -174,7 +109,7 @@ is_beta_version() { [ "$(base_version_for "$1")" != "$1" ]; }
 # are absent from inception.
 #
 # It decides where the image is pushed, where `status` looks for it, and which
-# example scripts can be attached to the release, which is why it gets a named
+# example scripts are attached to the release, which is why it gets a named
 # function rather than an inline test at each point of use.
 image_repo_for() {
   if is_beta_version "$1"; then
@@ -185,52 +120,37 @@ image_repo_for() {
 }
 
 # ---------------------------------------------------------------------------
-# Expected artifacts
+# Expected assets
 # ---------------------------------------------------------------------------
 
-# Emits "<label>|<local-path>|<asset-name>" for every artifact a release is
-# expected to carry. This single definition is what `status` checks and what
-# later subcommands (draft/upload) will consume, so the notion of "complete"
-# lives in exactly one place.
+# The checksum file attached to every release. It lists every other asset.
+CHECKSUM_FILE="SHA512SUMS"
+
+# Emits "<label>|<asset-name>" for every asset a release is expected to carry.
+# The release workflow refuses to create a draft unless all of them have been
+# built, and `status` checks the release against the same list, so the notion
+# of "complete" lives in exactly one place.
 expected_artifacts() {
   local version="$1"
   local base; base="$(base_version_for "$version")"
 
-  printf 'macOS DMG (Apple Silicon)|%s|%s\n' \
-    "$MACOS_TARGET/jpackage-aarch64/eclipse-inception-incubation-$base-aarch64.dmg" \
-    "eclipse-inception-incubation-$base-aarch64.dmg"
-  printf 'macOS DMG (Intel)|%s|%s\n' \
-    "$MACOS_TARGET/jpackage-x86_64/eclipse-inception-incubation-$base-x86_64.dmg" \
-    "eclipse-inception-incubation-$base-x86_64.dmg"
-  printf 'Windows MSI|%s|%s\n' \
-    "$WIN_TARGET/jpackage-x86_64/eclipse-inception-incubation-$base-x86_64.msi" \
-    "eclipse-inception-incubation-$base-x86_64.msi"
-  printf 'Executable JAR|%s|%s\n' \
-    "$DIST_JAR_TARGET/eclipse-inception-incubation-$version-standalone.jar" \
-    "eclipse-inception-incubation-$version-standalone.jar"
-  printf 'JAR signature|%s|%s\n' \
-    "$DIST_JAR_TARGET/eclipse-inception-incubation-$version-standalone.jar.asc" \
-    "eclipse-inception-incubation-$version-standalone.jar.asc"
+  printf 'macOS DMG (Apple Silicon)|eclipse-inception-incubation-%s-aarch64.dmg\n' "$base"
+  printf 'macOS DMG (Intel)|eclipse-inception-incubation-%s-x86_64.dmg\n' "$base"
+  printf 'Windows MSI|eclipse-inception-incubation-%s-x86_64.msi\n' "$base"
+  printf 'Executable JAR|eclipse-inception-incubation-%s-standalone.jar\n' "$version"
+  printf 'JAR signature|eclipse-inception-incubation-%s-standalone.jar.asc\n' "$version"
   # Written by the legal documentation generator; the same SBOM is inside the
   # jar as META-INF/sbom.spdx.json.
-  printf 'SBOM (SPDX)|%s|%s\n' \
-    "$DIST_JAR_TARGET/eclipse-inception-incubation-$version-standalone.spdx.json" \
-    "eclipse-inception-incubation-$version-standalone.spdx.json"
+  printf 'SBOM (SPDX)|eclipse-inception-incubation-%s-standalone.spdx.json\n' "$version"
 
   # The generated example scripts, so users can grab a compose file pinned to
-  # this release instead of copying one out of the documentation. Note releases
-  # up to 41.2 did not carry these - they are an addition, not a restoration.
-  #
-  # Only the scripts that pull from the repository this version's image is
-  # pushed to. All of them name inception, where betas never land, so a beta
-  # attaches none: each would hand users an image that does not exist.
-  local script_name image_repo release_repo
-  release_repo="$(image_repo_for "$version")"
-  while IFS='|' read -r script_name image_repo; do
-    [ "$image_repo" = "$release_repo" ] || continue
-    printf 'Example script (%s)|%s|%s\n' \
-      "$script_name" "$GENERATED_SCRIPTS_DIR/$script_name" "$script_name"
-  done < <(generated_scripts)
+  # this release instead of copying one out of the documentation.
+  local script_name
+  while IFS= read -r script_name; do
+    printf 'Example script (%s)|%s\n' "$script_name" "$script_name"
+  done < <(release_scripts "$version")
+
+  printf 'Checksums|%s\n' "$CHECKSUM_FILE"
 }
 
 # ---------------------------------------------------------------------------
@@ -238,18 +158,43 @@ expected_artifacts() {
 # ---------------------------------------------------------------------------
 
 # The admin guide ships downloadable example scripts that must name the version
-# being released. Emits "<file>|<image-repo>" for each: the image repository is
-# the string the version has to be pinned to.
+# being released. Emits the file name of each script that is attached to the
+# release of the given version: those that pull from the repository its image
+# is pushed to, which is the string the version is pinned after. All of them
+# name inception, where betas never land, so a beta attaches none: each would
+# hand users an image that does not exist.
+release_scripts() {
+  local release_repo name repo
+  release_repo="$(image_repo_for "$1")"
+  while IFS='|' read -r name repo; do
+    [ "$repo" = "$release_repo" ] || continue
+    printf '%s\n' "$name"
+  done <<'SCRIPTS'
+docker-compose.yml|ghcr.io/eclipse-inception/inception
+docker-compose-mysql8.yml|ghcr.io/eclipse-inception/inception
+kubernetes.yml|ghcr.io/eclipse-inception/inception
+SCRIPTS
+}
+
+# Where the documentation build writes them, relative to the project root.
+GENERATED_SCRIPTS_DIR="inception/inception-app-webapp/target/generated-docs/admin-guide/scripts"
+
+# Fails unless the image line of a generated script pins the version.
 #
 # Deliberately no placeholder spelling here. Asserting that the file names the
 # requested version catches an unsubstituted placeholder of any spelling as
-# well as a file left over from an earlier version's build. Grepping for one
-# literal placeholder would not: the spelling changes from {revnumber} to
-# @project.version@ with the fix for #6186.
-generated_scripts() {
-  printf 'docker-compose.yml|ghcr.io/eclipse-inception/inception\n'
-  printf 'docker-compose-mysql8.yml|ghcr.io/eclipse-inception/inception\n'
-  printf 'kubernetes.yml|ghcr.io/eclipse-inception/inception\n'
+# well as a file left over from an earlier version's build.
+#
+# The version is not necessarily adjacent to the repository name: the compose
+# files wrap both in shell default expansions, as in
+#   image: "${INCEPTION_IMAGE:-<repo>}:${INCEPTION_VERSION:-<version>}"
+# while kubernetes.yml writes "<repo>:<version>" directly. Anchoring on the
+# repository name and then looking for the version covers both.
+script_pins_version() {
+  local script_path="$1" image_repo="$2" version="$3" image_line
+  [ -f "$script_path" ] || die "$script_path was not generated."
+  image_line="$(grep -F "$image_repo" "$script_path" | head -1 || true)"
+  [ -n "$image_line" ] || die "$script_path has no $image_repo image line."
+  grep -qF "$version" <<<"$image_line" || die "\
+$script_path does not pin $version: $(sed 's/^[[:space:]]*//' <<<"$image_line")"
 }
-
-GENERATED_SCRIPTS_DIR="$WEBAPP_TARGET/generated-docs/admin-guide/scripts"

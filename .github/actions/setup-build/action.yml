@@ -1,0 +1,48 @@
+# Sets up the JDK and Maven that the build runs with.
+#
+# Use it as `uses: $/.github/actions/setup-build`, not `./.github/actions/setup-build`: the `$/` form
+# runs the action from the commit the workflow runs from, so actions.lock can pin the actions below
+# as transitive dependencies of each workflow that uses it. Like the workflows, they need no SHAs.
+#
+# ~/.m2/settings.xml takes the credentials of the Maven Central server (central-portal, the
+# publishingServerId of the root POM) from MAVEN_USERNAME and MAVEN_PASSWORD, and the GPG passphrase
+# from MAVEN_GPG_PASSPHRASE. Maven reads them only when it deploys or signs, so jobs that do neither
+# need not set those variables.
+
+name: Set up the build
+description: Sets up the Temurin JDK and the Maven version the build uses
+
+inputs:
+  java-version:
+    description: Java version
+    required: false
+    default: '25'
+  architecture:
+    description: JDK architecture (x64, aarch64); defaults to that of the runner
+    required: false
+    default: ''
+  gpg-private-key:
+    description: GPG private key to import for signing; none if empty
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+  - name: Set up JDK ${{ inputs.java-version }}
+    uses: actions/setup-java@v6.3.0
+    with:
+      java-version: ${{ inputs.java-version }}
+      distribution: 'temurin'
+      architecture: ${{ inputs.architecture }}
+      check-latest: true
+      server-id: central-portal
+      server-username-env-var: MAVEN_USERNAME
+      server-password-env-var: MAVEN_PASSWORD
+      gpg-private-key: ${{ inputs.gpg-private-key }}
+      gpg-passphrase-env-var: MAVEN_GPG_PASSPHRASE
+
+  - name: Set up Maven
+    uses: stCarolas/setup-maven@v5.1
+    with:
+      maven-version: 3.10.2

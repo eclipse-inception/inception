@@ -122,23 +122,12 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v7.0.1
 
-    - name: Set up JDK ${{ matrix.jdk }}
-      uses: actions/setup-java@v6.3.0
+    - name: Set up JDK ${{ matrix.jdk }} and Maven
+      uses: $/.github/actions/setup-build
       with:
         java-version: ${{ matrix.jdk }}
-        distribution: 'temurin'
-        check-latest: true
-        server-id: central-portal
-        server-username-env-var: MAVEN_USERNAME
-        server-password-env-var: MAVEN_PASSWORD
         # The project key signs the snapshots; only imported in the job that publishes them
         gpg-private-key: ${{ (matrix.os == 'ubuntu-24.04-arm' && github.event_name == 'push') && secrets.GPG_PRIVATE_KEY || '' }}
-        gpg-passphrase: MAVEN_GPG_PASSPHRASE
-
-    - name: Set up Maven
-      uses: stCarolas/setup-maven@v5.1
-      with:
-        maven-version: 3.10.2
 
     # The cache of setup-java (`cache: maven`) is keyed on the POM hashes without a fallback, so
     # every POM change started from an empty local repository and depended on every remote
@@ -194,7 +183,7 @@ jobs:
     - name: Build with Maven and publish artifacts
       if: matrix.os == 'ubuntu-24.04-arm' && github.event_name == 'push'
       env:
-        # `MAVEN_USERNAME` and `MAVEN_PASSWORD` are used in `~/.m2/settings.xml` created by `setup-java` action
+        # `MAVEN_USERNAME` and `MAVEN_PASSWORD` are used in `~/.m2/settings.xml` written by the setup-build action
         MAVEN_USERNAME: ${{ secrets.CENTRAL_SONATYPE_TOKEN_USERNAME }}
         MAVEN_PASSWORD: ${{ secrets.CENTRAL_SONATYPE_TOKEN_PASSWORD }}
         MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}

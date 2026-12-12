@@ -30,6 +30,11 @@
              ~/.m2/settings.xml or via -D. -->
         <jdk.aarch64.home />
         <jdk.x86_64.home />
+        <!-- Without a signing identity, the native libraries stay unsigned and
+             jpackage signs the application ad hoc, which lets it run on Apple
+             Silicon once the user allows it in the system settings. Only a
+             signed DMG can be notarized (release-macos). -->
+        <mac.signing.identity />
       </properties>
 
       <build>
@@ -50,10 +55,6 @@
                       <family>mac</family>
                       <message>The 'dist-macos' profile builds a macOS application bundle and must be run on macOS.</message>
                     </requireOS>
-                    <requireProperty>
-                      <property>mac.signing.identity</property>
-                      <message>The 'dist-macos' profile requires the 'mac.signing.identity' property to be set, e.g. -Dmac.signing.identity="Developer ID Application: Your Name (TEAMID)". This identity is used to codesign native libraries and the resulting DMG.</message>
-                    </requireProperty>
                   </rules>
                   <fail>true</fail>
                 </configuration>
@@ -377,6 +378,12 @@
                       <family>mac</family>
                       <message>The 'release-macos' profile notarizes macOS DMGs and must be run on macOS.</message>
                     </requireOS>
+                    <requireProperty>
+                      <property>mac.signing.identity</property>
+                      <message>The 'release-macos' profile requires the 'mac.signing.identity' property to be set, e.g. -Dmac.signing.identity="Developer ID Application: Your Name (TEAMID)". Only signed DMGs can be notarized.</message>
+                      <regex>.+</regex>
+                      <regexMessage>The 'release-macos' profile requires the 'mac.signing.identity' property to be non-empty, e.g. -Dmac.signing.identity="Developer ID Application: Your Name (TEAMID)". Only signed DMGs can be notarized.</regexMessage>
+                    </requireProperty>
                     <requireProperty>
                       <property>mac.notarization.keychain.profile</property>
                       <message>The 'release-macos' profile requires the 'mac.notarization.keychain.profile' property to be set, e.g. -Dmac.notarization.keychain.profile="AC_NOTARY". Create the keychain profile once with: xcrun notarytool store-credentials.</message>
