@@ -147,25 +147,22 @@
           <plugin>
             <groupId>io.fabric8</groupId>
             <artifactId>docker-maven-plugin</artifactId>
-            <executions>
-              <execution>
-                <id>push</id>
-                <configuration>
-                  <images>
-                    <image>
-                      <build>
-                        <buildx>
-                          <platforms combine.self="override">
-                            <platform>linux/amd64</platform>
-                            <platform>linux/arm64</platform>
-                          </platforms>
-                        </buildx>
-                      </build>
-                    </image>
-                  </images>
-                </configuration>
-              </execution>
-            </executions>
+            <!-- On the plugin, not only on the push execution, so that the build execution
+                 already builds both platforms -->
+            <configuration>
+              <images>
+                <image>
+                  <build>
+                    <buildx>
+                      <platforms combine.self="override">
+                        <platform>linux/amd64</platform>
+                        <platform>linux/arm64</platform>
+                      </platforms>
+                    </buildx>
+                  </build>
+                </image>
+              </images>
+            </configuration>
           </plugin>
         </plugins>
       </build>

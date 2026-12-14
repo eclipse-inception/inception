@@ -18,15 +18,13 @@
 
 # Reports what is done and what is still missing for a release, in one pass.
 #
-# Read-only: it queries git, the file system, the GitHub release, GitHub Pages
+# Read-only: it queries git, the GitHub release, Maven Central, GitHub Pages
 # and ghcr.io, and changes nothing. State is derived from those sources rather
-# than from a state file, so a release you performed by hand - or on another
-# machine - is recognized just the same.
+# than from a state file, so a release cut by the release workflow, by hand or
+# on another machine is recognized just the same.
 #
 # Usage:
-#   release-status.sh <version>          e.g. release-status.sh 41.2
-#
-# Also reachable as `release.sh status <version>`.
+#   release-status.sh <version>          e.g. release-status.sh 43.1
 
 set -euo pipefail
 
@@ -42,13 +40,6 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/release-functions.sh
 # Where a check cannot reach its source (offline, no credentials) it says so
 # with a `-` note rather than reporting the step as missing: "could not tell"
 # and "not done" are different answers and conflating them would be misleading.
-
-# Is the DMG notarized and stapled? `stapler validate` exits 0 for a stapled
-# DMG and non-zero otherwise -- but it also exits 0 while printing an error
-# for a missing file, so the caller must check existence first.
-dmg_is_stapled() {
-  xcrun stapler validate "$1" >/dev/null 2>&1
-}
 
 # --- Git tag ---------------------------------------------------------------
 
@@ -120,83 +111,6 @@ report_tag() {
   info ""
 }
 
-# --- Local build artifacts -------------------------------------------------
-
-# Done when every expected artifact exists. Notarization is reported but does
-# not decide the verdict: an un-notarized DMG is a real problem, yet rebuilding
-# is not what fixes it, so it must not make the build step look undone.
-report_artifacts() {
-  info "${C_BOLD}Local artifacts${C_RESET}"
-  local label path asset size
-  while IFS='|' read -r label path asset; do
-    if [ -f "$path" ]; then
-      size="$(file_size "$path")"
-      case "$path" in
-        *.dmg)
-          if dmg_is_stapled "$path"; then
-            mark_ok "$label ($size, notarized)"
-          else
-            mark_ok "$label ($size, ${C_YELLOW}not notarized${C_RESET})"
-          fi
-          ;;
-        *) mark_ok "$label ($size)" ;;
-      esac
-    else
-      mark_missing "$label"
-      printf '            %sexpected: %s%s\n' "$C_DIM" "${path#"$PROJECT_ROOT"/}" "$C_RESET"
-    fi
-  done < <(expected_artifacts "$1")
-  info ""
-}
-
-# --- Generated example scripts ---------------------------------------------
-
-# Done when every generated example script pins the requested version. See
-# generated_scripts() for why the check is placeholder-agnostic.
-#
-# Emits nothing; report_scripts repeats the matching so it can show detail.
-report_scripts() {
-  local version="$1"
-  info "${C_BOLD}Generated example scripts${C_RESET}"
-  local script_name image_repo script_path image_line
-  while IFS='|' read -r script_name image_repo; do
-    script_path="$GENERATED_SCRIPTS_DIR/$script_name"
-    if [ ! -f "$script_path" ]; then
-      mark_missing "$script_name not generated yet"
-      continue
-    fi
-    # Find the image line for this repository and require the version to appear
-    # on it. Matching the whole line rather than just the version keeps other
-    # versions mentioned elsewhere in the file from satisfying the check.
-    #
-    # The version is not necessarily adjacent to the repository name: the
-    # compose files wrap both in shell default expansions, as in
-    #   image: "${INCEPTION_IMAGE:-<repo>}:${INCEPTION_VERSION:-<version>}"
-    # while kubernetes.yml writes "<repo>:<version>" directly. Anchoring on the
-    # repository name and then looking for the version covers both.
-    #
-    # `|| true` because a non-matching grep must not abort the script: this
-    # whole block runs under `set -e`.
-    image_line="$(grep -F "$image_repo" "$script_path" | head -1 || true)"
-    if [ -z "$image_line" ]; then
-      mark_missing "$script_name has no $image_repo image line"
-      printf '            %s%s%s\n' \
-        "$C_DIM" "${script_path#"$PROJECT_ROOT"/}" "$C_RESET"
-    elif grep -qF "$version" <<<"$image_line"; then
-      mark_ok "$script_name pins $version"
-    else
-      mark_missing "$script_name does not pin $version"
-      # Showing the actual line distinguishes an unsubstituted placeholder from
-      # a file left over from an earlier version's build.
-      printf '            %sfound: %s%s\n' \
-        "$C_DIM" "$(sed 's/^[[:space:]]*//' <<<"$image_line")" "$C_RESET"
-      printf '            %s%s%s\n' \
-        "$C_DIM" "${script_path#"$PROJECT_ROOT"/}" "$C_RESET"
-    fi
-  done < <(generated_scripts)
-  info ""
-}
-
 # --- GitHub release --------------------------------------------------------
 
 # Fetches the release once into RELEASE_JSON. `gh release view` fails both for
@@ -234,20 +148,20 @@ report_release() {
 
   info ""
   info "  ${C_BOLD}Attached assets${C_RESET}"
-  local label path asset
-  while IFS='|' read -r label path asset; do
+  local expected_names asset
+  expected_names="$(expected_artifacts "$version" | cut -d'|' -f2)"
+  while IFS= read -r asset; do
     if jq -e --arg n "$asset" '.assets[] | select(.name == $n)' \
          <<<"$RELEASE_JSON" >/dev/null 2>&1; then
       mark_ok "$asset"
     else
       mark_missing "$asset"
     fi
-  done < <(expected_artifacts "$version")
+  done <<<"$expected_names"
 
   # Anything attached that we did not expect is worth surfacing rather than
   # silently ignoring -- it may be a leftover or a manually added file.
-  local expected_names extra name
-  expected_names="$(expected_artifacts "$version" | cut -d'|' -f3)"
+  local extra name
   extra="$(jq -r '.assets[].name' <<<"$RELEASE_JSON" \
     | grep -Fxv -f <(printf '%s\n' "$expected_names") || true)"
   if [ -n "$extra" ]; then
@@ -256,6 +170,26 @@ report_release() {
     while IFS= read -r name; do
       [ -n "$name" ] && mark_note "$name"
     done <<<"$extra"
+  fi
+  info ""
+}
+
+# --- Maven Central -------------------------------------------------------
+
+# Published when the root POM of the release is on repo1. A staged deployment
+# is not visible there: until publish.yml publishes it, this reports missing.
+report_central() {
+  local version="$1" url code
+  info "${C_BOLD}Maven Central${C_RESET}"
+  url="https://repo1.maven.org/maven2/org/eclipse/inception/inception/$version/inception-$version.pom"
+  if code="$(curl -s -o /dev/null -w '%{http_code}' "$url")"; then
+    if [ "$code" = "200" ]; then
+      mark_ok "org.eclipse.inception $version published"
+    else
+      mark_missing "org.eclipse.inception $version not published (HTTP $code; staged deployments do not show)"
+    fi
+  else
+    mark_note "could not query repo1.maven.org (offline?)"
   fi
   info ""
 }
@@ -364,13 +298,7 @@ report_manual() {
 # ---------------------------------------------------------------------------
 
 cmd_status() {
-  local version="${1:-}" derived=0
-  if [ -z "$version" ]; then
-    version="$(version_from_checkout)" || die "\
-Usage: release.sh status <version>   (e.g. 41.3)
-No version given and none could be derived from target/checkout."
-    derived=1
-  fi
+  local version="$1"
 
   require_tool gh
   require_tool jq
@@ -379,34 +307,28 @@ No version given and none could be derived from target/checkout."
   local base; base="$(base_version_for "$version")"
 
   info "${C_BOLD}Release status for $version${C_RESET}  (tag: $tag)"
-  if [ "$derived" -eq 1 ]; then
-    info "${C_DIM}version taken from target/checkout${C_RESET}"
-  fi
   if [ "$base" != "$version" ]; then
     info "${C_DIM}Native installers use base version $base${C_RESET}"
   fi
   info ""
 
   report_tag "$version"
-  report_artifacts "$version"
-  report_scripts "$version"
   report_release "$version"
+  report_central "$version"
+  report_docker "$version"
   report_pages "$version"
   report_manual
-  report_docker "$version"
 }
 
 
 main() {
   local version="${1:-}"
   case "$version" in
-    -h|--help|help)
-      info "Usage: release-status.sh [version]   (default: from target/checkout)"
+    ''|-h|--help|help)
+      info "Usage: release-status.sh <version>   (e.g. 43.1)"
       exit 0
       ;;
   esac
-  # With no argument, cmd_status tries target/checkout and fails if there is
-  # nothing to derive from -- a forgotten version must not look like success.
   cmd_status "$version"
 }
 

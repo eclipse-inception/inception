@@ -1,0 +1,509 @@
+# Prepares a release
+# 
+# - tag the head of the branch it is started on
+# - build the tag once
+# - stages the Maven artifacts on Maven Central but does not publish them
+# - builds the installers from the same build
+# - builds the container image as a check, without pushing it
+# - creates a draft GitHub release with all downloads and their checksums.
+#
+#   gh workflow run release.yml --ref release/43.x -f version=43.1
+#
+# Nothing is public until `publish.yml` publishes the Central deployment and the draft, and then
+# builds the container image again from the published standalone jar and pushes it.
+#
+# The POMs carry the development version (`${revision}`, e.g. 43.1-SNAPSHOT); every Maven call here
+# passes the release version as `-Drevision`, and the commit date as `project.build.outputTimestamp`
+# so that the Maven build is reproducible. A job that left them out would build a snapshot.
+#
+# If a job fails, use "Re-run failed jobs": the tag is kept, and so is the Central deployment, which
+# is uploaded by the last step of the build job. The build is kept for a week; after that, the
+# installer and image jobs cannot be re-run. Starting the workflow again reuses the tag if it is
+# on the same commit, but stages a second deployment on Central; drop the first one with publish.yml.
+
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version, e.g. 43.1 or 44.0-beta-1"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.version }}
+  cancel-in-progress: false
+
+# Same version as in publish.yml
+env:
+  CENTRAL_STAGING_PLUGIN: org.eclipse.cbi.central:central-staging-plugins:1.4.8
+
+jobs:
+  tag:
+    name: Tag the release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      timestamp: ${{ steps.tag.outputs.timestamp }}
+      image: ${{ steps.tag.outputs.image }}
+
+    steps:
+    - name: Harden Runner
+      uses: step-security/harden-runner@v2.24.0
+      with:
+        egress-policy: audit
+
+    - name: Checkout repository
+      uses: actions/checkout@v7.0.1
+
+    - name: Check the version and tag the release
+      id: tag
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+        REF: ${{ github.ref }}
+      run: |
+        set -euo pipefail
+        source scripts/release-functions.shlib
+
+        case "$REF" in
+          refs/heads/main|refs/heads/release/*) ;;
+          *) die "Releases are cut from main or a release/... branch, not from $REF." ;;
+        esac
+        check_release_version "$VERSION" "$(pom_revision pom.xml)"
+
+        tag="$(tag_for "$VERSION")"
+        head="$(git rev-parse HEAD)"
+        remote="$(git ls-remote origin "refs/tags/$tag^{}" | awk '{print $1}')"
+        if [ -n "$remote" ]; then
+          [ "$remote" = "$head" ] || die "Tag $tag already exists at $remote, not at $head."
+          info "Tag $tag already points at $head - reusing it."
+        else
+          # The tagger is whoever started the release; GitHub's no-reply address keeps their email out
+          git config user.name "$GITHUB_ACTOR"
+          git config user.email "${GITHUB_ACTOR_ID}+${GITHUB_ACTOR}@users.noreply.github.com"
+          git tag -a "$tag" -m "Release $VERSION"
+          git push origin "refs/tags/$tag"
+        fi
+
+        {
+          echo "tag=$tag"
+          echo "timestamp=$(git log -1 --format=%cI HEAD)"
+          echo "image=$(image_repo_for "$VERSION")"
+        } >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build and stage on Maven Central
+    needs: tag
+    runs-on: ubuntu-latest
+
+    outputs:
+      deployment-id: ${{ steps.deploy.outputs.deployment-id }}
+
+    env:
+      VERSION: ${{ inputs.version }}
+      TIMESTAMP: ${{ needs.tag.outputs.timestamp }}
+      IMAGE: ${{ needs.tag.outputs.image }}
+
+    steps:
+    - name: Harden Runner
+      uses: step-security/harden-runner@v2.24.0
+      with:
+        egress-policy: audit
+
+    - name: Checkout release tag
+      uses: actions/checkout@v7.0.1
+      with:
+        ref: refs/tags/${{ needs.tag.outputs.tag }}
+
+    # No Maven cache in release builds: everything comes from Maven Central
+    - name: Set up JDK and Maven
+      uses: $/.github/actions/setup-build
+      with:
+        gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+
+    # Installs into the local repository as well, which the installer jobs below build from.
+    # Only bundles the Maven artifacts for Central: the last step of this job uploads the bundle,
+    # so that a step failing before it does not leave a deployment behind on a re-run.
+    - name: Build, install and bundle for Maven Central
+      shell: bash
+      env:
+        # `MAVEN_USERNAME` and `MAVEN_PASSWORD` are used in `~/.m2/settings.xml` written by the setup-build action
+        MAVEN_USERNAME: ${{ secrets.CENTRAL_SONATYPE_TOKEN_USERNAME }}
+        MAVEN_PASSWORD: ${{ secrets.CENTRAL_SONATYPE_TOKEN_PASSWORD }}
+        MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+      run: |
+        set -euo pipefail
+        mvn --show-version --batch-mode --errors --no-transfer-progress \
+          -DskipTests \
+          -DskipUpload=true \
+          "-Drevision=$VERSION" \
+          "-Dproject.build.outputTimestamp=$TIMESTAMP" \
+          -Pdkpro-release,publish-to-central \
+          clean deploy
+
+    - name: Sign the standalone jar
+      shell: bash
+      env:
+        MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+      run: |
+        set -euo pipefail
+        jar="inception/inception-dist-jar/target/eclipse-inception-incubation-$VERSION-standalone.jar"
+        gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
+          --armor --detach-sign "$jar" <<<"$MAVEN_GPG_PASSPHRASE"
+        gpg --verify "$jar.asc" "$jar"
+
+    - name: Collect the release assets
+      shell: bash
+      run: |
+        set -euo pipefail
+        source scripts/release-functions.shlib
+        assets=.release/assets
+        mkdir -p "$assets"
+        jar_dir=inception/inception-dist-jar/target
+        cp "$jar_dir/eclipse-inception-incubation-$VERSION-standalone.jar" \
+           "$jar_dir/eclipse-inception-incubation-$VERSION-standalone.jar.asc" \
+           "$jar_dir/eclipse-inception-incubation-$VERSION-standalone.spdx.json" \
+           "$assets/"
+        while IFS= read -r name; do
+          script_pins_version "$GENERATED_SCRIPTS_DIR/$name" "$IMAGE" "$VERSION"
+          cp "$GENERATED_SCRIPTS_DIR/$name" "$assets/"
+        done < <(release_scripts "$VERSION")
+        ls -l "$assets"
+
+    - name: Upload the release assets
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: assets-jar
+        path: .release/assets/
+        if-no-files-found: error
+
+    # The installer and image jobs build only their own module, against the artifacts installed
+    # here, so that every download contains the same bits. Kept for a week, because "Re-run failed
+    # jobs" downloads it again instead of rebuilding it.
+    - name: Upload the installed artifacts
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: maven-repo
+        path: |
+          ~/.m2/repository/org/eclipse/inception/
+          !**/*-sources.jar
+          !**/*-javadoc.jar
+          !**/*.asc
+        if-no-files-found: error
+        retention-days: 7
+        compression-level: 1
+
+    # For the release documentation on the website, see the developer guide
+    - name: Upload the documentation
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: docs
+        path: inception/inception-app-webapp/target/generated-docs/
+        if-no-files-found: error
+
+    # Last, so that "Re-run failed jobs" stages a second deployment only if this step failed.
+    # With rc-upload, because the publishing plugin cannot upload a bundle it built in an earlier
+    # Maven call. It waits until Central has validated the deployment, which stays staged (not
+    # automatically published); nothing is public yet.
+    - name: Stage on Maven Central
+      id: deploy
+      shell: bash
+      env:
+        # `MAVEN_USERNAME` and `MAVEN_PASSWORD` are used in `~/.m2/settings.xml` written by the setup-build action
+        MAVEN_USERNAME: ${{ secrets.CENTRAL_SONATYPE_TOKEN_USERNAME }}
+        MAVEN_PASSWORD: ${{ secrets.CENTRAL_SONATYPE_TOKEN_PASSWORD }}
+      run: |
+        set -euo pipefail
+        source scripts/release-functions.shlib
+        log="$RUNNER_TEMP/central-upload.log"
+        mvn --batch-mode --errors --no-transfer-progress --non-recursive \
+          "$CENTRAL_STAGING_PLUGIN:rc-upload" \
+          -Dcentral.bearerCreate=true -Dcentral.serverId=central-portal \
+          -Dcentral.syncBundleFile=target/central-publishing/central-bundle.zip \
+          "-Dcentral.bundleName=Eclipse INCEpTION $VERSION" \
+          -Dcentral.maxWaitTime=1800 -Dcentral.pollInterval=10 \
+          | tee "$log" \
+          || die "Staging failed; if a deployment ID is logged above, drop it with publish.yml."
+        id="$(sed -n 's/.*Upload initiated with deployment ID: *//p' "$log")"
+        [ -n "$id" ] || die "No deployment ID in the rc-upload log."
+        echo "deployment-id=$id" >> "$GITHUB_OUTPUT"
+
+  windows:
+    name: Build the Windows MSI
+    needs: [tag, build]
+    runs-on: windows-latest
+
+    steps:
+    - name: Harden Runner
+      uses: step-security/harden-runner@v2.24.0
+      with:
+        egress-policy: audit
+
+    - name: Checkout release tag
+      uses: actions/checkout@v7.0.1
+      with:
+        ref: refs/tags/${{ needs.tag.outputs.tag }}
+
+    - name: Set up JDK (x64) and Maven
+      uses: $/.github/actions/setup-build
+      with:
+        architecture: x64
+
+    - name: Download the installed artifacts
+      uses: actions/download-artifact@v8.0.2
+      with:
+        name: maven-repo
+        path: ~/.m2/repository/org/eclipse/inception
+
+    - name: Build MSI
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+        TIMESTAMP: ${{ needs.tag.outputs.timestamp }}
+      run: |
+        set -euo pipefail
+        echo "WiX:    $(where light.exe 2>/dev/null || echo MISSING)"
+        echo "Magick: $(where magick.exe 2>/dev/null || where convert.exe 2>/dev/null || echo MISSING)"
+        mvn --show-version --batch-mode --errors --no-transfer-progress \
+          -pl :inception-dist-win \
+          -Pdist-win \
+          "-Drevision=$VERSION" \
+          "-Dproject.build.outputTimestamp=$TIMESTAMP" \
+          -Djdk.x86_64.home="$JAVA_HOME" \
+          clean package
+
+    - name: Upload MSI
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: assets-msi
+        path: inception/inception-dist-win/target/jpackage-x86_64/*.msi
+        if-no-files-found: error
+        compression-level: 0
+
+  macos:
+    name: Build the macOS DMGs
+    needs: [tag, build]
+    runs-on: macos-latest
+
+    steps:
+    - name: Harden Runner
+      uses: step-security/harden-runner@v2.24.0
+      with:
+        egress-policy: audit
+
+    - name: Checkout release tag
+      uses: actions/checkout@v7.0.1
+      with:
+        ref: refs/tags/${{ needs.tag.outputs.tag }}
+
+    # Both architectures are built on one (Apple Silicon) runner; the x86_64 jpackage runs under
+    # Rosetta. The JDK set up last becomes JAVA_HOME and runs Maven.
+    - name: Set up JDK 25 (x64)
+      id: jdk-x64
+      uses: actions/setup-java@v6.3.0
+      with:
+        java-version: 25
+        distribution: 'temurin'
+        architecture: x64
+        check-latest: true
+
+    - name: Set up JDK (aarch64) and Maven
+      uses: $/.github/actions/setup-build
+      with:
+        architecture: aarch64
+
+    - name: Download the installed artifacts
+      uses: actions/download-artifact@v8.0.2
+      with:
+        name: maven-repo
+        path: ~/.m2/repository/org/eclipse/inception
+
+    # Unsigned until the Foundation's macOS signing is available: without mac.signing.identity,
+    # jpackage signs the app ad hoc and the DMG stays unsigned and not notarized
+    - name: Build DMGs
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+        TIMESTAMP: ${{ needs.tag.outputs.timestamp }}
+        JDK_X64: ${{ steps.jdk-x64.outputs.path }}
+      run: |
+        set -euo pipefail
+        mvn --show-version --batch-mode --errors --no-transfer-progress \
+          -pl :inception-dist-macos \
+          -Pdist-macos \
+          "-Drevision=$VERSION" \
+          "-Dproject.build.outputTimestamp=$TIMESTAMP" \
+          "-Djdk.aarch64.home=$JAVA_HOME" \
+          "-Djdk.x86_64.home=$JDK_X64" \
+          clean package
+
+    # Into one directory: the DMGs are in per-architecture directories, which upload-artifact
+    # would keep in the artifact
+    - name: Collect the DMGs
+      shell: bash
+      run: |
+        set -euo pipefail
+        mkdir -p .release/assets
+        cp inception/inception-dist-macos/target/jpackage-*/eclipse-inception-incubation-*.dmg \
+           .release/assets/
+        ls -l .release/assets
+
+    - name: Upload DMGs
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: assets-dmg
+        path: .release/assets/
+        if-no-files-found: error
+        compression-level: 0
+
+  docker:
+    name: Build the container image
+    needs: [tag, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+    - name: Harden Runner
+      uses: step-security/harden-runner@v2.24.0
+      with:
+        egress-policy: audit
+
+    - name: Checkout release tag
+      uses: actions/checkout@v7.0.1
+      with:
+        ref: refs/tags/${{ needs.tag.outputs.tag }}
+
+    - name: Set up JDK and Maven
+      uses: $/.github/actions/setup-build
+
+    - name: Download the installed artifacts
+      uses: actions/download-artifact@v8.0.2
+      with:
+        name: maven-repo
+        path: ~/.m2/repository/org/eclipse/inception
+
+    # The arm64 image is built under emulation. In a run: step because docker/setup-qemu-action is
+    # not on the organisation's action allow-list.
+    - name: Set up QEMU
+      shell: bash
+      run: |
+        sudo apt-get update -q
+        sudo apt-get install -y -q qemu-user-static
+
+    # Builds both platforms (release-docker) into the buildx cache and loads the native one, but
+    # pushes nothing: the deploy phase that pushes is not reached. publish.yml pushes the image.
+    - name: Build the image
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+        TIMESTAMP: ${{ needs.tag.outputs.timestamp }}
+        IMAGE: ${{ needs.tag.outputs.image }}
+      run: |
+        set -euo pipefail
+        mvn --show-version --batch-mode --errors --no-transfer-progress \
+          -pl :inception-dist-docker \
+          -Pdist-docker,release-docker \
+          "-Drevision=$VERSION" \
+          "-Dproject.build.outputTimestamp=$TIMESTAMP" \
+          "-Ddocker.image.name=$IMAGE" \
+          clean install
+
+  draft:
+    name: Draft the GitHub release
+    needs: [tag, build, windows, macos, docker]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    env:
+      VERSION: ${{ inputs.version }}
+      TAG: ${{ needs.tag.outputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+    - name: Harden Runner
+      uses: step-security/harden-runner@v2.24.0
+      with:
+        egress-policy: audit
+
+    # All tags, for the previous release in the notes
+    - name: Checkout release tag
+      uses: actions/checkout@v7.0.1
+      with:
+        ref: refs/tags/${{ needs.tag.outputs.tag }}
+        fetch-depth: 0
+
+    - name: Download the release assets
+      uses: actions/download-artifact@v8.0.2
+      with:
+        pattern: assets-*
+        merge-multiple: true
+        path: .release/assets
+
+    - name: Check the assets and write the checksums
+      shell: bash
+      run: |
+        set -euo pipefail
+        source scripts/release-functions.shlib
+        cd .release/assets
+        sha512sum -- * > "$CHECKSUM_FILE"
+        missing=0
+        while IFS='|' read -r label asset; do
+          if [ ! -f "$asset" ]; then
+            echo "::error::Missing $label: $asset"
+            missing=1
+          fi
+        done < <(expected_artifacts "$VERSION")
+        [ "$missing" -eq 0 ] || die "Not drafting a release with missing assets."
+        cat "$CHECKSUM_FILE"
+
+    # A draft that already exists keeps its notes, which may have been edited by hand; only its
+    # assets are replaced. A published release is never touched.
+    - name: Create or update the draft release
+      shell: bash
+      run: |
+        set -euo pipefail
+        source scripts/release-functions.shlib
+        if state="$(gh release view "$TAG" --repo "$REPO" --json isDraft --jq .isDraft 2>/dev/null)"; then
+          [ "$state" = "true" ] || die "Release $TAG is already published - not touching it."
+          info "A draft for $TAG exists - replacing its assets, keeping its notes."
+          gh release upload "$TAG" --repo "$REPO" --clobber .release/assets/*
+        else
+          scripts/release-notes.sh "$VERSION" > "$RUNNER_TEMP/notes.md"
+          prerelease=()
+          is_beta_version "$VERSION" && prerelease=(--prerelease)
+          gh release create "$TAG" --repo "$REPO" --draft --verify-tag \
+            --title "INCEpTION $VERSION" --notes-file "$RUNNER_TEMP/notes.md" \
+            ${prerelease[@]+"${prerelease[@]}"} .release/assets/*
+        fi
+
+    - name: Summary
+      shell: bash
+      env:
+        DEPLOYMENT_ID: ${{ needs.build.outputs.deployment-id }}
+        IMAGE: ${{ needs.tag.outputs.image }}
+      run: |
+        set -euo pipefail
+        url="$(gh release view "$TAG" --repo "${GITHUB_REPOSITORY}" --json url --jq .url)"
+        {
+          echo "## $TAG staged"
+          echo
+          echo "- Draft release: $url"
+          echo "- Container image: \`$IMAGE:$VERSION\` (built; publish.yml pushes it)"
+          echo "- Maven Central deployment: \`$DEPLOYMENT_ID\` (staged)"
+          echo
+          echo "Review the draft, then publish the Central deployment and the draft together:"
+          echo
+          echo '```'
+          echo "gh workflow run publish.yml -f action=publish -f tag=$TAG -f deployment-id=$DEPLOYMENT_ID"
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"

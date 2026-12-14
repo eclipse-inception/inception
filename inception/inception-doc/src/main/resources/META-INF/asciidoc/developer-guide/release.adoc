@@ -2,11 +2,13 @@
 
 == Prerequisites
 
-The Maven artifacts are published to Maven Central under the `org.eclipse.inception` namespace by
-GitHub Actions, using the Central token and the project signing key that the Eclipse Foundation
-provides as organisation secrets.
-Snapshots are published by the CI build of the `main` and `release/...` branches.
-Releases are staged by the *Stage release on Maven Central* workflow (`release-maven.yml`) and published by the *Publish or drop staged release on Maven Central* workflow (`release-maven-staging.yml`).
+Releases are cut on GitHub Actions, using the Central token and the project signing key that the Eclipse Foundation provides as organisation secrets.
+Nothing is built, signed or pushed on a maintainer's machine; you need the right to run workflows in the repository and the `gh` command line tool.
+
+* The *Release* workflow (`release.yml`) tags the release, builds it, stages the Maven artifacts on Maven Central, builds the installers, builds the container image as a check and creates a draft GitHub release with all downloads.
+* The *Publish a release* workflow (`publish.yml`) publishes the staged Maven Central deployment and the draft together and pushes the container image, or drops a staged deployment.
+
+Snapshots are published to Maven Central by the CI build of the `main` and `release/...` branches.
 
 
 [[sect_release_versions]]
@@ -36,7 +38,7 @@ A release is the same commit built with the release version on the command line,
 The `flatten-maven-plugin` writes the concrete version into the POMs that are installed and deployed.
 
 A release version must match the development version it is built from: `43.0` and `43.0-beta-1` are built from `43.0-SNAPSHOT`.
-The release script and the staging workflow refuse anything else, which catches a default that was not bumped after the previous release.
+The release workflow refuses anything else, which catches a default that was not bumped after the previous release.
 
 Bump the default in a pull request that changes the one line in the root `pom.xml`:
 
@@ -114,26 +116,26 @@ Do this when you want to do a feature release.
 
 == Running the release process
 
-`scripts/release.sh` runs the release in steps; `scripts/release.sh --help` describes them.
-`scripts/release.sh all` runs them all in order and stops at the first failure, and `scripts/release.sh status <version>` shows what is done and what is missing.
-
-. Check that the JDK version you are using corresponds to the minimum Java version specified in the system requirements section of the documentation. Building against a newer version might create a release that will not run on the minimum required version because usages of APIs not available in the minimum version may not be detected. You can check the JDK version that Maven is using with `mvn -version` and change it (temporarily) by setting `JAVA_HOME` to the path of the JDK version you need: `export JAVA_HOME="/path/to/jvm"`.
-. Run `scripts/release.sh maven` (or `scripts/release-maven.sh 43.1`); it asks for the release version (e.g. `43.1`) and checks it against the development version (see <<sect_release_versions>>). It tags `HEAD` (e.g. `inception-43.1`), pushes the tag, clones the tag into `target/checkout` and builds the release artifacts there with `-Drevision=43.1` and the commit date as `project.build.outputTimestamp`. Both are also written into `target/checkout/.mvn/maven.config`, so any later build in that folder builds the release version as well. It does not deploy anything and makes no commits.
-. Stage the Maven artifacts on Maven Central by running the *Stage release on Maven Central* workflow on the tag, e.g. `gh workflow run release-maven.yml -f tag=inception-43.1`. It uploads the artifacts as a deployment and waits until Central has validated it; nothing is public yet. The deployment ID is in the log of the workflow.
-. Publish the staged deployment with the *Publish or drop staged release on Maven Central* workflow, e.g. `gh workflow run release-maven-staging.yml -f action=publish -f deployment-id=<id>`. Use `action=list` to see the staged deployments and `action=drop` to discard one. A release published on Maven Central cannot be removed again.
+. Start the *Release* workflow on the branch to release from, with the release version (e.g. `43.1`), e.g. `gh workflow run release.yml --ref release/43.x -f version=43.1`.
+  It checks the version against the development version of the branch (see <<sect_release_versions>>) and tags the head of the branch (e.g. `inception-43.1`); no commits are made.
+  Then it builds the tag once, with `-Drevision=43.1` and the commit date as `project.build.outputTimestamp`, and from that build:
+** stages the Maven artifacts on Maven Central; nothing is public there yet,
+** signs the standalone jar with the project key,
+** builds the Windows MSI and the macOS DMGs for Apple Silicon and Intel,
+** builds the container image for both platforms, without pushing it, see <<sect_release_container_image>>,
+** creates a draft GitHub release with the generated changelog, all downloads and a `SHA512SUMS` file.
 . Bump the development version of the released branch in a pull request (e.g. `43.1-SNAPSHOT` -> `43.2-SNAPSHOT`), unless the release was a beta, see <<sect_release_versions>>.
-. The released standalone jar is now in `target/checkout/inception/inception-dist-jar/target/` (*not* in `inception/inception-dist-jar/target/`).
+. Review the draft on the link:https://github.com/eclipse-inception/inception/releases[releases page] and edit its notes. The issues that were solved with this release can be found by filtering issues by milestones.
+. Publish the release with the *Publish a release* workflow. The summary of the release workflow run shows the command, with the ID of the Maven Central deployment, e.g. `gh workflow run publish.yml -f action=publish -f tag=inception-43.1 -f deployment-id=<id>`.
+  It checks that the draft carries every expected download, publishes the deployment on Maven Central, then publishes the draft, then pushes the container image.
+  A release published on Maven Central cannot be removed again.
+  The draft and the image are published in jobs of their own: if only one of them fails, use *Re-run failed jobs* on the run rather than starting the workflow again, which would try to publish the Central deployment a second time and fail.
+  The draft is marked as the latest release unless a newer final release exists, so a bugfix release of an older line does not take over that label; betas are published as pre-releases.
+. Check the result with `scripts/release-status.sh 43.1`. It reads the tag, the GitHub release, Maven Central, the container registry and the website, and lists the steps it cannot check.
 
-== Making the release available
+The macOS DMGs are not signed or notarized yet. The application inside is signed ad hoc, so macOS refuses to open it at first; the release notes have to tell users to allow it under *System Settings* > *Privacy & Security* > *Open Anyway*.
 
-. Sign the standalone jar with `gpg --detach-sign --armor`, which writes the signature next to it as a `.asc` file. The release scripts expect it there.
-. Build the remaining release artifacts from `target/checkout` and create the GitHub release:
-** `scripts/release.sh macos` builds, signs and notarizes the macOS DMGs. It needs the signing identity and notarization profile from the `macos-signing` profile in your `~/.m2/settings.xml`.
-** `scripts/release.sh windows` builds the Windows MSI with the *Build Windows MSI* workflow on the tag and downloads it.
-** `scripts/release.sh docker` builds and pushes the container image, see <<sect_release_container_image>>.
-** `scripts/release.sh draft` creates the GitHub release as a draft, with the generated changelog.
-** `scripts/release.sh upload` attaches the artifacts to the draft. It can be re-run as artifacts become available.
-. Review the draft on the link:https://github.com/eclipse-inception/inception/releases[releases page] and publish it. The issues that were solved with this release can be found by filtering issues by milestones.
+To preview the release notes, run `scripts/release-notes.sh 43.1` after fetching the tags.
 
 == Update GitHub milestones
 
@@ -147,17 +149,23 @@ After the new version was successfully deployed, the footer on the webpage of th
 == Updating documentation
 
 Checkout or go into the `eclipse-inception.github.io` repository and create a new branch.
-In order to publish the documentation for this new release, copy the data from the INCEpTION repository that was just released under `target/checkout/inception/inception-app-webapp/target/generated-docs` into a version folder under `releases/{version}/docs` in the documentation repository.
+In order to publish the documentation for this new release, download the `docs` artifact of the release workflow run (e.g. `gh run download <run-id> -n docs -D docs`) and copy its content into a version folder under `releases/{version}/docs` in the documentation repository.
 Also update the `_data/releases.yml` file. Create a pull request for this as well.
 
 [[sect_release_container_image]]
 == Publish the container image
 
 Final releases go to `ghcr.io/eclipse-inception/inception`, betas to `ghcr.io/eclipse-inception/inception-snapshots`.
-Your GitHub account needs push rights to these packages, and Docker needs to be logged in to the registry: `docker login ghcr.io`, using a personal access token with the `write:packages` scope as the password.
+The image is built for `linux/amd64` and `linux/arm64`, tagged with the version and as `latest`.
+The release workflow builds it only as a check, so that nothing is public before the release is published.
+The publish workflow builds it again once the GitHub release is published, from the standalone jar of that release, which it checks against the release's `SHA512SUMS`, and pushes it with the workflow's own token.
+The image is not reproducible, so the pushed image is a second build, but it contains the same jar as the download.
 
-`scripts/release.sh docker` builds the image for `linux/amd64` and `linux/arm64` from `target/checkout` and pushes it to the right repository for the version.
-To do the same by hand, e.g. for an older release, check out the release tag, build it, then push the image from the `inception-dist-docker` module only:
+Push to these packages only from the publish workflow.
+A package that was first pushed from a personal login is not linked to the repository, and the workflow then has no right to push to it until the repository is added under the package's *Manage Actions access* settings.
+A new package is private; an organisation owner has to make it public once, after its first push.
+
+To push the image of an older release by hand, check out its tag, build it, then push the image from the `inception-dist-docker` module only, logged in with `docker login ghcr.io` and a personal access token with the `write:packages` scope:
 
 [source,bash]
 ----
@@ -166,14 +174,17 @@ mvn -pl :inception-dist-docker -Pdist-docker,release-docker clean deploy \
   -Drevision=43.1 -Ddocker.image.name=ghcr.io/eclipse-inception/inception
 ----
 
-After successfully publishing, the GitHub package will show your released version as the latest version.
-
 == Aborting and re-running a release
 
-The release script can be re-run: it reuses a release tag that already points at `HEAD` and
-recreates `target/checkout` each time.
+If a job of the release workflow fails, fix the cause and use *Re-run failed jobs* on the workflow run: the tag is kept, and so are the build and the Maven Central deployment once the build job has succeeded.
+The build is kept for a week: after that, a re-run of the Windows, macOS or Docker job fails to download it, and the workflow has to be started again.
+The build job uploads the deployment to Maven Central as its last step, so a re-run of a failed build job builds again but does not leave a second deployment behind.
+Starting the workflow again for the same version reuses the tag if it still points at the head of the branch, refuses to run if the branch has moved on, and stages a second deployment on Maven Central; drop the first one.
+A draft release that already exists keeps its notes, only its downloads are replaced.
 
-To abort a release before anything was staged or published, delete the tag locally and on the
-remote (`git tag -d inception-43.1` and `git push origin :refs/tags/inception-43.1`).
-There are no release commits to revert.
-Drop a staged deployment on Maven Central with `gh workflow run release-maven-staging.yml -f action=drop -f deployment-id=<id>`.
+To abort a release before it is published:
+
+. Drop the staged deployment on Maven Central: `gh workflow run publish.yml -f action=drop -f deployment-id=<id>`. Use `-f action=list` to see the staged deployments.
+. Delete the draft release and the tag: `gh release delete inception-43.1 --cleanup-tag`. There are no release commits to revert.
+
+No container image has been pushed before the release is published, so there is none to delete.

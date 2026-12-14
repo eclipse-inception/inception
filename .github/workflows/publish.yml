@@ -1,0 +1,276 @@
+# Publishes a release that release.yml has staged, or drops it.
+#
+#   publish  publishes the staged Maven Central deployment, then the draft GitHub release of the tag,
+#            then builds the container image from the released standalone jar and pushes it
+#   drop     drops the staged Maven Central deployment; delete the draft release and the tag by hand
+#   list     lists the deployments staged on Maven Central
+#
+#   gh workflow run publish.yml -f action=publish -f tag=inception-43.1 -f deployment-id=<id>
+#
+# release.yml prints the exact command in its summary. A release published on Maven Central cannot
+# be removed again, so publish refuses to start unless the draft carries every expected asset.
+#
+# The Central Portal UI is not available to the project, only the Central token, so Central is
+# reached through the Central Publisher API with the Eclipse CBI central-staging-plugins.
+
+name: Publish a release
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        required: true
+        type: choice
+        options:
+          - list
+          - publish
+          - drop
+        default: list
+      tag:
+        description: "Release tag, e.g. inception-43.1 (for 'publish')"
+        required: false
+        type: string
+        default: ""
+      deployment-id:
+        description: "Maven Central deployment ID, from the summary of the release workflow or from 'list' (for 'publish' and 'drop')"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+# Same version as in release.yml
+env:
+  CENTRAL_STAGING_PLUGIN: org.eclipse.cbi.central:central-staging-plugins:1.4.8
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    env:
+      ACTION: ${{ inputs.action }}
+      TAG: ${{ inputs.tag }}
+      DEPLOYMENT_ID: ${{ inputs.deployment-id }}
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+    - name: Harden Runner
+      uses: step-security/harden-runner@v2.24.0
+      with:
+        egress-policy: audit
+
+    # The Central goals require a project; the root POM is enough (run non-recursively)
+    - name: Checkout repository
+      uses: actions/checkout@v7.0.1
+
+    - name: Check the inputs and the draft release
+      shell: bash
+      run: |
+        set -euo pipefail
+        source scripts/release-functions.shlib
+        case "$ACTION" in
+          publish|drop)
+            [[ "$DEPLOYMENT_ID" =~ ^[0-9a-fA-F-]+$ ]] \
+              || die "'$ACTION' needs the deployment ID of a staged deployment."
+            ;;
+        esac
+        [ "$ACTION" = publish ] || exit 0
+
+        version="${TAG#inception-}"
+        [ "$TAG" = "$(tag_for "$version")" ] && is_release_version "$version" \
+          || die "'publish' needs a release tag such as inception-43.1, not '$TAG'."
+        release="$(gh release view "$TAG" --repo "$REPO" --json isDraft,assets 2>/dev/null)" \
+          || die "No draft release for $TAG - run the release workflow first."
+        [ "$(jq -r .isDraft <<<"$release")" = "true" ] || die "Release $TAG is already published."
+        missing=0
+        while IFS='|' read -r label asset; do
+          if ! jq -e --arg n "$asset" '.assets[] | select(.name == $n)' <<<"$release" >/dev/null; then
+            echo "::error::The draft of $TAG has no $label ($asset)"
+            missing=1
+          fi
+        done < <(expected_artifacts "$version")
+        [ "$missing" -eq 0 ] || die "Not publishing a release with missing assets."
+
+    - name: Set up JDK and Maven
+      uses: $/.github/actions/setup-build
+
+    - name: Maven Central - ${{ inputs.action }}
+      shell: bash
+      env:
+        # `MAVEN_USERNAME` and `MAVEN_PASSWORD` are used in `~/.m2/settings.xml` written by the setup-build action
+        MAVEN_USERNAME: ${{ secrets.CENTRAL_SONATYPE_TOKEN_USERNAME }}
+        MAVEN_PASSWORD: ${{ secrets.CENTRAL_SONATYPE_TOKEN_PASSWORD }}
+      run: |
+        set -euo pipefail
+        mvn_args=(--batch-mode --errors --no-transfer-progress --non-recursive -Dcentral.bearerCreate=true -Dcentral.serverId=central-portal)
+        case "$ACTION" in
+          list)
+            mvn "${mvn_args[@]}" "$CENTRAL_STAGING_PLUGIN:rc-list" -Dcentral.namespace=org.eclipse.inception
+            ;;
+          publish|drop)
+            # Drop only removes failed deployments unless told otherwise
+            extra=()
+            [ "$ACTION" = drop ] && extra=(-Dcentral.removeFailedOnly=false)
+            mvn "${mvn_args[@]}" "$CENTRAL_STAGING_PLUGIN:rc-$ACTION" \
+              -Dcentral.deploymentId="$DEPLOYMENT_ID" "${extra[@]}"
+            ;;
+        esac
+
+    - name: Summary
+      if: inputs.action == 'drop'
+      shell: bash
+      run: |
+        {
+          echo "Dropped the Maven Central deployment \`$DEPLOYMENT_ID\`."
+          echo
+          echo "If the whole release is abandoned, also delete the draft release and the tag:"
+          echo
+          echo '```'
+          echo "gh release delete <tag> --cleanup-tag"
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+
+  # A job of its own: once Central has published, the deployment cannot be published again, so if
+  # this job fails, "Re-run failed jobs" retries only the GitHub release.
+  github-release:
+    needs: publish
+    if: inputs.action == 'publish'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    env:
+      TAG: ${{ inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+    - name: Harden Runner
+      uses: step-security/harden-runner@v2.24.0
+      with:
+        egress-policy: audit
+
+    - name: Checkout repository
+      uses: actions/checkout@v7.0.1
+
+    # Marked as the latest release only if no newer final release exists, so that a bugfix release
+    # of an older line does not take over the "Latest" label. Betas never get it.
+    - name: Publish the GitHub release
+      shell: bash
+      run: |
+        set -euo pipefail
+        source scripts/release-functions.shlib
+        version="${TAG#inception-}"
+        latest=false
+        if ! is_beta_version "$version"; then
+          current="$(gh api "repos/$REPO/releases/latest" --jq .tag_name 2>/dev/null || true)"
+          if [ -z "$current" ] \
+             || [ "$(printf '%s\n%s\n' "$current" "$TAG" | sort -V | tail -1)" = "$TAG" ]; then
+            latest=true
+          fi
+        fi
+        gh release edit "$TAG" --repo "$REPO" --draft=false --latest="$latest"
+        gh release view "$TAG" --repo "$REPO" --json url --jq .url
+
+  # After the GitHub release, so that the image is built from the standalone jar that the release
+  # offers for download (checked against its SHA512SUMS) instead of from a second build of the tag.
+  # A job of its own, so that "Re-run failed jobs" retries only the image.
+  image:
+    needs: github-release
+    if: inputs.action == 'publish'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    env:
+      TAG: ${{ inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+    - name: Harden Runner
+      uses: step-security/harden-runner@v2.24.0
+      with:
+        egress-policy: audit
+
+    - name: Checkout release tag
+      uses: actions/checkout@v7.0.1
+      with:
+        ref: refs/tags/${{ inputs.tag }}
+
+    - name: Set up JDK and Maven
+      uses: $/.github/actions/setup-build
+
+    - name: Install the released standalone jar
+      id: jar
+      shell: bash
+      run: |
+        set -euo pipefail
+        source scripts/release-functions.shlib
+        version="${TAG#inception-}"
+        jar="eclipse-inception-incubation-$version-standalone.jar"
+        gh release download "$TAG" --repo "$REPO" --dir "$RUNNER_TEMP/release" \
+          --pattern "$jar" --pattern "$CHECKSUM_FILE"
+        (cd "$RUNNER_TEMP/release" && sha512sum --check --ignore-missing --strict "$CHECKSUM_FILE")
+        mvn --batch-mode --errors --no-transfer-progress --non-recursive install:install-file \
+          "-Dfile=$RUNNER_TEMP/release/$jar" \
+          -DgroupId=org.eclipse.inception -DartifactId=inception-dist-jar \
+          "-Dversion=$version" -Dclassifier=standalone -Dpackaging=jar
+        {
+          echo "version=$version"
+          echo "timestamp=$(git log -1 --format=%cI HEAD)"
+          echo "image=$(image_repo_for "$version")"
+        } >> "$GITHUB_OUTPUT"
+
+    # The arm64 image is built under emulation. In a run: step because docker/setup-qemu-action is
+    # not on the organisation's action allow-list.
+    - name: Set up QEMU
+      shell: bash
+      run: |
+        sudo apt-get update -q
+        sudo apt-get install -y -q qemu-user-static
+
+    # The first push to each package has to come from this workflow, so that the package is linked
+    # to the repository and GITHUB_TOKEN keeps its push access. In a run: step because
+    # docker/login-action is not on the organisation's action allow-list.
+    - name: Log in to ghcr.io
+      shell: bash
+      run: |
+        set -euo pipefail
+        docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<<"$GH_TOKEN"
+
+    # Betas go to inception-snapshots, final releases to inception (image_repo_for), tagged with the
+    # version and as latest. Builds both platforms (release-docker) and pushes them.
+    - name: Build and push the image
+      shell: bash
+      env:
+        VERSION: ${{ steps.jar.outputs.version }}
+        TIMESTAMP: ${{ steps.jar.outputs.timestamp }}
+        IMAGE: ${{ steps.jar.outputs.image }}
+      run: |
+        set -euo pipefail
+        mvn --show-version --batch-mode --errors --no-transfer-progress \
+          -pl :inception-dist-docker \
+          -Pdist-docker,release-docker \
+          "-Drevision=$VERSION" \
+          "-Dproject.build.outputTimestamp=$TIMESTAMP" \
+          "-Ddocker.image.name=$IMAGE" \
+          clean deploy
+
+    - name: Summary
+      shell: bash
+      env:
+        IMAGE: ${{ steps.jar.outputs.image }}
+        VERSION: ${{ steps.jar.outputs.version }}
+      run: echo "Pushed the container image \`$IMAGE:$VERSION\`." >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Log out of ghcr.io
+      if: always()
+      run: docker logout ghcr.io
