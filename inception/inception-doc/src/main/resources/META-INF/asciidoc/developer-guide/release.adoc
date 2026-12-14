@@ -6,7 +6,8 @@ Releases are cut on GitHub Actions, using the Central token and the project sign
 Nothing is built, signed or pushed on a maintainer's machine; you need the right to run workflows in the repository and the `gh` command line tool.
 
 * The *Release* workflow (`release.yml`) tags the release, builds it, stages the Maven artifacts on Maven Central, builds the installers, builds the container image as a check and creates a draft GitHub release with all downloads.
-* The *Publish a release* workflow (`publish.yml`) publishes the staged Maven Central deployment and the draft together and pushes the container image, or drops a staged deployment.
+* The *Publish a release* workflow (`publish.yml`) publishes the staged Maven Central deployment and the draft together and pushes the container image.
+* The *Maven Central staging* workflow (`central.yml`) lists the deployments staged on Maven Central in its run summary, or drops one and then lists what is left.
 
 Snapshots are published to Maven Central by the CI build of the `main` and `release/...` branches.
 
@@ -126,7 +127,7 @@ Do this when you want to do a feature release.
 ** creates a draft GitHub release with the generated changelog, all downloads and a `SHA512SUMS` file.
 . Bump the development version of the released branch in a pull request (e.g. `43.1-SNAPSHOT` -> `43.2-SNAPSHOT`), unless the release was a beta, see <<sect_release_versions>>.
 . Review the draft on the link:https://github.com/eclipse-inception/inception/releases[releases page] and edit its notes. The issues that were solved with this release can be found by filtering issues by milestones.
-. Publish the release with the *Publish a release* workflow. The summary of the release workflow run shows the command, with the ID of the Maven Central deployment, e.g. `gh workflow run publish.yml -f action=publish -f tag=inception-43.1 -f deployment-id=<id>`.
+. Publish the release with the *Publish a release* workflow. The summary of the release workflow run shows the command, with the ID of the Maven Central deployment, e.g. `gh workflow run publish.yml -f tag=inception-43.1 -f deployment-id=<id>`.
   It checks that the draft carries every expected download, publishes the deployment on Maven Central, then publishes the draft, then pushes the container image.
   A release published on Maven Central cannot be removed again.
   The draft and the image are published in jobs of their own: if only one of them fails, use *Re-run failed jobs* on the run rather than starting the workflow again, which would try to publish the Central deployment a second time and fail.
@@ -184,7 +185,7 @@ A draft release that already exists keeps its notes, only its downloads are repl
 
 To abort a release before it is published:
 
-. Drop the staged deployment on Maven Central: `gh workflow run publish.yml -f action=drop -f deployment-id=<id>`. Use `-f action=list` to see the staged deployments.
+. Drop the staged deployment on Maven Central: `gh workflow run central.yml -f action=drop -f deployment-id=<id>`. Run it with `-f action=list` to see the staged deployments; the summary of the run lists them with the commands to publish or drop each.
 . Delete the draft release and the tag: `gh release delete inception-43.1 --cleanup-tag`. There are no release commits to revert.
 
 No container image has been pushed before the release is published, so there is none to delete.

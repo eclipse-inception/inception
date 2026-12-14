@@ -1,0 +1,170 @@
+# Lists the deployments staged on Maven Central, or drops one and then lists what is left.
+#
+#   list  writes the staged deployments of org.eclipse.inception to the run summary
+#   drop  drops the given deployment, then lists
+#
+#   gh workflow run central.yml -f action=list
+#   gh workflow run central.yml -f action=drop -f deployment-id=<id>
+#
+# A deployment is staged by release.yml and published by publish.yml. Drop one that is not going
+# to be published, e.g. after starting the release workflow a second time.
+#
+# The Central Portal UI is not available to the project, only the Central token, so this talks to
+# the Central Publisher API directly. Listing uses the endpoint the Eclipse CBI
+# central-staging-plugins use for rc-list, which Sonatype does not document; only it returns the
+# deployments of a namespace.
+
+name: Maven Central staging
+run-name: "Maven Central: ${{ inputs.action }} ${{ inputs.deployment-id }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        required: true
+        type: choice
+        options:
+          - list
+          - drop
+        default: list
+      deployment-id:
+        description: "Maven Central deployment ID to drop, from the summary of the release workflow or from 'list' (for 'drop')"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+# Shares the group with publish.yml, so that a drop cannot run while a deployment is published
+concurrency:
+  group: central
+  cancel-in-progress: false
+
+env:
+  CENTRAL_API: https://central.sonatype.com/api/v1/publisher
+  NAMESPACE: org.eclipse.inception
+
+jobs:
+  central:
+    name: "Maven Central: ${{ inputs.action }}"
+    runs-on: ubuntu-latest
+
+    env:
+      DEPLOYMENT_ID: ${{ inputs.deployment-id }}
+
+    steps:
+    - name: Harden Runner
+      uses: step-security/harden-runner@v2.24.0
+      with:
+        egress-policy: audit
+
+    - name: Checkout repository
+      uses: actions/checkout@v7.0.1
+
+    # The Central token is a user name and password; the API takes them base64-encoded as a bearer
+    # token
+    - name: Create the Central token
+      shell: bash
+      env:
+        CENTRAL_USERNAME: ${{ secrets.CENTRAL_SONATYPE_TOKEN_USERNAME }}
+        CENTRAL_PASSWORD: ${{ secrets.CENTRAL_SONATYPE_TOKEN_PASSWORD }}
+      run: |
+        set -euo pipefail
+        token="$(printf '%s:%s' "$CENTRAL_USERNAME" "$CENTRAL_PASSWORD" | base64 -w0)"
+        echo "::add-mask::$token"
+        echo "CENTRAL_TOKEN=$token" >> "$GITHUB_ENV"
+
+    # Central drops only deployments that have not been published (VALIDATED or FAILED)
+    - name: Drop the deployment
+      if: inputs.action == 'drop'
+      shell: bash
+      run: |
+        set -euo pipefail
+        source scripts/release-functions.shlib
+        [[ "$DEPLOYMENT_ID" =~ ^[0-9a-fA-F-]+$ ]] \
+          || die "'drop' needs the deployment ID of a staged deployment."
+        curl --silent --show-error --fail-with-body -X DELETE \
+          -H "Authorization: Bearer $CENTRAL_TOKEN" \
+          "$CENTRAL_API/deployment/$DEPLOYMENT_ID"
+        info "Dropped the Maven Central deployment $DEPLOYMENT_ID."
+        {
+          echo "Dropped the Maven Central deployment \`$DEPLOYMENT_ID\`."
+          echo
+          echo "If the whole release is abandoned, also delete the draft release and the tag:"
+          echo
+          echo '```'
+          echo "gh release delete <tag> --cleanup-tag"
+          echo '```'
+          echo
+        } >> "$GITHUB_STEP_SUMMARY"
+
+    # Also after a failed drop, to show the state of the deployment that could not be dropped
+    - name: List the deployments
+      if: ${{ !cancelled() }}
+      shell: bash
+      run: |
+        set -euo pipefail
+        source scripts/release-functions.shlib
+        response="$(curl --silent --show-error --fail-with-body -X POST \
+          -H "Authorization: Bearer $CENTRAL_TOKEN" \
+          -H 'Content-Type: application/json' \
+          -H 'Accept: application/json' \
+          --data "$(jq -cn --arg ns "$NAMESPACE" \
+            '{page: 0, size: 500, sortField: "createTimestamp", sortDirection: "desc", pathStarting: $ns}')" \
+          "$CENTRAL_API/deployments/files")"
+
+        # One line per deployment: id, state, created (UTC), versions, number of components
+        rows="$(jq -r '
+          .deployments[]? | [
+            .deploymentId,
+            .deploymentState,
+            (.createTimestamp | if type == "number" then (. / 1000 | floor | strftime("%Y-%m-%d %H:%M")) else tostring end),
+            ([.deployedComponentVersions[]?.purl // empty | capture("@(?<v>[^?]+)").v] | unique | join(", ")),
+            (.deployedComponentVersions // [] | length)
+          ] | @tsv' <<<"$response")"
+        info "$rows"
+
+        {
+          echo "## Deployments of \`$NAMESPACE\` on Maven Central"
+          echo
+          if [ -z "$rows" ]; then
+            echo "None."
+          else
+            echo "| Deployment | State | Created (UTC) | Version | Components |"
+            echo "| --- | --- | --- | --- | --- |"
+            while IFS=$'\t' read -r id state created versions components; do
+              echo "| \`$id\` | $state | $created | $versions | $components |"
+            done <<<"$rows"
+
+            errors="$(jq -r '
+              .deployments[]? | .deploymentId as $id
+              | .deployedComponentVersions[]? | select((.errors // []) | length > 0)
+              | "- `\($id)` \(.purl): \(.errors | map(if type == "string" then . else tojson end) | join("; "))"
+              ' <<<"$response")"
+            if [ -n "$errors" ]; then
+              echo
+              echo "### Errors"
+              echo
+              echo "$errors"
+            fi
+
+            # Commands only for deployments that can still be published or dropped
+            commands="$(while IFS=$'\t' read -r id state created versions components; do
+              [ "$state" = VALIDATED ] || [ "$state" = FAILED ] || continue
+              if [ "$state" = VALIDATED ] && is_release_version "$versions"; then
+                echo "gh workflow run publish.yml -f tag=$(tag_for "$versions") -f deployment-id=$id"
+              fi
+              echo "gh workflow run central.yml -f action=drop -f deployment-id=$id"
+            done <<<"$rows")"
+            if [ -n "$commands" ]; then
+              echo
+              echo "### Commands"
+              echo
+              echo '```'
+              echo "$commands"
+              echo '```'
+            fi
+          fi
+        } >> "$GITHUB_STEP_SUMMARY"

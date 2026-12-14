@@ -19,7 +19,7 @@
 # If a job fails, use "Re-run failed jobs": the tag is kept, and so is the Central deployment, which
 # is uploaded by the last step of the build job. The build is kept for a week; after that, the
 # installer and image jobs cannot be re-run. Starting the workflow again reuses the tag if it is
-# on the same commit, but stages a second deployment on Central; drop the first one with publish.yml.
+# on the same commit, but stages a second deployment on Central; drop the first one with central.yml.
 
 name: Release
 
@@ -231,9 +231,9 @@ jobs:
           "-Dcentral.bundleName=Eclipse INCEpTION $VERSION" \
           -Dcentral.maxWaitTime=1800 -Dcentral.pollInterval=10 \
           | tee "$log" \
-          || die "Staging failed; if a deployment ID is logged above, drop it with publish.yml."
+          || die "Staging failed; if a deployment ID is logged above, drop it with central.yml."
         id="$(sed -n 's/.*Upload initiated with deployment ID: *//p' "$log")"
-        [ -n "$id" ] || die "No deployment ID in the rc-upload log."
+        [ -n "$id" ] || die "No deployment ID in the rc-upload log; find it with: gh workflow run central.yml -f action=list"
         echo "deployment-id=$id" >> "$GITHUB_OUTPUT"
 
   windows:
@@ -492,6 +492,6 @@ jobs:
           echo "Review the draft, then publish the Central deployment and the draft together:"
           echo
           echo '```'
-          echo "gh workflow run publish.yml -f action=publish -f tag=$TAG -f deployment-id=$DEPLOYMENT_ID"
+          echo "gh workflow run publish.yml -f tag=$TAG -f deployment-id=$DEPLOYMENT_ID"
           echo '```'
         } >> "$GITHUB_STEP_SUMMARY"

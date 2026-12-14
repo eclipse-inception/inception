@@ -1,48 +1,36 @@
-# Publishes a release that release.yml has staged, or drops it.
+# Publishes a release that release.yml has staged: the Maven Central deployment, then the draft
+# GitHub release of the tag, then the container image, built from the released standalone jar.
 #
-#   publish  publishes the staged Maven Central deployment, then the draft GitHub release of the tag,
-#            then builds the container image from the released standalone jar and pushes it
-#   drop     drops the staged Maven Central deployment; delete the draft release and the tag by hand
-#   list     lists the deployments staged on Maven Central
-#
-#   gh workflow run publish.yml -f action=publish -f tag=inception-43.1 -f deployment-id=<id>
+#   gh workflow run publish.yml -f tag=inception-43.1 -f deployment-id=<id>
 #
 # release.yml prints the exact command in its summary. A release published on Maven Central cannot
-# be removed again, so publish refuses to start unless the draft carries every expected asset.
+# be removed again, so this refuses to start unless the draft carries every expected asset. To list
+# or drop staged deployments, use central.yml.
 #
 # The Central Portal UI is not available to the project, only the Central token, so Central is
 # reached through the Central Publisher API with the Eclipse CBI central-staging-plugins.
 
 name: Publish a release
+run-name: "Publish ${{ inputs.tag }}"
 
 on:
   workflow_dispatch:
     inputs:
-      action:
-        description: "What to do"
-        required: true
-        type: choice
-        options:
-          - list
-          - publish
-          - drop
-        default: list
       tag:
-        description: "Release tag, e.g. inception-43.1 (for 'publish')"
-        required: false
+        description: "Release tag, e.g. inception-43.1"
+        required: true
         type: string
-        default: ""
       deployment-id:
-        description: "Maven Central deployment ID, from the summary of the release workflow or from 'list' (for 'publish' and 'drop')"
-        required: false
+        description: "Maven Central deployment ID, from the summary of the release workflow or of the Maven Central staging workflow"
+        required: true
         type: string
-        default: ""
 
 permissions:
   contents: read
 
+# Shares the group with central.yml, so that a drop cannot run while a deployment is published
 concurrency:
-  group: publish
+  group: central
   cancel-in-progress: false
 
 # Same version as in release.yml
@@ -50,13 +38,13 @@ env:
   CENTRAL_STAGING_PLUGIN: org.eclipse.cbi.central:central-staging-plugins:1.4.8
 
 jobs:
-  publish:
+  central:
+    name: Publish on Maven Central
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
 
     env:
-      ACTION: ${{ inputs.action }}
       TAG: ${{ inputs.tag }}
       DEPLOYMENT_ID: ${{ inputs.deployment-id }}
       GH_TOKEN: ${{ github.token }}
@@ -76,17 +64,12 @@ jobs:
       run: |
         set -euo pipefail
         source scripts/release-functions.shlib
-        case "$ACTION" in
-          publish|drop)
-            [[ "$DEPLOYMENT_ID" =~ ^[0-9a-fA-F-]+$ ]] \
-              || die "'$ACTION' needs the deployment ID of a staged deployment."
-            ;;
-        esac
-        [ "$ACTION" = publish ] || exit 0
+        [[ "$DEPLOYMENT_ID" =~ ^[0-9a-fA-F-]+$ ]] \
+          || die "Not a Maven Central deployment ID: '$DEPLOYMENT_ID'."
 
         version="${TAG#inception-}"
         [ "$TAG" = "$(tag_for "$version")" ] && is_release_version "$version" \
-          || die "'publish' needs a release tag such as inception-43.1, not '$TAG'."
+          || die "Not a release tag such as inception-43.1: '$TAG'."
         release="$(gh release view "$TAG" --repo "$REPO" --json isDraft,assets 2>/dev/null)" \
           || die "No draft release for $TAG - run the release workflow first."
         [ "$(jq -r .isDraft <<<"$release")" = "true" ] || die "Release $TAG is already published."
@@ -102,7 +85,7 @@ jobs:
     - name: Set up JDK and Maven
       uses: $/.github/actions/setup-build
 
-    - name: Maven Central - ${{ inputs.action }}
+    - name: Publish the Maven Central deployment
       shell: bash
       env:
         # `MAVEN_USERNAME` and `MAVEN_PASSWORD` are used in `~/.m2/settings.xml` written by the setup-build action
@@ -110,39 +93,14 @@ jobs:
         MAVEN_PASSWORD: ${{ secrets.CENTRAL_SONATYPE_TOKEN_PASSWORD }}
       run: |
         set -euo pipefail
-        mvn_args=(--batch-mode --errors --no-transfer-progress --non-recursive -Dcentral.bearerCreate=true -Dcentral.serverId=central-portal)
-        case "$ACTION" in
-          list)
-            mvn "${mvn_args[@]}" "$CENTRAL_STAGING_PLUGIN:rc-list" -Dcentral.namespace=org.eclipse.inception
-            ;;
-          publish|drop)
-            # Drop only removes failed deployments unless told otherwise
-            extra=()
-            [ "$ACTION" = drop ] && extra=(-Dcentral.removeFailedOnly=false)
-            mvn "${mvn_args[@]}" "$CENTRAL_STAGING_PLUGIN:rc-$ACTION" \
-              -Dcentral.deploymentId="$DEPLOYMENT_ID" "${extra[@]}"
-            ;;
-        esac
-
-    - name: Summary
-      if: inputs.action == 'drop'
-      shell: bash
-      run: |
-        {
-          echo "Dropped the Maven Central deployment \`$DEPLOYMENT_ID\`."
-          echo
-          echo "If the whole release is abandoned, also delete the draft release and the tag:"
-          echo
-          echo '```'
-          echo "gh release delete <tag> --cleanup-tag"
-          echo '```'
-        } >> "$GITHUB_STEP_SUMMARY"
+        mvn --batch-mode --errors --no-transfer-progress --non-recursive \
+          -Dcentral.bearerCreate=true -Dcentral.serverId=central-portal \
+          "$CENTRAL_STAGING_PLUGIN:rc-publish" -Dcentral.deploymentId="$DEPLOYMENT_ID"
 
   # A job of its own: once Central has published, the deployment cannot be published again, so if
   # this job fails, "Re-run failed jobs" retries only the GitHub release.
   github-release:
-    needs: publish
-    if: inputs.action == 'publish'
+    needs: central
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -184,7 +142,6 @@ jobs:
   # A job of its own, so that "Re-run failed jobs" retries only the image.
   image:
     needs: github-release
-    if: inputs.action == 'publish'
     runs-on: ubuntu-latest
     permissions:
       contents: read

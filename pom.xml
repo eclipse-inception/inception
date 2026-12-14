@@ -378,7 +378,7 @@
             <publishingServerId>central-portal</publishingServerId>
             <deploymentName>${product.formal.name} ${project.version}</deploymentName>
             <centralSnapshotsUrl>https://central.sonatype.com/repository/maven-snapshots/</centralSnapshotsUrl>
-            <!-- Releases are only staged; publish.yml publishes or drops them -->
+            <!-- Releases are only staged; publish.yml publishes them, central.yml drops them -->
             <autoPublish>false</autoPublish>
             <waitUntil>validated</waitUntil>
             <excludeArtifacts>
@@ -457,7 +457,7 @@
         Publishes to Maven Central under the org.eclipse.inception namespace and signs the
         artifacts with the project key. `deploy` sends snapshots to the Central snapshot
         repository and uploads releases as a deployment to the Central Portal, where they stay
-        staged until published or dropped with publish.yml.
+        staged until published with publish.yml or dropped with central.yml.
 
         The Central token and the project key exist only as organisation secrets, so this runs in
         GitHub Actions (maven.yml for snapshots, release.yml for releases), not locally.
