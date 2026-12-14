@@ -397,7 +397,7 @@ jobs:
       shell: bash
       run: |
         sudo apt-get update -q
-        sudo apt-get install -y -q qemu-user-static
+        sudo apt-get install -y -q qemu-user-binfmt
 
     # Builds both platforms (release-docker) into the buildx cache and loads the native one, but
     # pushes nothing: the deploy phase that pushes is not reached. publish.yml pushes the image.

@@ -235,7 +235,7 @@ jobs:
       shell: bash
       run: |
         sudo apt-get update -q
-        sudo apt-get install -y -q qemu-user-static
+        sudo apt-get install -y -q qemu-user-binfmt
 
     # The first push to each package has to come from this workflow, so that the package is linked
     # to the repository and GITHUB_TOKEN keeps its push access. In a run: step because
