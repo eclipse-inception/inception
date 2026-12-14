@@ -25,6 +25,7 @@
 
   <artifactId>inception-app</artifactId>
   <packaging>pom</packaging>
+  <name>INCEpTION - App</name>
 
   <properties>
     <!--
