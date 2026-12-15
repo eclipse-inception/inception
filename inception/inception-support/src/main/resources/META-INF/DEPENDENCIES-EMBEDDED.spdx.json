@@ -24,6 +24,13 @@
       "licenseDeclared": "Apache-2.0",
       "hasFiles": [
         "de/tudarmstadt/ukp/inception/support/kendo/wicket-jquery-focus-patch.js"
+      ],
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.apache.wicket/wicket-core@7.8.0"
+        }
       ]
     },
     {
@@ -35,6 +42,13 @@
       "licenseDeclared": "Apache-2.0",
       "hasFiles": [
         "de/tudarmstadt/ukp/inception/support/wicket/ContextMenu.html"
+      ],
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.wicketstuff/wicketstuff-jquery-ui@10.11.0"
+        }
       ]
     },
     {
@@ -56,6 +70,13 @@
       "licenseDeclared": "Apache-2.0",
       "hasFiles": [
         "de/tudarmstadt/ukp/inception/support/kendo/wicket-jquery-focus-patch.js"
+      ],
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.apache.wicket/wicket-core@10.12.0"
+        }
       ]
     }
   ]

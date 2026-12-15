@@ -665,6 +665,82 @@ class LegalDocumentationGeneratorTest
     }
 
     @Test
+    void thatEmbeddedContentFromAPackageIsListedForDash() throws Exception
+    {
+        artifactEntries.put("WEB-INF/lib/app-other-1.0.jar", jar(Map.of( //
+                "META-INF/DEPENDENCIES-EMBEDDED.spdx.json", """
+                        { "packages": [
+                          { "name": "Copied code", "versionInfo": "2.1", "licenseDeclared": "MIT",
+                            "externalRefs": [ { "referenceCategory": "PACKAGE-MANAGER",
+                              "referenceType": "purl",
+                              "referenceLocator": "pkg:maven/org.other/copied@2.1" } ] },
+                          { "name": "Icons", "versionInfo": "6.0", "licenseDeclared": "CC-BY-4.0",
+                            "externalRefs": [ { "referenceCategory": "PACKAGE-MANAGER",
+                              "referenceType": "purl",
+                              "referenceLocator": "pkg:npm/%40icons/free@6.0" } ] },
+                          { "name": "Editor", "versionInfo": "1.3", "licenseDeclared": "MIT",
+                            "externalRefs": [ { "referenceCategory": "PACKAGE-MANAGER",
+                              "referenceType": "purl",
+                              "referenceLocator": "pkg:github/someone/editor@0c9a4f9c" } ] },
+                          { "name": "Snippet of library A", "versionInfo": "1.0",
+                            "licenseDeclared": "MIT",
+                            "externalRefs": [ { "referenceCategory": "PACKAGE-MANAGER",
+                              "referenceType": "purl",
+                              "referenceLocator": "pkg:maven/org.example/library-a@1.0" } ] },
+                          { "name": "Data set", "licenseDeclared": "CC0-1.0" } ] }
+                        """)));
+        listOwnModule("app-other");
+
+        generate(SPRING_BOOT_CONCLUSIONS);
+
+        var dependencies = Files.readAllLines(output.resolve("DEPENDENCIES"), UTF_8);
+        assertThat(dependencies).contains( //
+                "git/github/someone/editor/0c9a4f9c, MIT, embedded, "
+                        + "pkg:github/someone/editor@0c9a4f9c",
+                "maven/mavencentral/org.other/copied/2.1, MIT, embedded, "
+                        + "pkg:maven/org.other/copied@2.1",
+                "npm/npmjs/@icons/free/6.0, CC-BY-4.0, embedded, pkg:npm/%40icons/free@6.0");
+        // Library A ships in its own right, the data set has no package
+        assertThat(dependencies).filteredOn(l -> l.contains("library-a")).hasSize(1);
+        assertThat(dependencies).noneMatch(l -> l.contains("CC0-1.0"));
+
+        var sbom = JSONUtil.getObjectMapper().readTree(output.resolve("sbom.spdx.json").toFile());
+        var copied = new ArrayList<JsonNode>();
+        sbom.get("packages").forEach(p -> {
+            if ("Copied code".equals(p.get("name").asString())) {
+                copied.add(p);
+            }
+        });
+        assertThat(copied).singleElement().satisfies(
+                p -> assertThat(p.get("externalRefs").get(0).get("referenceLocator").asString())
+                        .isEqualTo("pkg:maven/org.other/copied@2.1"));
+    }
+
+    @Test
+    void thatEmbeddedContentWithAPurlDashCannotReadIsReported() throws Exception
+    {
+        artifactEntries.put("WEB-INF/lib/app-other-1.0.jar", jar(Map.of( //
+                "META-INF/DEPENDENCIES-EMBEDDED.spdx.json", """
+                        { "packages": [
+                          { "name": "Copied code", "versionInfo": "2.0", "licenseDeclared": "MIT",
+                            "externalRefs": [ { "referenceCategory": "PACKAGE-MANAGER",
+                              "referenceType": "purl",
+                              "referenceLocator": "pkg:maven/org.other/copied@2.1" } ] },
+                          { "name": "Gem", "versionInfo": "1.0", "licenseDeclared": "MIT",
+                            "externalRefs": [ { "referenceCategory": "PACKAGE-MANAGER",
+                              "referenceType": "purl",
+                              "referenceLocator": "pkg:gem/gem@1.0" } ] } ] }
+                        """)));
+        listOwnModule("app-other");
+
+        assertThatThrownBy(() -> generate(SPRING_BOOT_CONCLUSIONS)) //
+                .hasMessageContaining("[Copied code] has the version 2.0, but its purl names "
+                        + "another: pkg:maven/org.other/copied@2.1") //
+                .hasMessageContaining("[Gem] has a purl that is not a Maven, npm or GitHub "
+                        + "package: pkg:gem/gem@1.0");
+    }
+
+    @Test
     void thatShadedCodeNeedsADeclaration() throws Exception
     {
         artifactEntries.put("WEB-INF/lib/library-a-1.0.jar", jar(Map.of( //

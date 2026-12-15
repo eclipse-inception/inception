@@ -17,6 +17,7 @@
  */
 package de.tudarmstadt.ukp.inception.build.legal;
 
+import static de.tudarmstadt.ukp.inception.build.legal.LegalDocumentationGenerator.Component.github;
 import static de.tudarmstadt.ukp.inception.build.legal.LegalDocumentationGenerator.Component.maven;
 import static de.tudarmstadt.ukp.inception.build.legal.LegalDocumentationGenerator.Component.npm;
 import static de.tudarmstadt.ukp.inception.support.about.ApplicationInformation.loadEmbeddedSpdxDependencies;
@@ -187,6 +188,11 @@ public class LegalDocumentationGenerator
     private static final Pattern LICENSE_REF = compile("LicenseRef-[A-Za-z0-9.-]+");
 
     /**
+     * A purl with a version and without qualifiers or subpath: type, namespace and name, version.
+     */
+    private static final Pattern VERSIONED_PURL = compile("pkg:([a-z]+)/([^@?#]+)@([^@?#/]+)");
+
+    /**
      * Group ids of libraries that implement cryptography. Their presence requires the cryptography
      * statement in the NOTICE file.
      */
@@ -355,6 +361,7 @@ public class LegalDocumentationGenerator
 
         var components = new ArrayList<>(maven);
         components.addAll(npm);
+        var embeddedComponents = collectEmbeddedComponents(embedded, components);
         var projectSpdxLicense = licenseExpression(projectLicense);
         if (projectSpdxLicense.isEmpty()) {
             errors.add("The project license does not map to an SPDX id: " + projectLicense);
@@ -391,7 +398,7 @@ public class LegalDocumentationGenerator
 
         createDirectories(output);
         copy(license, output.resolve(LICENSE_FILE), REPLACE_EXISTING);
-        writeDependencies(maven, npm);
+        writeDependencies(maven, npm, embeddedComponents);
         writeNotice(maven, embedded, libraryFiles, runtime);
         var licenseFiles = writeLicenseTexts(licenses);
         deleteRecursively(output.resolve(LibraryFiles.LIBRARIES_DIR));
@@ -808,6 +815,82 @@ public class LegalDocumentationGenerator
      * Several of our modules can embed parts of the same third-party content, e.g. icons from the
      * same icon set. They declare it separately, but it is one component.
      */
+    /**
+     * @return the embedded content that names the package it was taken from by a purl, as
+     *         components, so that {@code DEPENDENCIES} and with it the Dash check cover it. Content
+     *         without a purl (snippets, data, files copied out of another package) has no package
+     *         to be checked against and is listed in NOTICE.md and the SBOM only. Content taken
+     *         from a package that also ships in its own right is listed once.
+     */
+    private List<Component> collectEmbeddedComponents(List<SpdxPackage> aEmbedded,
+            List<Component> aShipped)
+    {
+        var shipped = new HashSet<String>();
+        aShipped.forEach(c -> shipped.add(c.clearlyDefinedId()));
+        var components = new ArrayList<Component>();
+        for (var pkg : aEmbedded) {
+            for (var purl : purls(pkg)) {
+                embeddedComponent(pkg, purl) //
+                        .filter(c -> !shipped.contains(c.clearlyDefinedId())) //
+                        .ifPresent(components::add);
+            }
+        }
+        return components;
+    }
+
+    private Optional<Component> embeddedComponent(SpdxPackage aPackage, String aPurl)
+    {
+        var where = "Embedded content [" + aPackage.getName() + "]";
+        var matcher = VERSIONED_PURL.matcher(aPurl);
+        if (!matcher.matches()) {
+            errors.add(where + " needs a purl with a version and without qualifiers: " + aPurl);
+            return Optional.empty();
+        }
+
+        var type = matcher.group(1);
+        var segments = matcher.group(2).split("/");
+        var version = matcher.group(3);
+        // A GitHub purl names a commit, the content's version is that of a release
+        if (!"github".equals(type) && aPackage.getVersionInfo() != null
+                && !version.equals(aPackage.getVersionInfo())) {
+            errors.add(where + " has the version " + aPackage.getVersionInfo()
+                    + ", but its purl names another: " + aPurl);
+            return Optional.empty();
+        }
+
+        var license = licenseExpression(embeddedLicense(aPackage)).orElseThrow();
+        var component = switch (type) {
+        case "maven" -> segments.length == 2
+                ? Optional.of(maven(segments[0], segments[1], version, null, license, "embedded",
+                        null, null))
+                : Optional.<Component> empty();
+        case "npm" -> segments.length == 1
+                || (segments.length == 2 && segments[0].startsWith("%40"))
+                        ? Optional.of(npm(join("/", segments).replace("%40", "@"), version, license,
+                                "embedded"))
+                        : Optional.<Component> empty();
+        case "github" -> segments.length == 2
+                ? Optional.of(github(segments[0], segments[1], version, license, "embedded"))
+                : Optional.<Component> empty();
+        default -> Optional.<Component> empty();
+        };
+        if (component.isEmpty()) {
+            errors.add(where + " has a purl that is not a Maven, npm or GitHub package: " + aPurl);
+        }
+        return component;
+    }
+
+    /**
+     * @return the purls of an embedded package: those of the package it was taken from.
+     */
+    static List<String> purls(SpdxPackage aPackage)
+    {
+        return Optional.ofNullable(aPackage.getExternalRefs()).orElse(List.of()).stream() //
+                .filter(r -> SpdxExternalRef.TYPE_PURL.equals(r.getReferenceType())) //
+                .map(SpdxExternalRef::getReferenceLocator) //
+                .toList();
+    }
+
     private static boolean isSameContent(SpdxPackage aOne, SpdxPackage aOther)
     {
         return Objects.equals(aOne.getName(), aOther.getName())
@@ -1181,7 +1264,9 @@ public class LegalDocumentationGenerator
         return conclusions.containsKey(aKey) ? "concluded" : aMetadata;
     }
 
-    private void writeDependencies(List<Component> aMaven, List<Component> aNpm) throws IOException
+    private void writeDependencies(List<Component> aMaven, List<Component> aNpm,
+            List<Component> aEmbedded)
+        throws IOException
     {
         var lines = new ArrayList<String>();
         for (var component : aMaven) {
@@ -1202,6 +1287,10 @@ public class LegalDocumentationGenerator
                 lines.add(maven(groupId, artifactId, shaded.spdxPackage().getVersionInfo(), null,
                         shaded.license(), "shaded", null, null).toDependenciesLine());
             }
+        }
+        // Content copied into our modules from a package, which Dash can check by that package
+        for (var component : aEmbedded) {
+            lines.add(component.toDependenciesLine());
         }
         // The same code bundled into two libraries (FastDoubleParser in Jackson 2 and 3) is one
         // component; DEPENDENCIES lists components, the SBOM where each copy is contained
@@ -1477,8 +1566,9 @@ public class LegalDocumentationGenerator
 
     /**
      * A third-party component. The file name and checksum are those of the jar in the artifact; npm
-     * packages, the Spring Boot loader classes and a bundled Java runtime have none. For a runtime,
-     * the group id holds its implementor.
+     * packages, the Spring Boot loader classes, a bundled Java runtime and content copied into our
+     * modules have none. For a runtime, the group id holds its implementor; for a GitHub
+     * repository, its owner, and the version is a commit.
      */
     record Component(String kind, String groupId, String name, String version, String classifier,
             String license, String authority, String fileName, String sha256)
@@ -1495,6 +1585,13 @@ public class LegalDocumentationGenerator
         {
             return new Component("npm", null, aName, aVersion, null, aLicense, aAuthority, null,
                     null);
+        }
+
+        static Component github(String aOwner, String aRepository, String aCommit, String aLicense,
+                String aAuthority)
+        {
+            return new Component("github", aOwner, aRepository, aCommit, null, aLicense, aAuthority,
+                    null, null);
         }
 
         /**
@@ -1521,6 +1618,9 @@ public class LegalDocumentationGenerator
                         : name;
                 return "npm/npmjs/" + namespace + "/" + simpleName + "/" + version;
             }
+            if ("github".equals(kind)) {
+                return "git/github/" + groupId + "/" + name + "/" + version;
+            }
             return "maven/mavencentral/" + groupId + "/" + name + "/" + version;
         }
 
@@ -1531,6 +1631,9 @@ public class LegalDocumentationGenerator
             }
             if ("npm".equals(kind)) {
                 return "pkg:npm/" + name.replace("@", "%40") + "@" + version;
+            }
+            if ("github".equals(kind)) {
+                return "pkg:github/" + groupId + "/" + name + "@" + version;
             }
             return "pkg:maven/" + groupId + "/" + name + "@" + version
                     + (classifier != null ? "?classifier=" + classifier : "");

@@ -11,6 +11,13 @@
       "description": "Methods copied from jsoup because they are private there. The exact origin of each method is documented by a permalink in the source file.",
       "hasFiles": [
         "de/tudarmstadt/ukp/inception/io/html/dkprocore/internal/JSoupUtil.java"
+      ],
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.jsoup/jsoup@1.23.2"
+        }
       ]
     }
   ]

@@ -25,6 +25,13 @@
       "description": "LegacyNumericUtils utility class required by MTAS",
       "hasFiles": [
         "src/main/java/org/apache/solr/**"
+      ],
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.apache.solr/solr-core@10.1.0"
+        }
       ]
     }
  ]

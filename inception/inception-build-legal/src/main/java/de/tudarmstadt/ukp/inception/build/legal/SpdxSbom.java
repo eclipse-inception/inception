@@ -113,6 +113,17 @@ class SpdxSbom
         }
         for (var embedded : aEmbedded) {
             var node = embeddedPackage(embedded);
+            // The package the content was taken from
+            var purls = LegalDocumentationGenerator.purls(embedded);
+            if (!purls.isEmpty()) {
+                var refs = node.putArray("externalRefs");
+                for (var purl : purls) {
+                    var ref = refs.addObject();
+                    ref.put("referenceCategory", "PACKAGE-MANAGER");
+                    ref.put("referenceType", "purl");
+                    ref.put("referenceLocator", purl);
+                }
+            }
             var id = uniqueId(packages, node.get("SPDXID").asString());
             node.put("SPDXID", id);
             packages.put(id, node);

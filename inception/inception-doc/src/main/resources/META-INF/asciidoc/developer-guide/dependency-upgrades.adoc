@@ -202,6 +202,8 @@ done | column -t -s $'\t'
 
 Copied third-party code is recorded in each module's `META-INF/DEPENDENCIES-EMBEDDED.spdx.json`.
 For each copy of a dependency we also use, compare the copied-from version with the one we use, port the relevant upstream fixes and update `versionInfo`.
+An entry copied from a released package names it by a purl in `externalRefs` (Maven, npm, or a GitHub commit), with the same version as `versionInfo`; update both together.
+The legal documentation generator lists such entries in `DEPENDENCIES`, so the Dash licence check covers them, and a new version may need an IP review.
 Check whether upstream has made the copy unnecessary, and likewise for workarounds that link an upstream issue.
 
 [[sect_dependency_upgrades_bundled_code]]
@@ -248,15 +250,14 @@ cd inception/inception-app-webapp
 osv-scanner scan source --experimental-plugins java/archive -L target/*-standalone.jar
 ----
 * [ ] On `main`:
-  run the Eclipse Dash licence check (`mvn -P'dash-licenses,!rat-check' -DskipTests package` in `inception-app-webapp`).
-  It reports known problems too, so the build fails anyway; read `target/dash/report.txt` for the libraries you upgraded.
-  For each one listed there, request an IP review (restricted) or check whether our licence or Dash's is wrong (licence differs).
+  run the Eclipse Dash licence check of what the standalone jar ships, after installing the reactor, or start the `dash.yml` workflow on the branch.
+  It fails on every component that Dash does not approve or whose licence differs from ours, unless the difference is recorded in `DASH-REVIEWED.json`.
+  For each one listed in `target/dash/report.txt`, request an IP review (restricted) or check whether our licence or Dash's is wrong (licence differs).
 +
 [source,bash]
 ----
-cd inception/inception-app-webapp
-mvn -P'dash-licenses,!rat-check' -DskipTests package
-less target/dash/report.txt
+mvn -P'dash-licenses,!rat-check' -DskipTests package -pl inception/inception-dist-jar
+less inception/inception-dist-jar/target/dash/report.txt
 ----
 * [ ] Summarise the pass in the commit message / pull request description:
   the upgrades with their test results, the copies and workarounds dropped, the vulnerabilities that remain and why, the licence problems the upgrades brought in, and anything left open or unchecked.

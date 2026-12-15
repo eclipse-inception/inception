@@ -21,6 +21,13 @@
       "description": "Just a stripped down and modified frontend part is embedded, rest is obtained via npm",
       "hasFiles": [
         "src/main/ts/pdfjs-web/**/*"
+      ],
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/pdfjs-dist@5.4.449"
+        }
       ]
     },
     {
