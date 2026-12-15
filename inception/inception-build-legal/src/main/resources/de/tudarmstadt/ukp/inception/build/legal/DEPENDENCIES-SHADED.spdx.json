@@ -1450,6 +1450,32 @@
           "referenceLocator": "pkg:maven/org.apache.solr/solr-solrj@10.1.0"
         }
       ]
+    },
+    {
+      "name": "clipboard.js",
+      "versionInfo": "2.0.0",
+      "originator": "Person: Zeno Rocha",
+      "homepage": "https://clipboardjs.com",
+      "downloadLocation": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "licenseConcluded": "MIT",
+      "licenseComments": "wicketstuff-clipboardjs includes clipboard.js and its minified form in org/wicketstuff/clipboardjs/res; the header of both reads \"clipboard.js v2.0.0 ... Licensed MIT © Zeno Rocha\". The IP Team approved wicketstuff-clipboardjs 11.0.0 as MIT (IPLab #33847).",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/clipboard"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "contained-in",
+          "referenceLocator": "pkg:maven/org.wicketstuff/wicketstuff-clipboardjs@11.0.0"
+        }
+      ],
+      "hasFiles": [
+        "org/wicketstuff/clipboardjs/res/clipboard.js",
+        "org/wicketstuff/clipboardjs/res/clipboard.min.js"
+      ]
     }
   ]
 }

@@ -20,6 +20,7 @@ package de.tudarmstadt.ukp.inception.build.legal;
 import static de.tudarmstadt.ukp.inception.build.legal.DashLicenseCheck.INPUT_FILE;
 import static de.tudarmstadt.ukp.inception.build.legal.DashLicenseCheck.REPORT_FILE;
 import static de.tudarmstadt.ukp.inception.build.legal.DashLicenseCheck.containedLicense;
+import static de.tudarmstadt.ukp.inception.build.legal.DashLicenseCheck.loadReviews;
 import static de.tudarmstadt.ukp.inception.build.legal.DashLicenseCheck.sameLicense;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.nio.file.Files.readString;
@@ -89,7 +90,8 @@ class DashLicenseCheckTest
                         "maven/mavencentral/org.example/approved/1.0: license differs (Dash: "
                                 + "BSD-3-Clause, authority clearlydefined; ours: Apache-2.0) "
                                 + "- fix KnownLicenses or conclude the license in "
-                                + "DEPENDENCIES-CONCLUDED.spdx.json",
+                                + "DEPENDENCIES-CONCLUDED.spdx.json; if ours matches what "
+                                + "ships, record why they differ in DASH-REVIEWED.json",
                         "maven/mavencentral/org.example/dual/2.0: restricted (Dash: unknown, "
                                 + "authority none; ours: EPL-2.0 OR Apache-2.0)",
                         "npm/npmjs/@example/widget/3.0: not in the Dash summary");
@@ -118,6 +120,62 @@ class DashLicenseCheckTest
                         "maven/mavencentral/org.example/dual/2.0: Dash adds licenses of bundled "
                                 + "content (Dash: (Apache-2.0 OR EPL-2.0) AND MIT, authority #2; "
                                 + "ours: EPL-2.0 OR Apache-2.0)");
+    }
+
+    @Test
+    void thatAReviewedDifferencePassesOnlyWhileBothLicensesAreAsReviewed() throws Exception
+    {
+        var reviews = """
+                {
+                  "reviewed": [
+                    {
+                      "component": "maven/mavencentral/org.example/approved",
+                      "dash": "BSD-3-Clause",
+                      "ours": "Apache-2.0",
+                      "reason": "Dash has the license of another project."
+                    }
+                  ]
+                }
+                """;
+
+        var exitCode = run("""
+                maven/mavencentral/org.example/approved/1.0, BSD-3-Clause, approved, #1
+                maven/mavencentral/org.example/dual/2.0, Apache-2.0 OR EPL-2.0, approved, #2
+                npm/npmjs/@example/widget/3.0, MIT, approved, clearlydefined
+                """, reviews);
+
+        assertThat(exitCode).isZero();
+        assertThat(readString(temp.resolve("out").resolve(REPORT_FILE)).lines()) //
+                .containsExactly( //
+                        "", "# Not a problem: reviewed difference (DASH-REVIEWED.json)", "",
+                        "maven/mavencentral/org.example/approved/1.0: Dash has the license of "
+                                + "another project. (Dash: BSD-3-Clause, authority #1; ours: "
+                                + "Apache-2.0)");
+
+        exitCode = run("""
+                maven/mavencentral/org.example/approved/1.0, MIT, approved, #1
+                maven/mavencentral/org.example/dual/2.0, Apache-2.0 OR EPL-2.0, approved, #2
+                npm/npmjs/@example/widget/3.0, MIT, approved, clearlydefined
+                """, reviews);
+
+        assertThat(exitCode).isNotZero();
+        assertThat(readString(temp.resolve("out").resolve(REPORT_FILE)).lines()) //
+                .containsExactly( //
+                        "maven/mavencentral/org.example/approved/1.0: license differs (Dash: "
+                                + "MIT, authority #1; ours: Apache-2.0) - fix KnownLicenses or "
+                                + "conclude the license in DEPENDENCIES-CONCLUDED.spdx.json; if "
+                                + "ours matches what ships, record why they differ in "
+                                + "DASH-REVIEWED.json",
+                        "maven/mavencentral/org.example/approved: the review in "
+                                + "DASH-REVIEWED.json matches no difference any more (Dash: "
+                                + "BSD-3-Clause; ours: Apache-2.0) - check the component again "
+                                + "and update or remove it");
+    }
+
+    @Test
+    void thatTheReviewedDifferencesOfThisModuleAreWellFormed() throws Exception
+    {
+        assertThat(loadReviews()).isNotEmpty();
     }
 
     @Test
@@ -176,6 +234,15 @@ class DashLicenseCheckTest
 
     private int run(String aSummary) throws Exception
     {
+        return run(aSummary, """
+                { "reviewed": [] }
+                """);
+    }
+
+    private int run(String aSummary, String aReviews) throws Exception
+    {
+        var reviews = temp.resolve("reviewed.json");
+        writeString(reviews, aReviews, UTF_8);
         var dependencies = temp.resolve("DEPENDENCIES");
         writeString(dependencies, DEPENDENCIES, UTF_8);
         var summary = temp.resolve("summary");
@@ -186,6 +253,7 @@ class DashLicenseCheckTest
         return commandLine.execute( //
                 "--dependencies", dependencies.toString(), //
                 "--summary", summary.toString(), //
-                "--output", temp.resolve("out").toString());
+                "--output", temp.resolve("out").toString(), //
+                "--reviewed", reviews.toString());
     }
 }
