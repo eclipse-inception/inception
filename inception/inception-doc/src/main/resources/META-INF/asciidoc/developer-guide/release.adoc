@@ -83,6 +83,10 @@ After this, the version on the `main` branch must be updated to the next feature
 The process of doing the initial feature release on a new maintenance branch (e.g. for version `43.0`) is largely the same as for performing a bugfix release (e.g. for version `43.1`) as described in the next section.
 For a bugfix release, the second number of the version is increased (e.g. from `43.0` to `43.1`).
 
+A bugfix release is a service release in the sense of the Eclipse Development Process: it must be safe to install over the previous release of the same line.
+Besides bug fixes and dependency upgrades, it may include small enhancements if they are backwards compatible, keep existing defaults (new behaviour is opt-in) and add no new third-party dependencies.
+Larger new functions go to `main` and wait for the next feature release.
+
 Changes are usually not committed directly to the `main` or maintenance branches.
 Instead we work with *feature* branches.
 Feature branches for new enhancements or refactorings are normally made from the `main` branch.

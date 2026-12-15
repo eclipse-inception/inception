@@ -18,10 +18,8 @@ about: Release checklist for bug-fix releases (second-digit increase)
 - [ ] Update the `releases.yml` file
 - [ ] Add release documentation to GitHub pages (the `docs` artifact of the release run)
 
-**Demo/test server**
-- [ ] *stable instance*: Update to release version
-- [ ] *community instance*: Update to release version
-- [ ] *demo instance*: Update to release version
+**Demo server**
+- [ ] Update the demo instance to the release version
 
 **Mailing list**
 - [ ] Send release announcement to mailing list
