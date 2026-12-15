@@ -504,7 +504,8 @@
 
           mvn -Pdash-licenses -DskipTests package -pl inception/inception-dist-jar
 
-        Both need network access to the Eclipse API and ClearlyDefined, so they are run by hand.
+        Both need network access to the Eclipse API and ClearlyDefined. The check of what ships
+        also runs weekly in CI, in .github/workflows/dash.yml.
       -->
       <id>dash-licenses</id>
       <properties>

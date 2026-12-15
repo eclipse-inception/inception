@@ -115,13 +115,14 @@ public class DashLicenseCheck
 
     /**
      * Dash's default of 500 ids per request made the Eclipse API answer with 504 and ClearlyDefined
-     * time out (2026-11-21, 540 components).
+     * time out (2026-11-21, 540 components). A batch of 50 with a timeout of 120 seconds still left
+     * an empty summary at times; 20 and 300 seconds passed (2026-12-15).
      */
-    @Option(names = "--batch", defaultValue = "50", //
+    @Option(names = "--batch", defaultValue = "20", //
             description = "Number of ids Dash sends per request")
     private int batch;
 
-    @Option(names = "--timeout", defaultValue = "120", //
+    @Option(names = "--timeout", defaultValue = "300", //
             description = "Timeout of Dash's requests, in seconds")
     private int timeout;
 

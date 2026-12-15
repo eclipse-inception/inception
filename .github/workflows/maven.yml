@@ -189,21 +189,6 @@ jobs:
         MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
       run: mvn --show-version --batch-mode --errors --fail-at-end --no-transfer-progress clean deploy -Pci-docker-cleanup,publish-to-central
 
-    - name: Check dependency licenses
-      # Report only: the result depends on external services (Eclipse IP database, ClearlyDefined),
-      # so an outage there must not fail the build. Add -Ddash.fail=true to make it a gate.
-      if: matrix.os == 'ubuntu-latest'
-      continue-on-error: true
-      run: mvn --batch-mode --errors --no-transfer-progress -Pdash-licenses license-tool:license-check
-
-    - name: Capture dependency license report
-      if: matrix.os == 'ubuntu-latest'
-      uses: actions/upload-artifact@v7.0.2
-      with:
-        name: dash-license-report
-        path: target/dash/summary
-        if-no-files-found: ignore
-
     - name: Report memory pressure
       # Runs even when the build is killed, so a repeat OOM leaves evidence behind
       # instead of just "The runner has received a shutdown signal". If the OOM killer

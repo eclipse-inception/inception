@@ -183,6 +183,12 @@ The build job uploads the deployment to Maven Central as its last step, so a re-
 Starting the workflow again for the same version reuses the tag if it still points at the head of the branch, refuses to run if the branch has moved on, and stages a second deployment on Maven Central; drop the first one.
 A draft release that already exists keeps its notes, only its downloads are replaced.
 
+The build job also checks the licenses of what the standalone jar ships with the Eclipse Dash License Tool, and fails if Dash does not approve a component or reports a license that differs from ours.
+The report is in the `dash-license-report` artifact of the run.
+If the Eclipse IP database or ClearlyDefined could not be reached, or a component was still under review by the IP Team, use *Re-run failed jobs* once that is resolved.
+If the fix needs a commit, delete the tag (`git push origin --delete inception-43.1`) and start the workflow again.
+The `dash.yml` workflow runs the same check weekly on `main`; run it on the release branch before a release to see such problems early: `gh workflow run dash.yml --ref release/43.x`.
+
 To abort a release before it is published:
 
 . Drop the staged deployment on Maven Central: `gh workflow run central.yml -f action=drop -f deployment-id=<id>`. Run it with `-f action=list` to see the staged deployments; the summary of the run lists them with the commands to publish or drop each.

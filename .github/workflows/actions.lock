@@ -6,6 +6,13 @@ workflows:
     '.github/workflows/central.yml':
         - 'actions/checkout@v7.0.1'
         - 'step-security/harden-runner@v2.24.0'
+    '.github/workflows/dash.yml':
+        - 'actions/cache@v6.1.0'
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-java@v6.3.0'
+        - 'actions/upload-artifact@v7.0.2'
+        - 'stcarolas/setup-maven@v5.1'
+        - 'step-security/harden-runner@v2.24.0'
     '.github/workflows/maven.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'

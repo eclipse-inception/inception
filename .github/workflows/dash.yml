@@ -1,0 +1,109 @@
+# Checks the licenses of what the standalone jar ships with the Eclipse Dash License Tool: the
+# components in the DEPENDENCIES file generated for it, including the npm packages and the code
+# bundled into libraries. Fails if Dash does not approve a component, or reports a license that
+# differs from ours and is not recorded in DASH-REVIEWED.json (inception-build-legal).
+#
+# It runs weekly and on demand rather than on every build, because it depends on the Eclipse IP
+# database and ClearlyDefined: an outage there fails this workflow, and it should not fail ordinary
+# builds. If it failed for an outage, re-run it. Otherwise, the report says what to do: file an
+# IPLab review for an unapproved component, correct our license, or record why ours is right in
+# DASH-REVIEWED.json. The report is uploaded as the dash-license-report artifact.
+#
+# The same check by hand: mvn -Pdash-licenses -DskipTests package -pl inception/inception-dist-jar
+# (after installing the reactor).
+
+name: Dash license check
+
+on:
+  schedule:
+    # Mondays, 04:23 UTC
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Harden Runner
+      uses: step-security/harden-runner@v2.24.0
+      with:
+        egress-policy: block
+        disable-sudo: true
+        # What the build needs (as in maven.yml, without the hosts that only the tests need),
+        # plus the Eclipse IP database (www.eclipse.org) and ClearlyDefined for Dash
+        allowed-endpoints: >
+          api.adoptium.net:443
+          api.clearlydefined.io:443
+          api.github.com:443
+          build.shibboleth.net:443
+          central.sonatype.com:443
+          download.eclipse.org:443
+          github.com:443
+          objects.githubusercontent.com:443
+          raw.githubusercontent.com:443
+          release-assets.githubusercontent.com:443
+          hosted-compute-request-orchestrator-gccus02-01.githubapp.com:443
+          hosted-compute-request-orchestrator-prod-eus-01.githubapp.com:443
+          hosted-compute-request-orchestrator-prod-eus-02.githubapp.com:443
+          hosted-compute-request-orchestrator-prod-iad-01.githubapp.com:443
+          hosted-compute-watchdog-gccus02-01.githubapp.com:443
+          hosted-compute-watchdog-prod-eus-01.githubapp.com:443
+          hosted-compute-watchdog-prod-eus-02.githubapp.com:443
+          hosted-compute-watchdog-prod-iad-01.githubapp.com:443
+          hosted-compute-watchdog-prod-iad-02.githubapp.com:443
+          maven-central.storage-download.googleapis.com:443
+          nodejs.org:443
+          oss.sonatype.org:443
+          registry.npmjs.org:443
+          repo.eclipse.org:443
+          repo.maven.apache.org:443
+          repository.apache.org:443
+          repo.spring.io:443
+          repo1.maven.org:443
+          storage.googleapis.com:443
+          www.eclipse.org:443
+
+    - name: Checkout repository
+      uses: actions/checkout@v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Set up JDK and Maven
+      uses: $/.github/actions/setup-build
+
+    - name: Determine Maven cache week
+      id: maven-cache-week
+      run: echo "week=$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
+
+    - name: Restore Maven repository
+      # Restore only: maven.yml keeps this cache up to date
+      uses: actions/cache/restore@v6.1.0
+      with:
+        path: |
+          ~/.m2/repository
+          !~/.m2/repository/org/eclipse/inception
+        key: maven-${{ runner.os }}-${{ runner.arch }}-${{ steps.maven-cache-week.outputs.week }}-${{ hashFiles('**/pom.xml') }}
+        restore-keys: |
+          maven-${{ runner.os }}-${{ runner.arch }}-${{ steps.maven-cache-week.outputs.week }}-
+
+    - name: Check licenses with Dash
+      # -am builds the modules the standalone jar needs, since they are not installed here
+      run: mvn --show-version --batch-mode --errors --no-transfer-progress -Pdash-licenses -DskipTests package -pl inception/inception-dist-jar -am
+
+    - name: Capture Dash license report
+      if: always()
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: dash-license-report
+        path: |
+          inception/inception-dist-jar/target/dash/report.txt
+          inception/inception-dist-jar/target/dash/summary
+        if-no-files-found: ignore

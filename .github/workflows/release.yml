@@ -132,6 +132,11 @@ jobs:
     # Installs into the local repository as well, which the installer jobs below build from.
     # Only bundles the Maven artifacts for Central: the last step of this job uploads the bundle,
     # so that a step failing before it does not leave a deployment behind on a re-run.
+    # dash-licenses checks the licenses of what the standalone jar ships with the Eclipse Dash
+    # License Tool, as dash.yml does weekly, and fails the build if Dash does not approve a
+    # component or reports a license that differs from ours (see the dash-license-report artifact).
+    # It needs the Eclipse IP database and ClearlyDefined; if it failed for an outage there,
+    # "Re-run failed jobs".
     - name: Build, install and bundle for Maven Central
       shell: bash
       env:
@@ -146,8 +151,18 @@ jobs:
           -DskipUpload=true \
           "-Drevision=$VERSION" \
           "-Dproject.build.outputTimestamp=$TIMESTAMP" \
-          -Pdkpro-release,publish-to-central \
+          -Pdkpro-release,publish-to-central,dash-licenses \
           clean deploy
+
+    - name: Capture Dash license report
+      if: always()
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: dash-license-report
+        path: |
+          inception/inception-dist-jar/target/dash/report.txt
+          inception/inception-dist-jar/target/dash/summary
+        if-no-files-found: ignore
 
     - name: Sign the standalone jar
       shell: bash
