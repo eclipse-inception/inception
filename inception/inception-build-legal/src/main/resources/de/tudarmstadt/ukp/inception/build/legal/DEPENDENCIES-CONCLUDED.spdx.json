@@ -27,8 +27,8 @@
         }
       ],
       "licenseDeclared": "NOASSERTION",
-      "licenseConcluded": "LGPL-3.0-only",
-      "licenseComments": "The POM names \"The GNU Lesser General Public License\" without a version and links to https://github.com/derive4j/derive4j/blob/master/annotation/LICENSE.txt, which is the LGPL v3 text without an \"or later\" grant."
+      "licenseConcluded": "LGPL-3.0-or-later",
+      "licenseComments": "The POM names \"The GNU Lesser General Public License\" without a version and links to https://github.com/derive4j/derive4j/blob/master/annotation/LICENSE.txt, the LGPL v3 text. The source headers of all 9 files in the sources jar grant \"either version 3 of the License, or (at your option) any later version\"."
     },
     {
       "name": "algebra",
@@ -127,6 +127,76 @@
       "licenseDeclared": "NOASSERTION",
       "licenseConcluded": "Apache-2.0",
       "licenseComments": "Added by the Spring Boot repackaging. The jar carries no POM; its META-INF/LICENSE.txt is the Apache License 2.0."
+    },
+    {
+      "name": "wlfxb",
+      "versionInfo": "1.4.3",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/eu.clarin.weblicht/wlfxb"
+        }
+      ],
+      "licenseDeclared": "NOASSERTION",
+      "licenseConcluded": "LGPL-3.0-or-later",
+      "licenseComments": "The POM names \"GNU Lesser General Public License, Version 3\" and links to http://www.gnu.org/licenses/lgpl.html; the source headers of all 220 files in the sources jar grant \"either version 3 of the License, or (at your option) any later version\". The jar carries the LGPL 3.0 and GPL 3.0 texts."
+    },
+    {
+      "name": "stax-utils",
+      "versionInfo": "20070216",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/net.java.dev.stax-utils/stax-utils"
+        }
+      ],
+      "licenseDeclared": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseComments": "The POM names \"BSD\" and links to http://www.opensource.org/licenses/bsd-license.html, which KnownLicenses reads as BSD-2-Clause. The source headers (Copyright (c) 2004, Christian Niles, unit12.net) are the BSD license with three clauses, the third being \"Neither the name of Christian Niles, Unit12, nor the names of its contributors may be used to endorse or promote products derived from this software\"."
+    },
+    {
+      "name": "javassist",
+      "versionInfo": "3.33.0-GA",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.javassist/javassist"
+        }
+      ],
+      "licenseDeclared": "NOASSERTION",
+      "licenseConcluded": "MPL-1.1 OR LGPL-2.1-or-later OR Apache-2.0",
+      "licenseComments": "The POM names MPL 1.1, LGPL 2.1 and Apache License 2.0, which KnownLicenses reads as LGPL-2.1-only. The source headers say: \"subject to the Mozilla Public License Version 1.1 ... Alternatively, the contents of this file may be used under the terms of the GNU Lesser General Public License Version 2.1 or later, or the Apache License Version 2.0\"."
+    },
+    {
+      "name": "owlapi-tools",
+      "versionInfo": "5.5.1",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/net.sourceforge.owlapi/owlapi-tools"
+        }
+      ],
+      "licenseDeclared": "NOASSERTION",
+      "licenseConcluded": "(Apache-2.0 OR LGPL-3.0-only) AND LGPL-2.1-or-later",
+      "licenseComments": "The parent POM owlapi-parent 5.5.1 names the Apache License 2.0 and GNU LGPL Version 3.0, and so do the OWL API source headers (\"subject to the LGPL License, Version 3.0 ... Alternatively ... the Apache License, Version 2.0\"). But uk/ac/manchester/cs/chainsaw/FastSetSimple.java comes from the JFact DL reasoner (Copyright 2011 Ignazio Palmisano, Dmitry Tsarkov, University of Manchester) and is licensed under the LGPL \"version 2.1 of the License, or (at your option) any later version\" only. The IP Team approved owlapi-tools 5.5.1 with \"Link dynamically\" (IPLab #33733)."
+    },
+    {
+      "name": "dom4j",
+      "versionInfo": "2.2.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.dom4j/dom4j"
+        }
+      ],
+      "licenseDeclared": "NOASSERTION",
+      "licenseConcluded": "LicenseRef-dom4j",
+      "licenseComments": "The POM names \"BSD 3-clause New License\" and links to https://github.com/dom4j/dom4j/blob/master/LICENSE, but that license, which also ends each source file, has five clauses (a copy of the license with the source, no use of the name \"DOM4J\" for endorsement or in derived products, due credit to the DOM4J Project; MetaStuff, Ltd.). It follows the template of the SPDX Plexus license, which is how the Eclipse Dash license tool records it (IPLab #22313), but names DOM4J and MetaStuff, so its own text ships as LicenseRef-dom4j."
     }
   ]
 }

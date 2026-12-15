@@ -24,6 +24,7 @@ import static java.nio.file.Files.createDirectories;
 import static java.nio.file.Files.deleteIfExists;
 import static java.nio.file.Files.exists;
 import static java.nio.file.Files.readAllLines;
+import static java.nio.file.Files.readString;
 import static java.nio.file.Files.size;
 import static java.nio.file.Files.writeString;
 import static java.util.Locale.ROOT;
@@ -33,6 +34,7 @@ import static java.util.stream.Collectors.joining;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -41,7 +43,9 @@ import java.util.TreeSet;
 import java.util.concurrent.Callable;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
+import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
@@ -50,7 +54,8 @@ import picocli.CommandLine.Option;
  * Checks the third-party components listed in a {@code DEPENDENCIES} file written by
  * {@link LegalDocumentationGenerator} with the Eclipse Dash License Tool, i.e. against the Eclipse
  * Foundation's IP database and ClearlyDefined. Fails if Dash does not approve a component, if it
- * reports another license than ours, or if it does not report a component at all.
+ * reports another license than ours and we have not recorded in {@value #REVIEWED_RESOURCE} why
+ * they differ, or if it does not report a component at all.
  * <p>
  * Dash needs network access to the Eclipse API and ClearlyDefined, so this is not part of the
  * normal build. It runs the self-contained Dash command-line jar in a separate process, so that
@@ -70,9 +75,21 @@ public class DashLicenseCheck
 
     static final String APPROVED = "approved";
 
+    /**
+     * Differences between Dash's license and ours that we checked, with the reason. Dash's license
+     * serves the Eclipse Foundation's approval of a component, ours tells users what they receive,
+     * so the two can differ, e.g. when Dash records one branch of a choice, or the license of the
+     * component's Eclipse project rather than of the version that ships.
+     */
+    static final String REVIEWED_RESOURCE = "DASH-REVIEWED.json";
+
     /** The form of the ids Dash reads from a flat file and writes into its summary. */
     private static final Pattern CLEARLY_DEFINED_ID = compile(
             "[^/\\s]+/[^/\\s]+/[^/\\s]+/[^/\\s]+/[^/\\s]+");
+
+    /** A ClearlyDefined id without the version. */
+    private static final Pattern CLEARLY_DEFINED_NAME = compile(
+            "[^/\\s]+/[^/\\s]+/[^/\\s]+/[^/\\s]+");
 
     @Option(names = "--dependencies", required = true, //
             description = "The DEPENDENCIES file to check")
@@ -90,6 +107,11 @@ public class DashLicenseCheck
     @Option(names = "--output", required = true, //
             description = "Directory for the Dash input, its summary and the report")
     private Path output;
+
+    @Option(names = "--reviewed", //
+            description = "The reviewed license differences; default: " + REVIEWED_RESOURCE
+                    + " of this module")
+    private Path reviewed;
 
     /**
      * Dash's default of 500 ids per request made the Eclipse API answer with 504 and ClearlyDefined
@@ -140,7 +162,8 @@ public class DashLicenseCheck
             runDash(input, summaryFile);
         }
 
-        var result = check(components, readSummary(summaryFile));
+        var reviews = reviewed != null ? loadReviews(reviewed) : loadReviews();
+        var result = check(components, readSummary(summaryFile), reviews);
         var report = output.resolve(REPORT_FILE);
         writeString(report, result.report(), UTF_8);
         if (!result.problems().isEmpty()) {
@@ -150,9 +173,42 @@ public class DashLicenseCheck
         }
 
         System.out.println("Dash approves the licenses of all " + components.size()
-                + " components in " + dependencies + "; " + result.notes().size()
+                + " components in " + dependencies + "; " + result.reviewed().size()
+                + " with a reviewed difference, " + result.notes().size()
                 + " with licenses of bundled content, see " + report);
         return 0;
+    }
+
+    static List<Review> loadReviews() throws IOException
+    {
+        try (var is = DashLicenseCheck.class.getResourceAsStream(REVIEWED_RESOURCE)) {
+            if (is == null) {
+                throw new IOException("Resource not found: " + REVIEWED_RESOURCE);
+            }
+            return parseReviews(new String(is.readAllBytes(), UTF_8));
+        }
+    }
+
+    static List<Review> loadReviews(Path aFile) throws IOException
+    {
+        return parseReviews(readString(aFile, UTF_8));
+    }
+
+    private static List<Review> parseReviews(String aJson) throws IOException
+    {
+        var reviews = JSONUtil.getObjectMapper().readValue(aJson, Reviews.class).reviewed();
+        for (var review : reviews) {
+            if (Stream.of(review.component(), review.dash(), review.ours(), review.reason())
+                    .anyMatch(value -> value == null || value.isBlank())) {
+                throw new IOException("An entry in " + REVIEWED_RESOURCE + " lacks the component, "
+                        + "one of the licenses or the reason: " + review);
+            }
+            if (!CLEARLY_DEFINED_NAME.matcher(review.component()).matches()) {
+                throw new IOException("The component of an entry in " + REVIEWED_RESOURCE
+                        + " must be a ClearlyDefined id without version: " + review.component());
+            }
+        }
+        return reviews;
     }
 
     private void runDash(Path aInput, Path aSummary) throws IOException, InterruptedException
@@ -227,12 +283,17 @@ public class DashLicenseCheck
      * Compares our licenses with Dash's. Dash describes the whole content of a package, so its
      * license often adds the licenses of code bundled into it with {@code AND} (e.g.
      * {@code Apache-2.0 AND CC0-1.0} for Guava), while ours is the license the package declares.
-     * Such a component is listed as a note; it is not a problem.
+     * Such a component is listed as a note; it is not a problem. Neither is a difference we
+     * reviewed, as long as both licenses are still those of the review. A review that no difference
+     * matches any more is a problem, so that the list does not go stale.
      */
-    static CheckResult check(Map<String, String> aComponents, Map<String, DashResult> aResults)
+    static CheckResult check(Map<String, String> aComponents, Map<String, DashResult> aResults,
+            List<Review> aReviews)
     {
         var problems = new ArrayList<String>();
         var notes = new ArrayList<String>();
+        var reviewed = new ArrayList<String>();
+        var usedReviews = new HashSet<Review>();
         for (var component : aComponents.entrySet()) {
             var id = component.getKey();
             var ours = component.getValue();
@@ -253,13 +314,31 @@ public class DashLicenseCheck
                     + "; ours: " + ours + ")";
             if (containedLicense(ours, result.license())) {
                 notes.add(id + ": Dash adds licenses of bundled content " + comparison);
+                continue;
+            }
+            var review = aReviews.stream() //
+                    .filter(r -> id.startsWith(r.component() + "/")) //
+                    .filter(r -> sameLicense(r.dash(), result.license())) //
+                    .filter(r -> sameLicense(r.ours(), ours)) //
+                    .findFirst();
+            if (review.isPresent()) {
+                usedReviews.add(review.get());
+                reviewed.add(id + ": " + review.get().reason() + " " + comparison);
             }
             else {
                 problems.add(id + ": license differs " + comparison + " - fix KnownLicenses "
-                        + "or conclude the license in " + CONCLUSIONS_RESOURCE);
+                        + "or conclude the license in " + CONCLUSIONS_RESOURCE
+                        + "; if ours matches what ships, record why they differ in "
+                        + REVIEWED_RESOURCE);
             }
         }
-        return new CheckResult(problems, notes);
+        aReviews.stream() //
+                .filter(r -> !usedReviews.contains(r)) //
+                .map(r -> r.component() + ": the review in " + REVIEWED_RESOURCE
+                        + " matches no difference any more (Dash: " + r.dash() + "; ours: "
+                        + r.ours() + ") - check the component again and update or remove it")
+                .forEach(problems::add);
+        return new CheckResult(problems, reviewed, notes);
     }
 
     /**
@@ -285,11 +364,16 @@ public class DashLicenseCheck
         return Set.of(aCanonical);
     }
 
-    record CheckResult(List<String> problems, List<String> notes) {
+    record CheckResult(List<String> problems, List<String> reviewed, List<String> notes) {
         String report()
         {
             var report = new StringBuilder();
             problems.forEach(p -> report.append(p).append("\n"));
+            if (!reviewed.isEmpty()) {
+                report.append("\n# Not a problem: reviewed difference (").append(REVIEWED_RESOURCE)
+                        .append(")\n\n");
+                reviewed.forEach(r -> report.append(r).append("\n"));
+            }
             if (!notes.isEmpty()) {
                 report.append("\n# Not a problem: Dash describes the whole content, ours is the ")
                         .append("declared license\n\n");
@@ -469,4 +553,12 @@ public class DashLicenseCheck
     }
 
     record DashResult(String license, String status, String authority) {}
+
+    /**
+     * A difference between Dash's license and ours that we reviewed. The component is a
+     * ClearlyDefined id without version, e.g. {@code maven/mavencentral/com.jcraft/jzlib}.
+     */
+    record Review(String component, String dash, String ours, String reason) {}
+
+    record Reviews(String comment, List<Review> reviewed) {}
 }

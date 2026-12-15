@@ -118,6 +118,8 @@ public final class KnownLicenses
                 "GNU Lesser General Public License, Version 3 .*", //
                 "GNU LGPL Version 3\\.0.*", //
                 ".*://www\\.gnu\\.org/licenses/lgpl-3\\.0\\.txt.*");
+        // Only as an SPDX id: POMs do not say "or later", the grant is in the source headers
+        add("LGPL-3.0-or-later", "LGPL 3.0 or later (https://www.gnu.org/licenses/lgpl-3.0.html)");
         add("MPL-1.1", "Mozilla Public License 1.1 (http://www.mozilla.org/MPL/MPL-1.1.html)", //
                 "MPL 1.1.*");
         add("MPL-2.0", "Mozilla Public License 2.0 (http://www.mozilla.org/MPL/2.0/index.txt)", //

@@ -1,0 +1,173 @@
+{
+  "comment": "Differences between the license the Eclipse Dash license tool reports and ours that we checked, with the reason. Dash's license serves the Eclipse Foundation's approval of a component, ours tells users what they receive with INCEpTION, so the two can differ, e.g. when Dash records one branch of a choice, or the license of the component's Eclipse project rather than of the version that ships. Each entry names a component by its ClearlyDefined id without version and applies as long as both licenses stay as recorded; DashLicenseCheck fails on entries that no difference matches any more.",
+  "reviewed": [
+    {
+      "component": "maven/mavencentral/ch.randelshofer/fastdoubleparser",
+      "dash": "(BSD-2-Clause AND MIT)",
+      "ours": "MIT AND BSL-1.0 AND BSD-2-Clause",
+      "reason": "Bundled into jackson-core; ours adds the BSL-1.0 of the code FastDoubleParser bundles itself (META-INF/FastDoubleParser-ThirdParty-LICENSE), which Dash leaves out."
+    },
+    {
+      "component": "maven/mavencentral/com.ibm.icu/icu4j",
+      "dash": "LicenseRef-scancode-unicode",
+      "ours": "Unicode-3.0",
+      "reason": "ICU 74 and later are under the Unicode License v3 (Unicode-3.0); Dash's LicenseRef-scancode-unicode is a generic name for Unicode licenses."
+    },
+    {
+      "component": "maven/mavencentral/com.jcraft/jzlib",
+      "dash": "BSD-2-Clause",
+      "ours": "BSD-3-Clause",
+      "reason": "The source headers are the BSD license with three clauses (\"The names of the authors may not be used to endorse or promote products\"); Dash's BSD-2-Clause comes from an old CQ."
+    },
+    {
+      "component": "maven/mavencentral/com.sun.activation/jakarta.activation",
+      "dash": "EPL-2.0 OR BSD-3-Clause OR GPL-2.0-only WITH Classpath-exception-2.0",
+      "ours": "BSD-3-Clause",
+      "reason": "META-INF/LICENSE.md in the jar is the Eclipse Distribution License 1.0 (BSD-3-Clause); Dash's license is that of the Eclipse project ee4j.jaf, not of this version."
+    },
+    {
+      "component": "maven/mavencentral/com.sun.istack/istack-commons-runtime",
+      "dash": "BSD-3-Clause",
+      "ours": "CDDL-1.1 OR (GPL-2.0-only WITH Classpath-exception-2.0)",
+      "reason": "Version 3.0.5, bundled into com.sun.xml.bind:jaxb-core 2.3.0.1, predates the move to Eclipse: its parent POM declares CDDL 1.1 and GPL 2.0 with the Classpath exception. Dash's BSD-3-Clause is that of the later Eclipse project ee4j.jaxb-impl."
+    },
+    {
+      "component": "maven/mavencentral/com.sun.xml.bind.jaxb/isorelax",
+      "dash": "BSD-3-Clause",
+      "ours": "MIT",
+      "reason": "Bundled into woodstox-core; the source headers of isorelax 20090621 are the MIT license. Dash's BSD-3-Clause is that of the Eclipse project ee4j.jaxb-impl, which isorelax does not belong to."
+    },
+    {
+      "component": "maven/mavencentral/com.sun.xml.bind/jaxb-core",
+      "dash": "CDDL-1.0 OR GPL-2.0-only WITH Classpath-exception-2.0",
+      "ours": "CDDL-1.1 OR GPL-2.0-only WITH Classpath-exception-2.0",
+      "reason": "JAXB 2.3.0.1 declares \"CDDL+GPL License\" (parent POM com.sun.xml.bind.mvn:jaxb-parent 2.3.0.1, Bundle-License CDDL+GPL_1_1): CDDL 1.1, not the CDDL 1.0 of Dash's old authority #229."
+    },
+    {
+      "component": "maven/mavencentral/jakarta.activation/jakarta.activation-api",
+      "dash": "BSD-3-Clause OR EPL-2.0 OR GPL-2.0-only WITH Classpath-Exception-2.0",
+      "ours": "BSD-3-Clause",
+      "reason": "The POM declares EDL 1.0 and META-INF/LICENSE.md in the jar is the Eclipse Distribution License 1.0 (BSD-3-Clause); Dash's license is the Eclipse project's choice of three."
+    },
+    {
+      "component": "maven/mavencentral/net.java.dev.jna/jna",
+      "dash": "Apache-2.0 AND LGPL-2.1-or-later",
+      "ours": "LGPL-2.1-or-later OR Apache-2.0",
+      "reason": "The component offers a choice of licenses; ours states the choice, Dash combines the licenses with AND."
+    },
+    {
+      "component": "maven/mavencentral/net.sourceforge.owlapi/owlapi-api",
+      "dash": "Apache-2.0",
+      "ours": "Apache-2.0 OR LGPL-3.0-only",
+      "reason": "The OWL API source headers and the parent POM owlapi-parent offer the Apache License 2.0 or the LGPL 3.0; Dash records the Apache-2.0 branch only."
+    },
+    {
+      "component": "maven/mavencentral/net.sourceforge.owlapi/owlapi-apibinding",
+      "dash": "Apache-2.0",
+      "ours": "Apache-2.0 OR LGPL-3.0-only",
+      "reason": "The OWL API source headers and the parent POM owlapi-parent offer the Apache License 2.0 or the LGPL 3.0; Dash records the Apache-2.0 branch only."
+    },
+    {
+      "component": "maven/mavencentral/net.sourceforge.owlapi/owlapi-impl",
+      "dash": "Apache-2.0",
+      "ours": "Apache-2.0 OR LGPL-3.0-only",
+      "reason": "The OWL API source headers and the parent POM owlapi-parent offer the Apache License 2.0 or the LGPL 3.0; Dash records the Apache-2.0 branch only."
+    },
+    {
+      "component": "maven/mavencentral/net.sourceforge.owlapi/owlapi-parsers",
+      "dash": "Apache-2.0",
+      "ours": "Apache-2.0 OR LGPL-3.0-only",
+      "reason": "The OWL API source headers and the parent POM owlapi-parent offer the Apache License 2.0 or the LGPL 3.0; Dash records the Apache-2.0 branch only."
+    },
+    {
+      "component": "maven/mavencentral/net.sourceforge.owlapi/owlapi-rio",
+      "dash": "Apache-2.0",
+      "ours": "Apache-2.0 OR LGPL-3.0-only",
+      "reason": "The OWL API source headers and the parent POM owlapi-parent offer the Apache License 2.0 or the LGPL 3.0; Dash records the Apache-2.0 branch only."
+    },
+    {
+      "component": "maven/mavencentral/net.sourceforge.owlapi/owlapi-tools",
+      "dash": "LGPL-3.0-only AND LGPL-2.1-or-later",
+      "ours": "(Apache-2.0 OR LGPL-3.0-only) AND LGPL-2.1-or-later",
+      "reason": "The OWL API source headers and the parent POM owlapi-parent offer the Apache License 2.0 or the LGPL 3.0; FastSetSimple.java from JFact is LGPL-2.1-or-later only. Dash records the LGPL branch only."
+    },
+    {
+      "component": "maven/mavencentral/org.apache.jena/jena-arq",
+      "dash": "(EPL-2.0 OR Apache-2.0)",
+      "ours": "Apache-2.0",
+      "reason": "META-INF/LICENSE in the jar is the Apache License 2.0 only; Dash's EPL-2.0 OR Apache-2.0 comes from authority #31979, not from the jar."
+    },
+    {
+      "component": "maven/mavencentral/org.aspectj/aspectjweaver",
+      "dash": "Apache-2.0 AND BSD-3-Clause AND EPL-1.0 AND BSD-3-Clause AND Apache-1.1",
+      "ours": "EPL-2.0",
+      "reason": "The POM declares EPL-2.0; the BCEL (Apache-1.1) and ASM (BSD-3-Clause) bundled into it are declared in DEPENDENCIES-SHADED.spdx.json. Dash's license comes from the old authority #15252 (EPL-1.0)."
+    },
+    {
+      "component": "maven/mavencentral/org.cryptacular/cryptacular",
+      "dash": "Apache-2.0 AND LGPL-3.0-only",
+      "ours": "Apache-2.0 OR LGPL-3.0-only",
+      "reason": "The component offers a choice of licenses; ours states the choice, Dash combines the licenses with AND."
+    },
+    {
+      "component": "maven/mavencentral/org.dom4j/dom4j",
+      "dash": "Plexus",
+      "ours": "LicenseRef-dom4j",
+      "reason": "The dom4j license follows the template of the Plexus license but names DOM4J and MetaStuff, Ltd.; it asks that redistributions contain a copy of it, so its own text ships as LicenseRef-dom4j."
+    },
+    {
+      "component": "maven/mavencentral/org.eclipse.angus/angus-activation",
+      "dash": "EPL-2.0 OR GPL-2.0-only with Classpath-exception-2.0",
+      "ours": "BSD-3-Clause",
+      "reason": "META-INF/LICENSE.md in the jar is the Eclipse Distribution License 1.0 (BSD-3-Clause); Dash's license is that of the Eclipse project ee4j.angus, not of this artifact."
+    },
+    {
+      "component": "maven/mavencentral/org.glassfish.jaxb/jaxb-core",
+      "dash": "BSD-3-Clause",
+      "ours": "CDDL-1.1 OR (GPL-2.0-only WITH Classpath-exception-2.0)",
+      "reason": "Version 2.3.0.1, bundled into com.sun.xml.bind:jaxb-core 2.3.0.1, predates the move to Eclipse and is under CDDL 1.1 or GPL 2.0 with the Classpath exception. Dash's BSD-3-Clause is that of the later Eclipse project ee4j.jaxb-impl."
+    },
+    {
+      "component": "maven/mavencentral/org.glassfish.jaxb/txw2",
+      "dash": "BSD-3-Clause",
+      "ours": "CDDL-1.1 OR (GPL-2.0-only WITH Classpath-exception-2.0)",
+      "reason": "Version 2.3.0.1, bundled into com.sun.xml.bind:jaxb-core 2.3.0.1, predates the move to Eclipse and is under CDDL 1.1 or GPL 2.0 with the Classpath exception. Dash's BSD-3-Clause is that of the later Eclipse project ee4j.jaxb-impl."
+    },
+    {
+      "component": "maven/mavencentral/org.hdrhistogram/HdrHistogram",
+      "dash": "BSD-2-Clause AND CC0-1.0 AND CC0-1.0",
+      "ours": "CC0-1.0 OR BSD-2-Clause",
+      "reason": "Released to the public domain under CC0 1.0, or under the 2-clause BSD license where that is not possible: a choice. Dash combines the licenses with AND."
+    },
+    {
+      "component": "maven/mavencentral/org.javassist/javassist",
+      "dash": "Apache-2.0 AND LGPL-2.1-or-later AND MPL-1.1",
+      "ours": "MPL-1.1 OR LGPL-2.1-or-later OR Apache-2.0",
+      "reason": "The source headers offer the MPL 1.1, the LGPL 2.1 or later, or the Apache License 2.0: a choice. Dash combines the licenses with AND."
+    },
+    {
+      "component": "maven/mavencentral/org.locationtech.jts/jts-core",
+      "dash": "EPL-2.0",
+      "ours": "EPL-2.0 OR BSD-3-Clause",
+      "reason": "JTS is dual-licensed under the EPL 2.0 and the Eclipse Distribution License 1.0 (BSD-3-Clause); Dash records the EPL-2.0 branch only."
+    },
+    {
+      "component": "maven/mavencentral/org.reactivestreams/reactive-streams",
+      "dash": "CC0-1.0",
+      "ours": "MIT-0",
+      "reason": "Reactive Streams moved from CC0 to MIT-0 with 1.0.3; Dash's CC0-1.0 comes from the old CQ16332."
+    },
+    {
+      "component": "maven/mavencentral/org.wicketstuff/wicketstuff-clipboardjs",
+      "dash": "MIT",
+      "ours": "Apache-2.0",
+      "reason": "The wicketstuff wrapper is under the Apache License 2.0; the clipboard.js it bundles (MIT) is declared in DEPENDENCIES-SHADED.spdx.json. Dash (IPLab #33847) records only the bundled MIT."
+    },
+    {
+      "component": "npm/npmjs/-/dompurify",
+      "dash": "Apache-2.0 AND MPL-2.0 AND (Apache-2.0 AND MIT AND MPL-2.0)",
+      "ours": "MPL-2.0 OR Apache-2.0",
+      "reason": "The component offers a choice of licenses; ours states the choice, Dash combines the licenses with AND."
+    }
+  ]
+}
