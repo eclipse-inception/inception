@@ -118,6 +118,25 @@
     </dependency>
   </dependencies>
   <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>com.diffplug.spotless</groupId>
+          <artifactId>spotless-maven-plugin</artifactId>
+          <configuration>
+            <formats>
+              <format>
+                <!-- Files that keep their own license header, see the root POM -->
+                <excludes combine.children="append">
+                  <!-- Code copied from DKPro Core -->
+                  <exclude>src/main/java/**/tsv3x/Tsv3XParserState.java</exclude>
+                </excludes>
+              </format>
+            </formats>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
     <plugins>
       <plugin>
         <!--generate types dynamically -->

@@ -580,6 +580,17 @@
                   <removeUnusedImports />
                   <endWithNewline />
                 </java>
+                <formats>
+                  <format>
+                    <includes>
+                      <include>src/*/java/**/*.java</include>
+                    </includes>
+                    <licenseHeader>
+                      <file>${maven.multiModuleProjectDirectory}/inception/inception-build/src/main/resources/inception/license-header-java.txt</file>
+                      <delimiter>(package|import|public|class|module)</delimiter>
+                    </licenseHeader>
+                  </format>
+                </formats>
               </configuration>
               <executions>
                 <execution>

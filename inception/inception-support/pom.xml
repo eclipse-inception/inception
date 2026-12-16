@@ -237,6 +237,23 @@
     <pluginManagement>
       <plugins>
         <plugin>
+          <groupId>com.diffplug.spotless</groupId>
+          <artifactId>spotless-maven-plugin</artifactId>
+          <configuration>
+            <formats>
+              <format>
+                <!-- Files that keep their own license header, see the root POM -->
+                <excludes combine.children="append">
+                  <!-- Code from AnnoLab -->
+                  <exclude>src/main/java/**/support/text/Trie.java</exclude>
+                  <!-- Code adapted from Apache Wicket -->
+                  <exclude>src/main/java/**/wicket/AjaxDownloadBehavior.java</exclude>
+                </excludes>
+              </format>
+            </formats>
+          </configuration>
+        </plugin>
+        <plugin>
           <groupId>org.apache.rat</groupId>
           <artifactId>apache-rat-plugin</artifactId>
           <executions>
