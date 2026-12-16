@@ -140,6 +140,7 @@ import mtas.codec.util.CodecUtil;
 import mtas.codec.util.Status;
 import mtas.codec.util.collector.MtasDataItem;
 import mtas.parser.cql.MtasCQLParser;
+import mtas.parser.cql.ParseException;
 import mtas.search.spans.util.MtasSpanQuery;
 
 /**

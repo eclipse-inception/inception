@@ -1,0 +1,142 @@
+// Copyright (c) Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
+[[sect_third_party_content]]
+= Third-party content
+
+This chapter concerns third-party content that is copied into the repository: vendored code, but also icons, fonts or data.
+Dependencies pulled in through Maven or npm are not affected; they are covered by the generated legal documentation (see <<sect_dependency_upgrades>>).
+
+Content copied from elsewhere, or under a licence other than the project licence, needs an IP review by the Eclipse IP Team before it can be merged.
+Please mention in the pull request if it contains such code.
+
+[[sect_third_party_content_headers]]
+== License headers
+
+Spotless applies the project's license header to all Java files under `src/*/java`.
+The header template is `inception-build/src/main/resources/inception/license-header-java.txt`.
+Spotless treats everything before the `package` line as the header: `spotless:check` fails on a file whose header differs from the template, and `spotless:apply` replaces it with the template.
+For other file types, the Apache RAT check only verifies that some approved license header is present.
+
+Vendored files keep their original header.
+Do not remove or change copyright notices, `@author` tags or other attribution in them, and never change their licence.
+If you modify a vendored file, you may add a note about the modification, but leave the original notice in place.
+
+For Spotless not to paper over the original header, exclude vendored Java files from the header check in the POM of the module that contains them:
+
+[source,xml]
+----
+<build>
+  <pluginManagement>
+    <plugins>
+      <plugin>
+        <groupId>com.diffplug.spotless</groupId>
+        <artifactId>spotless-maven-plugin</artifactId>
+        <configuration>
+          <formats>
+            <format>
+              <!-- Files that keep their own license header, see the root POM -->
+              <excludes combine.children="append">
+                <!-- Code copied from DKPro Core -->
+                <exclude>src/main/java/**/dkprobackport/**</exclude>
+              </excludes>
+            </format>
+          </formats>
+        </configuration>
+      </plugin>
+    </plugins>
+  </pluginManagement>
+</build>
+----
+
+Declare the exclusion under `pluginManagement`, not `plugins`, so that it does not enable Spotless in builds where the root POM leaves it off (e.g. in Eclipse IDE).
+The exclusion only affects the license header; the code formatter still applies to the file.
+
+The same applies to our own files that carry an additional notice before the project header, e.g. code that an author brought along from an earlier project.
+Spotless cannot leave such a notice in place, neither inside the header nor in a second comment before `package`.
+For contributed code whose authors should be credited, prefer a credit in the module's `NOTICE.txt` (see below).
+However, typically, we do not accept `@author` lines or other credits in the contributed source files.
+Authorship information lives in the git history.
+
+If RAT does not recognise the licence of a vendored file, exclude the file from the RAT check in the module's POM and name its licence in a comment:
+
+[source,xml]
+----
+<plugin>
+  <groupId>org.apache.rat</groupId>
+  <artifactId>apache-rat-plugin</artifactId>
+  <executions>
+    <execution>
+      <id>default</id>
+      <configuration>
+        <inputExcludes combine.children="append">
+          <!-- Derived from Font Awesome Free, licensed as a whole under CC BY 4.0, see NOTICE.txt -->
+          <inputExclude>**/assistant/sidebar/AssistantSidebarIcon.svg</inputExclude>
+        </inputExcludes>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+----
+
+A file that combines our code with third-party code under a different licence keeps both notices and states both licences in its SPDX identifier, e.g. `SPDX-License-Identifier: Apache-2.0 AND MIT` for the files derived from brat.
+
+[[sect_third_party_content_declaring]]
+== Declaring third-party content
+
+Declare third-party content in the module that contains it, in two places.
+
+`src/main/resources/META-INF/DEPENDENCIES-EMBEDDED.spdx.json`:: One SPDX package entry per origin.
+Give the name, version (`versionInfo`), originator (typed as `Person:` or `Organization:`), homepage, download location, declared licence as an SPDX expression (`licenseDeclared`), a description of what was copied, and the files it covers (`hasFiles`, as paths in the jar; wildcards such as `**` are allowed).
+If the content comes from a released package, name that package by a purl in `externalRefs` (Maven, npm or a GitHub commit), with the same version as `versionInfo`.
+These entries feed the dependency list on the application's about page, the `NOTICE.md` and the SBOM of the distributions, and, for entries with a versioned purl, the `DEPENDENCIES` file and with it the Dash licence check.
++
+[source,json]
+----
+{
+  "name": "jsoup",
+  "versionInfo": "1.23.2",
+  "originator": "Person: Jonathan Hedley",
+  "homepage": "https://jsoup.org",
+  "downloadLocation": "https://github.com/jhy/jsoup/tree/jsoup-1.23.2",
+  "licenseDeclared": "MIT",
+  "description": "Methods copied from jsoup because they are private there.",
+  "hasFiles": [
+    "de/tudarmstadt/ukp/inception/io/html/dkprocore/internal/JSoupUtil.java"
+  ],
+  "externalRefs": [
+    {
+      "referenceCategory": "PACKAGE-MANAGER",
+      "referenceType": "purl",
+      "referenceLocator": "pkg:maven/org.jsoup/jsoup@1.23.2"
+    }
+  ]
+}
+----
+
+`NOTICE.txt` in the module directory:: One section per origin, starting with `== <name>`: the files, where they come from, their licence, and the copyright line of the original.
+The build appends this file to the `META-INF/NOTICE.txt` of the module's jar.
+Credits for contributed code whose authors hold copyright in it also go here.
+
+Every module also needs a `LICENSE.txt`, a copy of the one in the repository root.
+It stays the project licence even if the module contains content under other licences: the texts of those licences are added to the distributions by the legal documentation generator, from the SPDX identifiers in `DEPENDENCIES-EMBEDDED.spdx.json`.
+Without a `LICENSE.txt`, the build puts neither `LICENSE.txt` nor `NOTICE.txt` into the module's jar.
+
+When you remove vendored content, remove its entries from both files as well.
+To keep vendored code up to date with its upstream, see <<sect_dependency_upgrades_vendored_code>>.

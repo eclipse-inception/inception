@@ -93,6 +93,10 @@ include::{include-dir}repository.adoc[leveloffset=+1]
 
 <<<
 
+include::{include-dir}third-party-content.adoc
+
+<<<
+
 include::{include-dir}release.adoc
 
 <<<

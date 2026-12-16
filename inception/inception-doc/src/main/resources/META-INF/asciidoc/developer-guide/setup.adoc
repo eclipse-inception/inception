@@ -91,9 +91,11 @@ parts:
 
 * DKPro code formatting profile - the profile configures your IDE to auto-format the code according
   to our guidelines as you go.
-* Spotless - applies the DKPro formatter, removes unused imports and ensures files end with a
-  newline. Run `mvn -Pspotless spotless:apply` to auto-format the code, or
-  `mvn -Pspotless spotless:check` to verify it. The check is part of the Maven `verify` phase and
+* Spotless - applies the DKPro formatter, removes unused imports, ensures files end with a
+  newline and applies the project's license header to Java files (vendored files must be excluded
+  from the header check, see <<sect_third_party_content_headers>>). Run
+  `mvn -Pspotless spotless:apply` to auto-format the code, or `mvn -Pspotless spotless:check` to
+  verify it. The check is part of the Maven `verify` phase and
   the build fails if the code is not formatted properly.
 * Checkstyle - enforces structural and naming rules that Spotless does not cover (e.g. star
   imports, package and type-parameter naming, empty catch blocks, `equals`/`hashCode` consistency).
