@@ -18,6 +18,7 @@
 package de.tudarmstadt.ukp.inception.build.legal;
 
 import static de.tudarmstadt.ukp.inception.build.legal.DashLicenseCheck.INPUT_FILE;
+import static de.tudarmstadt.ukp.inception.build.legal.DashLicenseCheck.MARKDOWN_REPORT_FILE;
 import static de.tudarmstadt.ukp.inception.build.legal.DashLicenseCheck.REPORT_FILE;
 import static de.tudarmstadt.ukp.inception.build.legal.DashLicenseCheck.containedLicense;
 import static de.tudarmstadt.ukp.inception.build.legal.DashLicenseCheck.loadReviews;
@@ -61,6 +62,11 @@ class DashLicenseCheckTest
 
         assertThat(exitCode).isZero();
         assertThat(readString(temp.resolve("out").resolve(REPORT_FILE))).isEmpty();
+        assertThat(readString(temp.resolve("out").resolve(MARKDOWN_REPORT_FILE))).isEqualTo("""
+                ## Dash license check
+
+                Dash approves the licenses of all 3 components.
+                """);
     }
 
     @Test
@@ -93,8 +99,40 @@ class DashLicenseCheckTest
                                 + "DEPENDENCIES-CONCLUDED.spdx.json; if ours matches what "
                                 + "ships, record why they differ in DASH-REVIEWED.json",
                         "maven/mavencentral/org.example/dual/2.0: restricted (Dash: unknown, "
-                                + "authority none; ours: EPL-2.0 OR Apache-2.0)",
+                                + "authority none; ours: EPL-2.0 OR Apache-2.0) - request an IP "
+                                + "review",
                         "npm/npmjs/@example/widget/3.0: not in the Dash summary");
+    }
+
+    @Test
+    void thatTheMarkdownReportListsTheProblemsAsATable() throws Exception
+    {
+        var exitCode = run(
+                """
+                        maven/mavencentral/org.example/approved/1.0, Apache-2.0 AND CC0-1.0, approved, clearlydefined
+                        maven/mavencentral/org.example/dual/2.0, unknown, restricted, #34841
+                        """);
+
+        assertThat(exitCode).isNotZero();
+        assertThat(readString(temp.resolve("out").resolve(MARKDOWN_REPORT_FILE))).isEqualTo("""
+                ## Dash license check
+
+                **Dash does not confirm 2 of 3 components.**
+
+                | Component | Problem | Dash | Authority | Ours | What to do |
+                | --- | --- | --- | --- | --- | --- |
+                | `maven/mavencentral/org.example/dual/2.0` | restricted | unknown | \
+                [#34841](https://gitlab.eclipse.org/eclipsefdn/emo-team/iplab/-/issues/34841) | \
+                EPL-2.0 OR Apache-2.0 | wait for the IP review #34841 |
+                | `npm/npmjs/@example/widget/3.0` | not in the Dash summary |  |  | MIT |  |
+
+                <details><summary>1 where Dash adds licenses of bundled content</summary>
+
+                - maven/mavencentral/org.example/approved/1.0: Dash adds licenses of bundled \
+                content (Dash: Apache-2.0 AND CC0-1.0, authority clearlydefined; ours: Apache-2.0)
+
+                </details>
+                """);
     }
 
     @Test

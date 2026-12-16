@@ -73,6 +73,12 @@ public class DashLicenseCheck
     static final String SUMMARY_FILE = "summary";
     static final String REPORT_FILE = "report.txt";
 
+    /** The report in Markdown, for the job summary of a CI run. */
+    static final String MARKDOWN_REPORT_FILE = "report.md";
+
+    private static final String IPLAB_ISSUES = //
+            "https://gitlab.eclipse.org/eclipsefdn/emo-team/iplab/-/issues/";
+
     static final String APPROVED = "approved";
 
     /**
@@ -167,10 +173,12 @@ public class DashLicenseCheck
         var result = check(components, readSummary(summaryFile), reviews);
         var report = output.resolve(REPORT_FILE);
         writeString(report, result.report(), UTF_8);
+        writeString(output.resolve(MARKDOWN_REPORT_FILE), result.markdownReport(components.size()),
+                UTF_8);
         if (!result.problems().isEmpty()) {
             throw new IllegalStateException("Dash does not confirm " + result.problems().size()
                     + " of " + components.size() + " components (report: " + report + "):\n  - "
-                    + join("\n  - ", result.problems()));
+                    + result.problems().stream().map(Problem::text).collect(joining("\n  - ")));
         }
 
         System.out.println("Dash approves the licenses of all " + components.size()
@@ -291,7 +299,7 @@ public class DashLicenseCheck
     static CheckResult check(Map<String, String> aComponents, Map<String, DashResult> aResults,
             List<Review> aReviews)
     {
-        var problems = new ArrayList<String>();
+        var problems = new ArrayList<Problem>();
         var notes = new ArrayList<String>();
         var reviewed = new ArrayList<String>();
         var usedReviews = new HashSet<Review>();
@@ -300,12 +308,15 @@ public class DashLicenseCheck
             var ours = component.getValue();
             var result = aResults.get(id);
             if (result == null) {
-                problems.add(id + ": not in the Dash summary");
+                problems.add(new Problem(id, "not in the Dash summary", null, null, ours, null));
                 continue;
             }
             if (!APPROVED.equals(result.status())) {
-                problems.add(id + ": " + result.status() + " (Dash: " + result.license()
-                        + ", authority " + result.authority() + "; ours: " + ours + ")");
+                var advice = result.authority().startsWith("#")
+                        ? "wait for the IP review " + result.authority()
+                        : "request an IP review";
+                problems.add(new Problem(id, result.status(), result.license(), result.authority(),
+                        ours, advice));
                 continue;
             }
             if (sameLicense(ours, result.license())) {
@@ -327,17 +338,19 @@ public class DashLicenseCheck
                 reviewed.add(id + ": " + review.get().reason() + " " + comparison);
             }
             else {
-                problems.add(id + ": license differs " + comparison + " - fix KnownLicenses "
-                        + "or conclude the license in " + CONCLUSIONS_RESOURCE
-                        + "; if ours matches what ships, record why they differ in "
-                        + REVIEWED_RESOURCE);
+                problems.add(new Problem(id, "license differs", result.license(),
+                        result.authority(), ours,
+                        "fix KnownLicenses or conclude the license in " + CONCLUSIONS_RESOURCE
+                                + "; if ours matches what ships, record why they differ in "
+                                + REVIEWED_RESOURCE));
             }
         }
         aReviews.stream() //
                 .filter(r -> !usedReviews.contains(r)) //
-                .map(r -> r.component() + ": the review in " + REVIEWED_RESOURCE
-                        + " matches no difference any more (Dash: " + r.dash() + "; ours: "
-                        + r.ours() + ") - check the component again and update or remove it")
+                .map(r -> new Problem(r.component(),
+                        "the review in " + REVIEWED_RESOURCE + " matches no difference any more",
+                        r.dash(), null, r.ours(),
+                        "check the component again and update or remove it"))
                 .forEach(problems::add);
         return new CheckResult(problems, reviewed, notes);
     }
@@ -365,11 +378,36 @@ public class DashLicenseCheck
         return Set.of(aCanonical);
     }
 
-    record CheckResult(List<String> problems, List<String> reviewed, List<String> notes) {
+    /**
+     * A component that Dash does not confirm. {@code kind} is Dash's status if it does not approve
+     * the component, or what else is wrong. {@code dash} and {@code authority} are {@code null}
+     * where Dash has no result for the component, {@code authority} also for a stale review.
+     */
+    record Problem(String component, String kind, String dash, String authority, String ours,
+            String advice)
+    {
+        String text()
+        {
+            var text = new StringBuilder(component).append(": ").append(kind);
+            if (dash != null) {
+                text.append(" (Dash: ").append(dash);
+                if (authority != null) {
+                    text.append(", authority ").append(authority);
+                }
+                text.append("; ours: ").append(ours).append(")");
+            }
+            if (advice != null) {
+                text.append(" - ").append(advice);
+            }
+            return text.toString();
+        }
+    }
+
+    record CheckResult(List<Problem> problems, List<String> reviewed, List<String> notes) {
         String report()
         {
             var report = new StringBuilder();
-            problems.forEach(p -> report.append(p).append("\n"));
+            problems.forEach(p -> report.append(p.text()).append("\n"));
             if (!reviewed.isEmpty()) {
                 report.append("\n# Not a problem: reviewed difference (").append(REVIEWED_RESOURCE)
                         .append(")\n\n");
@@ -381,6 +419,66 @@ public class DashLicenseCheck
                 notes.forEach(n -> report.append(n).append("\n"));
             }
             return report.toString();
+        }
+
+        /**
+         * @return the report in Markdown: the problems as a table, the components that are not a
+         *         problem only collapsed, since there are many of them.
+         */
+        String markdownReport(int aComponentCount)
+        {
+            var md = new StringBuilder("## Dash license check\n\n");
+            if (problems.isEmpty()) {
+                md.append("Dash approves the licenses of all ").append(aComponentCount)
+                        .append(" components.\n");
+            }
+            else {
+                md.append("**Dash does not confirm ").append(problems.size()).append(" of ")
+                        .append(aComponentCount).append(" components.**\n\n");
+                md.append("| Component | Problem | Dash | Authority | Ours | What to do |\n");
+                md.append("| --- | --- | --- | --- | --- | --- |\n");
+                for (var problem : problems) {
+                    md.append("| `").append(problem.component()).append("` | ") //
+                            .append(cell(problem.kind())).append(" | ") //
+                            .append(cell(problem.dash())).append(" | ") //
+                            .append(authorityCell(problem.authority())).append(" | ") //
+                            .append(cell(problem.ours())).append(" | ") //
+                            .append(cell(problem.advice())).append(" |\n");
+                }
+            }
+            appendCollapsed(md,
+                    reviewed.size() + " with a reviewed difference (" + REVIEWED_RESOURCE + ")",
+                    reviewed);
+            appendCollapsed(md, notes.size() + " where Dash adds licenses of bundled content",
+                    notes);
+            return md.toString();
+        }
+
+        private static void appendCollapsed(StringBuilder aMd, String aSummary, List<String> aItems)
+        {
+            if (aItems.isEmpty()) {
+                return;
+            }
+            aMd.append("\n<details><summary>").append(aSummary).append("</summary>\n\n");
+            aItems.forEach(item -> aMd.append("- ").append(cell(item)).append("\n"));
+            aMd.append("\n</details>\n");
+        }
+
+        private static String authorityCell(String aAuthority)
+        {
+            if (aAuthority != null && aAuthority.matches("#\\d+")) {
+                return "[" + aAuthority + "](" + IPLAB_ISSUES + aAuthority.substring(1) + ")";
+            }
+            return cell(aAuthority);
+        }
+
+        /** Escapes what would break a table cell or be taken for markup. */
+        private static String cell(String aText)
+        {
+            if (aText == null) {
+                return "";
+            }
+            return aText.replace("|", "\\|").replace("<", "&lt;").replace(">", "&gt;");
         }
     }
 

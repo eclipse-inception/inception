@@ -7,7 +7,8 @@
 # database and ClearlyDefined: an outage there fails this workflow, and it should not fail ordinary
 # builds. If it failed for an outage, re-run it. Otherwise, the report says what to do: file an
 # IPLab review for an unapproved component, correct our license, or record why ours is right in
-# DASH-REVIEWED.json. The report is uploaded as the dash-license-report artifact.
+# DASH-REVIEWED.json. The report is in the run's job summary, and uploaded as the
+# dash-license-report artifact.
 #
 # The same check by hand: mvn -Pdash-licenses -DskipTests package -pl inception/inception-dist-jar
 # (after installing the reactor).
@@ -98,6 +99,23 @@ jobs:
       # -am builds the modules the standalone jar needs, since they are not installed here
       run: mvn --show-version --batch-mode --errors --no-transfer-progress -Pdash-licenses -DskipTests package -pl inception/inception-dist-jar -am
 
+    # The check writes report.md whether it passes or fails, but not if Dash itself returned no
+    # results (an outage of the Eclipse IP database or ClearlyDefined) or the build failed earlier.
+    - name: Write the job summary
+      if: always()
+      shell: bash
+      run: |
+        report=inception/inception-dist-jar/target/dash/report.md
+        if [ -f "$report" ]; then
+          cat "$report"
+        else
+          echo "## Dash license check"
+          echo
+          echo "**No result.** The check did not get as far as comparing licenses. If Dash reported" \
+            "no results, the Eclipse IP database or ClearlyDefined was probably unreachable: run" \
+            "the workflow again. Otherwise, see the log of the *Check licenses with Dash* step."
+        fi >> "$GITHUB_STEP_SUMMARY"
+
     - name: Capture Dash license report
       if: always()
       uses: actions/upload-artifact@v7.0.2
@@ -105,5 +123,6 @@ jobs:
         name: dash-license-report
         path: |
           inception/inception-dist-jar/target/dash/report.txt
+          inception/inception-dist-jar/target/dash/report.md
           inception/inception-dist-jar/target/dash/summary
         if-no-files-found: ignore

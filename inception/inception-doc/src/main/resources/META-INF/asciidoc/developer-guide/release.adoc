@@ -190,7 +190,7 @@ A draft release that already exists keeps its notes, only its downloads are repl
 
 The release workflow does not check licenses itself: the Eclipse Dash License Tool depends on the Eclipse IP database and on ClearlyDefined, and an outage of either would stop the release.
 Instead, run the `dash.yml` workflow on the release branch before starting a release, and release only once it passes: `gh workflow run dash.yml --ref release/43.x`.
-It checks the licenses of what the standalone jar ships and fails if Dash does not approve a component or reports a license that differs from ours; the report is in the `dash-license-report` artifact of its run.
+It checks the licenses of what the standalone jar ships and fails if Dash does not approve a component or reports a license that differs from ours; the problems are listed in the job summary of its run, and the full report is in its `dash-license-report` artifact.
 The same workflow runs weekly on `main`.
 
 To abort a release before it is published:
