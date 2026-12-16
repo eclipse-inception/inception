@@ -452,13 +452,41 @@ jobs:
         merge-multiple: true
         path: .release/assets
 
-    - name: Check the assets and write the checksums
+    # The installers are not code-signed until the Foundation's signing services are set up, so
+    # they get a detached signature with the project key, like the standalone jar in the build job.
+    # Before the asset check, which then also reports a missing signature. Missing installers are
+    # left to that check (nullglob), so that it can name them.
+    - name: Sign the installers
       shell: bash
+      env:
+        GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+        GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+      run: |
+        set -euo pipefail
+        gpg --batch --import <<<"$GPG_PRIVATE_KEY"
+        cd .release/assets
+        shopt -s nullglob
+        for installer in *.dmg *.msi; do
+          gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
+            --armor --detach-sign "$installer" <<<"$GPG_PASSPHRASE"
+          gpg --verify "$installer.asc" "$installer"
+        done
+
+    # The checksum file is signed too (with the key imported by the step above), so that one
+    # signature check covers every download. It is written before its own signature, which it
+    # therefore does not list.
+    - name: Check the assets and write and sign the checksums
+      shell: bash
+      env:
+        GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
       run: |
         set -euo pipefail
         source scripts/release-functions.shlib
         cd .release/assets
         sha512sum -- * > "$CHECKSUM_FILE"
+        gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
+          --armor --detach-sign "$CHECKSUM_FILE" <<<"$GPG_PASSPHRASE"
+        gpg --verify "$CHECKSUM_FILE.asc" "$CHECKSUM_FILE"
         missing=0
         while IFS='|' read -r label asset; do
           if [ ! -f "$asset" ]; then

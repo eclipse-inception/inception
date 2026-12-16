@@ -137,6 +137,11 @@ expected_artifacts() {
   printf 'macOS DMG (Apple Silicon)|eclipse-inception-incubation-%s-aarch64.dmg\n' "$base"
   printf 'macOS DMG (Intel)|eclipse-inception-incubation-%s-x86_64.dmg\n' "$base"
   printf 'Windows MSI|eclipse-inception-incubation-%s-x86_64.msi\n' "$base"
+  # Signed with the project key by the release workflow's draft job, while the
+  # installers themselves are not code-signed.
+  printf 'macOS DMG signature (Apple Silicon)|eclipse-inception-incubation-%s-aarch64.dmg.asc\n' "$base"
+  printf 'macOS DMG signature (Intel)|eclipse-inception-incubation-%s-x86_64.dmg.asc\n' "$base"
+  printf 'Windows MSI signature|eclipse-inception-incubation-%s-x86_64.msi.asc\n' "$base"
   printf 'Executable JAR|eclipse-inception-incubation-%s-standalone.jar\n' "$version"
   printf 'JAR signature|eclipse-inception-incubation-%s-standalone.jar.asc\n' "$version"
   # Written by the legal documentation generator; the same SBOM is inside the
@@ -151,6 +156,7 @@ expected_artifacts() {
   done < <(release_scripts "$version")
 
   printf 'Checksums|%s\n' "$CHECKSUM_FILE"
+  printf 'Checksums signature|%s.asc\n' "$CHECKSUM_FILE"
 }
 
 # ---------------------------------------------------------------------------

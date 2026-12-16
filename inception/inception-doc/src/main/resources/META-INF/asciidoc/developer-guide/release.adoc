@@ -128,7 +128,8 @@ Do this when you want to do a feature release.
 ** signs the standalone jar with the project key,
 ** builds the Windows MSI and the macOS DMGs for Apple Silicon and Intel,
 ** builds the container image for both platforms, without pushing it, see <<sect_release_container_image>>,
-** creates a draft GitHub release with the generated changelog, all downloads and a `SHA512SUMS` file.
+** signs the MSI and the DMGs with the project key (`.asc`), since they are not code-signed yet,
+** creates a draft GitHub release with the generated changelog, all downloads and a `SHA512SUMS` file, which is signed as well.
 . Bump the development version of the released branch in a pull request (e.g. `43.1-SNAPSHOT` -> `43.2-SNAPSHOT`), unless the release was a beta, see <<sect_release_versions>>.
 . Review the draft on the link:https://github.com/eclipse-inception/inception/releases[releases page] and edit its notes. The issues that were solved with this release can be found by filtering issues by milestones.
 . Publish the release with the *Publish a release* workflow. The summary of the release workflow run shows the command, with the ID of the Maven Central deployment, e.g. `gh workflow run publish.yml -f tag=inception-43.1 -f deployment-id=<id>`.
