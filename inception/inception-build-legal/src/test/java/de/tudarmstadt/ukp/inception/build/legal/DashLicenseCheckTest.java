@@ -24,13 +24,18 @@ import static de.tudarmstadt.ukp.inception.build.legal.DashLicenseCheck.containe
 import static de.tudarmstadt.ukp.inception.build.legal.DashLicenseCheck.loadReviews;
 import static de.tudarmstadt.ukp.inception.build.legal.DashLicenseCheck.sameLicense;
 import static java.nio.charset.StandardCharsets.UTF_8;
+import static java.nio.file.Files.readAllLines;
 import static java.nio.file.Files.readString;
 import static java.nio.file.Files.writeString;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.io.Writer;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -67,6 +72,43 @@ class DashLicenseCheckTest
 
                 Dash approves the licenses of all 3 components.
                 """);
+    }
+
+    @Test
+    void thatAChunkWithoutResultsIsRunAgainOnItsOwn() throws Exception
+    {
+        // Dash leaves no summary on the first run of the second chunk, as after an error response
+        // of ClearlyDefined
+        var runs = new ArrayList<List<String>>();
+        var dash = fakeDash(runs, ids -> ids.contains("npm/npmjs/@example/widget/3.0")
+                && runs.stream().filter(ids::equals).count() == 1);
+
+        var exitCode = runWithDash(dash, new StringWriter());
+
+        assertThat(exitCode).isZero();
+        assertThat(runs).containsExactly( //
+                List.of("maven/mavencentral/org.example/approved/1.0",
+                        "maven/mavencentral/org.example/dual/2.0"),
+                List.of("npm/npmjs/@example/widget/3.0"), //
+                List.of("npm/npmjs/@example/widget/3.0"));
+        assertThat(readString(temp.resolve("out").resolve("summary"))).isEqualTo(APPROVED_SUMMARY);
+        assertThat(readString(temp.resolve("out").resolve(REPORT_FILE))).isEmpty();
+    }
+
+    @Test
+    void thatTheCheckFailsWhenAChunkHasNoResultsInAnyAttempt() throws Exception
+    {
+        var runs = new ArrayList<List<String>>();
+        var dash = fakeDash(runs, ids -> ids.contains("npm/npmjs/@example/widget/3.0"));
+        var err = new StringWriter();
+
+        var exitCode = runWithDash(dash, err);
+
+        assertThat(exitCode).isNotZero();
+        assertThat(runs).hasSize(4);
+        assertThat(err.toString()) //
+                .contains("Dash reported no results for chunk 2 of 2 in 3 attempts");
+        assertThat(temp.resolve("out").resolve(REPORT_FILE)).doesNotExist();
     }
 
     @Test
@@ -268,6 +310,51 @@ class DashLicenseCheckTest
         // Text that does not parse is compared as text
         assertThat(sameLicense("unknown", "unknown")).isTrue();
         assertThat(sameLicense("MIT", "unknown")).isFalse();
+    }
+
+    /**
+     * @return a stand-in for Dash that records the ids of each run and answers with the lines of
+     *         {@link #APPROVED_SUMMARY}, or with no summary and exit code 127 where the ids of the
+     *         run match {@code aFails}
+     */
+    private static DashLicenseCheck.DashRunner fakeDash(List<List<String>> aRuns,
+            Predicate<List<String>> aFails)
+    {
+        return (input, summary) -> {
+            var ids = readAllLines(input, UTF_8);
+            aRuns.add(ids);
+            if (aFails.test(ids)) {
+                return 127;
+            }
+            writeString(summary, APPROVED_SUMMARY.lines() //
+                    .filter(line -> ids.contains(line.substring(0, line.indexOf(", ")))) //
+                    .map(line -> line + "\n") //
+                    .reduce("", String::concat), UTF_8);
+            return 0;
+        };
+    }
+
+    private int runWithDash(DashLicenseCheck.DashRunner aDash, Writer aErr) throws Exception
+    {
+        var reviews = temp.resolve("reviewed.json");
+        writeString(reviews, """
+                { "reviewed": [] }
+                """, UTF_8);
+        var dependencies = temp.resolve("DEPENDENCIES");
+        writeString(dependencies, DEPENDENCIES, UTF_8);
+
+        var err = new PrintWriter(aErr);
+        var commandLine = new CommandLine(new DashLicenseCheck(aDash));
+        commandLine.setErr(err);
+        var exitCode = commandLine.execute( //
+                "--dependencies", dependencies.toString(), //
+                "--output", temp.resolve("out").toString(), //
+                "--reviewed", reviews.toString(), //
+                "--chunk", "2", //
+                "--attempts", "3", //
+                "--retry-delay", "0");
+        err.flush();
+        return exitCode;
     }
 
     private int run(String aSummary) throws Exception

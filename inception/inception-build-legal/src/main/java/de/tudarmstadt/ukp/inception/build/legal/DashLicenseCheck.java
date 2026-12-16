@@ -28,6 +28,7 @@ import static java.nio.file.Files.readString;
 import static java.nio.file.Files.size;
 import static java.nio.file.Files.writeString;
 import static java.util.Locale.ROOT;
+import static java.util.concurrent.TimeUnit.SECONDS;
 import static java.util.regex.Pattern.compile;
 import static java.util.stream.Collectors.joining;
 
@@ -60,6 +61,10 @@ import picocli.CommandLine.Option;
  * Dash needs network access to the Eclipse API and ClearlyDefined, so this is not part of the
  * normal build. It runs the self-contained Dash command-line jar in a separate process, so that
  * Dash and its dependencies stay off the classpath of this module.
+ * <p>
+ * Dash writes its summary only at the end of a run, and a single failed request to ClearlyDefined
+ * (other than a 502, which it retries) ends the run without one. So the components are checked in
+ * chunks, one Dash run each, and a chunk without results is run again on its own after a pause.
  */
 @Command( //
         name = "dash-license-check", //
@@ -70,6 +75,9 @@ public class DashLicenseCheck
     implements Callable<Integer>
 {
     static final String INPUT_FILE = "dash-input.txt";
+
+    /** Directory for the input and summary of each chunk that Dash checks in a run of its own. */
+    static final String CHUNKS_DIR = "chunks";
     static final String SUMMARY_FILE = "summary";
     static final String REPORT_FILE = "report.txt";
 
@@ -132,6 +140,39 @@ public class DashLicenseCheck
             description = "Timeout of Dash's requests, in seconds")
     private int timeout;
 
+    @Option(names = "--chunk", defaultValue = "100", //
+            description = "Number of ids checked per Dash run; a failed run is retried per chunk")
+    private int chunk;
+
+    /**
+     * ClearlyDefined answered with 524 (a timeout of its proxy) on single requests, which ended the
+     * whole Dash run (2026-12-16). Such a request often succeeds once ClearlyDefined has had time
+     * to compute the definition, hence the pause before trying again.
+     */
+    @Option(names = "--attempts", defaultValue = "4", //
+            description = "Number of Dash runs per chunk before giving up")
+    private int attempts;
+
+    @Option(names = "--retry-delay", defaultValue = "30", //
+            description = "Seconds to wait before running a chunk again; doubles on each retry")
+    private int retryDelay;
+
+    private final DashRunner dashRunner;
+
+    public DashLicenseCheck()
+    {
+        dashRunner = this::runDashProcess;
+    }
+
+    /**
+     * @param aDashRunner
+     *            runs Dash on one chunk, instead of the Dash command-line jar
+     */
+    DashLicenseCheck(DashRunner aDashRunner)
+    {
+        dashRunner = aDashRunner;
+    }
+
     public static void main(String[] aArgs)
     {
         var commandLine = new CommandLine(new DashLicenseCheck());
@@ -162,11 +203,8 @@ public class DashLicenseCheck
 
         var summaryFile = summary;
         if (summaryFile == null) {
-            if (dashJar == null) {
-                throw new IllegalArgumentException("Either --dash-jar or --summary is required");
-            }
             summaryFile = output.resolve(SUMMARY_FILE);
-            runDash(input, summaryFile);
+            runDash(List.copyOf(components.keySet()), summaryFile);
         }
 
         var reviews = reviewed != null ? loadReviews(reviewed) : loadReviews();
@@ -220,23 +258,93 @@ public class DashLicenseCheck
         return reviews;
     }
 
-    private void runDash(Path aInput, Path aSummary) throws IOException, InterruptedException
+    /**
+     * Runs Dash on the ids chunk by chunk and joins the summaries of the chunks into one.
+     */
+    private void runDash(List<String> aIds, Path aSummary) throws IOException, InterruptedException
     {
+        if (chunk < 1 || attempts < 1 || retryDelay < 0) {
+            throw new IllegalArgumentException(
+                    "--chunk and --attempts must be positive, --retry-delay not negative");
+        }
+
         deleteIfExists(aSummary);
+        var chunksDir = output.resolve(CHUNKS_DIR);
+        createDirectories(chunksDir);
+        var chunkCount = (aIds.size() + chunk - 1) / chunk;
+        var summaries = new StringBuilder();
+        for (var i = 0; i < chunkCount; i++) {
+            var number = i + 1;
+            var ids = aIds.subList(i * chunk, Math.min(aIds.size(), (i + 1) * chunk));
+            var input = chunksDir.resolve("input-" + number + ".txt");
+            writeString(input, ids.stream().map(id -> id + "\n").collect(joining()), UTF_8);
+            var chunkSummary = chunksDir.resolve("summary-" + number);
+            System.out.println("Checking chunk " + number + " of " + chunkCount + " (" + ids.size()
+                    + " ids) with Dash");
+            runChunk(number, chunkCount, input, chunkSummary);
+            var text = readString(chunkSummary, UTF_8);
+            summaries.append(text);
+            if (!text.endsWith("\n")) {
+                summaries.append("\n");
+            }
+        }
+        writeString(aSummary, summaries, UTF_8);
+    }
+
+    /**
+     * Runs Dash on one chunk until it reports results, at most {@link #attempts} times.
+     */
+    private void runChunk(int aNumber, int aCount, Path aInput, Path aSummary)
+        throws IOException, InterruptedException
+    {
+        for (var attempt = 1;; attempt++) {
+            deleteIfExists(aSummary);
+            // Dash exits with a non-zero code also when components need a review; the summary has
+            // the details. After an error it may leave an empty summary.
+            var exitCode = dashRunner.run(aInput, aSummary);
+            if (exists(aSummary) && size(aSummary) > 0) {
+                return;
+            }
+
+            if (attempt >= attempts) {
+                throw new IllegalStateException("Dash reported no results for chunk " + aNumber
+                        + " of " + aCount + " in " + attempts + " attempts (last exit code "
+                        + exitCode + ") - see its output above; on timeouts or errors 504 of the "
+                        + "Eclipse API, try a smaller --batch or a longer --timeout");
+            }
+
+            var delay = (long) retryDelay << (attempt - 1);
+            System.out.println("Dash reported no results for chunk " + aNumber + " of " + aCount
+                    + " (exit code " + exitCode + "); trying again in " + delay + " seconds");
+            SECONDS.sleep(delay);
+        }
+    }
+
+    private int runDashProcess(Path aInput, Path aSummary) throws IOException, InterruptedException
+    {
+        if (dashJar == null) {
+            throw new IllegalArgumentException("Either --dash-jar or --summary is required");
+        }
+
         var java = Path.of(System.getProperty("java.home"), "bin", "java").toString();
         var command = List.of(java, "-jar", dashJar.toString(), //
                 "-batch", String.valueOf(batch), //
                 "-timeout", String.valueOf(timeout), //
                 "-summary", aSummary.toString(), //
                 aInput.toString());
-        // Dash exits with a non-zero code also when components need a review; the summary has
-        // the details. After an error it may leave an empty summary.
-        var exitCode = new ProcessBuilder(command).inheritIO().start().waitFor();
-        if (!exists(aSummary) || size(aSummary) == 0) {
-            throw new IllegalStateException("Dash reported no results (exit code " + exitCode
-                    + ") - see its output above; on timeouts or errors 504 of the Eclipse API, "
-                    + "try a smaller --batch or a longer --timeout");
-        }
+        return new ProcessBuilder(command).inheritIO().start().waitFor();
+    }
+
+    /**
+     * Runs Dash on the ids in an input file and writes its summary.
+     */
+    @FunctionalInterface
+    interface DashRunner
+    {
+        /**
+         * @return Dash's exit code
+         */
+        int run(Path aInput, Path aSummary) throws IOException, InterruptedException;
     }
 
     /**
