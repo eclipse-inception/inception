@@ -1,0 +1,81 @@
+// Licensed to the Technische Universität Darmstadt under one
+// or more contributor license agreements.  See the NOTICE file
+// distributed with this work for additional information
+// regarding copyright ownership.  The Technische Universität Darmstadt
+// licenses this file to you under the Apache License, Version 2.0 (the
+// "License"); you may not use this file except in compliance
+// with the License.
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// The fingerprint below must match SIGNING_KEY_FINGERPRINT in scripts/release-functions.shlib.
+// The release workflow refuses to sign a release if any fingerprint on this page differs from it.
+
+[[sect_installation_verify]]
+= Verifying a download
+
+Each {product-name} release on GitHub comes with a file `SHA512SUMS`, which lists the SHA-512
+checksums of all downloads of that release. The standalone JAR, the installers and `SHA512SUMS`
+itself come with a signature (`.asc`), made with the project key of {product-name}. The Eclipse
+Foundation holds this key on behalf of the project.
+
+[horizontal]
+Key:: `Eclipse INCEpTION Project <inception-dev@eclipse.org>`
+Fingerprint:: `016C CAA9 E6A8 762C FE45 B1E9 2440 52BA A22A D2A2`
+
+NOTE: Releases up to version 42 were signed with the personal key of a maintainer instead.
+
+To verify a download, you need GnuPG (`gpg`).
+
+. Import the project key from the keyserver:
++
+[source,bash]
+----
+$ curl -s 'https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x016CCAA9E6A8762CFE45B1E9244052BAA22AD2A2' | gpg --import
+----
++
+`gpg --keyserver keyserver.ubuntu.com --recv-keys` does the same, but fails on some systems with
+`keyserver receive failed`.
+. Check that the fingerprint of the imported key is the one given above:
++
+[source,bash]
+----
+$ gpg --fingerprint inception-dev@eclipse.org
+----
+. Download `SHA512SUMS` and `SHA512SUMS.asc` into the folder that holds your download, and check the
+signature of the checksum file:
++
+[source,bash]
+----
+$ gpg --verify SHA512SUMS.asc SHA512SUMS
+----
++
+The output must say `Good signature from "Eclipse INCEpTION Project <inception-dev@eclipse.org>"`.
+A warning that the key is not certified with a trusted signature only means that you have not
+signed the key yourself. Comparing the fingerprint in the previous step takes care of that.
+. Check the checksum of your download (on macOS, use `shasum -a 512` instead of `sha512sum`):
++
+[source,bash]
+----
+$ sha512sum --check --ignore-missing SHA512SUMS
+----
++
+The output must list your download followed by `OK`.
+
+Instead of going through the checksum file, you can also verify the signature of a single download,
+for example:
+
+[source,bash,subs="+attributes"]
+----
+$ gpg --verify eclipse-inception-incubation-{revnumber}-standalone.jar.asc eclipse-inception-incubation-{revnumber}-standalone.jar
+----
+
+The project key expires on 2031-11-29. When it is renewed, its fingerprint stays the same, but `gpg`
+only learns the new expiry date when you import the key again as in the first step. If `gpg`
+reports the key as expired, do that.

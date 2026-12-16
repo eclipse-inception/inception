@@ -132,11 +132,8 @@ jobs:
     # Installs into the local repository as well, which the installer jobs below build from.
     # Only bundles the Maven artifacts for Central: the last step of this job uploads the bundle,
     # so that a step failing before it does not leave a deployment behind on a re-run.
-    # dash-licenses checks the licenses of what the standalone jar ships with the Eclipse Dash
-    # License Tool, as dash.yml does weekly, and fails the build if Dash does not approve a
-    # component or reports a license that differs from ours (see the dash-license-report artifact).
-    # It needs the Eclipse IP database and ClearlyDefined; if it failed for an outage there,
-    # "Re-run failed jobs".
+    # No Dash license check here: it depends on the Eclipse IP database and ClearlyDefined, and an
+    # outage there would stop the release. dash.yml runs it on the release branch beforehand.
     - name: Build, install and bundle for Maven Central
       shell: bash
       env:
@@ -151,29 +148,25 @@ jobs:
           -DskipUpload=true \
           "-Drevision=$VERSION" \
           "-Dproject.build.outputTimestamp=$TIMESTAMP" \
-          -Pdkpro-release,publish-to-central,dash-licenses \
+          -Pdkpro-release,publish-to-central \
           clean deploy
 
-    - name: Capture Dash license report
-      if: always()
-      uses: actions/upload-artifact@v7.0.2
-      with:
-        name: dash-license-report
-        path: |
-          inception/inception-dist-jar/target/dash/report.txt
-          inception/inception-dist-jar/target/dash/summary
-        if-no-files-found: ignore
-
+    # verify_signature also checks that the signature comes from the project key whose fingerprint
+    # the admin guide gives to users, and the admin guide is checked to give that fingerprint, so
+    # that a release cannot tell users to verify against a key other than the one it is signed with.
     - name: Sign the standalone jar
       shell: bash
       env:
         MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
       run: |
         set -euo pipefail
+        source scripts/release-functions.shlib
+        documented_fingerprints_match \
+          || die "$SIGNING_KEY_DOC does not give the fingerprint $SIGNING_KEY_FINGERPRINT."
         jar="inception/inception-dist-jar/target/eclipse-inception-incubation-$VERSION-standalone.jar"
         gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
           --armor --detach-sign "$jar" <<<"$MAVEN_GPG_PASSPHRASE"
-        gpg --verify "$jar.asc" "$jar"
+        verify_signature "$jar"
 
     - name: Collect the release assets
       shell: bash
@@ -463,13 +456,14 @@ jobs:
         GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
       run: |
         set -euo pipefail
+        source scripts/release-functions.shlib
         gpg --batch --import <<<"$GPG_PRIVATE_KEY"
         cd .release/assets
         shopt -s nullglob
         for installer in *.dmg *.msi; do
           gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
             --armor --detach-sign "$installer" <<<"$GPG_PASSPHRASE"
-          gpg --verify "$installer.asc" "$installer"
+          verify_signature "$installer"
         done
 
     # The checksum file is signed too (with the key imported by the step above), so that one
@@ -486,7 +480,7 @@ jobs:
         sha512sum -- * > "$CHECKSUM_FILE"
         gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
           --armor --detach-sign "$CHECKSUM_FILE" <<<"$GPG_PASSPHRASE"
-        gpg --verify "$CHECKSUM_FILE.asc" "$CHECKSUM_FILE"
+        verify_signature "$CHECKSUM_FILE"
         missing=0
         while IFS='|' read -r label asset; do
           if [ ! -f "$asset" ]; then

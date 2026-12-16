@@ -113,11 +113,13 @@ trap 'rm -f "$changes_file"' EXIT
 changelog >"$changes_file"
 
 awk -v kind="$(release_kind)" -v changes_file="$changes_file" \
-    -v version="$version" -v prev="$prev_version" -v java="$java_ver" '
+    -v version="$version" -v prev="$prev_version" -v java="$java_ver" \
+    -v fingerprint="$(signing_key_fingerprint_grouped)" '
   {
     gsub(/\{\{RELEASE_KIND\}\}/, kind)
     gsub(/\{\{PREVIOUS_VERSION\}\}/, prev)
     gsub(/\{\{JAVA_VERSION\}\}/, java)
+    gsub(/\{\{SIGNING_KEY_FINGERPRINT\}\}/, fingerprint)
     gsub(/\{\{VERSION\}\}/, version)
     if ($0 == "{{CHANGELOG}}") {
       while ((getline line < changes_file) > 0) print line

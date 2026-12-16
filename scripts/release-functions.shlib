@@ -120,6 +120,51 @@ image_repo_for() {
 }
 
 # ---------------------------------------------------------------------------
+# Signing
+# ---------------------------------------------------------------------------
+
+# Fingerprint of the project key that signs the release assets. The Eclipse
+# Foundation holds the key (the GPG_PRIVATE_KEY organisation secret) and
+# publishes its public half on keyserver.ubuntu.com. The key expires on
+# 2031-11-29; the Foundation renews such keys by extending them, which keeps
+# the fingerprint. Should the key ever be replaced, change it here and in the
+# admin guide (installation_verify.adoc), which spells it out for users and is
+# checked against this value by the release workflow.
+SIGNING_KEY_FINGERPRINT="016CCAA9E6A8762CFE45B1E9244052BAA22AD2A2"
+
+SIGNING_KEY_DOC="$PROJECT_ROOT/inception/inception-doc/src/main/resources/META-INF/asciidoc/admin-guide/installation_verify.adoc"
+
+# Prints the fingerprint in groups of four, the way people compare it.
+signing_key_fingerprint_grouped() {
+  sed -E 's/(.{4})/\1 /g; s/ $//' <<<"$SIGNING_KEY_FINGERPRINT"
+}
+
+# Checks that <file>.asc is a good signature of <file> made by the project key.
+# `gpg --verify` alone accepts any key in the keyring, so this also compares
+# the primary key behind the signing subkey (the last field of the VALIDSIG
+# status line) with SIGNING_KEY_FINGERPRINT.
+verify_signature() {
+  local file="$1" status signer
+  status="$(gpg --batch --status-fd 1 --verify "$file.asc" "$file")" \
+    || die "Bad or missing signature for $file."
+  signer="$(awk '$2 == "VALIDSIG" { print $NF }' <<<"$status")"
+  [ "$signer" = "$SIGNING_KEY_FINGERPRINT" ] \
+    || die "$file is signed by ${signer:-an unknown key}, not by the project key $SIGNING_KEY_FINGERPRINT."
+}
+
+# Succeeds if the admin guide names the project key, and no other, wherever it
+# gives a fingerprint - grouped in fours or written in one piece.
+documented_fingerprints_match() {
+  local fpr found=0
+  [ -f "$SIGNING_KEY_DOC" ] || return 1
+  while IFS= read -r fpr; do
+    found=1
+    [ "${fpr// /}" = "$SIGNING_KEY_FINGERPRINT" ] || return 1
+  done < <(grep -oE '[0-9A-F]{4}( [0-9A-F]{4}){9}|[0-9A-F]{40}' "$SIGNING_KEY_DOC")
+  [ "$found" -eq 1 ]
+}
+
+# ---------------------------------------------------------------------------
 # Expected assets
 # ---------------------------------------------------------------------------
 

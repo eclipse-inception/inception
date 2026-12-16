@@ -31,6 +31,8 @@ include::{include-dir}installation.adoc[]
 
 include::common/systemrequirements.adoc[leveloffset=+1]
 
+include::{include-dir}installation_verify.adoc[leveloffset=+1]
+
 include::{include-dir}installation_java.adoc[leveloffset=+1]
 
 include::{include-dir}installation_home.adoc[leveloffset=+1]

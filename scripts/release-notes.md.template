@@ -9,9 +9,9 @@ INCEpTION is an extensible web-based collaborative environment for text annotati
 
 The new version can be downloaded from our website [3] or is available as docker images from GitHub [8].
 
-The macOS installers are not notarized by Apple at the moment. When macOS refuses to open INCEpTION the first time, go to *System Settings* > *Privacy & Security* and choose *Open Anyway*.
+The `SHA512SUMS` file lists the checksums of all downloads. The standalone JAR, the installers and `SHA512SUMS` itself are signed with the project key (`.asc`), fingerprint `{{SIGNING_KEY_FINGERPRINT}}`. How to verify a download is described in the admin guide [9].
 
-The `SHA512SUMS` file lists the checksums of all downloads. The standalone JAR, the installers and `SHA512SUMS` itself are signed with the project key (`.asc`).
+The installers are not code-signed yet, until the Eclipse Foundation provides the infrastructure for it; until then, verify them with their `.asc` signatures using GnuPG. Because the macOS installers are not notarized by Apple, macOS refuses to open INCEpTION the first time: go to *System Settings* > *Privacy & Security* and choose *Open Anyway*. Windows may likewise warn about an unknown publisher: choose *More info* and *Run anyway*.
 
 
 ### Important upgrade notes
@@ -54,3 +54,4 @@ INCEpTION works best with Chrome and Safari.
 [6] https://eclipse-inception.github.io/releases/{{VERSION}}/docs/admin-guide.html#sect_reverse_proxy
 [7] https://eclipse-inception.github.io/releases/{{VERSION}}/docs/admin-guide.html#_upgrade_notes
 [8] https://github.com/orgs/eclipse-inception/packages/container/package/inception
+[9] https://eclipse-inception.github.io/releases/{{VERSION}}/docs/admin-guide.html#sect_installation_verify
