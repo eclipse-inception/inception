@@ -19,7 +19,7 @@ import { Measurements } from './Measurements';
  * See the License for the specific language governing permissions and
  * limitations under the License.
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: Apache-2.0 AND MIT
  *
  * ## brat ##
  * Copyright (C) 2010-2012 The brat contributors, all rights reserved.
@@ -41,7 +41,8 @@ import { Measurements } from './Measurements';
  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
- */export class Sizes {
+ */
+export class Sizes {
     texts: Measurements;
     fragments: Measurements;
     arcs: Measurements;
