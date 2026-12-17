@@ -8,7 +8,7 @@
 
   <Loggers>
     <Logger name="mtas" level="INFO"/>
-    <Logger name="de.tudarmstadt.ukp.inception.log.exporter" level="DEBUG"/>
+    <Logger name="org.eclipse.inception.log.exporter" level="DEBUG"/>
     <Root level="WARN">
       <AppenderRef ref="ConsoleAppender" />
     </Root>

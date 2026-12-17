@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.log.config.EventLoggingAutoConfiguration
+org.eclipse.inception.log.config.EventLoggingAutoConfiguration

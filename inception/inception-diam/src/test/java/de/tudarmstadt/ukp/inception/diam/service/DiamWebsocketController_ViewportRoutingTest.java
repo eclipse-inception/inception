@@ -157,7 +157,7 @@ import jakarta.persistence.EntityManager;
         "de.tudarmstadt.ukp.inception.preferences.model", //
         "de.tudarmstadt.ukp.clarin.webanno.model", //
         "org.eclipse.inception.security.model", //
-        "de.tudarmstadt.ukp.inception.log.model" })
+        "org.eclipse.inception.log.model" })
 public class DiamWebsocketController_ViewportRoutingTest
 {
     private static final Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());

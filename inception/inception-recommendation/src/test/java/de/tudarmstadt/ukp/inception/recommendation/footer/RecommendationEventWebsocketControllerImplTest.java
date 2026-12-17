@@ -109,7 +109,7 @@ import jakarta.persistence.EntityManager;
 @EntityScan({ //
         "de.tudarmstadt.ukp.clarin.webanno.model", //
         "org.eclipse.inception.security.model", //
-        "de.tudarmstadt.ukp.inception.log.model" })
+        "org.eclipse.inception.log.model" })
 class RecommendationEventWebsocketControllerImplTest
 {
     private static final Logger LOG = getLogger(lookup().lookupClass());
