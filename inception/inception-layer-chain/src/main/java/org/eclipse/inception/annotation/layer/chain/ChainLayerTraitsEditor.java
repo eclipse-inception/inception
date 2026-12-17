@@ -35,8 +35,7 @@ import org.eclipse.inception.annotation.layer.behaviors.ValidationModeSelect;
 import org.eclipse.inception.annotation.layer.chain.api.ChainLayerSupport;
 import org.eclipse.inception.annotation.layer.chain.api.ChainLayerTraits;
 import org.eclipse.inception.model.AnnotationLayer;
-
-import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
+import org.eclipse.inception.schema.api.config.AnnotationSchemaProperties;
 
 public class ChainLayerTraitsEditor
     extends LayerTraitsEditor_ImplBase<ChainLayerTraits, ChainLayerSupport>

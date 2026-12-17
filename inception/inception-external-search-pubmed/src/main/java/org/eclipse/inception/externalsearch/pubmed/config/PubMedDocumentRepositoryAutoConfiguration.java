@@ -25,6 +25,7 @@ import org.eclipse.inception.externalsearch.config.ExternalSearchAutoConfigurati
 import org.eclipse.inception.externalsearch.pubmed.PubMedCentralProviderFactory;
 import org.eclipse.inception.externalsearch.pubmed.entrez.EntrezClient;
 import org.eclipse.inception.externalsearch.pubmed.pmcoa.PmcOaClient;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -33,7 +34,6 @@ import org.springframework.context.annotation.Configuration;
 
 import de.tudarmstadt.ukp.inception.io.bioc.BioCFormatSupport;
 import de.tudarmstadt.ukp.inception.io.bioc.config.BioCAutoConfiguration;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @Configuration
 @AutoConfigureAfter({ ExternalSearchAutoConfiguration.class, BioCAutoConfiguration.class,

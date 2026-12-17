@@ -27,13 +27,12 @@ import org.eclipse.inception.externalsearch.pubannotation.format.PubAnnotationAn
 import org.eclipse.inception.externalsearch.pubannotation.format.PubAnnotationSectionsFormatSupport;
 import org.eclipse.inception.externalsearch.pubmed.config.PubMedServicesAutoConfiguration;
 import org.eclipse.inception.externalsearch.pubmed.entrez.EntrezClient;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @Configuration
 @AutoConfigureAfter({ ExternalSearchAutoConfiguration.class,

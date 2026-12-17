@@ -52,23 +52,22 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.rendering.Renderer;
 import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.selection.Selection;
 import org.eclipse.inception.rendering.vmodel.VID;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.AttachedAnnotation;
+import org.eclipse.inception.schema.api.AttachedAnnotation.Direction;
+import org.eclipse.inception.schema.api.adapter.TypeAdapter;
+import org.eclipse.inception.schema.api.feature.TypeUtil;
+import org.eclipse.inception.schema.api.layer.LayerSupport;
+import org.eclipse.inception.schema.api.layer.LayerSupportRegistry;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.uima.ICasUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.rendering.Renderer;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.AttachedAnnotation;
-import de.tudarmstadt.ukp.inception.schema.api.AttachedAnnotation.Direction;
-import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
-import de.tudarmstadt.ukp.inception.schema.api.feature.TypeUtil;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupport;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupportRegistry;
 
 public class AttachedAnnotationListPanel
     extends Panel

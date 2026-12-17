@@ -43,6 +43,7 @@ import org.eclipse.inception.api.casstorage.CasStorageService;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -63,7 +64,6 @@ import de.tudarmstadt.ukp.inception.export.config.DocumentImportExportServicePro
 import de.tudarmstadt.ukp.inception.io.xmi.XmiFormatSupport;
 import de.tudarmstadt.ukp.inception.io.xmi.config.UimaFormatsPropertiesImpl.XmiFormatProperties;
 import de.tudarmstadt.ukp.inception.project.export.ProjectExportServiceImpl;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @ExtendWith(MockitoExtension.class)
 public class CuratedDocumentsExporterTest

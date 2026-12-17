@@ -59,6 +59,7 @@ import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Mode;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.logging.BaseLoggers;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.eclipse.inception.support.uima.SegmentationUtils;
@@ -81,7 +82,6 @@ import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
 import de.tudarmstadt.ukp.inception.export.config.DocumentImportExportServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.export.config.DocumentImportExportServiceProperties;
 import de.tudarmstadt.ukp.inception.export.config.DocumentImportExportServiceProperties.CasDoctorOnImportPolicy;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 /**
  * <p>

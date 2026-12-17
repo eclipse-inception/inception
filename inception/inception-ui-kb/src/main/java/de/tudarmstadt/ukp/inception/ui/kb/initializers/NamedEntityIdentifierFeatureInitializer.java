@@ -32,6 +32,7 @@ import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.request.resource.ResourceReference;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.wicket.resource.Strings;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -40,7 +41,6 @@ import de.tudarmstadt.ukp.clarin.webanno.project.initializers.NamedEntityLayerIn
 import de.tudarmstadt.ukp.clarin.webanno.project.initializers.TokenLayerInitializer;
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.ui.kb.config.KnowledgeBaseServiceUIAutoConfiguration;
 
 /**

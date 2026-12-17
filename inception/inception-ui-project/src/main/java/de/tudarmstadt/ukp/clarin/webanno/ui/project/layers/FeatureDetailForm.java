@@ -62,6 +62,12 @@ import org.eclipse.inception.api.casstorage.CasStorageService;
 import org.eclipse.inception.bootstrap.dialog.ChallengeResponseDialog;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.event.LayerConfigurationChangedEvent;
+import org.eclipse.inception.schema.api.feature.FeatureSupport;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
+import org.eclipse.inception.schema.api.feature.FeatureType;
+import org.eclipse.inception.schema.api.layer.LayerSupportRegistry;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.eclipse.inception.support.lambda.LambdaBehavior;
@@ -70,12 +76,6 @@ import org.eclipse.inception.support.lambda.LambdaModelAdapter;
 import org.eclipse.inception.support.spring.ApplicationEventPublisherHolder;
 
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.event.LayerConfigurationChangedEvent;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupport;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureType;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupportRegistry;
 
 public class FeatureDetailForm
     extends Form<AnnotationFeature>

@@ -48,6 +48,7 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.schema.service.AnnotationSchemaServiceImpl;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.uima.Range;
 import org.junit.jupiter.api.BeforeEach;
@@ -62,7 +63,6 @@ import de.tudarmstadt.ukp.inception.recommendation.api.model.Offset;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Predictions;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.SpanSuggestion;
-import de.tudarmstadt.ukp.inception.schema.service.AnnotationSchemaServiceImpl;
 
 @ExtendWith(MockitoExtension.class)
 class PredictionTaskTest

@@ -20,6 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.active.learning.config;
 
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
@@ -39,8 +41,6 @@ import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 import de.tudarmstadt.ukp.inception.recommendation.config.RecommenderServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 
 @Configuration
 @AutoConfigureAfter(RecommenderServiceAutoConfiguration.class)

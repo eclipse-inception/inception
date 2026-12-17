@@ -20,8 +20,6 @@
  */
 package org.eclipse.inception.annotation.feature.link;
 
-import static de.tudarmstadt.ukp.inception.schema.api.feature.FeatureUtil.getFeature;
-import static de.tudarmstadt.ukp.inception.schema.api.feature.MaterializedLink.toMaterializedLink;
 import static java.util.Collections.emptyList;
 import static org.apache.commons.collections4.CollectionUtils.disjunction;
 import static org.apache.commons.lang3.StringUtils.isBlank;
@@ -31,6 +29,8 @@ import static org.apache.uima.cas.CAS.TYPE_NAME_STRING;
 import static org.apache.uima.cas.CAS.TYPE_NAME_TOP;
 import static org.eclipse.inception.model.LinkMode.WITH_ROLE;
 import static org.eclipse.inception.model.MultiValueMode.ARRAY;
+import static org.eclipse.inception.schema.api.feature.FeatureUtil.getFeature;
+import static org.eclipse.inception.schema.api.feature.MaterializedLink.toMaterializedLink;
 
 import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
@@ -55,6 +55,12 @@ import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.editorstate.FeatureState;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.feature.FeatureEditor;
+import org.eclipse.inception.schema.api.feature.FeatureSupport;
+import org.eclipse.inception.schema.api.feature.FeatureType;
+import org.eclipse.inception.schema.api.feature.LinkWithRoleModel;
+import org.eclipse.inception.schema.api.layer.LayerTypes;
 import org.eclipse.inception.support.uima.ICasUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -62,12 +68,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureEditor;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupport;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureType;
-import de.tudarmstadt.ukp.inception.schema.api.feature.LinkWithRoleModel;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerTypes;
 
 /**
  * <p>

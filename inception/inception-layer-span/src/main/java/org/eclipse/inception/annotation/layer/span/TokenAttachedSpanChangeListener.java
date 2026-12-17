@@ -27,10 +27,10 @@ import static org.eclipse.inception.model.AnchoringMode.TOKENS;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.jcas.tcas.Annotation;
 import org.eclipse.inception.annotation.layer.span.api.SpanMovedEvent;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.context.event.EventListener;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class TokenAttachedSpanChangeListener
 {

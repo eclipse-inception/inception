@@ -36,6 +36,7 @@ import java.util.stream.Collectors;
 
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.http.ResponseEntity;
@@ -56,7 +57,6 @@ import de.tudarmstadt.ukp.inception.remoteapi.next.model.RMetadataAnnotation;
 import de.tudarmstadt.ukp.inception.remoteapi.next.model.RTaskState;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 import de.tudarmstadt.ukp.inception.scheduling.TaskAccess;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;

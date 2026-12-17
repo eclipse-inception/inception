@@ -26,11 +26,10 @@ import org.eclipse.inception.recommendation.imls.llm.azureaiopenai.client.AzureA
 import org.eclipse.inception.recommendation.imls.llm.azureaiopenai.client.AzureAiOpenAiClientImpl;
 import org.eclipse.inception.recommendation.imls.llm.azureaiopenai.client.AzureAiOpenAiLlmChatClient;
 import org.eclipse.inception.recommendation.imls.llm.client.LlmChatClientExtensionPoint;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @Configuration
 @ConditionalOnProperty(prefix = "recommender.azureai-openai", name = "enabled", //

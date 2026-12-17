@@ -22,11 +22,11 @@ package de.tudarmstadt.ukp.inception.curation.merge;
 
 import static de.tudarmstadt.ukp.inception.curation.merge.CasMergeOperationResult.ResultState.UPDATED;
 import static de.tudarmstadt.ukp.inception.curation.merge.CasMergeSpan.selectCandidateSpansAt;
-import static de.tudarmstadt.ukp.inception.schema.api.feature.MaterializedLink.toMaterializedLink;
 import static java.util.Comparator.comparing;
 import static java.util.Optional.empty;
 import static java.util.stream.Collectors.toCollection;
 import static org.eclipse.inception.model.MultiValueMode.ARRAY;
+import static org.eclipse.inception.schema.api.feature.MaterializedLink.toMaterializedLink;
 import static org.eclipse.inception.support.uima.ICasUtil.getAddr;
 import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 
@@ -43,12 +43,11 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.LinkMode;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.schema.api.adapter.TypeAdapter;
+import org.eclipse.inception.schema.api.feature.LinkWithRoleModel;
+import org.eclipse.inception.schema.api.feature.MaterializedLink;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
-import de.tudarmstadt.ukp.inception.schema.api.feature.LinkWithRoleModel;
-import de.tudarmstadt.ukp.inception.schema.api.feature.MaterializedLink;
 
 class CasMergeLinkFeature
 {

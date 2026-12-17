@@ -51,10 +51,9 @@ import org.eclipse.inception.rendering.vmodel.VArc;
 import org.eclipse.inception.rendering.vmodel.VComment;
 import org.eclipse.inception.rendering.vmodel.VDocument;
 import org.eclipse.inception.rendering.vmodel.VID;
+import org.eclipse.inception.schema.api.adapter.AnnotationComparator;
+import org.eclipse.inception.schema.api.adapter.TypeAdapter;
 import org.eclipse.inception.support.logging.LogMessage;
-
-import de.tudarmstadt.ukp.inception.schema.api.adapter.AnnotationComparator;
-import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 
 /**
  * Handles the {@link OverlapMode} setting for {@link RelationLayerSupport relation layers}.

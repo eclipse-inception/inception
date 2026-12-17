@@ -91,6 +91,10 @@ import org.eclipse.inception.rendering.editorstate.DiamContext;
 import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
 import org.eclipse.inception.rendering.selection.EditorContentReplacedEvent;
 import org.eclipse.inception.rendering.vmodel.VID;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
+import org.eclipse.inception.schema.api.feature.TypeUtil;
+import org.eclipse.inception.schema.api.layer.LayerSupportRegistry;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxEventBehavior;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
@@ -112,10 +116,6 @@ import de.tudarmstadt.ukp.inception.recommendation.api.event.AjaxRecommendationR
 import de.tudarmstadt.ukp.inception.recommendation.api.model.MetadataSuggestion;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Predictions;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionDocumentGroup;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
-import de.tudarmstadt.ukp.inception.schema.api.feature.TypeUtil;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupportRegistry;
 
 public class DocumentMetadataAnnotationSelectionPanel
     extends GenericPanel<AnnotatorState>

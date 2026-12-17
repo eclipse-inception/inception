@@ -37,6 +37,9 @@ import org.eclipse.inception.api.annotation.rendering.PreRenderer;
 import org.eclipse.inception.api.annotation.rendering.PreRendererImpl;
 import org.eclipse.inception.api.annotation.rendering.RenderNotificationRenderStep;
 import org.eclipse.inception.rendering.coloring.ColoringService;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.config.AnnotationSchemaProperties;
+import org.eclipse.inception.schema.api.layer.LayerSupportRegistry;
 import org.eclipse.inception.security.UserDao;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -46,9 +49,6 @@ import org.springframework.context.annotation.Lazy;
 
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupportRegistry;
 
 @Configuration
 @EnableConfigurationProperties({ //

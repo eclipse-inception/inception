@@ -55,6 +55,10 @@ import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.editorstate.FeatureState;
+import org.eclipse.inception.schema.api.feature.FeatureEditor;
+import org.eclipse.inception.schema.api.feature.FeatureEditorValueChangedEvent;
+import org.eclipse.inception.schema.api.feature.FeatureSupport;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.support.kendo.KendoChoiceDescriptionScriptReference;
 import org.eclipse.inception.support.kendo.KendoStyleUtils;
 import org.slf4j.Logger;
@@ -65,11 +69,6 @@ import org.wicketstuff.jquery.core.Options;
 import org.wicketstuff.jquery.core.renderer.TextRenderer;
 import org.wicketstuff.jquery.core.template.IJQueryTemplate;
 import org.wicketstuff.kendo.ui.form.autocomplete.AutoCompleteTextField;
-
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureEditor;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureEditorValueChangedEvent;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupport;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 
 public class LookupFeatureEditor
     extends FeatureEditor

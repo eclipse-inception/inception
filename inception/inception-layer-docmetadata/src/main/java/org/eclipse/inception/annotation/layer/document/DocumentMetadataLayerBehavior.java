@@ -29,9 +29,8 @@ import org.eclipse.inception.annotation.layer.document.undo.CreateDocumentMetada
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.vmodel.VDocument;
 import org.eclipse.inception.rendering.vmodel.VSpan;
-
-import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupport;
+import org.eclipse.inception.schema.api.adapter.TypeAdapter;
+import org.eclipse.inception.schema.api.layer.LayerSupport;
 
 public abstract class DocumentMetadataLayerBehavior
     implements LayerBehavior

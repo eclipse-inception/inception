@@ -48,6 +48,8 @@ import org.eclipse.inception.model.Project;
 import org.eclipse.inception.rendering.coloring.ColoringService;
 import org.eclipse.inception.rendering.editorstate.AnnotationPreference;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.config.AnnotationSchemaProperties;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.spring.ApplicationContextProvider;
@@ -61,8 +63,6 @@ import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.preferences.PreferenceKey;
 import de.tudarmstadt.ukp.inception.preferences.PreferenceValue;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
 
 /**
  * <p>

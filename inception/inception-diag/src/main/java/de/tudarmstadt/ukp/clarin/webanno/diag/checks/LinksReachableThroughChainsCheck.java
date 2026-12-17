@@ -31,11 +31,10 @@ import org.apache.uima.cas.Type;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.fit.util.FSUtil;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.WebAnnoConst;
 import org.eclipse.inception.support.logging.LogLevel;
 import org.eclipse.inception.support.logging.LogMessage;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class LinksReachableThroughChainsCheck
     implements Check

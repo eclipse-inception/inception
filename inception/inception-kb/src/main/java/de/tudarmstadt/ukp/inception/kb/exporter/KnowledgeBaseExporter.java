@@ -32,6 +32,8 @@ import java.util.zip.ZipOutputStream;
 import org.eclipse.inception.export.model.ExportedProject;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.exporters.LayerExporter;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.rdf4j.repository.config.RepositoryImplConfig;
 import org.eclipse.rdf4j.repository.sparql.config.SPARQLRepositoryConfig;
@@ -56,8 +58,6 @@ import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBasePropertiesImpl;
 import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBaseServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 import de.tudarmstadt.ukp.inception.kb.reification.Reification;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.exporters.LayerExporter;
 
 /**
  * <p>

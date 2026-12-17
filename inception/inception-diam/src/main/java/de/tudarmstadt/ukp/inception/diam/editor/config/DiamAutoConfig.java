@@ -37,6 +37,10 @@ import org.eclipse.inception.annotation.menu.ContextMenuItemRegistry;
 import org.eclipse.inception.editor.AnnotationEditorExtensionRegistry;
 import org.eclipse.inception.rendering.pipeline.RenderingPipeline;
 import org.eclipse.inception.rendering.vmodel.serialization.VDocumentSerializerExtensionPoint;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.config.AnnotationSchemaProperties;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
+import org.eclipse.inception.schema.api.layer.LayerSupportRegistry;
 import org.eclipse.inception.security.UserDao;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -74,10 +78,6 @@ import de.tudarmstadt.ukp.inception.diam.model.compact.CompactSerializerImpl;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.ClientSiderUserPreferencesProviderRegistry;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupportRegistry;
 import de.tudarmstadt.ukp.inception.websocket.security.StompSecurityConfigurer;
 
 @Configuration

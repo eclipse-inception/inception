@@ -20,7 +20,6 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.curation.casdiff;
 
-import static de.tudarmstadt.ukp.inception.schema.api.feature.MaterializedLink.toMaterializedLinks;
 import static java.lang.System.currentTimeMillis;
 import static java.util.Collections.emptySet;
 import static java.util.stream.Collectors.toCollection;
@@ -36,6 +35,7 @@ import static org.apache.uima.cas.CAS.TYPE_NAME_SHORT;
 import static org.apache.uima.cas.CAS.TYPE_NAME_STRING;
 import static org.apache.uima.cas.CAS.TYPE_NAME_STRING_ARRAY;
 import static org.apache.uima.fit.util.FSUtil.getFeature;
+import static org.eclipse.inception.schema.api.feature.MaterializedLink.toMaterializedLinks;
 
 import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;

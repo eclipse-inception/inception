@@ -74,6 +74,7 @@ import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.help.DocLink;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
@@ -105,7 +106,6 @@ import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.documents.api.export.CrossDocumentExporter;
 import de.tudarmstadt.ukp.inception.documents.api.export.CrossDocumentExporterRegistry;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.ui.core.config.DefaultMdcSetup;
 
 @MountPath(NS_PROJECT + "/${" + PAGE_PARAM_PROJECT + "}/agreement")

@@ -41,6 +41,10 @@ import org.eclipse.inception.annotation.layer.chain.api.ChainLayerTraits;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerBehavior;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.rendering.Renderer;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
+import org.eclipse.inception.schema.api.layer.LayerSupport_ImplBase;
+import org.eclipse.inception.schema.api.layer.LayerType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.InitializingBean;
@@ -48,10 +52,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 
 import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
-import de.tudarmstadt.ukp.inception.rendering.Renderer;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupport_ImplBase;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerType;
 
 /**
  * <p>

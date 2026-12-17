@@ -22,6 +22,7 @@ package de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.config;
 
 import java.util.List;
 
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -32,7 +33,6 @@ import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.DiffSupportRegistryImp
 import de.tudarmstadt.ukp.inception.curation.api.DiffAdapterRegistry;
 import de.tudarmstadt.ukp.inception.curation.api.DiffSupport;
 import de.tudarmstadt.ukp.inception.curation.api.DiffSupportRegistry;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @Configuration
 public class CasDiffAutoConfiguration

@@ -30,6 +30,7 @@ import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
@@ -40,7 +41,6 @@ import de.tudarmstadt.ukp.inception.curation.service.CurationService;
 import de.tudarmstadt.ukp.inception.curation.settings.MergeStrategyPanel;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class BulkCurationPanel
     extends GenericPanel<Project>

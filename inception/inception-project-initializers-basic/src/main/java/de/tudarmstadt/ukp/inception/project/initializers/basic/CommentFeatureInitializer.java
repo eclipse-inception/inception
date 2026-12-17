@@ -33,6 +33,7 @@ import org.apache.wicket.request.resource.ResourceReference;
 import org.eclipse.inception.annotation.feature.string.StringFeatureSupport;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.wicket.resource.Strings;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
@@ -40,7 +41,6 @@ import org.springframework.core.annotation.Order;
 import de.tudarmstadt.ukp.inception.project.api.FeatureInitializer;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
 import de.tudarmstadt.ukp.inception.project.initializers.basic.config.InceptionBasicProjectInitializersAutoConfiguration;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 /**
  * <p>

@@ -59,14 +59,13 @@ import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.rendering.vmodel.VLazyDetail;
 import org.eclipse.inception.rendering.vmodel.VLazyDetailGroup;
 import org.eclipse.inception.rendering.vmodel.VObject;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
+import org.eclipse.inception.schema.api.layer.LayerSupportRegistry;
 import org.eclipse.inception.support.uima.ICasUtil;
 import org.eclipse.inception.support.wicket.WicketUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.AnnotationAwareOrderComparator;
-
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupportRegistry;
 
 /**
  * A class that is used to create Brat Arc to CAS relations and vice-versa

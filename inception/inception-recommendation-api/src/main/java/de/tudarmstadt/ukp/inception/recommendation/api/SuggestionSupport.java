@@ -30,6 +30,7 @@ import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.schema.api.adapter.TypeAdapter;
 import org.eclipse.inception.support.extensionpoint.Extension;
 
 import de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion;
@@ -39,7 +40,6 @@ import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserA
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Predictions;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionGroup;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.ExtractionContext;
-import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 
 public interface SuggestionSupport
     extends Extension<SuggestionSupportQuery>

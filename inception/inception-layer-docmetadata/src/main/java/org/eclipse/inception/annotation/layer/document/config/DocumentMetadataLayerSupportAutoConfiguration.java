@@ -30,6 +30,10 @@ import org.eclipse.inception.annotation.layer.document.export.DocumentLayerToJso
 import org.eclipse.inception.annotation.layer.document.recommender.MetadataSuggestionSupport;
 import org.eclipse.inception.annotation.layer.document.sidebar.DocumentMetadataSidebarFactory;
 import org.eclipse.inception.annotation.layer.document.undo.DocumentMetadataAnnotationActionUndoSupport;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
+import org.eclipse.inception.schema.api.layer.LayerSupportRegistry;
+import org.eclipse.inception.schema.api.layer.LayerType;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -43,10 +47,6 @@ import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 import de.tudarmstadt.ukp.inception.recommendation.config.RecommenderServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupportRegistry;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerType;
 
 /**
  * Provides support for document-level annotations.

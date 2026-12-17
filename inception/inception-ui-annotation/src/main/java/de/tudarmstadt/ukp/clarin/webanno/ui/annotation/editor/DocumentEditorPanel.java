@@ -88,6 +88,7 @@ import org.eclipse.inception.rendering.selection.Selection;
 import org.eclipse.inception.rendering.selection.SelectionChangedEvent;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.rendering.vmodel.VRange;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.uima.Range;
@@ -106,7 +107,6 @@ import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ApplicationPageBase;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentAccess;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import jakarta.persistence.NoResultException;
 
 /**

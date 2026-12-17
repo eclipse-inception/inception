@@ -60,6 +60,7 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.PermissionLevel;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.schema.config.AnnotationSchemaServiceAutoConfiguration;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.config.SecurityAutoConfiguration;
 import org.eclipse.inception.security.model.Role;
@@ -111,7 +112,6 @@ import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBaseServiceAutoConfigurat
 import de.tudarmstadt.ukp.inception.preferences.config.PreferencesServiceAutoConfig;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.scheduling.config.SchedulingServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.schema.config.AnnotationSchemaServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.search.DocumentStatistics;
 import de.tudarmstadt.ukp.inception.search.ExecutionException;
 import de.tudarmstadt.ukp.inception.search.LayerStatistics;

@@ -28,9 +28,8 @@ import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.model.AnnotationLayer;
-
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupport;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupportRegistry;
+import org.eclipse.inception.schema.api.layer.LayerSupport;
+import org.eclipse.inception.schema.api.layer.LayerSupportRegistry;
 
 public abstract class LayerTraitsEditor_ImplBase<T extends Serializable, S extends LayerSupport<?, T>>
     extends Panel

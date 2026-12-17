@@ -20,9 +20,8 @@
  */
 package org.eclipse.inception.log.adapter;
 
+import org.eclipse.inception.schema.api.event.LayerConfigurationChangedEvent;
 import org.springframework.stereotype.Component;
-
-import de.tudarmstadt.ukp.inception.schema.api.event.LayerConfigurationChangedEvent;
 
 @Component
 public class LayerConfigurationChangedEventAdapter

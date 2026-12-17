@@ -32,10 +32,9 @@ import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
 import org.eclipse.inception.annotation.menu.ContextMenuItemContext;
 import org.eclipse.inception.annotation.menu.ContextMenuItemExtension;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.lambda.LambdaMenuItem;
 import org.wicketstuff.jquery.ui.widget.menu.IMenuItem;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class LinkToContextMenuItem
     implements ContextMenuItemExtension

@@ -52,13 +52,13 @@ import org.eclipse.inception.rendering.vmodel.VComment;
 import org.eclipse.inception.rendering.vmodel.VDocument;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.rendering.vmodel.VSpan;
+import org.eclipse.inception.schema.api.adapter.AnnotationComparator;
+import org.eclipse.inception.schema.api.adapter.TypeAdapter;
+import org.eclipse.inception.schema.api.layer.LayerSupport;
 import org.eclipse.inception.support.logging.LogMessage;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.schema.api.adapter.AnnotationComparator;
-import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupport;
 
 /**
  * Handles the {@link OverlapMode} setting for {@link SpanLayerSupport#TYPE span layers}.

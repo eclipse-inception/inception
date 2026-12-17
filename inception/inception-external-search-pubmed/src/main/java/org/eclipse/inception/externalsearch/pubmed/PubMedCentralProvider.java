@@ -43,11 +43,11 @@ import org.eclipse.inception.externalsearch.model.DocumentRepository;
 import org.eclipse.inception.externalsearch.pubmed.entrez.EntrezClient;
 import org.eclipse.inception.externalsearch.pubmed.pmcoa.PmcOaClient;
 import org.eclipse.inception.externalsearch.pubmed.traits.PubMedProviderTraits;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.uima.WebAnnoCasUtil;
 
 import de.tudarmstadt.ukp.inception.io.bioc.BioCFormatSupport;
 import de.tudarmstadt.ukp.inception.io.bioc.model.BioCToCas;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class PubMedCentralProvider
     implements ExternalSearchProvider<PubMedProviderTraits>

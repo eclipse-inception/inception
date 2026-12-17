@@ -43,13 +43,12 @@ import org.apache.wicket.validation.ValidationError;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.rendering.editorstate.FeatureState;
 import org.eclipse.inception.rendering.vmodel.VID;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.feature.FeatureEditor;
+import org.eclipse.inception.schema.api.feature.FeatureSupport;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.lambda.LambdaAjaxSubmitLink;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureEditor;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupport;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 
 /**
  * Can be added to a feature support traits editor to configure key bindings.

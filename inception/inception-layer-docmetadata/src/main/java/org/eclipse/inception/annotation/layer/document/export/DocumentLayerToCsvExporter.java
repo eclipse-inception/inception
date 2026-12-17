@@ -42,11 +42,11 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.LinkMode;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.http.MediaType;
 
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.export.CrossDocumentExporter_ImplBase;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class DocumentLayerToCsvExporter
     extends CrossDocumentExporter_ImplBase

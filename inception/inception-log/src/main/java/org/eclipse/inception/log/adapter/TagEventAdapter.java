@@ -23,12 +23,11 @@ package org.eclipse.inception.log.adapter;
 import java.io.IOException;
 
 import org.eclipse.inception.log.model.TagDetails;
+import org.eclipse.inception.schema.api.event.TagEvent;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
-
-import de.tudarmstadt.ukp.inception.schema.api.event.TagEvent;
 
 @Component
 public class TagEventAdapter

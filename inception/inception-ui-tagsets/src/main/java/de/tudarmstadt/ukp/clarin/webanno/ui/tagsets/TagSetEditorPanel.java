@@ -51,6 +51,7 @@ import org.eclipse.inception.export.model.ExportedTagSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.Tag;
 import org.eclipse.inception.model.TagSet;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
@@ -60,8 +61,6 @@ import org.eclipse.inception.support.wicket.InputStreamResourceStream;
 import org.eclipse.inception.support.wicket.WicketExceptionUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class TagSetEditorPanel
     extends LambdaPanel

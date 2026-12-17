@@ -34,8 +34,7 @@ import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
 import org.eclipse.inception.annotation.layer.relation.api.RelationLayerTraits;
 import org.eclipse.inception.api.annotation.coloring.ColoringRulesConfigurationPanel;
 import org.eclipse.inception.model.AnnotationLayer;
-
-import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
+import org.eclipse.inception.schema.api.config.AnnotationSchemaProperties;
 
 public class RelationLayerTraitsEditor
     extends LayerTraitsEditor_ImplBase<RelationLayerTraits, RelationLayerSupport>

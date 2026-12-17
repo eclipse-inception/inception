@@ -28,6 +28,7 @@ import org.eclipse.inception.annotation.layer.chain.api.event.ChainEvent;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.vmodel.VID;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.eclipse.inception.support.uima.Range;
 
@@ -35,7 +36,6 @@ import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.PostAction
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.PostActionScrollToAndHighlight;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.actions.AnnotationAction_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.actions.UndoableAnnotationAction;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class CreateChainSpanAnnotationAction
     extends AnnotationAction_ImplBase

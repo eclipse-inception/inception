@@ -26,8 +26,7 @@ import org.apache.uima.cas.text.AnnotationFS;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.pivot.api.extractor.AnnotationExtractor_ImplBase;
 import org.eclipse.inception.pivot.api.extractor.ContextualizedFS;
-
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureUtil;
+import org.eclipse.inception.schema.api.feature.FeatureUtil;
 
 public class RelationEndpointRangeExtractor
     extends AnnotationExtractor_ImplBase<AnnotationFS, String>

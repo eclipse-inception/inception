@@ -35,12 +35,12 @@ import org.eclipse.inception.rendering.coloring.ColoringStrategy;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.request.RenderRequest;
 import org.eclipse.inception.rendering.vmodel.VDocument;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.config.AnnotationSchemaProperties;
 import org.eclipse.inception.security.UserDao;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
 
 public class CurationRendererImpl
     implements CurationRenderer

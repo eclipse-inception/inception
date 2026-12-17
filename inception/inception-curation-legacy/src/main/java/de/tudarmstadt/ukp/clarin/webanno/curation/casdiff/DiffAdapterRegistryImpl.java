@@ -37,6 +37,7 @@ import java.util.Set;
 import org.eclipse.inception.annotation.feature.link.LinkFeatureTraits;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -45,7 +46,6 @@ import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
 import de.tudarmstadt.ukp.inception.curation.api.DiffAdapter;
 import de.tudarmstadt.ukp.inception.curation.api.DiffAdapterRegistry;
 import de.tudarmstadt.ukp.inception.curation.api.DiffSupportRegistry;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class DiffAdapterRegistryImpl
     implements DiffAdapterRegistry

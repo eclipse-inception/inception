@@ -30,12 +30,12 @@ import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.fit.util.FSUtil;
 import org.apache.uima.jcas.tcas.Annotation;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.WebAnnoConst;
 import org.eclipse.inception.support.logging.LogLevel;
 import org.eclipse.inception.support.logging.LogMessage;
 
 import de.tudarmstadt.ukp.clarin.webanno.diag.repairs.Repair.Safe;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @Safe(false)
 public class RemoveDanglingChainLinksRepair

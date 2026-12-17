@@ -30,11 +30,10 @@ import org.eclipse.inception.recommendation.imls.llm.ollama.client.OllamaClientI
 import org.eclipse.inception.recommendation.imls.llm.ollama.client.OllamaLlmChatClient;
 import org.eclipse.inception.recommendation.imls.llm.ollama.client.OllamaMetrics;
 import org.eclipse.inception.recommendation.imls.llm.ollama.client.OllamaMetricsImpl;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @Configuration
 public class OllamaRecommenderAutoConfiguration

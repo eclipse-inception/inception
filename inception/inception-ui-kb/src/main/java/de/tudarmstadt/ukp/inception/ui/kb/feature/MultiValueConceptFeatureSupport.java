@@ -20,13 +20,13 @@
  */
 package de.tudarmstadt.ukp.inception.ui.kb.feature;
 
-import static de.tudarmstadt.ukp.inception.annotation.type.StringSuggestionUtil.appendStringSuggestions;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
 import static java.util.stream.Collectors.toList;
 import static org.apache.commons.collections4.CollectionUtils.isNotEmpty;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 import static org.apache.uima.cas.CAS.TYPE_NAME_FS_ARRAY;
+import static org.eclipse.inception.annotation.type.StringSuggestionUtil.appendStringSuggestions;
 import static org.eclipse.inception.model.PermissionLevel.CURATOR;
 
 import java.io.IOException;
@@ -57,6 +57,11 @@ import org.eclipse.inception.rendering.editorstate.FeatureState;
 import org.eclipse.inception.rendering.editorstate.SuggestionState;
 import org.eclipse.inception.rendering.vmodel.VLazyDetail;
 import org.eclipse.inception.rendering.vmodel.VLazyDetailGroup;
+import org.eclipse.inception.schema.api.adapter.IllegalFeatureValueException;
+import org.eclipse.inception.schema.api.feature.FeatureEditor;
+import org.eclipse.inception.schema.api.feature.FeatureSupport;
+import org.eclipse.inception.schema.api.feature.FeatureType;
+import org.eclipse.inception.schema.api.feature.FeatureUtil;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -65,11 +70,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import de.tudarmstadt.ukp.inception.annotation.type.StringSuggestion;
 import de.tudarmstadt.ukp.inception.kb.MultiValueConceptFeatureTraits;
 import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
-import de.tudarmstadt.ukp.inception.schema.api.adapter.IllegalFeatureValueException;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureEditor;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupport;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureType;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureUtil;
 import de.tudarmstadt.ukp.inception.ui.kb.config.KnowledgeBaseServiceUIAutoConfiguration;
 
 /**

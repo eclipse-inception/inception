@@ -36,11 +36,11 @@ import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerTraits;
 import org.eclipse.inception.api.annotation.coloring.ColoringRulesConfigurationPanel;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.schema.api.config.AnnotationSchemaProperties;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.SurfaceForm;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
 
 public class SpanLayerTraitsEditor
     extends LayerTraitsEditor_ImplBase<SpanLayerTraits, SpanLayerSupport>

@@ -70,6 +70,7 @@ import org.eclipse.inception.recommendation.imls.external.v1.messages.MTagset;
 import org.eclipse.inception.recommendation.imls.external.v1.messages.MTrainingRequest;
 import org.eclipse.inception.recommendation.imls.external.v1.model.Document;
 import org.eclipse.inception.recommendation.imls.external.v1.model.Metadata;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.support.uima.Range;
 import org.eclipse.inception.support.uima.WebAnnoCasUtil;
@@ -89,7 +90,6 @@ import de.tudarmstadt.ukp.inception.recommendation.api.recommender.Recommendatio
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommenderContext;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommenderContext.Key;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.TrainingCapability;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class ExternalRecommender
     extends RecommendationEngine

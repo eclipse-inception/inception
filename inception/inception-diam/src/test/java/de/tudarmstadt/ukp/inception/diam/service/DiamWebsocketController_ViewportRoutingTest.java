@@ -63,6 +63,7 @@ import org.eclipse.inception.rendering.vmodel.VDocument;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.rendering.vmodel.VRange;
 import org.eclipse.inception.rendering.vmodel.VSpan;
+import org.eclipse.inception.schema.config.AnnotationSchemaServiceAutoConfiguration;
 import org.eclipse.inception.security.InceptionDaoAuthenticationProvider;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.config.InceptionSecurityAutoConfiguration;
@@ -121,7 +122,6 @@ import de.tudarmstadt.ukp.inception.documents.config.DocumentServiceAutoConfigur
 import de.tudarmstadt.ukp.inception.export.config.DocumentImportExportServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.preferences.config.PreferencesServiceAutoConfig;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.schema.config.AnnotationSchemaServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.websocket.config.WebsocketAutoConfiguration;
 import de.tudarmstadt.ukp.inception.websocket.config.WebsocketSecurityConfig;
 import jakarta.persistence.EntityManager;

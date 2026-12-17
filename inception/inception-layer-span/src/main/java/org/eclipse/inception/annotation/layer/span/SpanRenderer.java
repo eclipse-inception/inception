@@ -54,13 +54,12 @@ import org.eclipse.inception.rendering.vmodel.VLazyDetailGroup;
 import org.eclipse.inception.rendering.vmodel.VObject;
 import org.eclipse.inception.rendering.vmodel.VRange;
 import org.eclipse.inception.rendering.vmodel.VSpan;
+import org.eclipse.inception.schema.api.adapter.TypeAdapter;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
+import org.eclipse.inception.schema.api.feature.LinkWithRoleModel;
+import org.eclipse.inception.schema.api.layer.LayerSupportRegistry;
 import org.eclipse.inception.support.uima.ICasUtil;
 import org.springframework.core.annotation.AnnotationAwareOrderComparator;
-
-import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
-import de.tudarmstadt.ukp.inception.schema.api.feature.LinkWithRoleModel;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupportRegistry;
 
 public class SpanRenderer
     extends Renderer_ImplBase<SpanAdapter>

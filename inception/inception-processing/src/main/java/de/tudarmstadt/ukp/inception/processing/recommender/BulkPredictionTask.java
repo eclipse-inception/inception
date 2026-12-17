@@ -56,6 +56,8 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.adapter.FeatureValueUpdateContext;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.WebAnnoConst;
 import org.eclipse.inception.support.logging.LogMessage;
@@ -73,8 +75,6 @@ import de.tudarmstadt.ukp.inception.recommendation.tasks.PredictionTask;
 import de.tudarmstadt.ukp.inception.recommendation.tasks.RecommendationTask_ImplBase;
 import de.tudarmstadt.ukp.inception.scheduling.ProjectTask;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.adapter.FeatureValueUpdateContext;
 
 public class BulkPredictionTask
     extends RecommendationTask_ImplBase

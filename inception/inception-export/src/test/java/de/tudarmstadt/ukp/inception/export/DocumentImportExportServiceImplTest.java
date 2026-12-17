@@ -20,11 +20,6 @@
  */
 package de.tudarmstadt.ukp.inception.export;
 
-import static de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService.FEATURE_BASE_NAME_LAYER;
-import static de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService.FEATURE_BASE_NAME_NAME;
-import static de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService.FEATURE_BASE_NAME_UI_NAME;
-import static de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService.TYPE_NAME_FEATURE_DEFINITION;
-import static de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService.TYPE_NAME_LAYER_DEFINITION;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
 import static java.util.Comparator.comparing;
@@ -40,6 +35,11 @@ import static org.eclipse.inception.annotation.storage.CasMetadataUtils.getInter
 import static org.eclipse.inception.api.casstorage.CasAccessMode.EXCLUSIVE_WRITE_ACCESS;
 import static org.eclipse.inception.model.AnchoringMode.TOKENS;
 import static org.eclipse.inception.model.OverlapMode.NO_OVERLAP;
+import static org.eclipse.inception.schema.api.AnnotationSchemaService.FEATURE_BASE_NAME_LAYER;
+import static org.eclipse.inception.schema.api.AnnotationSchemaService.FEATURE_BASE_NAME_NAME;
+import static org.eclipse.inception.schema.api.AnnotationSchemaService.FEATURE_BASE_NAME_UI_NAME;
+import static org.eclipse.inception.schema.api.AnnotationSchemaService.TYPE_NAME_FEATURE_DEFINITION;
+import static org.eclipse.inception.schema.api.AnnotationSchemaService.TYPE_NAME_LAYER_DEFINITION;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.Mockito.doCallRealMethod;
@@ -69,6 +69,8 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.service.AnnotationSchemaServiceImpl;
 import org.eclipse.inception.support.logging.Logging;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -89,8 +91,6 @@ import de.tudarmstadt.ukp.inception.documents.api.RepositoryPropertiesImpl;
 import de.tudarmstadt.ukp.inception.export.config.DocumentImportExportServicePropertiesImpl;
 import de.tudarmstadt.ukp.inception.io.xmi.XmiFormatSupport;
 import de.tudarmstadt.ukp.inception.io.xmi.config.UimaFormatsPropertiesImpl.XmiFormatProperties;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.service.AnnotationSchemaServiceImpl;
 
 @ExtendWith(MockitoExtension.class)
 public class DocumentImportExportServiceImplTest

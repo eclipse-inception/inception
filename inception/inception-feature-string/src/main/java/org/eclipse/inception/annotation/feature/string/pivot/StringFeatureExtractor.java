@@ -20,8 +20,8 @@
  */
 package org.eclipse.inception.annotation.feature.string.pivot;
 
-import static de.tudarmstadt.ukp.inception.schema.api.feature.FeatureUtil.getFeature;
 import static org.apache.commons.lang3.StringUtils.trimToNull;
+import static org.eclipse.inception.schema.api.feature.FeatureUtil.getFeature;
 
 import org.apache.uima.cas.FeatureStructure;
 import org.eclipse.inception.model.AnnotationFeature;

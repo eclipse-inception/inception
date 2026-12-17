@@ -27,11 +27,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.eclipse.inception.model.PermissionLevel;
+import org.eclipse.inception.schema.api.feature.RecommendableFeatureTrait;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
-
-import de.tudarmstadt.ukp.inception.schema.api.feature.RecommendableFeatureTrait;
 
 /**
  * Traits for multi-value input field text features.

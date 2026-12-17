@@ -95,6 +95,10 @@ import org.eclipse.inception.rendering.selection.EditorContentReplacedEvent;
 import org.eclipse.inception.rendering.selection.Selection;
 import org.eclipse.inception.rendering.selection.SelectionChangedEvent;
 import org.eclipse.inception.rendering.vmodel.VID;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.adapter.TypeAdapter;
+import org.eclipse.inception.schema.api.config.AnnotationSchemaProperties;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
@@ -109,10 +113,6 @@ import de.tudarmstadt.ukp.inception.diam.editing.AnnotationEditingService;
 import de.tudarmstadt.ukp.inception.diam.editing.PartialDeleteException;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
-import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 import jakarta.persistence.NoResultException;
 
 /**

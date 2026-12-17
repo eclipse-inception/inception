@@ -34,9 +34,8 @@ import org.eclipse.inception.api.annotation.config.KeyCombo;
 import org.eclipse.inception.rendering.editorstate.DiamContext;
 import org.eclipse.inception.rendering.editorstate.DocumentEditor;
 import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 /**
  * The page-wide undo/redo keyboard shortcuts.

@@ -34,9 +34,8 @@ import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.ReorderableTag;
 import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
 import org.eclipse.inception.rendering.editorstate.FeatureState;
+import org.eclipse.inception.schema.api.feature.SuggestionStatePanel;
 import org.eclipse.inception.support.kendo.KendoChoiceDescriptionScriptReference;
-
-import de.tudarmstadt.ukp.inception.schema.api.feature.SuggestionStatePanel;
 
 /**
  * String feature editor using a Kendo AutoComplete field.

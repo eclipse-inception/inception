@@ -57,6 +57,8 @@ import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.ProjectPermission;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.model.SourceDocumentState;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.config.AnnotationSchemaServiceAutoConfiguration;
 import org.eclipse.inception.security.config.SecurityAutoConfiguration;
 import org.eclipse.inception.security.model.User;
 import org.junit.jupiter.api.BeforeEach;
@@ -84,8 +86,6 @@ import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.config.DocumentServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.event.DocumentStateChangedEvent;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.config.AnnotationSchemaServiceAutoConfiguration;
 
 @EnableAutoConfiguration
 @DataJpaTest(showSql = false, //

@@ -30,11 +30,11 @@ import org.eclipse.inception.recommendation.imls.llm.AnnotationTaskCodecQuery;
 import org.eclipse.inception.recommendation.imls.llm.ChatMessage;
 import org.eclipse.inception.recommendation.imls.llm.support.prompt.PromptContext;
 import org.eclipse.inception.recommendation.imls.llm.support.traits.LlmRecommenderTraits;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.extensionpoint.Extension;
 
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngine;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import tools.jackson.databind.JsonNode;
 
 public sealed interface AnnotationTaskCodec

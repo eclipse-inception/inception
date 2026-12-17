@@ -40,6 +40,7 @@ import org.eclipse.inception.recommendation.imls.llm.client.LlmEndpoint;
 import org.eclipse.inception.recommendation.imls.llm.support.prompt.JinjaPromptRenderer;
 import org.eclipse.inception.recommendation.imls.llm.support.response.ResponseFormat;
 import org.eclipse.inception.recommendation.imls.llm.support.traits.LlmRecommenderTraits;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.eclipse.inception.support.uima.Range;
 import org.slf4j.Logger;
@@ -49,7 +50,6 @@ import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.NonTrainableRecommenderEngineImplBase;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.PredictionContext;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationException;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import tools.jackson.databind.JsonNode;
 
 public abstract class ChatBasedLlmRecommenderImplBase<T extends LlmRecommenderTraits>

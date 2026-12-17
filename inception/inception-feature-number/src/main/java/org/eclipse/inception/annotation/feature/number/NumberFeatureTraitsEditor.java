@@ -39,12 +39,11 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.annotation.feature.misc.UimaPrimitiveFeatureSupport_ImplBase;
 import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.wicketstuff.jquery.core.Options;
 import org.wicketstuff.kendo.ui.form.NumberTextField;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 
 public class NumberFeatureTraitsEditor
     extends Panel

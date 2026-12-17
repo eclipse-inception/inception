@@ -51,12 +51,11 @@ import org.eclipse.inception.api.annotation.keybindings.KeybindingLabel;
 import org.eclipse.inception.model.ReorderableTag;
 import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
 import org.eclipse.inception.rendering.editorstate.FeatureState;
+import org.eclipse.inception.schema.api.feature.FeatureEditorValueChangedEvent;
+import org.eclipse.inception.schema.api.feature.SuggestionStatePanel;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.wicket.DescriptionTooltipBehavior;
 import org.eclipse.inception.support.wicket.DescriptionTooltipBehavior.Mode;
-
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureEditorValueChangedEvent;
-import de.tudarmstadt.ukp.inception.schema.api.feature.SuggestionStatePanel;
 
 public class RadioGroupStringFeatureEditor
     extends TextFeatureEditorBase

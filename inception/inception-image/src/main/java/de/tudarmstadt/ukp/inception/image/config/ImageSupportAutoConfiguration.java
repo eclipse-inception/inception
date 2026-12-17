@@ -20,12 +20,12 @@
  */
 package de.tudarmstadt.ukp.inception.image.config;
 
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import de.tudarmstadt.ukp.inception.image.feature.ImageFeatureSupport;
 import de.tudarmstadt.ukp.inception.image.sidebar.ImageSidebarFactory;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @Configuration
 public class ImageSupportAutoConfiguration

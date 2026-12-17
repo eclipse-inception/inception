@@ -61,6 +61,12 @@ import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
 import org.eclipse.inception.api.casstorage.CasStorageService;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.config.AnnotationSchemaProperties;
+import org.eclipse.inception.schema.api.event.LayerConfigurationChangedEvent;
+import org.eclipse.inception.schema.api.layer.LayerSupport;
+import org.eclipse.inception.schema.api.layer.LayerSupportRegistry;
+import org.eclipse.inception.schema.api.layer.LayerType;
 import org.eclipse.inception.support.help.DocLink;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
@@ -75,12 +81,6 @@ import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.export.LayerImportExportUtils;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
-import de.tudarmstadt.ukp.inception.schema.api.event.LayerConfigurationChangedEvent;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupport;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupportRegistry;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerType;
 
 public class LayerDetailForm
     extends Form<AnnotationLayer>

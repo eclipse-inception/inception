@@ -41,6 +41,7 @@ import org.eclipse.inception.annotation.layer.span.api.MoveSpanAnnotationRequest
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
 import org.eclipse.inception.api.annotation.exception.IllegalPlacementException;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.schema.api.adapter.TypeAdapter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -50,7 +51,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 
 @ExtendWith(MockitoExtension.class)
 class SpanAnchoringModeBehaviorTest

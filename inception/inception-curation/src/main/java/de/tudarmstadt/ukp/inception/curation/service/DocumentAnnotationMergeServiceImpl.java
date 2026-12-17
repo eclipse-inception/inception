@@ -25,12 +25,12 @@ import org.apache.uima.jcas.cas.AnnotationBase;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.context.ApplicationEventPublisher;
 
 import de.tudarmstadt.ukp.inception.curation.api.DocumentAnnotationMergeService;
 import de.tudarmstadt.ukp.inception.curation.config.CurationServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.curation.merge.CasMerge;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 /**
  * <p>

@@ -62,6 +62,8 @@ import org.eclipse.inception.model.AnnotationLayer_;
 import org.eclipse.inception.model.LinkMode;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.rendering.editorstate.FeatureState;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
@@ -77,8 +79,6 @@ import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender_;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 
 public class BulkRecommenderPanel
     extends GenericPanel<Project>

@@ -36,14 +36,13 @@ import org.eclipse.inception.annotation.feature.string.StringFeatureSupportPrope
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.ImmutableTag;
 import org.eclipse.inception.model.TagSet;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.uima.ICasUtil;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @ExtendWith(MockitoExtension.class)
 public class StringFeatureSupportTest

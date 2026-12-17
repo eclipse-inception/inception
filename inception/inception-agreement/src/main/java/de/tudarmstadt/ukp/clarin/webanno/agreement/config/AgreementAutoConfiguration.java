@@ -20,6 +20,7 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.agreement.config;
 
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -36,7 +37,6 @@ import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.krippendorffalpha.Kr
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.krippendorffalphaunitizing.KrippendorffAlphaUnitizingAgreementMeasureSupport;
 import de.tudarmstadt.ukp.inception.curation.api.DiffAdapterRegistry;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @EnableConfigurationProperties({ AgreementDiagnosticsPropertiesImpl.class })
 public class AgreementAutoConfiguration

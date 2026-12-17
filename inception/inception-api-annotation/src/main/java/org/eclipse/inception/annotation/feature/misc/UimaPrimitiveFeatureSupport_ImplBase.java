@@ -26,9 +26,8 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.resource.metadata.TypeDescription;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
 import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.schema.api.feature.FeatureSupport;
 import org.springframework.beans.factory.InitializingBean;
-
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupport;
 
 public abstract class UimaPrimitiveFeatureSupport_ImplBase<T>
     implements FeatureSupport<T>, InitializingBean

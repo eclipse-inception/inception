@@ -28,7 +28,6 @@ import static de.tudarmstadt.ukp.inception.curation.merge.CurationTestUtils.TARG
 import static de.tudarmstadt.ukp.inception.curation.merge.CurationTestUtils.linkTo;
 import static de.tudarmstadt.ukp.inception.curation.merge.CurationTestUtils.makeLinkFS;
 import static de.tudarmstadt.ukp.inception.curation.merge.CurationTestUtils.makeLinkHostFS;
-import static de.tudarmstadt.ukp.inception.schema.api.feature.MaterializedLink.toMaterializedLinks;
 import static java.util.Arrays.asList;
 import static org.apache.uima.fit.factory.JCasFactory.createJCas;
 import static org.apache.uima.fit.util.FSUtil.getFeature;
@@ -40,6 +39,7 @@ import static org.eclipse.inception.annotation.feature.link.LinkFeatureDiffMode.
 import static org.eclipse.inception.annotation.feature.link.LinkFeatureMultiplicityMode.MULTIPLE_TARGETS_ONE_ROLE;
 import static org.eclipse.inception.annotation.feature.link.LinkFeatureMultiplicityMode.ONE_TARGET_MULTIPLE_ROLES;
 import static org.eclipse.inception.model.OverlapMode.ANY_OVERLAP;
+import static org.eclipse.inception.schema.api.feature.MaterializedLink.toMaterializedLinks;
 import static org.eclipse.inception.support.json.JSONUtil.toJsonString;
 import static org.eclipse.inception.support.uima.AnnotationBuilder.buildAnnotation;
 import static org.junit.jupiter.api.parallel.ExecutionMode.CONCURRENT;
@@ -52,6 +52,8 @@ import org.apache.uima.jcas.JCas;
 import org.apache.uima.jcas.tcas.Annotation;
 import org.eclipse.inception.annotation.feature.link.LinkFeatureTraits;
 import org.eclipse.inception.model.LinkMode;
+import org.eclipse.inception.schema.api.feature.LinkWithRoleModel;
+import org.eclipse.inception.schema.api.feature.MaterializedLink;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -61,8 +63,6 @@ import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
 import de.tudarmstadt.ukp.inception.curation.merge.strategy.ThresholdBasedMergeStrategy;
-import de.tudarmstadt.ukp.inception.schema.api.feature.LinkWithRoleModel;
-import de.tudarmstadt.ukp.inception.schema.api.feature.MaterializedLink;
 
 @Execution(CONCURRENT)
 public class CasMergeLinkTest

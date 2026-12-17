@@ -23,6 +23,8 @@ package org.eclipse.inception.annotation.feature.link.config;
 import org.eclipse.inception.annotation.feature.link.LinkFeatureSupport;
 import org.eclipse.inception.annotation.feature.link.LinkFeatureSupportPropertiesImpl;
 import org.eclipse.inception.annotation.feature.link.recommender.LinkSuggestionSupport;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.ApplicationEventPublisher;
@@ -31,8 +33,6 @@ import org.springframework.context.annotation.Configuration;
 
 import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 
 @Configuration
 @EnableConfigurationProperties({ //

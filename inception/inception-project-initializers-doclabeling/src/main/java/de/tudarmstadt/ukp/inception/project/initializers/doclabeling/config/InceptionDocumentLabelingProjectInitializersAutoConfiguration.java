@@ -23,6 +23,7 @@ package de.tudarmstadt.ukp.inception.project.initializers.doclabeling.config;
 import org.eclipse.inception.annotation.layer.document.api.DocumentMetadataLayerSupport;
 import org.eclipse.inception.annotation.layer.document.config.DocumentMetadataLayerSupportAutoConfiguration;
 import org.eclipse.inception.annotation.layer.document.sidebar.DocumentMetadataSidebarFactory;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.workload.matrix.MatrixWorkloadExtension;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
@@ -34,7 +35,6 @@ import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.project.initializers.doclabeling.BasicDocumentLabelLayerInitializer;
 import de.tudarmstadt.ukp.inception.project.initializers.doclabeling.BasicDocumentLabelTagSetInitializer;
 import de.tudarmstadt.ukp.inception.project.initializers.doclabeling.BasicDocumentLabelingProjectInitializer;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @AutoConfigureAfter({ DocumentMetadataLayerSupportAutoConfiguration.class })
 @Configuration

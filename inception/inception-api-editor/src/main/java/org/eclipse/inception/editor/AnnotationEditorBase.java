@@ -52,13 +52,13 @@ import org.eclipse.inception.rendering.pipeline.RenderingPipeline;
 import org.eclipse.inception.rendering.request.RenderRequest;
 import org.eclipse.inception.rendering.request.RenderRequestedEvent;
 import org.eclipse.inception.rendering.vmodel.serialization.VDocumentSerializer;
+import org.eclipse.inception.schema.api.config.AnnotationSchemaProperties;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.wicket.AjaxComponentRespondListener;
 import org.slf4j.Logger;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
 
 public abstract class AnnotationEditorBase
     extends Panel

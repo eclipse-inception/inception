@@ -36,6 +36,8 @@ import org.eclipse.inception.annotation.layer.relation.pivot.RelationEndpointExt
 import org.eclipse.inception.annotation.layer.relation.pivot.RelationEndpointExtractorSupport.Representation;
 import org.eclipse.inception.annotation.layer.relation.recommender.RelationSuggestionSupport;
 import org.eclipse.inception.annotation.layer.relation.undo.RelationAnnotationActionUndoSupport;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
@@ -45,8 +47,6 @@ import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 
 @Configuration
 public class RelationLayerAutoConfiguration

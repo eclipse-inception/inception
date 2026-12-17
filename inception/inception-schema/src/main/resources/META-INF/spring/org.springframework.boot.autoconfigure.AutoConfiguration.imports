@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.schema.config.AnnotationSchemaServiceAutoConfiguration
+org.eclipse.inception.schema.config.AnnotationSchemaServiceAutoConfiguration

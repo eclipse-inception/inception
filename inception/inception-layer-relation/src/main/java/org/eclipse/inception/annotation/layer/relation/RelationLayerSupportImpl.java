@@ -41,17 +41,17 @@ import org.eclipse.inception.annotation.layer.relation.api.RelationLayerTraits;
 import org.eclipse.inception.annotation.layer.relation.behavior.RelationLayerBehavior;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.rendering.Renderer;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
+import org.eclipse.inception.schema.api.layer.LayerSupport_ImplBase;
+import org.eclipse.inception.schema.api.layer.LayerType;
+import org.eclipse.inception.schema.api.layer.LayerTypes;
 import org.eclipse.inception.support.WebAnnoConst;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 
 import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
-import de.tudarmstadt.ukp.inception.rendering.Renderer;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupport_ImplBase;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerType;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerTypes;
 
 /**
  * <p>

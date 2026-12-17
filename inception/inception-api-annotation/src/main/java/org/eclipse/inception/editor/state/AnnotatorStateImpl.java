@@ -66,13 +66,13 @@ import org.eclipse.inception.rendering.pipeline.RenderSlotsEvent;
 import org.eclipse.inception.rendering.selection.AnnotatorViewportChangedEvent;
 import org.eclipse.inception.rendering.selection.Selection;
 import org.eclipse.inception.rendering.selection.SelectionChangedEvent;
+import org.eclipse.inception.schema.api.layer.LayerTypes;
 import org.eclipse.inception.security.model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.clarin.webanno.constraints.model.ParsedConstraints;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerTypes;
 
 /**
  * Data model for annotation editors

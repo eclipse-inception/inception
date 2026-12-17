@@ -34,10 +34,9 @@ import java.util.List;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.Type;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.eclipse.inception.support.text.TrimUtils;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class AllAnnotationsStartAndEndWithCharactersCheck
     implements Check

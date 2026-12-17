@@ -29,8 +29,7 @@ import org.apache.commons.io.IOUtils;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.Tag;
 import org.eclipse.inception.model.TagSet;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 
 public class TagsetImportExportUtils
 {

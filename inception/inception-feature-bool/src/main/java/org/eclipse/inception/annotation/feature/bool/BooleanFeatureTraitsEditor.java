@@ -30,8 +30,7 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.annotation.feature.misc.UimaPrimitiveFeatureSupport_ImplBase;
 import org.eclipse.inception.model.AnnotationFeature;
-
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 
 public class BooleanFeatureTraitsEditor
     extends GenericPanel<AnnotationFeature>

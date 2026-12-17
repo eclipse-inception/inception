@@ -35,11 +35,10 @@ import org.apache.wicket.validation.IValidator;
 import org.apache.wicket.validation.ValidationError;
 import org.eclipse.inception.model.Tag;
 import org.eclipse.inception.model.TagSet;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.lambda.LambdaPanel;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class TagEditorPanel
     extends LambdaPanel

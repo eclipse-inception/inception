@@ -50,11 +50,10 @@ import org.eclipse.inception.annotation.layer.document.DocumentMetadataLayerAdap
 import org.eclipse.inception.annotation.layer.document.api.DocumentMetadataLayerTraits;
 import org.eclipse.inception.annotation.layer.document.api.event.DocumentMetadataCreatedEvent;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.schema.api.adapter.IllegalFeatureValueException;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.parallel.Execution;
-
-import de.tudarmstadt.ukp.inception.schema.api.adapter.IllegalFeatureValueException;
 
 @Execution(CONCURRENT)
 class CasMergeDocumentTest

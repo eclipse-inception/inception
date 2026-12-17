@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.annotation.feature.string;
 
-import static de.tudarmstadt.ukp.inception.annotation.type.StringSuggestionUtil.setStringSuggestions;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
 import static java.util.Collections.unmodifiableList;
@@ -30,6 +29,7 @@ import static org.apache.uima.cas.CAS.TYPE_NAME_FS_ARRAY;
 import static org.eclipse.inception.annotation.feature.string.StringFeatureTraits.EditorType.AUTOCOMPLETE;
 import static org.eclipse.inception.annotation.feature.string.StringFeatureTraits.EditorType.COMBOBOX;
 import static org.eclipse.inception.annotation.feature.string.StringFeatureTraits.EditorType.RADIOGROUP;
+import static org.eclipse.inception.annotation.type.StringSuggestionUtil.setStringSuggestions;
 import static org.eclipse.inception.model.PermissionLevel.CURATOR;
 
 import java.lang.invoke.MethodHandles;
@@ -58,14 +58,14 @@ import org.eclipse.inception.rendering.editorstate.FeatureState;
 import org.eclipse.inception.rendering.editorstate.SuggestionState;
 import org.eclipse.inception.rendering.vmodel.VLazyDetail;
 import org.eclipse.inception.rendering.vmodel.VLazyDetailGroup;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.feature.FeatureEditor;
+import org.eclipse.inception.schema.api.feature.FeatureType;
 import org.eclipse.inception.support.uima.ICasUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.inception.annotation.type.StringSuggestion;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureEditor;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureType;
 
 /**
  * <p>

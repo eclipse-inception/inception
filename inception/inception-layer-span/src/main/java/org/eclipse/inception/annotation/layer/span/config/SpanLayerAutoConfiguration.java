@@ -33,6 +33,8 @@ import org.eclipse.inception.annotation.layer.span.pivot.SpanRangeExtractorSuppo
 import org.eclipse.inception.annotation.layer.span.recommender.SpanSuggestionSupport;
 import org.eclipse.inception.annotation.layer.span.undo.SpanAnnotationActionUndoSupport;
 import org.eclipse.inception.annotation.layer.span.undo.UnitAnnotationActionUndoSupport;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.ApplicationEventPublisher;
@@ -43,8 +45,6 @@ import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 
 @Configuration
 @EnableConfigurationProperties({ SpanRecommenderPropertiesImpl.class })

@@ -54,6 +54,7 @@ import org.eclipse.inception.model.OverlapMode;
 import org.eclipse.inception.rendering.vmodel.VDocument;
 import org.eclipse.inception.rendering.vmodel.VRange;
 import org.eclipse.inception.rendering.vmodel.VSpan;
+import org.eclipse.inception.schema.api.adapter.TypeAdapter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -63,7 +64,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 
 @ExtendWith(MockitoExtension.class)
 class SpanOverlapBehaviorTest

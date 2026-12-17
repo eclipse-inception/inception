@@ -29,11 +29,11 @@ import org.eclipse.inception.annotation.feature.bool.BooleanFeatureSupport;
 import org.eclipse.inception.annotation.feature.string.StringFeatureSupport;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistryImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistryImpl;
 
 class PrimitiveUimaIndexingSupportTest
 {

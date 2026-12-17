@@ -39,13 +39,12 @@ import org.eclipse.inception.rendering.vmodel.VMarker;
 import org.eclipse.inception.rendering.vmodel.VRange;
 import org.eclipse.inception.rendering.vmodel.VSpan;
 import org.eclipse.inception.rendering.vmodel.VTextMarker;
+import org.eclipse.inception.schema.api.config.AnnotationSchemaProperties;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
 
 @ExtendWith(MockitoExtension.class)
 public class CompactSerializerV2ImplTest

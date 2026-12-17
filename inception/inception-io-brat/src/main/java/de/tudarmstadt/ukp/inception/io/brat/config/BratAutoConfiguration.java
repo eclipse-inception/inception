@@ -20,13 +20,13 @@
  */
 package de.tudarmstadt.ukp.inception.io.brat.config;
 
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import de.tudarmstadt.ukp.inception.io.brat.BratBasicFormatSupport;
 import de.tudarmstadt.ukp.inception.io.brat.BratCustomFormatSupport;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @Configuration
 public class BratAutoConfiguration

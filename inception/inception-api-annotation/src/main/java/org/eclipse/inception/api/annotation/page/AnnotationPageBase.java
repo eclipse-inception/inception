@@ -39,6 +39,8 @@ import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.editorstate.DiamContext;
 import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
 import org.eclipse.inception.rendering.vmodel.VID;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.adapter.TypeAdapter;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.uima.ICasUtil;
 import org.slf4j.Logger;
@@ -48,8 +50,6 @@ import de.tudarmstadt.ukp.clarin.webanno.constraints.evaluator.ConstraintsEvalua
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 import jakarta.persistence.NoResultException;
 
 public abstract class AnnotationPageBase

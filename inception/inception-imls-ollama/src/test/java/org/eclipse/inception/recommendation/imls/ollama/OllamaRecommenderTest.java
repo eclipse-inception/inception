@@ -50,6 +50,7 @@ import org.eclipse.inception.recommendation.imls.llm.support.response.Extraction
 import org.eclipse.inception.recommendation.imls.llm.support.response.LabellingAnnotationTaskCodec;
 import org.eclipse.inception.recommendation.imls.llm.support.response.SpanJsonAnnotationTaskCodec;
 import org.eclipse.inception.recommendation.imls.llm.support.response.SpanJsonSchemaAnnotationTaskCodec;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.test.http.HttpTestUtils;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -67,7 +68,6 @@ import de.tudarmstadt.ukp.inception.recommendation.api.RecommenderTypeSystemUtil
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.PredictionContext;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommenderContext;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @ExtendWith(MockitoExtension.class)
 class OllamaRecommenderTest

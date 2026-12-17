@@ -33,11 +33,11 @@ import org.apache.uima.resource.metadata.TypeSystemDescription;
 import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
 import org.eclipse.inception.api.format.UimaReaderWriterFormatSupport_ImplBase;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 
 import de.tudarmstadt.ukp.inception.io.brat.config.BratAutoConfiguration;
 import de.tudarmstadt.ukp.inception.io.brat.dkprocore.BratReader;
 import de.tudarmstadt.ukp.inception.io.brat.dkprocore.BratWriter;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 /**
  * Support for brat format.

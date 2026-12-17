@@ -36,11 +36,11 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.rendering.pipeline.RenderStep;
 import org.eclipse.inception.rendering.request.RenderRequest;
 import org.eclipse.inception.rendering.vmodel.VDocument;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.ui.kb.feature.ConceptLabelCache.Key;
 
 /**

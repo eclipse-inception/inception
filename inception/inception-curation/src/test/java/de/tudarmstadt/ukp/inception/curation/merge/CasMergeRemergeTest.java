@@ -56,6 +56,7 @@ import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.fit.factory.CasFactory;
 import org.eclipse.inception.annotation.layer.span.api.SpanPosition;
 import org.eclipse.inception.annotation.layer.span.curation.SpanDiffAdapterImpl;
+import org.eclipse.inception.schema.api.feature.FeatureSupport;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.parallel.Execution;
 
@@ -63,7 +64,6 @@ import de.tudarmstadt.ukp.dkpro.core.api.lexmorph.type.pos.POS;
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
 import de.tudarmstadt.ukp.inception.curation.merge.strategy.MergeIncompleteStrategy;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupport;
 
 @Execution(CONCURRENT)
 public class CasMergeRemergeTest

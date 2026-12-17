@@ -38,6 +38,8 @@ import org.eclipse.inception.api.annotation.keybindings.KeyBindingsPanel;
 import org.eclipse.inception.model.Tag;
 import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
 import org.eclipse.inception.rendering.editorstate.FeatureState;
+import org.eclipse.inception.schema.api.event.TagEvent;
+import org.eclipse.inception.schema.api.feature.SuggestionStatePanel;
 import org.eclipse.inception.support.kendo.KendoChoiceDescriptionScriptReference;
 import org.wicketstuff.event.annotation.OnEvent;
 import org.wicketstuff.jquery.core.JQueryBehavior;
@@ -45,9 +47,6 @@ import org.wicketstuff.jquery.core.template.IJQueryTemplate;
 import org.wicketstuff.kendo.ui.KendoUIBehavior;
 import org.wicketstuff.kendo.ui.form.combobox.ComboBox;
 import org.wicketstuff.kendo.ui.form.combobox.ComboBoxBehavior;
-
-import de.tudarmstadt.ukp.inception.schema.api.event.TagEvent;
-import de.tudarmstadt.ukp.inception.schema.api.feature.SuggestionStatePanel;
 
 /**
  * String feature editor using a Kendo ComboBox field.

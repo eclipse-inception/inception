@@ -29,6 +29,8 @@ import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.T
 import java.lang.invoke.MethodHandles;
 import java.util.List;
 
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.security.UserDao;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -70,8 +72,6 @@ import de.tudarmstadt.ukp.inception.recommendation.service.SuggestionSupportRegi
 import de.tudarmstadt.ukp.inception.recommendation.sidebar.RecommendationSidebarFactory;
 import de.tudarmstadt.ukp.inception.recommendation.sidebar.llm.InteractiveRecommenderSidebarFactory;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 import de.tudarmstadt.ukp.inception.websocket.security.StompSecurityConfigurer;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;

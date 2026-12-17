@@ -56,18 +56,17 @@ import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
 import org.eclipse.inception.rendering.editorstate.FeatureState;
 import org.eclipse.inception.rendering.selection.Selection;
 import org.eclipse.inception.rendering.vmodel.VID;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.adapter.TypeAdapter;
+import org.eclipse.inception.schema.api.feature.FeatureEditor;
+import org.eclipse.inception.schema.api.feature.FeatureEditorValueChangedEvent;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.uima.ICasUtil;
 import org.eclipse.inception.support.wicket.DescriptionTooltipBehavior;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.wicketstuff.event.annotation.OnEvent;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureEditor;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureEditorValueChangedEvent;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 
 public class DocumentMetadataAnnotationDetailPanel
     extends Panel

@@ -26,10 +26,10 @@ import java.util.Optional;
 import org.apache.uima.cas.CAS;
 import org.eclipse.inception.annotation.layer.relation.api.event.RelationEvent;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.logging.LogMessage;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.PostAction;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class DeleteRelationAnnotationAction
     extends CreateRelationAnnotationAction

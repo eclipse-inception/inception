@@ -20,9 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.kb;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import org.eclipse.inception.schema.api.feature.RecommendableFeatureTrait;
 
-import de.tudarmstadt.ukp.inception.schema.api.feature.RecommendableFeatureTrait;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 /**
  * Traits for knowledge-base-related features.

@@ -42,13 +42,13 @@ import org.eclipse.inception.pivot.api.report.AggregatorDef;
 import org.eclipse.inception.pivot.api.report.ExtractorDef;
 import org.eclipse.inception.pivot.api.report.FilterDef;
 import org.eclipse.inception.pivot.api.report.ReportDef;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.springframework.transaction.annotation.Transactional;
 
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import jakarta.persistence.EntityManager;
 import tools.jackson.databind.ObjectMapper;
 

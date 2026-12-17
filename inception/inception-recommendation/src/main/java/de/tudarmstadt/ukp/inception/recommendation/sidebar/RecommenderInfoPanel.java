@@ -48,6 +48,7 @@ import org.eclipse.inception.model.Project;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
 import org.eclipse.inception.rendering.selection.ActiveEditorChangedEvent;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.wicket.AjaxDownloadLink;
@@ -67,7 +68,6 @@ import de.tudarmstadt.ukp.inception.recommendation.api.model.SpanSuggestion;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionGroup;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionGroup.GroupKey;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngineFactory;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class RecommenderInfoPanel
     extends Panel

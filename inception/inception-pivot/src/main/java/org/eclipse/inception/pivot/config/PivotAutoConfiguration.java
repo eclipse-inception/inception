@@ -38,6 +38,7 @@ import org.eclipse.inception.pivot.extractor.TypeExtractorSupport;
 import org.eclipse.inception.pivot.page.PivotTableMenuItem;
 import org.eclipse.inception.pivot.report.ReportService;
 import org.eclipse.inception.pivot.report.ReportServiceImpl;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -45,7 +46,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import jakarta.persistence.EntityManager;
 
 @Configuration

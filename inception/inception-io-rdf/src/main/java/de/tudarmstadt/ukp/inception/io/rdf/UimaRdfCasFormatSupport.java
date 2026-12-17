@@ -31,9 +31,9 @@ import org.apache.uima.resource.ResourceInitializationException;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
 import org.eclipse.inception.api.format.UimaReaderWriterFormatSupport_ImplBase;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 
 import de.tudarmstadt.ukp.inception.io.rdf.config.RdfFormatAutoConfiguration;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.ui.kb.feature.ConceptFeatureSupport;
 
 /**

@@ -35,12 +35,12 @@ import org.eclipse.inception.annotation.layer.span.api.SpanLayerBehavior;
 import org.eclipse.inception.api.annotation.exception.IllegalPlacementException;
 import org.eclipse.inception.model.AnchoringMode;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.schema.api.adapter.TypeAdapter;
+import org.eclipse.inception.schema.api.layer.LayerSupport;
 import org.springframework.core.annotation.Order;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupport;
 
 /**
  * <p>

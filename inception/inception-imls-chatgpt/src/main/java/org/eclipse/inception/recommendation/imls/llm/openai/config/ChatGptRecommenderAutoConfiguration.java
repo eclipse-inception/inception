@@ -26,11 +26,10 @@ import org.eclipse.inception.recommendation.imls.llm.openai.ChatGptRecommenderFa
 import org.eclipse.inception.recommendation.imls.llm.openai.client.ChatGptClient;
 import org.eclipse.inception.recommendation.imls.llm.openai.client.ChatGptClientImpl;
 import org.eclipse.inception.recommendation.imls.llm.openai.client.ChatGptLlmChatClient;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @Configuration
 @ConditionalOnProperty(prefix = "recommender.chatgpt", name = "enabled", //

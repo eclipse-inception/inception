@@ -20,6 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.kb.config;
 
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.config.InstanceMetadataProperties;
 import org.eclipse.inception.support.config.InstanceMetadataPropertiesImpl;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -32,7 +33,6 @@ import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
 import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseServiceImpl;
 import de.tudarmstadt.ukp.inception.kb.exporter.KnowledgeBaseExporter;
 import de.tudarmstadt.ukp.inception.kb.footprint.KnowledgeBaseFootprintProvider;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 

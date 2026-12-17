@@ -44,12 +44,12 @@ import org.eclipse.inception.rendering.vmodel.VArc;
 import org.eclipse.inception.rendering.vmodel.VComment;
 import org.eclipse.inception.rendering.vmodel.VDocument;
 import org.eclipse.inception.rendering.vmodel.VID;
+import org.eclipse.inception.schema.api.adapter.TypeAdapter;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.eclipse.inception.support.uima.ICasUtil;
 import org.eclipse.inception.support.uima.WebAnnoCasUtil;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
-import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 
 /**
  * <p>

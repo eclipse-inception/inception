@@ -25,9 +25,8 @@ import org.eclipse.inception.annotation.layer.relation.api.CreateRelationAnnotat
 import org.eclipse.inception.annotation.layer.span.api.CreateSpanAnnotationRequest;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.selection.Selection;
+import org.eclipse.inception.schema.api.adapter.TypeAdapter;
 import org.eclipse.inception.support.WebAnnoConst;
-
-import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 
 /**
  * Manage interactions with annotations on a chain layer.

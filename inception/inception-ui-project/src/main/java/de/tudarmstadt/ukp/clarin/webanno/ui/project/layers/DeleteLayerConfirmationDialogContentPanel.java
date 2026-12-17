@@ -35,8 +35,7 @@ import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.bootstrap.dialog.ChallengeResponseDialogContentPanel_ImplBase;
 import org.eclipse.inception.model.AnnotationLayer;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 
 public class DeleteLayerConfirmationDialogContentPanel
     extends ChallengeResponseDialogContentPanel_ImplBase

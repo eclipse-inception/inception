@@ -33,11 +33,11 @@ import org.eclipse.inception.recommendation.imls.llm.AnnotationTaskCodecExtensio
 import org.eclipse.inception.recommendation.imls.llm.client.LlmChatClientExtensionPoint;
 import org.eclipse.inception.recommendation.imls.llm.openai.client.ChatCompletionRequest;
 import org.eclipse.inception.recommendation.imls.llm.support.preset.Presets;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngine;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngineFactoryImplBase;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class ChatGptRecommenderFactory
     extends RecommendationEngineFactoryImplBase<ChatGptRecommenderTraits>

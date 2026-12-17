@@ -24,9 +24,9 @@ import org.eclipse.inception.recommendation.imls.llm.AnnotationTaskCodecExtensio
 import org.eclipse.inception.recommendation.imls.llm.ChatBasedLlmRecommenderImplBase;
 import org.eclipse.inception.recommendation.imls.llm.azureaiopenai.client.AzureAiOpenAiLlmChatClient;
 import org.eclipse.inception.recommendation.imls.llm.client.LlmChatClientExtensionPoint;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class AzureAiOpenAiRecommender
     extends ChatBasedLlmRecommenderImplBase<AzureAiOpenAiRecommenderTraits>

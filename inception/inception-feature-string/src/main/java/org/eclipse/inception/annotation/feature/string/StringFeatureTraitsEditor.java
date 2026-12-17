@@ -41,14 +41,13 @@ import org.eclipse.inception.annotation.feature.misc.UimaPrimitiveFeatureSupport
 import org.eclipse.inception.api.annotation.keybindings.KeyBindingsConfigurationPanel;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.TagSet;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
+import org.eclipse.inception.schema.api.feature.RecommendableFeatureTrait;
+import org.eclipse.inception.schema.api.feature.RetainSuggestionInfoPanel;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.wicketstuff.jquery.core.Options;
 import org.wicketstuff.kendo.ui.form.NumberTextField;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
-import de.tudarmstadt.ukp.inception.schema.api.feature.RecommendableFeatureTrait;
-import de.tudarmstadt.ukp.inception.schema.api.feature.RetainSuggestionInfoPanel;
 
 public class StringFeatureTraitsEditor
     extends GenericPanel<AnnotationFeature>

@@ -66,6 +66,8 @@ import org.eclipse.inception.rendering.coloring.ColoringStrategyType;
 import org.eclipse.inception.rendering.coloring.ReadonlyColoringStrategy;
 import org.eclipse.inception.rendering.editorstate.AnnotationPreference;
 import org.eclipse.inception.rendering.editorstate.AnnotationPreferencesChangedEvent;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.config.AnnotationSchemaProperties;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.AjaxCallback;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
@@ -75,8 +77,6 @@ import org.slf4j.Logger;
 
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
 
 /**
  * Modal Window to configure layers, window size, etc.

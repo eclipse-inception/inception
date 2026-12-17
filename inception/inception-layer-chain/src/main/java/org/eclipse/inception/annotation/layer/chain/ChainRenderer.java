@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.annotation.layer.chain;
 
-import static de.tudarmstadt.ukp.inception.schema.api.feature.TypeUtil.getUiLabelText;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
 import static org.apache.uima.cas.text.AnnotationPredicates.overlapping;
@@ -28,6 +27,7 @@ import static org.eclipse.inception.annotation.layer.chain.api.ChainAdapter.ARC_
 import static org.eclipse.inception.annotation.layer.chain.api.ChainAdapter.SPAN_LABEL_FEATURE;
 import static org.eclipse.inception.annotation.layer.chain.api.ChainRenderMode.ALWAYS;
 import static org.eclipse.inception.annotation.layer.chain.api.ChainRenderMode.WHEN_SELECTED;
+import static org.eclipse.inception.schema.api.feature.TypeUtil.getUiLabelText;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -52,10 +52,9 @@ import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.rendering.vmodel.VObject;
 import org.eclipse.inception.rendering.vmodel.VRange;
 import org.eclipse.inception.rendering.vmodel.VSpan;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
+import org.eclipse.inception.schema.api.layer.LayerSupportRegistry;
 import org.springframework.core.annotation.AnnotationAwareOrderComparator;
-
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupportRegistry;
 
 public class ChainRenderer
     extends Renderer_ImplBase<ChainAdapter>

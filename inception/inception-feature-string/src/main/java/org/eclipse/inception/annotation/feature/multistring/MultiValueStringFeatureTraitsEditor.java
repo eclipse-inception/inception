@@ -32,11 +32,10 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.annotation.feature.misc.UimaPrimitiveFeatureSupport_ImplBase;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.TagSet;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
-import de.tudarmstadt.ukp.inception.schema.api.feature.RecommendableFeatureTrait;
-import de.tudarmstadt.ukp.inception.schema.api.feature.RetainSuggestionInfoPanel;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
+import org.eclipse.inception.schema.api.feature.RecommendableFeatureTrait;
+import org.eclipse.inception.schema.api.feature.RetainSuggestionInfoPanel;
 
 public class MultiValueStringFeatureTraitsEditor
     extends GenericPanel<AnnotationFeature>

@@ -34,6 +34,7 @@ import java.util.stream.Stream;
 import org.eclipse.inception.model.AnchoringMode;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.schema.api.layer.LayerTypes;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -45,7 +46,6 @@ import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.gwetac1.GwetAC1Agree
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.gwetac2.GwetAC2AgreementMeasureSupport;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.krippendorffalpha.KrippendorffAlphaAgreementMeasureSupport;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.krippendorffalphaunitizing.KrippendorffAlphaUnitizingAgreementMeasureSupport;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerTypes;
 
 /**
  * Pins down which layers and features each measure accepts. {@code accepts} used to be implemented

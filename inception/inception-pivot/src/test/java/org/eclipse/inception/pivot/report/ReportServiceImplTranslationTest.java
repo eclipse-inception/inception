@@ -51,6 +51,7 @@ import org.eclipse.inception.pivot.report.AggregatorDecl;
 import org.eclipse.inception.pivot.report.ExtractorDecl;
 import org.eclipse.inception.pivot.report.ReportDecl;
 import org.eclipse.inception.pivot.report.ReportServiceImpl;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.logging.LogMessage;
@@ -61,7 +62,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @ExtendWith(MockitoExtension.class)
 class ReportServiceImplTranslationTest

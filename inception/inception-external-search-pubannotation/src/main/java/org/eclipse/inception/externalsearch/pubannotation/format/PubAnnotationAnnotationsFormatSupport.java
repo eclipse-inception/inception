@@ -32,8 +32,7 @@ import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
 import org.eclipse.inception.api.format.UimaReaderWriterFormatSupport_ImplBase;
 import org.eclipse.inception.model.Project;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 
 /**
  * Support for the PubAnnotation annotated-document JSON format. Read and write a document

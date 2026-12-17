@@ -36,6 +36,7 @@ import org.eclipse.inception.rendering.coloring.ColoringService;
 import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.externaleditor.ExternalAnnotationEditorBase;
@@ -44,7 +45,6 @@ import de.tudarmstadt.ukp.inception.io.pdf.PdfFormatSupport;
 import de.tudarmstadt.ukp.inception.pdfeditor2.resources.PdfAnnotationEditorCssResourceReference;
 import de.tudarmstadt.ukp.inception.pdfeditor2.resources.PdfAnnotationEditorJavascriptResourceReference;
 import de.tudarmstadt.ukp.inception.pdfeditor2.view.PdfDocumentIFrameView;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import jakarta.servlet.ServletContext;
 
 public class PdfAnnotationEditor

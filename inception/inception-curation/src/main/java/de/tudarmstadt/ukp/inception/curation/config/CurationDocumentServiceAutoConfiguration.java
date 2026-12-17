@@ -21,6 +21,7 @@
 package de.tudarmstadt.ukp.inception.curation.config;
 
 import org.eclipse.inception.api.casstorage.CasStorageService;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.context.ApplicationEventPublisher;
@@ -30,12 +31,11 @@ import org.springframework.context.annotation.Configuration;
 import de.tudarmstadt.ukp.inception.curation.service.CurationDocumentService;
 import de.tudarmstadt.ukp.inception.curation.service.CurationDocumentServiceImpl;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import jakarta.persistence.EntityManager;
 
 @Configuration
 @AutoConfigureAfter(name = {
-        "de.tudarmstadt.ukp.inception.schema.config.AnnotationSchemaServiceAutoConfiguration",
+        "org.eclipse.inception.schema.config.AnnotationSchemaServiceAutoConfiguration",
         "de.tudarmstadt.ukp.inception.curation.config.CurationServiceAutoConfiguration" })
 @ConditionalOnBean({ CasStorageService.class, AnnotationSchemaService.class })
 public class CurationDocumentServiceAutoConfiguration

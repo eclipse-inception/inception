@@ -26,8 +26,7 @@ import java.util.Optional;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 
 public class BulkIndexingContext
     implements AutoCloseable

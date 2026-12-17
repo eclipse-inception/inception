@@ -89,6 +89,7 @@ import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.DocumentRef;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.schema.api.event.LayerConfigurationChangedEvent;
 import org.eclipse.inception.support.uima.WebAnnoCasUtil;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -101,7 +102,6 @@ import org.slf4j.MDC;
 import de.tudarmstadt.ukp.clarin.webanno.api.type.CASMetadata;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryPropertiesImpl;
-import de.tudarmstadt.ukp.inception.schema.api.event.LayerConfigurationChangedEvent;
 
 import org.apache.commons.io.FileUtils;
 

@@ -41,10 +41,9 @@ import org.eclipse.inception.rendering.editorstate.AnnotationPreference;
 import org.eclipse.inception.rendering.pipeline.RenderStep;
 import org.eclipse.inception.rendering.request.RenderRequest;
 import org.eclipse.inception.rendering.vmodel.VDocument;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.slf4j.Logger;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 /**
  * <p>

@@ -29,8 +29,8 @@ import org.eclipse.inception.pivot.api.extractor.Extractor;
 import org.eclipse.inception.pivot.api.extractor.ExtractorBinding;
 import org.eclipse.inception.pivot.api.extractor.ExtractorSupport;
 import org.eclipse.inception.pivot.api.extractor.LayerBinding;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import jakarta.persistence.NoResultException;
 
 /**

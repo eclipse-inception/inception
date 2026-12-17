@@ -30,6 +30,7 @@ import org.eclipse.inception.annotation.feature.string.StringFeatureSupport;
 import org.eclipse.inception.recommendation.imls.opennlp.ner.OpenNlpNerRecommenderFactory;
 import org.eclipse.inception.recommendation.imls.stringmatch.config.StringMatchingRecommenderAutoConfiguration;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.StringMatchingRecommenderFactory;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -53,7 +54,6 @@ import de.tudarmstadt.ukp.inception.project.initializers.wikidatalinking.Profile
 import de.tudarmstadt.ukp.inception.project.initializers.wikidatalinking.WikiDataKnowledgeBaseInitializer;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 import de.tudarmstadt.ukp.inception.recommendation.config.RecommenderServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @AutoConfigureAfter({ //
         KnowledgeBaseServiceAutoConfiguration.class, //

@@ -22,7 +22,7 @@ package org.eclipse.inception.annotation.layer.behaviors;
 
 import java.util.List;
 
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupport;
+import org.eclipse.inception.schema.api.layer.LayerSupport;
 
 public interface LayerBehaviorRegistry
 {

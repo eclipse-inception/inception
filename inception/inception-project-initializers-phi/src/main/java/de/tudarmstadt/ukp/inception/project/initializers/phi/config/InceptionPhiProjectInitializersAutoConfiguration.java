@@ -24,6 +24,7 @@ import org.eclipse.inception.recommendation.imls.opennlp.config.OpenNlpRecommend
 import org.eclipse.inception.recommendation.imls.opennlp.ner.OpenNlpNerRecommenderFactory;
 import org.eclipse.inception.recommendation.imls.stringmatch.config.StringMatchingRecommenderAutoConfiguration;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.StringMatchingRecommenderFactory;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
@@ -40,7 +41,6 @@ import de.tudarmstadt.ukp.inception.project.initializers.phi.PhiSpanStringMatchi
 import de.tudarmstadt.ukp.inception.project.initializers.phi.PhiSpanTagSetInitializer;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 import de.tudarmstadt.ukp.inception.recommendation.config.RecommenderServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @AutoConfigureAfter({ //
         RecommenderServiceAutoConfiguration.class, //

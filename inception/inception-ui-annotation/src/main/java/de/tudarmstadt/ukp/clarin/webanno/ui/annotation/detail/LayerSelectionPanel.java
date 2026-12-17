@@ -21,11 +21,11 @@
 package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.detail;
 
 import static de.tudarmstadt.ukp.clarin.webanno.ui.annotation.detail.AnnotationDetailEditorPanel.handleException;
-import static de.tudarmstadt.ukp.inception.schema.api.layer.LayerTypes.CHAIN_LAYER_TYPE;
-import static de.tudarmstadt.ukp.inception.schema.api.layer.LayerTypes.SPAN_LAYER_TYPE;
 import static java.util.Collections.emptyList;
 import static org.apache.wicket.event.Broadcast.BREADTH;
 import static org.eclipse.inception.rendering.editorstate.AnchoringModePrefs.KEY_ANCHORING_MODE;
+import static org.eclipse.inception.schema.api.layer.LayerTypes.CHAIN_LAYER_TYPE;
+import static org.eclipse.inception.schema.api.layer.LayerTypes.SPAN_LAYER_TYPE;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.enabledWhen;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
@@ -48,6 +48,9 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.rendering.editorstate.AnchoringModePrefs;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.config.AnnotationSchemaProperties;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.eclipse.inception.support.lambda.LambdaBehavior;
@@ -56,9 +59,6 @@ import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.event.AnchoringModeChange
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.event.DefaultLayerChangedEvent;
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 
 public class LayerSelectionPanel
     extends GenericPanel<AnnotatorState>

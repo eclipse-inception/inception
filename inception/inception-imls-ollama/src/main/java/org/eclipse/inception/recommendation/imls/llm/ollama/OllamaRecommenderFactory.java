@@ -32,11 +32,11 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.recommendation.imls.llm.AnnotationTaskCodecExtensionPoint;
 import org.eclipse.inception.recommendation.imls.llm.client.LlmChatClientExtensionPoint;
 import org.eclipse.inception.recommendation.imls.llm.support.preset.Presets;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngine;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngineFactoryImplBase;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class OllamaRecommenderFactory
     extends RecommendationEngineFactoryImplBase<OllamaRecommenderTraits>

@@ -33,14 +33,13 @@ import org.eclipse.inception.externalsearch.pubmed.PubMedCentralProvider;
 import org.eclipse.inception.externalsearch.pubmed.entrez.EntrezClient;
 import org.eclipse.inception.externalsearch.pubmed.pmcoa.PmcOaClient;
 import org.eclipse.inception.externalsearch.pubmed.traits.PubMedProviderTraits;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @ExtendWith(MockitoExtension.class)
 @Tag("slow")

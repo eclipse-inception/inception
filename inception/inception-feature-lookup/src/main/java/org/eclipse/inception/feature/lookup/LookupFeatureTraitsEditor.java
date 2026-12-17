@@ -38,6 +38,8 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.validation.validator.UrlValidator;
 import org.eclipse.inception.feature.lookup.config.LookupServiceProperties;
 import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.schema.api.feature.FeatureSupport;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.security.client.auth.AuthenticationTraitsEditor;
 import org.eclipse.inception.security.client.auth.AuthenticationType;
 import org.eclipse.inception.security.client.auth.NoAuthenticationTraitsEditor;
@@ -46,9 +48,6 @@ import org.eclipse.inception.security.client.auth.header.HeaderAuthenticationTra
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.wicketstuff.jquery.core.Options;
 import org.wicketstuff.kendo.ui.form.NumberTextField;
-
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupport;
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 
 public class LookupFeatureTraitsEditor
     extends Panel

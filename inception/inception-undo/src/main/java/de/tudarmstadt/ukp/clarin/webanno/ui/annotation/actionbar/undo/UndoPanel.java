@@ -34,11 +34,11 @@ import org.eclipse.inception.api.annotation.config.KeyBindingsUtil;
 import org.eclipse.inception.api.annotation.config.KeyCombo;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.rendering.editorstate.DiamContext;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.wicketstuff.event.annotation.OnEvent;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.actions.UndoableActionSupportRegistry;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class UndoPanel
     extends Panel

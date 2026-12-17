@@ -25,11 +25,11 @@ import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.eclipse.inception.diam.model.ajax.DefaultAjaxResponse;
 import org.eclipse.inception.rendering.vmodel.VID;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.core.annotation.Order;
 
 import de.tudarmstadt.ukp.inception.diam.editor.DiamRequest;
 import de.tudarmstadt.ukp.inception.diam.editor.config.DiamAutoConfig;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 /**
  * <p>

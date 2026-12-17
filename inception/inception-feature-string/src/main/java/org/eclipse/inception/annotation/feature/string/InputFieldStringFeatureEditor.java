@@ -30,10 +30,9 @@ import org.apache.wicket.validation.validator.UrlValidator;
 import org.eclipse.inception.api.annotation.keybindings.KeyBindingsPanel;
 import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
 import org.eclipse.inception.rendering.editorstate.FeatureState;
+import org.eclipse.inception.schema.api.feature.SuggestionStatePanel;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.wicketstuff.kendo.ui.form.TextField;
-
-import de.tudarmstadt.ukp.inception.schema.api.feature.SuggestionStatePanel;
 
 public class InputFieldStringFeatureEditor
     extends TextFeatureEditorBase

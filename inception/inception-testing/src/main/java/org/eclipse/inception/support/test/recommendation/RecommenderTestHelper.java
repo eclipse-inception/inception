@@ -41,8 +41,7 @@ import org.apache.uima.cas.FeatureStructure;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.fit.util.CasUtil;
 import org.apache.uima.jcas.tcas.Annotation;
-
-import de.tudarmstadt.ukp.inception.schema.service.AnnotationSchemaServiceImpl;
+import org.eclipse.inception.schema.service.AnnotationSchemaServiceImpl;
 
 public class RecommenderTestHelper
 {

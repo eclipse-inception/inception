@@ -20,7 +20,7 @@
  */
 package org.eclipse.inception.api.annotation.rendering;
 
-import static de.tudarmstadt.ukp.inception.schema.api.feature.TypeUtil.getUiLabelText;
+import static org.eclipse.inception.schema.api.feature.TypeUtil.getUiLabelText;
 
 import org.eclipse.inception.api.annotation.config.AnnotationAutoConfiguration;
 import org.eclipse.inception.rendering.pipeline.RenderStep;

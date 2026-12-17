@@ -22,11 +22,10 @@ package de.tudarmstadt.ukp.inception.diam.messages;
 
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.rendering.vmodel.VObject;
+import org.eclipse.inception.schema.api.feature.TypeUtil;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
-
-import de.tudarmstadt.ukp.inception.schema.api.feature.TypeUtil;
 
 public abstract class MAnnotation
 {

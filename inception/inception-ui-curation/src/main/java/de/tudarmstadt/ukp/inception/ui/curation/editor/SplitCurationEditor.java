@@ -44,6 +44,7 @@ import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
 import org.eclipse.inception.rendering.selection.EditorContentReplacedEvent;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.kendo.AjaxSplitterBehavior;
 import org.apache.wicket.markup.head.IHeaderResponse;
@@ -54,7 +55,6 @@ import de.tudarmstadt.ukp.clarin.webanno.brat.annotation.BratSentenceOrientedAnn
 import de.tudarmstadt.ukp.clarin.webanno.ui.curation.component.AnnotatorsPanel;
 import de.tudarmstadt.ukp.clarin.webanno.ui.curation.component.model.AnnotatorSegmentState;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 /**
  * Editor showing the curation document and the annotators' documents in a split pane.

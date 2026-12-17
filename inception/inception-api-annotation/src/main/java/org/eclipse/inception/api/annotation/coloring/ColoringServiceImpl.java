@@ -46,16 +46,15 @@ import org.eclipse.inception.rendering.coloring.ColoringService;
 import org.eclipse.inception.rendering.coloring.ColoringStrategy;
 import org.eclipse.inception.rendering.coloring.ColoringStrategyType;
 import org.eclipse.inception.rendering.editorstate.ColoringPreferences;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.event.LayerConfigurationChangedEvent;
+import org.eclipse.inception.schema.api.layer.LayerTypes;
 import org.eclipse.inception.support.findbugs.SuppressFBWarnings;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.event.EventListener;
 
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.github.benmanes.caffeine.cache.LoadingCache;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.schema.api.event.LayerConfigurationChangedEvent;
-import de.tudarmstadt.ukp.inception.schema.api.layer.LayerTypes;
 
 /**
  * <p>

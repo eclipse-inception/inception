@@ -44,6 +44,7 @@ import org.eclipse.inception.model.AnnotationLayer_;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.TagSet;
 import org.eclipse.inception.model.TagSet_;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
@@ -51,7 +52,6 @@ import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class TagSetExtractionPanel
     extends GenericPanel<Project>

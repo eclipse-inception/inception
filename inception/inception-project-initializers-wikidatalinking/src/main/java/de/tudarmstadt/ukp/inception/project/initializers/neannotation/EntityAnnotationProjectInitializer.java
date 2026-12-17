@@ -37,6 +37,7 @@ import org.eclipse.inception.annotation.feature.string.StringFeatureTraits.Edito
 import org.eclipse.inception.api.annotation.keybindings.KeyBinding;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.wicket.resource.Strings;
 import org.springframework.context.ApplicationContext;
@@ -51,7 +52,6 @@ import de.tudarmstadt.ukp.inception.io.jsoncas.UimaJsonCasFormatSupport;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
 import de.tudarmstadt.ukp.inception.project.initializers.wikidatalinking.config.WikiDataLinkingProjectInitializersAutoConfiguration;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 /**
  * <p>

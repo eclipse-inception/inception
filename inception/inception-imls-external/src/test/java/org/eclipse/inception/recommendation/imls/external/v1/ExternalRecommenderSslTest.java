@@ -40,6 +40,7 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.recommendation.imls.external.v1.ExternalRecommender;
 import org.eclipse.inception.recommendation.imls.external.v1.ExternalRecommenderTraits;
 import org.eclipse.inception.recommendation.imls.external.v1.config.ExternalRecommenderPropertiesImpl;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
@@ -53,7 +54,6 @@ import de.tudarmstadt.ukp.clarin.webanno.api.type.CASMetadata;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationException;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommenderContext;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @ExtendWith(MockitoExtension.class)
 public class ExternalRecommenderSslTest

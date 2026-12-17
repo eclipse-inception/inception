@@ -39,8 +39,7 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.vmodel.VID;
-
-import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
+import org.eclipse.inception.schema.api.adapter.TypeAdapter;
 
 class CasMergeSpan
 {

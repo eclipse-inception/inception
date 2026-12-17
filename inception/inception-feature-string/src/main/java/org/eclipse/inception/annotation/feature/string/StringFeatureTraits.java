@@ -30,12 +30,11 @@ import java.util.List;
 import org.eclipse.inception.api.annotation.keybindings.KeyBinding;
 import org.eclipse.inception.api.annotation.keybindings.KeyBindingTrait;
 import org.eclipse.inception.model.PermissionLevel;
+import org.eclipse.inception.schema.api.feature.RecommendableFeatureTrait;
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
-
-import de.tudarmstadt.ukp.inception.schema.api.feature.RecommendableFeatureTrait;
 
 /**
  * Traits for input field text features.

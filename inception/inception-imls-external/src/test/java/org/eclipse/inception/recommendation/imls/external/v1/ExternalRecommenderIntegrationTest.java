@@ -58,6 +58,7 @@ import org.eclipse.inception.recommendation.imls.external.v1.ExternalRecommender
 import org.eclipse.inception.recommendation.imls.external.v1.config.ExternalRecommenderPropertiesImpl;
 import org.eclipse.inception.recommendation.imls.external.v1.messages.MPredictionRequest;
 import org.eclipse.inception.recommendation.imls.external.v1.messages.MTrainingRequest;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.test.recommendation.DkproTestHelper;
 import org.eclipse.inception.support.test.recommendation.RecommenderTestHelper;
 import org.junit.jupiter.api.AfterEach;
@@ -72,7 +73,6 @@ import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.PredictionContext;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommenderContext;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import okhttp3.mockwebserver.Dispatcher;
 import okhttp3.mockwebserver.MockResponse;
 import okhttp3.mockwebserver.MockWebServer;

@@ -44,13 +44,12 @@ import org.eclipse.inception.externalsearch.ExternalSearchProviderRegistry;
 import org.eclipse.inception.externalsearch.ExternalSearchService;
 import org.eclipse.inception.externalsearch.model.DocumentRepository;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormSubmittingBehavior;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.lambda.LambdaModelAdapter;
 import org.eclipse.inception.support.spring.ApplicationEventPublisherHolder;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class DocumentRepositoryEditorPanel
     extends Panel

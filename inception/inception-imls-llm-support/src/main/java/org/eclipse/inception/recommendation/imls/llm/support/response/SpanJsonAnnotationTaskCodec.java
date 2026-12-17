@@ -51,6 +51,7 @@ import org.apache.uima.jcas.tcas.Annotation;
 import org.eclipse.inception.recommendation.imls.llm.AnnotationTaskCodecQuery;
 import org.eclipse.inception.recommendation.imls.llm.ChatMessage;
 import org.eclipse.inception.recommendation.imls.llm.support.prompt.PromptContext;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.support.text.Trie;
 import org.eclipse.inception.support.text.WhitespaceNormalizingSanitizer;
@@ -61,7 +62,6 @@ import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngine;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import tools.jackson.databind.node.StringNode;
 
 public final class SpanJsonAnnotationTaskCodec

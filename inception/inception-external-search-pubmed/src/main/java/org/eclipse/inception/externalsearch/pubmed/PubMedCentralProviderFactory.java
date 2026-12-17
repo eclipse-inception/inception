@@ -36,12 +36,11 @@ import org.eclipse.inception.externalsearch.pubmed.entrez.EntrezClient;
 import org.eclipse.inception.externalsearch.pubmed.pmcoa.PmcOaClient;
 import org.eclipse.inception.externalsearch.pubmed.traits.PubMedProviderTraits;
 import org.eclipse.inception.externalsearch.pubmed.traits.PubMedProviderTraitsEditor;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.BeanNameAware;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 /**
  * Support for PubAnnotation.

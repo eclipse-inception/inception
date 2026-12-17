@@ -41,6 +41,7 @@ import org.apache.wicket.util.io.BOMInputStream;
 import org.eclipse.inception.bootstrap.BootstrapFileInputField;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.TagSet;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.wicket.WicketExceptionUtil;
 import org.slf4j.Logger;
@@ -48,7 +49,6 @@ import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.settings.ProjectSettingsPanelBase;
 import de.tudarmstadt.ukp.inception.export.TagsetImportExportUtils;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class TagSetImportPanel
     extends Panel

@@ -24,6 +24,7 @@ import org.eclipse.inception.annotation.feature.string.StringFeatureSupport;
 import org.eclipse.inception.recommendation.imls.stringmatch.config.StringMatchingRecommenderAutoConfiguration;
 import org.eclipse.inception.recommendation.imls.stringmatch.relation.StringMatchingRelationRecommenderFactory;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.StringMatchingRecommenderFactory;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.context.ApplicationContext;
@@ -42,7 +43,6 @@ import de.tudarmstadt.ukp.inception.project.initializers.basic.RelationSourceFea
 import de.tudarmstadt.ukp.inception.project.initializers.basic.RelationTargetFeatureInitializer;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 import de.tudarmstadt.ukp.inception.recommendation.config.RecommenderServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @AutoConfigureAfter({ //
         RecommenderServiceAutoConfiguration.class, //

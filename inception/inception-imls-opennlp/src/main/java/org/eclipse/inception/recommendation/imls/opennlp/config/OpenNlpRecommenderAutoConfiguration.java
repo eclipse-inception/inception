@@ -24,11 +24,10 @@ import org.eclipse.inception.recommendation.imls.opennlp.doccat.OpenNlpDoccatMet
 import org.eclipse.inception.recommendation.imls.opennlp.doccat.OpenNlpDoccatRecommenderFactory;
 import org.eclipse.inception.recommendation.imls.opennlp.ner.OpenNlpNerRecommenderFactory;
 import org.eclipse.inception.recommendation.imls.opennlp.pos.OpenNlpPosRecommenderFactory;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @Configuration
 public class OpenNlpRecommenderAutoConfiguration

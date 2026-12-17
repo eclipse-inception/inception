@@ -31,11 +31,10 @@ import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.validation.validator.UrlValidator;
 import org.eclipse.inception.rendering.editorstate.FeatureState;
+import org.eclipse.inception.schema.api.feature.FeatureEditor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.wicketstuff.kendo.ui.form.TextField;
-
-import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureEditor;
 
 public class ImageFeatureEditor
     extends FeatureEditor

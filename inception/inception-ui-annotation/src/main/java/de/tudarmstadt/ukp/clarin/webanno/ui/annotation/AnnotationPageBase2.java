@@ -86,6 +86,7 @@ import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
 import org.eclipse.inception.rendering.selection.AnnotatorViewportChangedEvent;
 import org.eclipse.inception.rendering.selection.EditorContentReplacedEvent;
 import org.eclipse.inception.rendering.selection.EditorSetChangedEvent;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.kendo.AjaxSplitterBehavior;
@@ -111,7 +112,6 @@ import de.tudarmstadt.ukp.inception.documents.api.DocumentAccess;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public abstract class AnnotationPageBase2
     extends AnnotationPageBase
