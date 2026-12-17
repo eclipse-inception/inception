@@ -29,6 +29,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 
+import org.eclipse.inception.security.client.auth.AuthenticationTraits;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -36,7 +38,6 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ModelCapability;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.prompt.PromptingMode;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.response.ExtractionMode;
-import de.tudarmstadt.ukp.inception.security.client.auth.AuthenticationTraits;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class LlmRecommenderTraits

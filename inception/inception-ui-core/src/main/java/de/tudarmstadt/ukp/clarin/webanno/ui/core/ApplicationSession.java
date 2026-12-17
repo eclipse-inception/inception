@@ -22,8 +22,7 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.core;
 
 import org.apache.wicket.Session;
 import org.apache.wicket.request.Request;
-
-import de.tudarmstadt.ukp.clarin.webanno.security.SpringAuthenticatedWebSession;
+import org.eclipse.inception.security.SpringAuthenticatedWebSession;
 
 public class ApplicationSession
     extends SpringAuthenticatedWebSession

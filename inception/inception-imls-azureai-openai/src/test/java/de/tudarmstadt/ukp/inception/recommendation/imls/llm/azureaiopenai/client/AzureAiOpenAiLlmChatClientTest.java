@@ -30,6 +30,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.io.IOException;
 import java.util.function.Consumer;
 
+import org.eclipse.inception.security.client.auth.apikey.ApiKeyAuthenticationTraits;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.junit.jupiter.api.Test;
 
@@ -39,7 +40,6 @@ import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.FinishReason;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.LlmEndpoint;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ToolCall;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ToolDescriptor;
-import de.tudarmstadt.ukp.inception.security.client.auth.apikey.ApiKeyAuthenticationTraits;
 
 /**
  * Offline unit tests for {@link AzureAiOpenAiLlmChatClient} exercising request building and

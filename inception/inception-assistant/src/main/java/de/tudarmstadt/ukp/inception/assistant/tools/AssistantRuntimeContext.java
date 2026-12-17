@@ -20,9 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.assistant.tools;
 
+import org.eclipse.inception.security.model.User;
+
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 import de.tudarmstadt.ukp.inception.assistant.CommandDispatcher;
 
 /**

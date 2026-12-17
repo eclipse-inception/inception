@@ -22,9 +22,10 @@ package de.tudarmstadt.ukp.inception.recommendation.imls.elg.client;
 
 import java.io.IOException;
 
+import org.eclipse.inception.security.client.auth.oauth.OAuthAccessTokenResponse;
+import org.eclipse.inception.security.client.auth.oauth.OAuthSession;
+
 import de.tudarmstadt.ukp.inception.recommendation.imls.elg.model.ElgUserInfoResponse;
-import de.tudarmstadt.ukp.inception.security.client.auth.oauth.OAuthAccessTokenResponse;
-import de.tudarmstadt.ukp.inception.security.client.auth.oauth.OAuthSession;
 
 public interface ElgAuthenticationClient
 {

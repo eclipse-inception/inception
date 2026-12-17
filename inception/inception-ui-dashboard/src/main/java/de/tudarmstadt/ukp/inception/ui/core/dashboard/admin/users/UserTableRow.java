@@ -22,7 +22,7 @@ package de.tudarmstadt.ukp.inception.ui.core.dashboard.admin.users;
 
 import java.io.Serializable;
 
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
+import org.eclipse.inception.security.model.User;
 
 public class UserTableRow
     implements Serializable

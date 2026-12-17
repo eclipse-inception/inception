@@ -25,6 +25,9 @@ import static de.tudarmstadt.ukp.inception.app.config.InceptionSecurityWebUIShar
 import static de.tudarmstadt.ukp.inception.app.config.InceptionSecurityWebUIShared.accessToStaticResources;
 import static org.eclipse.inception.support.logging.BaseLoggers.BOOT_LOG;
 
+import org.eclipse.inception.security.UserDao;
+import org.eclipse.inception.security.config.PreauthenticationProperties;
+import org.eclipse.inception.security.preauth.ShibbolethRequestHeaderAuthenticationFilter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
@@ -39,10 +42,6 @@ import org.springframework.security.web.authentication.Http403ForbiddenEntryPoin
 import org.springframework.security.web.authentication.preauth.RequestHeaderAuthenticationFilter;
 import org.springframework.security.web.util.matcher.AnyRequestMatcher;
 import org.springframework.security.web.util.matcher.NegatedRequestMatcher;
-
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
-import de.tudarmstadt.ukp.clarin.webanno.security.config.PreauthenticationProperties;
-import de.tudarmstadt.ukp.clarin.webanno.security.preauth.ShibbolethRequestHeaderAuthenticationFilter;
 
 @ConditionalOnWebApplication
 @ConditionalOnProperty(name = "auth.mode", havingValue = "preauth")

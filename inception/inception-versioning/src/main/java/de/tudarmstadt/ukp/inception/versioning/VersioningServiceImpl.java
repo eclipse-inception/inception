@@ -37,6 +37,7 @@ import java.util.Optional;
 
 import org.apache.uima.cas.SerialFormat;
 import org.apache.uima.util.CasIOUtils;
+import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.support.uima.WebAnnoCasUtil;
 import org.eclipse.jgit.api.Git;
@@ -55,7 +56,6 @@ import de.tudarmstadt.ukp.clarin.webanno.export.model.ExportedAnnotationLayer;
 import de.tudarmstadt.ukp.clarin.webanno.export.model.ExportedAnnotationLayerReference;
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.inception.curation.service.CurationDocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;

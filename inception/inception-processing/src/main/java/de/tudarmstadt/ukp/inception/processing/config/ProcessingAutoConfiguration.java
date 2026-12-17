@@ -22,6 +22,7 @@ package de.tudarmstadt.ukp.inception.processing.config;
 
 import java.util.List;
 
+import org.eclipse.inception.security.UserDao;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -30,7 +31,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.inception.processing.BulkProcessingPageMenuItem;
 import de.tudarmstadt.ukp.inception.processing.BulkProcessor;
 import de.tudarmstadt.ukp.inception.processing.BulkProcessorRegistry;

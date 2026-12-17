@@ -26,10 +26,10 @@ import static org.slf4j.LoggerFactory.getLogger;
 
 import org.apache.wicket.Component;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.security.UserDao;
 import org.slf4j.Logger;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebarFactory_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.SidebarContext;

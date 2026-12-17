@@ -21,10 +21,10 @@
 package de.tudarmstadt.ukp.inception.diam.editor.actions;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.inception.diam.editor.DiamRequest;
 import de.tudarmstadt.ukp.inception.diam.editor.config.DiamAutoConfig;
 import de.tudarmstadt.ukp.inception.diam.model.ajax.AjaxResponse;

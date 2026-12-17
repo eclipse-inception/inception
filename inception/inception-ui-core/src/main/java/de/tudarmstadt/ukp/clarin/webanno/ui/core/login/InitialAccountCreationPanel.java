@@ -20,9 +20,9 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.core.login;
 
-import static de.tudarmstadt.ukp.clarin.webanno.security.UserDao.ADMIN_DEFAULT_USERNAME;
-import static de.tudarmstadt.ukp.clarin.webanno.security.model.Role.ROLE_ADMIN;
-import static de.tudarmstadt.ukp.clarin.webanno.security.model.Role.ROLE_USER;
+import static org.eclipse.inception.security.UserDao.ADMIN_DEFAULT_USERNAME;
+import static org.eclipse.inception.security.model.Role.ROLE_ADMIN;
+import static org.eclipse.inception.security.model.Role.ROLE_USER;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.lang.invoke.MethodHandles;
@@ -38,12 +38,11 @@ import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.validation.IValidatable;
+import org.eclipse.inception.security.UserDao;
+import org.eclipse.inception.security.config.LoginProperties;
+import org.eclipse.inception.security.model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
-import de.tudarmstadt.ukp.clarin.webanno.security.config.LoginProperties;
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 
 public class InitialAccountCreationPanel
     extends Panel

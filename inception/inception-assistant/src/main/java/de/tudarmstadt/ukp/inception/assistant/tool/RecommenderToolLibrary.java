@@ -25,8 +25,9 @@ import static de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolStatusRes
 
 import java.io.IOException;
 
+import org.eclipse.inception.security.UserDao;
+
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentAccess;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.AnnotationEditorContext;

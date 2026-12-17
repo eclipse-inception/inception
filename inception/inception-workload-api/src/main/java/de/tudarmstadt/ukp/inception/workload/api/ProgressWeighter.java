@@ -23,8 +23,9 @@ package de.tudarmstadt.ukp.inception.workload.api;
 import java.io.IOException;
 import java.util.Map;
 
+import org.eclipse.inception.security.model.User;
+
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 
 /**
  * SPI that supplies per-document weights for the project progress chart's Y axis. Implemented by a

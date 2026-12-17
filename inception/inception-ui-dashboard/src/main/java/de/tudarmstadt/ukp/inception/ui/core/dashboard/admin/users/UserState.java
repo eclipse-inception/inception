@@ -20,9 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.ui.core.dashboard.admin.users;
 
+import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.wicket.HasSymbol;
-
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 
 public enum UserState
     implements HasSymbol

@@ -34,10 +34,9 @@ import org.apache.wicket.markup.html.list.ListView;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.request.flow.RedirectToUrlException;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.security.config.LoginProperties;
+import org.eclipse.inception.security.saml.Saml2Adapter;
 import org.springframework.beans.factory.NoSuchBeanDefinitionException;
-
-import de.tudarmstadt.ukp.clarin.webanno.security.config.LoginProperties;
-import de.tudarmstadt.ukp.inception.security.saml.Saml2Adapter;
 
 public class Saml2LoginPanel
     extends Panel

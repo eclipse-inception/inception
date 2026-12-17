@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.core.logout;
 
-import static de.tudarmstadt.ukp.clarin.webanno.security.WicketSecurityUtils.getAutoLogoutTime;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
+import static org.eclipse.inception.security.WicketSecurityUtils.getAutoLogoutTime;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.enabledWhen;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
@@ -38,12 +38,12 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.request.flow.RedirectToUrlException;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.security.UserDao;
+import org.eclipse.inception.security.config.LoginProperties;
+import org.eclipse.inception.security.config.PreauthenticationProperties;
+import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.lambda.LambdaStatelessLink;
 
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
-import de.tudarmstadt.ukp.clarin.webanno.security.config.LoginProperties;
-import de.tudarmstadt.ukp.clarin.webanno.security.config.PreauthenticationProperties;
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.ApplicationSession;
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.login.LoginPage;
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.profile.ProfilePage;

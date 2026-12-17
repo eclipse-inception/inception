@@ -20,13 +20,13 @@
  */
 package de.tudarmstadt.ukp.inception.assistant.config;
 
+import org.eclipse.inception.security.UserDao;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.inception.assistant.documents.DocumentQueryService;
 import de.tudarmstadt.ukp.inception.assistant.tool.AnnotationToolLibrary;
 import de.tudarmstadt.ukp.inception.assistant.tool.ClockToolLibrary;

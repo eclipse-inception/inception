@@ -26,6 +26,7 @@ import static de.tudarmstadt.ukp.clarin.webanno.agreement.SkipReason.NOT_IN_CURA
 import static de.tudarmstadt.ukp.clarin.webanno.agreement.results.SkipDescriptions.describeSkips;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import org.eclipse.inception.security.model.User;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.clarin.webanno.agreement.AgreementSummary;
@@ -33,7 +34,6 @@ import de.tudarmstadt.ukp.clarin.webanno.agreement.SkipReason;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.DefaultAgreementTraits;
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 
 class SkipDescriptionsTest
 {

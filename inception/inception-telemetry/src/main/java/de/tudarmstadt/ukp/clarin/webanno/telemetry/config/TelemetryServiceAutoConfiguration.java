@@ -22,6 +22,7 @@ package de.tudarmstadt.ukp.clarin.webanno.telemetry.config;
 
 import java.util.List;
 
+import org.eclipse.inception.security.UserDao;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -34,7 +35,6 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.session.SessionRegistry;
 import org.springframework.transaction.PlatformTransactionManager;
 
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.clarin.webanno.telemetry.TelemetryService;
 import de.tudarmstadt.ukp.clarin.webanno.telemetry.TelemetryServiceImpl;
 import de.tudarmstadt.ukp.clarin.webanno.telemetry.TelemetrySupport;

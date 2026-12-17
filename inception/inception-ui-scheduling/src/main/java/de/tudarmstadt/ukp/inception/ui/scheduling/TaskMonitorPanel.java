@@ -20,9 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.ui.scheduling;
 
-import static de.tudarmstadt.ukp.clarin.webanno.security.WicketSecurityUtils.getCsrfTokenFromSession;
 import static de.tudarmstadt.ukp.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 import static org.apache.commons.lang3.StringUtils.isBlank;
+import static org.eclipse.inception.security.WicketSecurityUtils.getCsrfTokenFromSession;
 import static org.eclipse.inception.support.wicket.WicketUtil.constructEndpointUrl;
 import static org.eclipse.inception.support.wicket.WicketUtil.constructWsEndpointUrl;
 

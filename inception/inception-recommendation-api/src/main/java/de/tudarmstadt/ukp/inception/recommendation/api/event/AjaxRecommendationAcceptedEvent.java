@@ -21,11 +21,11 @@
 package de.tudarmstadt.ukp.inception.recommendation.api.event;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.security.model.User;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
 import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 

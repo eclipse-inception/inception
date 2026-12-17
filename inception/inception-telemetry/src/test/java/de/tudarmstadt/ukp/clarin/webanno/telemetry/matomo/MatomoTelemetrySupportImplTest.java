@@ -37,6 +37,8 @@ import java.util.HashMap;
 import java.util.Optional;
 import java.util.UUID;
 
+import org.eclipse.inception.security.UserDao;
+import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.deployment.DeploymentMode;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -45,8 +47,6 @@ import org.springframework.security.core.session.SessionInformation;
 import org.springframework.security.core.session.SessionRegistry;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.InstanceIdentity;
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 import de.tudarmstadt.ukp.clarin.webanno.telemetry.TelemetryService;
 import de.tudarmstadt.ukp.clarin.webanno.telemetry.config.MatomoTelemetryServicePropertiesImpl;
 import de.tudarmstadt.ukp.clarin.webanno.telemetry.identity.InstanceIdentityService;

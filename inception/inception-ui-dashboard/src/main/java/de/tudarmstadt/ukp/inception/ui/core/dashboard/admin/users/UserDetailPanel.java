@@ -20,11 +20,11 @@
  */
 package de.tudarmstadt.ukp.inception.ui.core.dashboard.admin.users;
 
-import static de.tudarmstadt.ukp.clarin.webanno.security.model.Role.ROLE_ADMIN;
-import static de.tudarmstadt.ukp.clarin.webanno.security.model.Role.ROLE_REMOTE;
-import static de.tudarmstadt.ukp.clarin.webanno.security.model.Role.ROLE_USER;
 import static java.util.stream.Collectors.toList;
 import static org.apache.wicket.event.Broadcast.BUBBLE;
+import static org.eclipse.inception.security.model.Role.ROLE_ADMIN;
+import static org.eclipse.inception.security.model.Role.ROLE_REMOTE;
+import static org.eclipse.inception.security.model.Role.ROLE_USER;
 import static org.eclipse.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.enabledWhen;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
@@ -58,6 +58,12 @@ import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.ValidationError;
+import org.eclipse.inception.security.Realm;
+import org.eclipse.inception.security.UserDao;
+import org.eclipse.inception.security.model.Role;
+import org.eclipse.inception.security.model.User;
+import org.eclipse.inception.security.oauth.OAuth2Adapter;
+import org.eclipse.inception.security.saml.Saml2Adapter;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
@@ -67,14 +73,8 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 
-import de.tudarmstadt.ukp.clarin.webanno.security.Realm;
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
-import de.tudarmstadt.ukp.clarin.webanno.security.model.Role;
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 import de.tudarmstadt.ukp.inception.log.api.EventRepository;
 import de.tudarmstadt.ukp.inception.log.api.model.UserSessionStats;
-import de.tudarmstadt.ukp.inception.security.oauth.OAuth2Adapter;
-import de.tudarmstadt.ukp.inception.security.saml.Saml2Adapter;
 
 public class UserDetailPanel
     extends Panel

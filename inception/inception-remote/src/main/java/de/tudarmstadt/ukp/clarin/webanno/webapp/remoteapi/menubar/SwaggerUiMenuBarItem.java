@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.webapp.remoteapi.menubar;
 
-import static de.tudarmstadt.ukp.clarin.webanno.security.model.Role.ROLE_REMOTE;
+import static org.eclipse.inception.security.model.Role.ROLE_REMOTE;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import org.apache.wicket.markup.html.link.ExternalLink;
@@ -28,8 +28,7 @@ import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
-
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
+import org.eclipse.inception.security.UserDao;
 
 public class SwaggerUiMenuBarItem
     extends Panel

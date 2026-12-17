@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.remoteapi.next.model;
 
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
+import org.eclipse.inception.security.model.User;
 
 public class RUser
 {

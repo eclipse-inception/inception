@@ -20,9 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.ui.core;
 
-import static de.tudarmstadt.ukp.clarin.webanno.security.model.Role.ROLE_ADMIN;
 import static java.util.Arrays.asList;
 import static org.apache.wicket.RuntimeConfigurationType.DEVELOPMENT;
+import static org.eclipse.inception.security.model.Role.ROLE_ADMIN;
 import static org.eclipse.inception.support.json.JSONUtil.toPrettyJsonString;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 import static org.springframework.http.MediaType.APPLICATION_JSON;

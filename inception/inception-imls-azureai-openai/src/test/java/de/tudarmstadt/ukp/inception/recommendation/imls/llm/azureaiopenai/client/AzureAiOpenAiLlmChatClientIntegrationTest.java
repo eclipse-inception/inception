@@ -28,6 +28,7 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.eclipse.inception.security.client.auth.apikey.ApiKeyAuthenticationTraits;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.support.test.http.HttpTestUtils;
 import org.junit.jupiter.api.BeforeAll;
@@ -43,7 +44,6 @@ import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ChatOptions;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.LlmEndpoint;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ToolDescriptor;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.response.ResponseFormat;
-import de.tudarmstadt.ukp.inception.security.client.auth.apikey.ApiKeyAuthenticationTraits;
 
 /**
  * Exercises {@link AzureAiOpenAiLlmChatClient} end-to-end against a locally running

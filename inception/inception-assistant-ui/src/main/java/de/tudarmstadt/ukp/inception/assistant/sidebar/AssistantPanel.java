@@ -20,9 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.assistant.sidebar;
 
-import static de.tudarmstadt.ukp.clarin.webanno.security.WicketSecurityUtils.getCsrfTokenFromSession;
 import static de.tudarmstadt.ukp.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 import static java.lang.String.format;
+import static org.eclipse.inception.security.WicketSecurityUtils.getCsrfTokenFromSession;
 
 import java.lang.invoke.MethodHandles;
 import java.util.Map;
@@ -32,11 +32,11 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.request.Url;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.svelte.SvelteBehavior;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.inception.assistant.AssistantService;
 import de.tudarmstadt.ukp.inception.assistant.AssistantWebsocketController;
 import de.tudarmstadt.ukp.inception.diam.editor.DiamAjaxBehavior;

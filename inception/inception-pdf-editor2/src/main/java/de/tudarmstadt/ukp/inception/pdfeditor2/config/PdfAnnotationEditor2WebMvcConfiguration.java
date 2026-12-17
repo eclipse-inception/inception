@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.pdfeditor2.config;
 
-import static de.tudarmstadt.ukp.inception.security.config.InceptionSecurityWebUIApiAutoConfiguration.BASE_VIEW_URL;
+import static org.eclipse.inception.security.config.InceptionSecurityWebUIApiAutoConfiguration.BASE_VIEW_URL;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;

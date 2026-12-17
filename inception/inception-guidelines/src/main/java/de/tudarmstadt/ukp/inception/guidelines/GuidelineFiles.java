@@ -20,13 +20,13 @@
  */
 package de.tudarmstadt.ukp.inception.guidelines;
 
-import static de.tudarmstadt.ukp.clarin.webanno.security.ValidationUtils.RELAXED_SHELL_SPECIAL_CHARACTERS;
-import static de.tudarmstadt.ukp.clarin.webanno.security.ValidationUtils.isValidFilename;
 import static java.nio.charset.StandardCharsets.US_ASCII;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.nio.file.Files.newInputStream;
 import static java.util.Locale.ROOT;
 import static org.apache.commons.lang3.StringUtils.containsAny;
+import static org.eclipse.inception.security.ValidationUtils.RELAXED_SHELL_SPECIAL_CHARACTERS;
+import static org.eclipse.inception.security.ValidationUtils.isValidFilename;
 
 import java.io.File;
 import java.io.IOException;

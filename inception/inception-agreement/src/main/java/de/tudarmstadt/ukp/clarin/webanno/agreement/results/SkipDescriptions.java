@@ -22,10 +22,11 @@ package de.tudarmstadt.ukp.clarin.webanno.agreement.results;
 
 import static java.lang.String.format;
 
+import org.eclipse.inception.security.model.User;
+
 import de.tudarmstadt.ukp.clarin.webanno.agreement.AgreementSummary;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.AgreementSummary.Skip;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.DefaultAgreementTraits;
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 
 /**
  * Explains to the user why a rater pair produced no result on some documents, so that a "no data"

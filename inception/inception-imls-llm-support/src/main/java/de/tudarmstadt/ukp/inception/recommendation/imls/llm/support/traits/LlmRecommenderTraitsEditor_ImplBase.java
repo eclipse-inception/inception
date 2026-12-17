@@ -46,6 +46,8 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.model.util.ListModel;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.security.client.auth.AuthenticationTraitsEditor;
+import org.eclipse.inception.security.client.auth.NoAuthenticationTraitsEditor;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.eclipse.inception.support.lambda.LambdaBehavior;
 import org.eclipse.inception.support.markdown.MarkdownLabel;
@@ -61,8 +63,6 @@ import de.tudarmstadt.ukp.inception.recommendation.api.recommender.Recommendatio
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.preset.Preset;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.prompt.PromptingModeSelect;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.response.ExtractionModeSelect;
-import de.tudarmstadt.ukp.inception.security.client.auth.AuthenticationTraitsEditor;
-import de.tudarmstadt.ukp.inception.security.client.auth.NoAuthenticationTraitsEditor;
 
 public abstract class LlmRecommenderTraitsEditor_ImplBase
     extends AbstractTraitsEditor

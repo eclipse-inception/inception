@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.ui.core.dashboard.admin.users;
 
-import static de.tudarmstadt.ukp.clarin.webanno.security.model.Role.ROLE_USER;
 import static java.util.stream.Collectors.toList;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.commons.lang3.Strings.CS;
+import static org.eclipse.inception.security.model.Role.ROLE_USER;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.util.ArrayList;
@@ -40,18 +40,18 @@ import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.security.Realm;
+import org.eclipse.inception.security.UserDao;
+import org.eclipse.inception.security.model.User;
+import org.eclipse.inception.security.oauth.OAuth2Adapter;
+import org.eclipse.inception.security.saml.Saml2Adapter;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.lambda.LambdaBehavior;
 import org.wicketstuff.annotation.mount.MountPath;
 import org.wicketstuff.event.annotation.OnEvent;
 
-import de.tudarmstadt.ukp.clarin.webanno.security.Realm;
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.security.oauth.OAuth2Adapter;
-import de.tudarmstadt.ukp.inception.security.saml.Saml2Adapter;
 import de.tudarmstadt.ukp.inception.ui.core.dashboard.admin.AdminSettingsDashboardPageBase;
 
 /**

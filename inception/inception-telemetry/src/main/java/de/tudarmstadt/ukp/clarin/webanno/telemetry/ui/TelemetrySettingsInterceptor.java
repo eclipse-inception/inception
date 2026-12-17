@@ -22,13 +22,13 @@ package de.tudarmstadt.ukp.clarin.webanno.telemetry.ui;
 
 import org.apache.wicket.Page;
 import org.apache.wicket.RestartResponseException;
+import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.interceptors.GlobalInterceptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.clarin.webanno.telemetry.TelemetryService;
 import de.tudarmstadt.ukp.clarin.webanno.telemetry.TelemetrySupport;
 import de.tudarmstadt.ukp.clarin.webanno.telemetry.config.TelemetryServiceAutoConfiguration;

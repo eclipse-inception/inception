@@ -74,6 +74,8 @@ import org.apache.wicket.resource.loader.IStringResourceLoader;
 import org.apache.wicket.resource.loader.NestedStringResourceLoader;
 import org.eclipse.inception.bootstrap.InceptionBootstrapCssReference;
 import org.eclipse.inception.bootstrap.InceptionBootstrapResourceReference;
+import org.eclipse.inception.security.SpringAuthenticatedWebSession;
+import org.eclipse.inception.security.config.CspProperties;
 import org.eclipse.inception.support.jquery.JQueryJavascriptBehavior;
 import org.eclipse.inception.support.jquery.JQueryUIResourceBehavior;
 import org.eclipse.inception.support.kendo.KendoFixDisabledInputComponentStylingBehavior;
@@ -95,12 +97,10 @@ import com.giffing.wicket.spring.boot.starter.app.WicketBootSecuredWebApplicatio
 
 import de.agilecoders.wicket.core.Bootstrap;
 import de.agilecoders.wicket.core.settings.IBootstrapSettings;
-import de.tudarmstadt.ukp.clarin.webanno.security.SpringAuthenticatedWebSession;
 import de.tudarmstadt.ukp.clarin.webanno.ui.config.FontAwesomeResourceBehavior;
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ApplicationPageBase;
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.WebAnnoJavascriptBehavior;
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.theme.CustomThemeCssResourceBehavior;
-import de.tudarmstadt.ukp.inception.security.config.CspProperties;
 import de.tudarmstadt.ukp.inception.ui.core.ErrorListener;
 import de.tudarmstadt.ukp.inception.ui.core.ErrorTestPage;
 import de.tudarmstadt.ukp.inception.ui.core.config.DebugProperties;

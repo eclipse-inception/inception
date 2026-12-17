@@ -43,6 +43,7 @@ import java.util.Set;
 import java.util.UUID;
 
 import org.apache.commons.lang3.Validate;
+import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.io.WatchedResourceFile;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.slf4j.Logger;
@@ -61,7 +62,6 @@ import com.networknt.schema.Schema;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 import de.tudarmstadt.ukp.inception.assistant.config.AssistantProperties;
 import de.tudarmstadt.ukp.inception.assistant.config.AssistantPropertiesImpl.AssistantChatPropertiesImpl;
 import de.tudarmstadt.ukp.inception.assistant.model.MCallResponse;

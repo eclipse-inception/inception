@@ -24,10 +24,11 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 
+import org.eclipse.inception.security.model.User;
+
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 
 public interface CurationSessionService
 {

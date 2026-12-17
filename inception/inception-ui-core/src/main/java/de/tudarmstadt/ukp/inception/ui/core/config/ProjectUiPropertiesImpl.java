@@ -20,17 +20,16 @@
  */
 package de.tudarmstadt.ukp.inception.ui.core.config;
 
-import static de.tudarmstadt.ukp.clarin.webanno.security.model.Role.ROLE_ADMIN;
 import static java.util.Arrays.asList;
 import static org.apache.commons.collections4.CollectionUtils.containsAny;
+import static org.eclipse.inception.security.model.Role.ROLE_ADMIN;
 
 import java.util.HashSet;
 import java.util.Set;
 
+import org.eclipse.inception.security.model.Role;
+import org.eclipse.inception.security.model.User;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-
-import de.tudarmstadt.ukp.clarin.webanno.security.model.Role;
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 
 @ConfigurationProperties("ui.project")
 public class ProjectUiPropertiesImpl

@@ -35,8 +35,7 @@ import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.panel.Fragment;
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.model.IModel;
-
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
+import org.eclipse.inception.security.model.User;
 
 public class UsernameColumn
     extends AbstractColumn<UserTableRow, UserTableSortKeys>

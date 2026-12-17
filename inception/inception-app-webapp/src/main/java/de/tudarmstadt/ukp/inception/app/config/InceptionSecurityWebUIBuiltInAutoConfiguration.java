@@ -29,6 +29,8 @@ import static org.eclipse.inception.support.logging.BaseLoggers.BOOT_LOG;
 
 import java.util.Optional;
 
+import org.eclipse.inception.security.oauth.OAuth2Adapter;
+import org.eclipse.inception.security.saml.Saml2Adapter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Bean;
@@ -46,9 +48,6 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
 import org.springframework.security.web.util.matcher.AnyRequestMatcher;
 import org.springframework.security.web.util.matcher.NegatedRequestMatcher;
-
-import de.tudarmstadt.ukp.inception.security.oauth.OAuth2Adapter;
-import de.tudarmstadt.ukp.inception.security.saml.Saml2Adapter;
 
 @ConditionalOnWebApplication
 @ConditionalOnProperty(name = "auth.mode", havingValue = "database", matchIfMissing = true)

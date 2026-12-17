@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.webapp.remoteapi.config;
 
-import static de.tudarmstadt.ukp.clarin.webanno.security.UserDao.SPEL_IS_ADMIN_ACCOUNT_RECOVERY_MODE;
+import static org.eclipse.inception.security.UserDao.SPEL_IS_ADMIN_ACCOUNT_RECOVERY_MODE;
 
 import java.security.GeneralSecurityException;
 import java.util.List;

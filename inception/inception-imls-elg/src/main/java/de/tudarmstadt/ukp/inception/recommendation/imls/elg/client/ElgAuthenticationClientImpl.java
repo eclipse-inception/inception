@@ -33,13 +33,13 @@ import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import org.eclipse.inception.security.client.auth.oauth.OAuthAccessTokenResponse;
+import org.eclipse.inception.security.client.auth.oauth.OAuthGrantType;
+import org.eclipse.inception.security.client.auth.oauth.OAuthSession;
 import org.eclipse.inception.support.http.HttpClientImplBase;
 import org.springframework.http.HttpHeaders;
 
 import de.tudarmstadt.ukp.inception.recommendation.imls.elg.model.ElgUserInfoResponse;
-import de.tudarmstadt.ukp.inception.security.client.auth.oauth.OAuthAccessTokenResponse;
-import de.tudarmstadt.ukp.inception.security.client.auth.oauth.OAuthGrantType;
-import de.tudarmstadt.ukp.inception.security.client.auth.oauth.OAuthSession;
 
 public class ElgAuthenticationClientImpl
     extends HttpClientImplBase

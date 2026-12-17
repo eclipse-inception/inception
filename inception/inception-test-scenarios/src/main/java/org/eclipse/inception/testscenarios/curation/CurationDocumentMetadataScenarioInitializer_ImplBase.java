@@ -28,10 +28,10 @@ import static java.util.Arrays.asList;
 import java.util.List;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.testscenarios.accounts.ScenarioAccountService;
 
 import de.tudarmstadt.ukp.clarin.webanno.project.initializers.NamedEntityLayerInitializer;
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;

@@ -21,19 +21,19 @@
 package de.tudarmstadt.ukp.inception.cli;
 
 import static com.nimbusds.oauth2.sdk.util.CollectionUtils.contains;
-import static de.tudarmstadt.ukp.clarin.webanno.security.model.Role.ROLE_REMOTE;
+import static org.eclipse.inception.security.model.Role.ROLE_REMOTE;
 import static org.eclipse.inception.support.SettingsUtil.getPropApplicationHome;
 
 import java.util.concurrent.Callable;
 
+import org.eclipse.inception.security.Realm;
+import org.eclipse.inception.security.UserDao;
+import org.eclipse.inception.security.model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import de.tudarmstadt.ukp.clarin.webanno.security.Realm;
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 

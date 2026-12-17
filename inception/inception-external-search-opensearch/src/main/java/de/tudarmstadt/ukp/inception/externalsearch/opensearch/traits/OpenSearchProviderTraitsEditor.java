@@ -39,15 +39,15 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.validation.validator.UrlValidator;
+import org.eclipse.inception.security.client.auth.AuthenticationTraitsEditor;
+import org.eclipse.inception.security.client.auth.AuthenticationType;
+import org.eclipse.inception.security.client.auth.NoAuthenticationTraitsEditor;
+import org.eclipse.inception.security.client.auth.basic.BasicAuthenticationTraits;
+import org.eclipse.inception.security.client.auth.basic.BasicAuthenticationTraitsEditor;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 
 import de.tudarmstadt.ukp.inception.externalsearch.ExternalSearchProviderFactory;
 import de.tudarmstadt.ukp.inception.externalsearch.model.DocumentRepository;
-import de.tudarmstadt.ukp.inception.security.client.auth.AuthenticationTraitsEditor;
-import de.tudarmstadt.ukp.inception.security.client.auth.AuthenticationType;
-import de.tudarmstadt.ukp.inception.security.client.auth.NoAuthenticationTraitsEditor;
-import de.tudarmstadt.ukp.inception.security.client.auth.basic.BasicAuthenticationTraits;
-import de.tudarmstadt.ukp.inception.security.client.auth.basic.BasicAuthenticationTraitsEditor;
 
 public class OpenSearchProviderTraitsEditor
     extends Panel

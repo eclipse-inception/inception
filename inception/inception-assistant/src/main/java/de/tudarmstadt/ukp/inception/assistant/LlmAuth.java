@@ -22,8 +22,8 @@ package de.tudarmstadt.ukp.inception.assistant;
 
 import static org.apache.commons.lang3.StringUtils.isBlank;
 
-import de.tudarmstadt.ukp.inception.security.client.auth.AuthenticationTraits;
-import de.tudarmstadt.ukp.inception.security.client.auth.apikey.ApiKeyAuthenticationTraits;
+import org.eclipse.inception.security.client.auth.AuthenticationTraits;
+import org.eclipse.inception.security.client.auth.apikey.ApiKeyAuthenticationTraits;
 
 /**
  * Small helpers for building the authentication carried on an {@code LlmEndpoint} from the

@@ -20,10 +20,13 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.webapp.remoteapi.config;
 
-import static de.tudarmstadt.ukp.clarin.webanno.security.UserDao.SPEL_IS_ADMIN_ACCOUNT_RECOVERY_MODE;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
+import static org.eclipse.inception.security.UserDao.SPEL_IS_ADMIN_ACCOUNT_RECOVERY_MODE;
 
 import org.apache.commons.lang3.StringUtils;
+import org.eclipse.inception.security.InceptionDaoAuthenticationProvider;
+import org.eclipse.inception.security.Realm;
+import org.eclipse.inception.security.oauth.OAuth2Adapter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Bean;
@@ -40,10 +43,6 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtClaimNames;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
-
-import de.tudarmstadt.ukp.clarin.webanno.security.InceptionDaoAuthenticationProvider;
-import de.tudarmstadt.ukp.clarin.webanno.security.Realm;
-import de.tudarmstadt.ukp.inception.security.oauth.OAuth2Adapter;
 
 @ConditionalOnExpression("!" + SPEL_IS_ADMIN_ACCOUNT_RECOVERY_MODE)
 @ConditionalOnWebApplication

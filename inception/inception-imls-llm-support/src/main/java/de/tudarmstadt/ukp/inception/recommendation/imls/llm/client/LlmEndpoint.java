@@ -23,7 +23,7 @@ package de.tudarmstadt.ukp.inception.recommendation.imls.llm.client;
 import java.util.EnumSet;
 import java.util.Set;
 
-import de.tudarmstadt.ukp.inception.security.client.auth.AuthenticationTraits;
+import org.eclipse.inception.security.client.auth.AuthenticationTraits;
 
 /**
  * Identifies a concrete LLM endpoint: which provider, where it lives, how to authenticate, which

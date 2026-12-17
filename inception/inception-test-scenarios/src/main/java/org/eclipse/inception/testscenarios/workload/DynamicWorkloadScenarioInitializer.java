@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.testscenarios.workload;
 
+import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.testscenarios.accounts.ScenarioAccountService;
 import org.eclipse.inception.testscenarios.config.InceptionTestScenariosAutoConfiguration;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;

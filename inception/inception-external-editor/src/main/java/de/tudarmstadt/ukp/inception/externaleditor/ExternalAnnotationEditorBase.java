@@ -20,12 +20,12 @@
  */
 package de.tudarmstadt.ukp.inception.externaleditor;
 
-import static de.tudarmstadt.ukp.clarin.webanno.security.WicketSecurityUtils.getCsrfTokenFromSession;
 import static de.tudarmstadt.ukp.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 import static java.lang.String.format;
 import static java.lang.invoke.MethodHandles.lookup;
 import static org.apache.wicket.markup.head.JavaScriptHeaderItem.forReference;
 import static org.apache.wicket.markup.head.OnDomReadyHeaderItem.forScript;
+import static org.eclipse.inception.security.WicketSecurityUtils.getCsrfTokenFromSession;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 import static org.eclipse.inception.support.wicket.ServletContextUtils.referenceToUrl;
 import static org.eclipse.inception.support.wicket.WicketUtil.wrapInTryCatch;
@@ -46,6 +46,7 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.request.Url;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.support.uima.Range;
 import org.eclipse.inception.support.wicket.ContextMenu;
@@ -56,7 +57,6 @@ import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasProvider;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.inception.diam.editor.DiamAjaxBehavior;
 import de.tudarmstadt.ukp.inception.diam.editor.DiamJavaScriptReference;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;

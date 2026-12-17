@@ -22,10 +22,11 @@ package de.tudarmstadt.ukp.inception.recommendation.imls.llm.chatgpt;
 
 import java.io.Serializable;
 
+import org.eclipse.inception.security.client.auth.apikey.ApiKeyAuthenticationTraits;
+
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.traits.LlmRecommenderTraits;
-import de.tudarmstadt.ukp.inception.security.client.auth.apikey.ApiKeyAuthenticationTraits;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ChatGptRecommenderTraits

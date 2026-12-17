@@ -24,9 +24,9 @@ import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.eclipse.inception.support.json.JSONUtil.fromValidatedJsonString;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.security.UserDao;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.inception.diam.editor.DiamRequest;
 import de.tudarmstadt.ukp.inception.diam.editor.config.DiamAutoConfig;
 import de.tudarmstadt.ukp.inception.diam.model.ajax.AjaxResponse;

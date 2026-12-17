@@ -21,9 +21,8 @@
 package de.tudarmstadt.ukp.inception.ui.core.dashboard.admin.users;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.security.model.User;
 import org.wicketstuff.event.annotation.AbstractAjaxAwareEvent;
-
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 
 /**
  * Fired when a user clicks to select a user

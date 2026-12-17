@@ -25,7 +25,7 @@ import java.util.Optional;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
+import org.eclipse.inception.security.model.User;
 
 public class ProjectImportRequest
     implements Serializable

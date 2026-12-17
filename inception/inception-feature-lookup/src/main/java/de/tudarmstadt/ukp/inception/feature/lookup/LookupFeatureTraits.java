@@ -22,10 +22,10 @@ package de.tudarmstadt.ukp.inception.feature.lookup;
 
 import java.io.Serializable;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import org.eclipse.inception.security.client.auth.AuthenticationTraits;
+import org.eclipse.inception.security.client.auth.AuthenticationType;
 
-import de.tudarmstadt.ukp.inception.security.client.auth.AuthenticationTraits;
-import de.tudarmstadt.ukp.inception.security.client.auth.AuthenticationType;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 /**
  * Traits for lookup features.

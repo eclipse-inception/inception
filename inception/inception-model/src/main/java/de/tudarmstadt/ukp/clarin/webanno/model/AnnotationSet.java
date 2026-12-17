@@ -27,8 +27,7 @@ import java.io.Serializable;
 import java.util.Objects;
 
 import org.apache.commons.lang3.Validate;
-
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
+import org.eclipse.inception.security.model.User;
 
 public record AnnotationSet(String id, String name, AnnotationSetMarker marker)
     implements Serializable

@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.project.export.controller;
 
-import static de.tudarmstadt.ukp.inception.security.config.InceptionSecurityWebUIApiAutoConfiguration.BASE_API_URL;
+import static org.eclipse.inception.security.config.InceptionSecurityWebUIApiAutoConfiguration.BASE_API_URL;
 
 public interface ExportServiceController
 {

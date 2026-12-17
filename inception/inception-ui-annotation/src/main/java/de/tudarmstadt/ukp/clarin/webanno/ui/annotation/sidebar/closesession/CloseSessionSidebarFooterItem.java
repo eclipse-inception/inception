@@ -23,10 +23,10 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.closesession;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.security.config.LoginProperties;
+import org.eclipse.inception.security.config.PreauthenticationProperties;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 
-import de.tudarmstadt.ukp.clarin.webanno.security.config.LoginProperties;
-import de.tudarmstadt.ukp.clarin.webanno.security.config.PreauthenticationProperties;
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.logout.LogoutPanel;
 
 public class CloseSessionSidebarFooterItem

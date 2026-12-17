@@ -20,11 +20,11 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.project.config;
 
+import org.eclipse.inception.security.UserDao;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.clarin.webanno.ui.project.ProjectPageMenuItem;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 

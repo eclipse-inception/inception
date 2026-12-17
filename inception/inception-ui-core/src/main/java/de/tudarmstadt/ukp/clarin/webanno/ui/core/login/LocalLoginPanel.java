@@ -47,15 +47,14 @@ import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.request.parameter.UrlRequestParametersAdapter;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.util.string.StringValue;
+import org.eclipse.inception.security.UserDao;
+import org.eclipse.inception.security.config.LoginProperties;
 import org.eclipse.inception.support.markdown.MarkdownLabel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.savedrequest.SavedRequest;
-
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
-import de.tudarmstadt.ukp.clarin.webanno.security.config.LoginProperties;
 
 public class LocalLoginPanel
     extends Panel

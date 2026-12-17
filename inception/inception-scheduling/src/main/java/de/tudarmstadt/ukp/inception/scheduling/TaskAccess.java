@@ -20,9 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.scheduling;
 
+import org.eclipse.inception.security.AccessCheckingBean;
+import org.eclipse.inception.security.model.User;
+
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.security.AccessCheckingBean;
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 
 public interface TaskAccess
     extends AccessCheckingBean

@@ -22,9 +22,9 @@ package de.tudarmstadt.ukp.inception.assistant;
 
 import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.ANNOTATOR;
 import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
-import static de.tudarmstadt.ukp.clarin.webanno.security.model.Role.ROLE_USER;
 import static de.tudarmstadt.ukp.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 import static java.lang.invoke.MethodHandles.lookup;
+import static org.eclipse.inception.security.model.Role.ROLE_USER;
 import static org.slf4j.LoggerFactory.getLogger;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 import static org.springframework.security.config.Customizer.withDefaults;
@@ -33,6 +33,10 @@ import static org.springframework.security.config.http.SessionCreationPolicy.STA
 import java.io.File;
 import java.io.IOException;
 
+import org.eclipse.inception.security.InceptionDaoAuthenticationProvider;
+import org.eclipse.inception.security.UserDao;
+import org.eclipse.inception.security.config.SecurityAutoConfiguration;
+import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.logging.Logging;
 import org.eclipse.inception.support.spring.ApplicationContextProvider;
 import org.eclipse.inception.support.test.websocket.WebSocketStompTestClient;
@@ -65,10 +69,6 @@ import org.springframework.security.web.SecurityFilterChain;
 import de.tudarmstadt.ukp.clarin.webanno.diag.config.CasDoctorAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
-import de.tudarmstadt.ukp.clarin.webanno.security.InceptionDaoAuthenticationProvider;
-import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
-import de.tudarmstadt.ukp.clarin.webanno.security.config.SecurityAutoConfiguration;
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 import de.tudarmstadt.ukp.inception.annotation.storage.config.CasStorageServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.assistant.config.AssistantAutoConfiguration;
 import de.tudarmstadt.ukp.inception.assistant.config.AssistantToolsAutoConfiguration;

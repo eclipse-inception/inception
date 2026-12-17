@@ -24,9 +24,8 @@ import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSetMarker.FORMER
 import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSetMarker.MISSING;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import org.eclipse.inception.security.model.User;
 import org.junit.jupiter.api.Test;
-
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 
 class AnnotationSetTest
 {

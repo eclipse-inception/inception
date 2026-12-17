@@ -20,9 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.imls.llm.azureaiopenai;
 
+import org.eclipse.inception.security.client.auth.AuthenticationTraits;
+import org.eclipse.inception.security.client.auth.apikey.ApiKeyAuthenticationTraits;
+
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.traits.LlmRecommenderTraits;
-import de.tudarmstadt.ukp.inception.security.client.auth.AuthenticationTraits;
-import de.tudarmstadt.ukp.inception.security.client.auth.apikey.ApiKeyAuthenticationTraits;
 
 public class AzureAiOpenAiRecommenderTraits
     extends LlmRecommenderTraits

@@ -34,6 +34,8 @@ import java.util.Optional;
 import java.util.Set;
 
 import org.apache.commons.lang3.Validate;
+import org.eclipse.inception.security.Realm;
+import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.logging.MDCContext;
 import org.slf4j.MDC;
 
@@ -45,8 +47,6 @@ import de.tudarmstadt.ukp.clarin.webanno.model.ProjectState;
 import de.tudarmstadt.ukp.clarin.webanno.model.ProjectUserPermissions;
 import de.tudarmstadt.ukp.clarin.webanno.model.Tag;
 import de.tudarmstadt.ukp.clarin.webanno.model.TagSet;
-import de.tudarmstadt.ukp.clarin.webanno.security.Realm;
-import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 import de.tudarmstadt.ukp.inception.project.api.event.ProjectStateChangedEvent;
 
 public interface ProjectService

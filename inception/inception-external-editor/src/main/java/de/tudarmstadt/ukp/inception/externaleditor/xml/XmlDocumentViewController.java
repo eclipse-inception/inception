@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.externaleditor.xml;
 
-import static de.tudarmstadt.ukp.inception.security.config.InceptionSecurityWebUIApiAutoConfiguration.BASE_VIEW_URL;
+import static org.eclipse.inception.security.config.InceptionSecurityWebUIApiAutoConfiguration.BASE_VIEW_URL;
 
 import java.security.Principal;
 import java.util.Optional;

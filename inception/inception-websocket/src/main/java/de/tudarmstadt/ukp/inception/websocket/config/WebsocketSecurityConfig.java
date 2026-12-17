@@ -25,6 +25,7 @@ import static org.springframework.messaging.simp.SimpMessageType.DISCONNECT;
 import java.lang.invoke.MethodHandles;
 import java.util.List;
 
+import org.eclipse.inception.security.ExtensiblePermissionEvaluator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -41,7 +42,6 @@ import org.springframework.security.messaging.access.expression.DefaultMessageSe
 import org.springframework.security.messaging.access.expression.MessageAuthorizationContextSecurityExpressionHandler;
 import org.springframework.security.messaging.access.intercept.MessageMatcherDelegatingAuthorizationManager;
 
-import de.tudarmstadt.ukp.clarin.webanno.security.ExtensiblePermissionEvaluator;
 import de.tudarmstadt.ukp.inception.websocket.security.StompSecurityConfigurer;
 
 @ConditionalOnWebApplication

@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.workload.ui;
 
-import static de.tudarmstadt.ukp.inception.security.config.InceptionSecurityWebUIApiAutoConfiguration.BASE_API_URL;
+import static org.eclipse.inception.security.config.InceptionSecurityWebUIApiAutoConfiguration.BASE_API_URL;
 
 import java.io.IOException;
 import java.time.Instant;

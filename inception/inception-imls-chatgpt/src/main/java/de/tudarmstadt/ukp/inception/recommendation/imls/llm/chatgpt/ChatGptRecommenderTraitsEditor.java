@@ -35,6 +35,9 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.validation.validator.UrlValidator;
+import org.eclipse.inception.security.client.auth.AuthenticationTraitsEditor;
+import org.eclipse.inception.security.client.auth.apikey.ApiKeyAuthenticationTraits;
+import org.eclipse.inception.security.client.auth.apikey.ApiKeyAuthenticationTraitsEditor;
 
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngineFactory;
@@ -46,9 +49,6 @@ import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.preset.Prese
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.traits.LlmRecommenderTraits;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.traits.LlmRecommenderTraitsEditor_ImplBase;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.traits.Option;
-import de.tudarmstadt.ukp.inception.security.client.auth.AuthenticationTraitsEditor;
-import de.tudarmstadt.ukp.inception.security.client.auth.apikey.ApiKeyAuthenticationTraits;
-import de.tudarmstadt.ukp.inception.security.client.auth.apikey.ApiKeyAuthenticationTraitsEditor;
 
 public class ChatGptRecommenderTraitsEditor
     extends LlmRecommenderTraitsEditor_ImplBase
