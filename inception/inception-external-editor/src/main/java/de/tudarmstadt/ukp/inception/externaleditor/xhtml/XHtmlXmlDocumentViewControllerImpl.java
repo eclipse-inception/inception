@@ -56,6 +56,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.uima.cas.CAS;
 import org.dkpro.core.api.xml.type.XmlDocument;
 import org.dkpro.core.api.xml.type.XmlElement;
+import org.eclipse.inception.support.xml.NamespaceDecodingContentHandlerAdapter;
 import org.slf4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
@@ -86,7 +87,6 @@ import de.tudarmstadt.ukp.inception.externaleditor.policy.DefaultHtmlDocumentPol
 import de.tudarmstadt.ukp.inception.externaleditor.policy.SafetyNetDocumentPolicy;
 import de.tudarmstadt.ukp.inception.externaleditor.xml.XmlCas2SaxEvents;
 import de.tudarmstadt.ukp.inception.support.wicket.ServletContextUtils;
-import de.tudarmstadt.ukp.inception.support.xml.NamespaceDecodingContentHandlerAdapter;
 import jakarta.servlet.ServletContext;
 
 @ConditionalOnWebApplication

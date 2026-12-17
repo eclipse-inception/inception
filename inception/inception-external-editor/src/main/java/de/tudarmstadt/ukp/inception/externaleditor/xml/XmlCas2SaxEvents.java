@@ -35,13 +35,13 @@ import org.dkpro.core.api.xml.type.XmlDocument;
 import org.dkpro.core.api.xml.type.XmlElement;
 import org.dkpro.core.api.xml.type.XmlNode;
 import org.dkpro.core.api.xml.type.XmlTextNode;
+import org.eclipse.inception.support.xml.TextSanitizingContentHandler;
+import org.eclipse.inception.support.xml.XmlParserUtils;
 import org.xml.sax.ContentHandler;
 import org.xml.sax.SAXException;
 import org.xml.sax.helpers.AttributesImpl;
 
 import de.tudarmstadt.ukp.inception.io.xml.dkprocore.Cas2SaxEvents;
-import de.tudarmstadt.ukp.inception.support.xml.TextSanitizingContentHandler;
-import de.tudarmstadt.ukp.inception.support.xml.XmlParserUtils;
 
 public class XmlCas2SaxEvents
     extends Cas2SaxEvents

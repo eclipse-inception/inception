@@ -39,8 +39,7 @@ import org.apache.uima.jcas.JCas;
 import org.dkpro.core.api.io.JCasFileWriter_ImplBase;
 import org.dkpro.core.api.parameter.ComponentParameters;
 import org.dkpro.core.api.parameter.MimeTypes;
-
-import de.tudarmstadt.ukp.inception.support.xml.XmlParserUtils;
+import org.eclipse.inception.support.xml.XmlParserUtils;
 
 /**
  * Simple XML write takes the XML annotations for elements, attributes and text nodes and renders

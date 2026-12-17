@@ -59,12 +59,11 @@ import org.dkpro.core.api.xml.type.XmlDocument;
 import org.dkpro.core.api.xml.type.XmlElement;
 import org.dkpro.core.api.xml.type.XmlNode;
 import org.dkpro.core.api.xml.type.XmlTextNode;
+import org.eclipse.inception.support.xml.XmlParserUtils;
 import org.xml.sax.Attributes;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 import org.xml.sax.helpers.AttributesImpl;
-
-import de.tudarmstadt.ukp.inception.support.xml.XmlParserUtils;
 
 public final class XmlNodeUtils
 {

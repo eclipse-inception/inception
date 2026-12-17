@@ -24,6 +24,8 @@ import java.io.IOException;
 import java.util.Optional;
 
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.support.xml.sanitizer.PolicyCollection;
+import org.eclipse.inception.support.xml.sanitizer.PolicyCollectionIOUtils;
 
 import com.networknt.schema.Schema;
 
@@ -41,8 +43,6 @@ import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditorManager;
 import de.tudarmstadt.ukp.inception.support.io.WatchedResourceFile;
 import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
-import de.tudarmstadt.ukp.inception.support.xml.sanitizer.PolicyCollection;
-import de.tudarmstadt.ukp.inception.support.xml.sanitizer.PolicyCollectionIOUtils;
 
 public class ExternalAnnotationEditorFactory
     extends AnnotationEditorFactoryImplBase

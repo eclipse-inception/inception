@@ -38,10 +38,10 @@ import org.apache.uima.analysis_engine.AnalysisEngineProcessException;
 import org.apache.uima.fit.descriptor.ConfigurationParameter;
 import org.apache.uima.jcas.JCas;
 import org.dkpro.core.api.io.JCasFileWriter_ImplBase;
+import org.eclipse.inception.support.xml.XmlParserUtils;
 import org.xml.sax.SAXException;
 
 import de.tudarmstadt.ukp.inception.io.bioc.xml.Cas2BioCSaxEvents;
-import de.tudarmstadt.ukp.inception.support.xml.XmlParserUtils;
 
 /**
  * @deprecated Experimental code that was deprecated in favor of {@link BioCWriter}

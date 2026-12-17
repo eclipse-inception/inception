@@ -35,11 +35,10 @@ import org.apache.uima.jcas.JCas;
 import org.dkpro.core.api.xml.type.XmlDocument;
 import org.dkpro.core.api.xml.type.XmlElement;
 import org.dkpro.core.api.xml.type.XmlTextNode;
+import org.eclipse.inception.support.xml.ContentHandlerAdapter;
 import org.xml.sax.ContentHandler;
 import org.xml.sax.SAXException;
 import org.xml.sax.helpers.AttributesImpl;
-
-import de.tudarmstadt.ukp.inception.support.xml.ContentHandlerAdapter;
 
 public class Cas2SaxEvents
 {

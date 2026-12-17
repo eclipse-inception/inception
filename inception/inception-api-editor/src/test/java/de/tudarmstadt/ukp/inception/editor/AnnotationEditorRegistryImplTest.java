@@ -29,6 +29,7 @@ import java.io.IOException;
 import java.util.Optional;
 
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.support.xml.sanitizer.PolicyCollection;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasProvider;
@@ -36,7 +37,6 @@ import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationActionHandler;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditorManager;
-import de.tudarmstadt.ukp.inception.support.xml.sanitizer.PolicyCollection;
 
 class AnnotationEditorRegistryImplTest
 {

@@ -20,23 +20,22 @@
  */
 package de.tudarmstadt.ukp.inception.io.xml.dkprocore;
 
-import static de.tudarmstadt.ukp.inception.support.xml.XmlParserUtils.enableNamespaceSupport;
-import static de.tudarmstadt.ukp.inception.support.xml.XmlParserUtils.newSaxParser;
-import static de.tudarmstadt.ukp.inception.support.xml.XmlParserUtils.newSaxParserFactory;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.apache.commons.io.IOUtils.toInputStream;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
+import static org.eclipse.inception.support.xml.XmlParserUtils.enableNamespaceSupport;
+import static org.eclipse.inception.support.xml.XmlParserUtils.newSaxParser;
+import static org.eclipse.inception.support.xml.XmlParserUtils.newSaxParserFactory;
 
 import org.apache.uima.fit.factory.JCasFactory;
 import org.apache.uima.jcas.JCas;
 import org.dkpro.core.api.xml.type.XmlAttribute;
 import org.dkpro.core.api.xml.type.XmlDocument;
 import org.dkpro.core.api.xml.type.XmlElement;
+import org.eclipse.inception.support.xml.XmlParserUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import de.tudarmstadt.ukp.inception.support.xml.XmlParserUtils;
 
 public class CasXmlHandlerTest
 {

@@ -23,10 +23,9 @@ package de.tudarmstadt.ukp.inception.editor;
 import java.io.IOException;
 import java.util.Optional;
 
+import org.eclipse.inception.support.xml.sanitizer.PolicyCollection;
 import org.springframework.beans.factory.BeanNameAware;
 import org.springframework.core.Ordered;
-
-import de.tudarmstadt.ukp.inception.support.xml.sanitizer.PolicyCollection;
 
 public abstract class AnnotationEditorFactoryImplBase
     implements BeanNameAware, Ordered, AnnotationEditorFactory

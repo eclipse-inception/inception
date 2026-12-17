@@ -38,12 +38,12 @@ import org.apache.uima.jcas.JCas;
 import org.apache.uima.resource.ResourceInitializationException;
 import org.dkpro.core.api.xml.type.XmlDocument;
 import org.dkpro.core.api.xml.type.XmlElement;
+import org.eclipse.inception.support.xml.XmlParserUtils;
 import org.xml.sax.SAXException;
 
 import de.tudarmstadt.ukp.inception.io.bioc.xml.BioC2XmlCas;
 import de.tudarmstadt.ukp.inception.io.xml.dkprocore.CasXmlHandler;
 import de.tudarmstadt.ukp.inception.io.xml.dkprocore.CasXmlHandler.ElementListener;
-import de.tudarmstadt.ukp.inception.support.xml.XmlParserUtils;
 
 /**
  * @deprecated Experimental code that was deprecated in favor of {@link BioCReader}

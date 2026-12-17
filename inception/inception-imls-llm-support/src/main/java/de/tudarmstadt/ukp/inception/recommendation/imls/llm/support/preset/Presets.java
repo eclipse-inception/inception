@@ -27,11 +27,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import org.eclipse.inception.support.yaml.YamlUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.inception.support.io.WatchedResourceFile;
-import de.tudarmstadt.ukp.inception.support.yaml.YamlUtil;
 import tools.jackson.core.type.TypeReference;
 
 public final class Presets

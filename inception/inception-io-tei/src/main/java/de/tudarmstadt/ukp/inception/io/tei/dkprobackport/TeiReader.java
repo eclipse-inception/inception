@@ -33,14 +33,14 @@ import static de.tudarmstadt.ukp.inception.io.tei.dkprobackport.TeiConstants.TAG
 import static de.tudarmstadt.ukp.inception.io.tei.dkprobackport.TeiConstants.TAG_TITLE;
 import static de.tudarmstadt.ukp.inception.io.tei.dkprobackport.TeiConstants.TAG_U;
 import static de.tudarmstadt.ukp.inception.io.tei.dkprobackport.TeiConstants.TAG_WORD;
-import static de.tudarmstadt.ukp.inception.support.xml.XmlParserUtils.enableNamespaceSupport;
-import static de.tudarmstadt.ukp.inception.support.xml.XmlParserUtils.newSaxParser;
-import static de.tudarmstadt.ukp.inception.support.xml.XmlParserUtils.newSaxParserFactory;
 import static java.util.Arrays.asList;
 import static org.apache.commons.io.IOUtils.closeQuietly;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 import static org.apache.commons.lang3.StringUtils.trim;
 import static org.dkpro.core.api.resources.MappingProviderFactory.createPosMappingProvider;
+import static org.eclipse.inception.support.xml.XmlParserUtils.enableNamespaceSupport;
+import static org.eclipse.inception.support.xml.XmlParserUtils.newSaxParser;
+import static org.eclipse.inception.support.xml.XmlParserUtils.newSaxParserFactory;
 
 import java.io.IOException;
 import java.io.InputStream;

@@ -25,14 +25,15 @@ import static java.util.regex.Pattern.compile;
 import java.io.File;
 import java.io.IOException;
 
+import org.eclipse.inception.support.xml.sanitizer.AttributeAction;
+import org.eclipse.inception.support.xml.sanitizer.ElementAction;
+import org.eclipse.inception.support.xml.sanitizer.PolicyCollection;
+import org.eclipse.inception.support.xml.sanitizer.PolicyCollectionBuilder;
+import org.eclipse.inception.support.xml.sanitizer.PolicyCollectionIOUtils;
+
 import de.tudarmstadt.ukp.inception.externaleditor.config.ExternalEditorProperties;
 import de.tudarmstadt.ukp.inception.support.SettingsUtil;
 import de.tudarmstadt.ukp.inception.support.io.WatchedResourceFile;
-import de.tudarmstadt.ukp.inception.support.xml.sanitizer.AttributeAction;
-import de.tudarmstadt.ukp.inception.support.xml.sanitizer.ElementAction;
-import de.tudarmstadt.ukp.inception.support.xml.sanitizer.PolicyCollection;
-import de.tudarmstadt.ukp.inception.support.xml.sanitizer.PolicyCollectionBuilder;
-import de.tudarmstadt.ukp.inception.support.xml.sanitizer.PolicyCollectionIOUtils;
 
 public class SafetyNetDocumentPolicy
 {

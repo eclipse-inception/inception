@@ -33,9 +33,8 @@ import org.apache.uima.jcas.JCas;
 import org.dkpro.core.api.io.JCasResourceCollectionReader_ImplBase;
 import org.dkpro.core.api.parameter.MimeTypes;
 import org.dkpro.core.api.resources.CompressionUtils;
+import org.eclipse.inception.support.xml.XmlParserUtils;
 import org.xml.sax.InputSource;
-
-import de.tudarmstadt.ukp.inception.support.xml.XmlParserUtils;
 
 // import eu.openminted.share.annotations.api.Component;
 // import eu.openminted.share.annotations.api.constants.OperationType;

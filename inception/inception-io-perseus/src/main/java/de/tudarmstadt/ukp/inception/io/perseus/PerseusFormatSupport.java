@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.io.perseus;
 
-import static de.tudarmstadt.ukp.inception.support.xml.XmlParserUtils.newSaxParser;
 import static org.apache.uima.fit.factory.CollectionReaderFactory.createReaderDescription;
+import static org.eclipse.inception.support.xml.XmlParserUtils.newSaxParser;
 
 import java.io.File;
 import java.io.IOException;

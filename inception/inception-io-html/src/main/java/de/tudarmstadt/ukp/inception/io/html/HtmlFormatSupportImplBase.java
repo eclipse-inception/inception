@@ -31,12 +31,12 @@ import java.util.Set;
 
 import org.apache.uima.cas.CAS;
 import org.apache.wicket.request.resource.ResourceReference;
+import org.eclipse.inception.support.xml.sanitizer.PolicyCollection;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.format.UimaReaderWriterFormatSupport_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.externaleditor.policy.DefaultHtmlDocumentPolicy;
 import de.tudarmstadt.ukp.inception.io.xml.dkprocore.XmlNodeUtils;
-import de.tudarmstadt.ukp.inception.support.xml.sanitizer.PolicyCollection;
 
 public abstract class HtmlFormatSupportImplBase
     extends UimaReaderWriterFormatSupport_ImplBase

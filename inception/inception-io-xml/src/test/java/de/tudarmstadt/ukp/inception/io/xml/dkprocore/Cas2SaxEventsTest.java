@@ -32,13 +32,12 @@ import org.apache.uima.jcas.JCas;
 import org.dkpro.core.api.xml.type.XmlAttribute;
 import org.dkpro.core.api.xml.type.XmlDocument;
 import org.dkpro.core.api.xml.type.XmlElement;
+import org.eclipse.inception.support.xml.ContentHandlerAdapter;
+import org.eclipse.inception.support.xml.XmlEventLoggingFilter;
+import org.eclipse.inception.support.xml.XmlParserUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.xml.sax.SAXException;
-
-import de.tudarmstadt.ukp.inception.support.xml.ContentHandlerAdapter;
-import de.tudarmstadt.ukp.inception.support.xml.XmlEventLoggingFilter;
-import de.tudarmstadt.ukp.inception.support.xml.XmlParserUtils;
 
 class Cas2SaxEventsTest
 {

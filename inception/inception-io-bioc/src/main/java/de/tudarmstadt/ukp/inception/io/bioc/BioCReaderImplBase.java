@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.io.bioc;
 
-import static de.tudarmstadt.ukp.inception.support.xml.XmlParserUtils.isStartElement;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.support.xml.XmlParserUtils.isStartElement;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -37,8 +37,7 @@ import org.apache.uima.collection.CollectionException;
 import org.apache.uima.resource.ResourceInitializationException;
 import org.dkpro.core.api.io.JCasResourceCollectionReader_ImplBase;
 import org.dkpro.core.api.resources.CompressionUtils;
-
-import de.tudarmstadt.ukp.inception.support.xml.XmlParserUtils;
+import org.eclipse.inception.support.xml.XmlParserUtils;
 
 public abstract class BioCReaderImplBase
     extends JCasResourceCollectionReader_ImplBase

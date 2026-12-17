@@ -36,13 +36,12 @@ import java.util.List;
 
 import javax.xml.namespace.QName;
 
+import org.eclipse.inception.support.xml.sanitizer.AttributeAction;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-
-import de.tudarmstadt.ukp.inception.support.xml.sanitizer.AttributeAction;
 
 class DefaultHtmlDocumentPolicyTest
 {

@@ -43,13 +43,13 @@ import org.dkpro.core.api.resources.CompressionUtils;
 import org.dkpro.core.api.xml.type.XmlDocument;
 import org.dkpro.core.api.xml.type.XmlElement;
 import org.dkpro.core.api.xml.type.XmlNode;
+import org.eclipse.inception.support.xml.XmlParserUtils;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 import org.xml.sax.helpers.DefaultHandler;
 
 import de.tudarmstadt.ukp.inception.io.xml.dkprocore.CasXmlHandler;
 import de.tudarmstadt.ukp.inception.io.xml.dkprocore.CasXmlHandler.ElementListener;
-import de.tudarmstadt.ukp.inception.support.xml.XmlParserUtils;
 
 @ResourceMetaData(name = "TEI-XML Document Reader")
 @MimeTypeCapability({ MimeTypes.APPLICATION_XML, MimeTypes.TEXT_XML })

@@ -23,6 +23,8 @@ package de.tudarmstadt.ukp.inception.externaleditor;
 import java.io.IOException;
 import java.util.Optional;
 
+import org.eclipse.inception.support.xml.sanitizer.PolicyCollection;
+import org.eclipse.inception.support.xml.sanitizer.SanitizingContentHandler;
 import org.xml.sax.ContentHandler;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
@@ -30,8 +32,6 @@ import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.editor.AnnotationEditorRegistry;
 import de.tudarmstadt.ukp.inception.externaleditor.policy.DefaultHtmlDocumentPolicy;
 import de.tudarmstadt.ukp.inception.externaleditor.policy.SafetyNetDocumentPolicy;
-import de.tudarmstadt.ukp.inception.support.xml.sanitizer.PolicyCollection;
-import de.tudarmstadt.ukp.inception.support.xml.sanitizer.SanitizingContentHandler;
 
 public abstract class XmlDocumentViewControllerImplBase
 {

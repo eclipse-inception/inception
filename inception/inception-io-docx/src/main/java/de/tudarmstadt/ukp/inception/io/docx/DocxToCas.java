@@ -26,11 +26,11 @@ import java.io.InputStream;
 import javax.xml.parsers.ParserConfigurationException;
 
 import org.apache.uima.jcas.JCas;
+import org.eclipse.inception.support.xml.XmlParserUtils;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
 import de.tudarmstadt.ukp.inception.io.xml.dkprocore.CasXmlHandler;
-import de.tudarmstadt.ukp.inception.support.xml.XmlParserUtils;
 
 public class DocxToCas
 {
