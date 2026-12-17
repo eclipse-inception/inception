@@ -18,7 +18,7 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.inception.support.test.websocket;
+package org.eclipse.inception.support.test.websocket;
 
 import static java.lang.String.format;
 import static java.nio.charset.StandardCharsets.UTF_8;

@@ -39,6 +39,7 @@ import java.net.http.HttpResponse.BodyHandlers;
 import java.util.Base64;
 import java.util.List;
 
+import org.eclipse.inception.support.test.docker.EnabledIfAmd64ImagesCanRun;
 import org.eclipse.rdf4j.model.impl.SimpleValueFactory;
 import org.eclipse.rdf4j.repository.Repository;
 import org.junit.jupiter.api.AfterEach;
@@ -58,7 +59,6 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import de.tudarmstadt.ukp.inception.kb.RepositoryType;
 import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 import de.tudarmstadt.ukp.inception.kb.querybuilder.SPARQLQueryBuilderLocalTestScenarios.Scenario;
-import de.tudarmstadt.ukp.inception.support.test.docker.EnabledIfAmd64ImagesCanRun;
 
 @Testcontainers(disabledWithoutDocker = true)
 @EnabledIfAmd64ImagesCanRun

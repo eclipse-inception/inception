@@ -37,6 +37,7 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.fit.factory.CasFactory;
 import org.apache.uima.fit.factory.TypeSystemDescriptionFactory;
 import org.apache.uima.fit.testing.factory.TokenBuilder;
+import org.eclipse.inception.support.test.http.HttpTestUtils;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -67,7 +68,6 @@ import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.response.Lab
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.response.SpanJsonAnnotationTaskCodec;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.response.SpanJsonSchemaAnnotationTaskCodec;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.support.test.http.HttpTestUtils;
 
 @ExtendWith(MockitoExtension.class)
 class OllamaRecommenderTest

@@ -18,7 +18,7 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.inception.support.test.docker;
+package org.eclipse.inception.support.test.docker;
 
 import static java.lang.annotation.ElementType.METHOD;
 import static java.lang.annotation.ElementType.TYPE;

@@ -22,6 +22,7 @@ package de.tudarmstadt.ukp.inception.db;
 
 import java.nio.file.Path;
 
+import org.eclipse.inception.support.test.docker.EnabledIfAmd64ImagesCanRun;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -33,8 +34,6 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.containers.MSSQLServerContainer;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.utility.DockerImageName;
-
-import de.tudarmstadt.ukp.inception.support.test.docker.EnabledIfAmd64ImagesCanRun;
 
 // SQL Server 2022 - previous release; mainstream support to 2028-01-11, EOL 2033-01-11
 // Note: the 2022-latest tag floats, so the exact patch level shifts over time

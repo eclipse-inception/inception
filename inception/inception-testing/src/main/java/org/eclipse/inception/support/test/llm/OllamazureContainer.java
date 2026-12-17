@@ -18,7 +18,7 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.inception.support.test.llm;
+package org.eclipse.inception.support.test.llm;
 
 import static java.time.Duration.ofMinutes;
 

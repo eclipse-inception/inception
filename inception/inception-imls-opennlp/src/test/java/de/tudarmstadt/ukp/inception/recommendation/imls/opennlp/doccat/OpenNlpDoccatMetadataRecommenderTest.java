@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.imls.opennlp.doccat;
 
-import static de.tudarmstadt.ukp.inception.support.test.recommendation.RecommenderTestHelper.getPredictionFSes;
 import static de.tudarmstadt.ukp.inception.support.uima.FeatureStructureBuilder.buildFS;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.support.test.recommendation.RecommenderTestHelper.getPredictionFSes;
 
 import java.lang.invoke.MethodHandles;
 import java.util.List;

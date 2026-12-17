@@ -18,7 +18,7 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.inception.support.test.recommendation;
+package org.eclipse.inception.support.test.recommendation;
 
 import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 

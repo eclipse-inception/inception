@@ -30,6 +30,7 @@ import java.lang.invoke.MethodHandles;
 import java.util.List;
 import java.util.function.Consumer;
 
+import org.eclipse.inception.support.test.http.HttpTestUtils;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -50,7 +51,6 @@ import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ollama.client.Ollama
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ollama.client.OllamaShowRequest;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ollama.client.OllamaTag;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ollama.client.OllamaTool;
-import de.tudarmstadt.ukp.inception.support.test.http.HttpTestUtils;
 import tools.jackson.databind.node.JsonNodeFactory;
 
 class OllamaClientImplTest

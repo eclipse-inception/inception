@@ -18,14 +18,13 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.inception.support.test.dkpro;
+package org.eclipse.inception.support.test.dkpro;
 
 import java.io.File;
 
 import org.dkpro.core.api.datasets.DatasetFactory;
+import org.eclipse.inception.support.test.recommendation.DkproTestHelper;
 import org.junit.jupiter.api.Test;
-
-import de.tudarmstadt.ukp.inception.support.test.recommendation.DkproTestHelper;
 
 /**
  * This is not really a test, it's just to make sure the datasets have been downloaded and
