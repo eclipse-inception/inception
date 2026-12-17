@@ -13,24 +13,20 @@
     <a href="https://eclipse-inception.github.io/documentation/latest/user-guide#sect_faq"><strong>FAQ</strong></a>
   </p>
   <p>
-
-[![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/eclipse-inception/inception)](https://github.com/eclipse-inception/inception/releases/latest)
-[![GitHub license](https://img.shields.io/github/license/eclipse-inception/inception)](https://github.com/eclipse-inception/inception/blob/main/LICENSE.txt)
-[![Join the chat at https://gitter.im/inception-project/Lobby](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/inception-project/Lobby?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
-
+    [![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/eclipse-inception/inception)](https://github.com/eclipse-inception/inception/releases/latest)
+    [![GitHub license](https://img.shields.io/github/license/eclipse-inception/inception)](https://github.com/eclipse-inception/inception/blob/main/LICENSE.txt)
   </p>
-
 </div>
 
 ---
 
-# INCEpTION
+# Eclipse INCEpTION
 
 Build annotated text corpora with your own annotation scheme, ground them in your own ontology, and
 let a recommender that learns as you go do the repetitive part.
 
 <div align="center" style="margin: 10px">
-    <img src="https://eclipse-inception.github.io/images/screenshot-annotation.png" alt="INCEpTION Screenshot" />
+  <img src="https://eclipse-inception.github.io/images/screenshot-annotation.png" alt="INCEpTION Screenshot" />
 </div>
 
 - **Annotate against your ontology.** Load RDF, OWL, OBO, SKOS or Turtle, or query a remote SPARQL
@@ -46,30 +42,24 @@ let a recommender that learns as you go do the repetitive part.
 - **Runs where you need it to run.** A desktop installer for one person, or a server deployment for
   a whole institution — on your own hardware, with your own single sign-on.
 - **Drive it from your own code.** REST API, webhooks, and your own models as
-  [external recommenders](https://github.com/inception-project/inception-external-recommender).
+  [external recommenders](https://eclipse-inception.github.io/releases/latest/docs/user-guide.html#sect_imls_external).
 - **Speaks your field's formats.** Imports plain text, PDF, HTML and TEI; exports UIMA CAS XMI/JSON
   with custom layers intact, or CoNLL-U.
 
 More detail, screenshots and example projects are on the
-**[INCEpTION website](https://eclipse-inception.github.io/)**.
+**[Eclipse INCEpTION website](https://eclipse-inception.github.io/)**.
 
 ## Getting started
 
-The best way to get started is to
-watch [our tutorial videos](https://www.youtube.com/watch?v=Ely8eBKqiSI&list=PL5Hz5pttaj96SlXHGRZf8KzlYvpVHIoL-),
-working through
-the [Getting Started Guide](https://eclipse-inception.github.io/documentation/latest/user-guide#sect_core_funct) and
-playing with INCEpTION on the [demo server](https://inception-demo.ukp-lab.de)
-operated by TU Darmstadt.
+The best way to get started is to watch [our tutorial videos](https://www.youtube.com/watch?v=Ely8eBKqiSI&list=PL5Hz5pttaj96SlXHGRZf8KzlYvpVHIoL-),
+working through the [Getting Started Guide](https://eclipse-inception.github.io/documentation/latest/user-guide#sect_core_funct) and
+playing with INCEpTION on the [demo server](https://inception-demo.ukp-lab.de) operated by TU Darmstadt.
 
 ## Documentation
 
-- [User Guide](https://eclipse-inception.github.io/documentation/latest/user-guide#sect_core_funct)
-  — using INCEpTION.
-- [Admin Guide](https://eclipse-inception.github.io/documentation/latest/admin-guide)
-  — installing and running it for a group of users.
-- [Developer Guide](https://eclipse-inception.github.io/documentation/latest/developer-guide)
-  — building and extending it.
+- [User Guide](https://eclipse-inception.github.io/documentation/latest/user-guide#sect_core_funct): using INCEpTION.
+- [Admin Guide](https://eclipse-inception.github.io/documentation/latest/admin-guide): installing and running it for a group of users.
+- [Developer Guide](https://eclipse-inception.github.io/documentation/latest/developer-guide): building and extending it.
 
 [Example projects](https://eclipse-inception.github.io/example-projects/) and
 [use cases](https://eclipse-inception.github.io/use-cases/) are on the website, along with
@@ -78,7 +68,7 @@ for preparing and post-processing annotations.
 
 ## Do you have questions or feedback?
 
-INCEpTION is actively developed and maintained, and you are welcome to give us feedback and tell us your wishes and requirements.
+Eclipse INCEpTION is actively developed and maintained, and you are welcome to give us feedback and tell us your wishes and requirements.
 
 - Ask on our Google group [inception-users](https://groups.google.com/forum/#!forum/inception-users).
 - Open an issue on [GitHub](https://github.com/eclipse-inception/inception/issues).
@@ -99,7 +89,8 @@ Please use the following citation:
 
 ## Contributing
 
-Do you miss a feature? We very much appreciate your contribution! Please open an issue before sending a pull request.
+Do you miss a feature? We very much appreciate your contribution!
+Please open an issue before sending a pull request.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute.
 
 1. Create a fork
@@ -110,7 +101,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute.
 
 ## License
 
-INCEpTION is provided as open source under the Apache License v2.0.
+INCEpTION is provided as open source software under the Apache License v2.0.
 
 ---
 

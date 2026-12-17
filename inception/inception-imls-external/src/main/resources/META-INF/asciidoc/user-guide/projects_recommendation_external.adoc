@@ -17,6 +17,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+[[sect_imls_external]]
 == External Recommender
 
 This recommender allows to use an external web-service to generate predictions. 
