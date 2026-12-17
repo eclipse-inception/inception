@@ -44,6 +44,7 @@ import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.wicket.AjaxDownloadBehavior;
+import org.eclipse.inception.ui.core.settings.ProjectSettingsPanelBase;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.wicketstuff.progressbar.ProgressBar;
 
@@ -51,7 +52,6 @@ import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.FullProjectExportRequest;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskHandle;
 import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.settings.ProjectSettingsPanelBase;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.project.export.ProjectExportService;

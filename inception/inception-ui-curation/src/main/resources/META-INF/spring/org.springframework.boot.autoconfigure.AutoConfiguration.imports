@@ -1,2 +1,2 @@
-de.tudarmstadt.ukp.inception.ui.curation.config.CurationUIAutoConfiguration
-de.tudarmstadt.ukp.inception.ui.curation.sidebar.config.CurationSidebarAutoConfiguration
+org.eclipse.inception.ui.curation.config.CurationUIAutoConfiguration
+org.eclipse.inception.ui.curation.sidebar.config.CurationSidebarAutoConfiguration

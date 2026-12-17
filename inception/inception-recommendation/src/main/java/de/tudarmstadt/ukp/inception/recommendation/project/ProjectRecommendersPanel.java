@@ -25,8 +25,8 @@ import static de.tudarmstadt.ukp.inception.recommendation.api.RecommendationServ
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.ui.core.settings.ProjectSettingsPanelBase;
 
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.settings.ProjectSettingsPanelBase;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 
 public class ProjectRecommendersPanel

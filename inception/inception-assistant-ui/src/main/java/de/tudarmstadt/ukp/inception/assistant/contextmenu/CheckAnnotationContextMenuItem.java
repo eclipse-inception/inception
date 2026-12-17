@@ -33,9 +33,9 @@ import org.eclipse.inception.api.annotation.page.AnnotationPageBase;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaMenuItem;
+import org.eclipse.inception.ui.annotation.sidebar.SidebarPanel;
 import org.wicketstuff.jquery.ui.widget.menu.IMenuItem;
 
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.SidebarPanel;
 import de.tudarmstadt.ukp.inception.assistant.sidebar.AssistantSidebarFactory;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 

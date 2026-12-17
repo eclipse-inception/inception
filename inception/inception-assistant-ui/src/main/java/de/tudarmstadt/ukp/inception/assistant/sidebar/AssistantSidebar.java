@@ -37,15 +37,15 @@ import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehav
 import org.eclipse.inception.support.lambda.LambdaAjaxFormSubmittingBehavior;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.lambda.LambdaModelAdapter;
+import org.eclipse.inception.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
+import org.eclipse.inception.ui.annotation.sidebar.SidebarContext;
 import org.wicketstuff.event.annotation.OnEvent;
 
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7IconType;
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
 import de.tudarmstadt.ukp.inception.assistant.AssistantService;
 import de.tudarmstadt.ukp.inception.assistant.documents.DocumentQueryService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.SidebarContext;
 
 public class AssistantSidebar
     extends AnnotationSidebar_ImplBase

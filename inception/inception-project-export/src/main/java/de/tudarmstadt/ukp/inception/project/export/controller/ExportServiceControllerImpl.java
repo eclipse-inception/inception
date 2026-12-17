@@ -21,10 +21,10 @@
 package de.tudarmstadt.ukp.inception.project.export.controller;
 
 import static de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskState.COMPLETED;
-import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.NS_PROJECT;
 import static java.time.LocalDateTime.now;
 import static java.util.stream.Collectors.toList;
 import static org.eclipse.inception.model.PermissionLevel.MANAGER;
+import static org.eclipse.inception.ui.core.page.ProjectPageBase.NS_PROJECT;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 import static org.springframework.http.HttpStatus.OK;
 

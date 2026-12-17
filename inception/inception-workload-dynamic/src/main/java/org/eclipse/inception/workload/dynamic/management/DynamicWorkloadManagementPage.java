@@ -20,8 +20,6 @@
  */
 package org.eclipse.inception.workload.dynamic.management;
 
-import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.NS_PROJECT;
-import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.PAGE_PARAM_PROJECT;
 import static java.lang.String.format;
 import static java.time.Duration.ofMinutes;
 import static java.util.Arrays.asList;
@@ -39,6 +37,8 @@ import static org.eclipse.inception.model.PermissionLevel.MANAGER;
 import static org.eclipse.inception.model.SourceDocumentState.CURATION_DOCUMENT_STATES;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.enabledWhen;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
+import static org.eclipse.inception.ui.core.page.ProjectPageBase.NS_PROJECT;
+import static org.eclipse.inception.ui.core.page.ProjectPageBase.PAGE_PARAM_PROJECT;
 import static org.eclipse.inception.workload.dynamic.support.AnnotationQueueSortKeys.ASSIGNED;
 import static org.eclipse.inception.workload.dynamic.support.AnnotationQueueSortKeys.DOCUMENT;
 import static org.eclipse.inception.workload.dynamic.support.AnnotationQueueSortKeys.FINISHED;
@@ -103,6 +103,9 @@ import org.eclipse.inception.support.lambda.LambdaMenuItem;
 import org.eclipse.inception.support.lambda.LambdaModelAdapter;
 import org.eclipse.inception.support.wicket.ContextMenu;
 import org.eclipse.inception.support.wicket.SymbolLabel;
+import org.eclipse.inception.ui.core.menu.MenuItemRegistry;
+import org.eclipse.inception.ui.core.menu.ProjectMenuItem;
+import org.eclipse.inception.ui.core.page.ProjectPageBase;
 import org.eclipse.inception.workload.dynamic.DynamicWorkloadExtension;
 import org.eclipse.inception.workload.dynamic.management.support.AnnotatorColumn;
 import org.eclipse.inception.workload.dynamic.management.support.event.AnnotatorColumnCellClickEvent;
@@ -130,9 +133,6 @@ import org.wicketstuff.kendo.ui.form.multiselect.lazy.MultiSelect;
 import org.wicketstuff.kendo.ui.renderer.ChoiceRenderer;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.form.BootstrapRadioChoice;
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.menu.MenuItemRegistry;
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.menu.ProjectMenuItem;
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.SourceDocumentStateStats;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;

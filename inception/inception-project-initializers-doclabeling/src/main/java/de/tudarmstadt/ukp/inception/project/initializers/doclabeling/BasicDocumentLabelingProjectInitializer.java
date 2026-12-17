@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.project.initializers.doclabeling;
 
-import static de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.SidebarTabbedPanel.KEY_SIDEBAR_STATE;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.ui.annotation.sidebar.SidebarTabbedPanel.KEY_SIDEBAR_STATE;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;

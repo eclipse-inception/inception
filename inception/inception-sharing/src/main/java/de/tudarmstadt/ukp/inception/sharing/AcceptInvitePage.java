@@ -20,8 +20,6 @@
  */
 package de.tudarmstadt.ukp.inception.sharing;
 
-import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.NS_PROJECT;
-import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.PAGE_PARAM_PROJECT;
 import static de.tudarmstadt.ukp.inception.sharing.AcceptInvitePage.PAGE_PARAM_INVITE_ID;
 import static de.tudarmstadt.ukp.inception.sharing.model.Mandatoriness.MANDATORY;
 import static de.tudarmstadt.ukp.inception.sharing.model.Mandatoriness.NOT_ALLOWED;
@@ -29,6 +27,8 @@ import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.enabledWhen;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
+import static org.eclipse.inception.ui.core.page.ProjectPageBase.NS_PROJECT;
+import static org.eclipse.inception.ui.core.page.ProjectPageBase.PAGE_PARAM_PROJECT;
 
 import java.io.Serializable;
 import java.util.Set;
@@ -55,6 +55,9 @@ import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.eclipse.inception.support.markdown.MarkdownLabel;
+import org.eclipse.inception.ui.core.ApplicationSession;
+import org.eclipse.inception.ui.core.dashboard.project.ProjectDashboardPage;
+import org.eclipse.inception.ui.core.page.ProjectPageBase;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
@@ -62,12 +65,9 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.session.SessionRegistry;
 import org.wicketstuff.annotation.mount.MountPath;
 
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.ApplicationSession;
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.sharing.config.InviteServiceProperties;
 import de.tudarmstadt.ukp.inception.sharing.model.ProjectInvite;
-import de.tudarmstadt.ukp.inception.ui.core.dashboard.project.ProjectDashboardPage;
 
 @MountPath(value = NS_PROJECT + "/${" + PAGE_PARAM_PROJECT + "}/join-project/${"
         + PAGE_PARAM_INVITE_ID + "}")

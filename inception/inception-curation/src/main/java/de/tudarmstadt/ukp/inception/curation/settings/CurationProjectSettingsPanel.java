@@ -38,8 +38,8 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaForm;
+import org.eclipse.inception.ui.core.settings.ProjectSettingsPanelBase;
 
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.settings.ProjectSettingsPanelBase;
 import de.tudarmstadt.ukp.inception.curation.model.CurationWorkflow;
 import de.tudarmstadt.ukp.inception.curation.service.CurationService;
 import de.tudarmstadt.ukp.inception.curation.sidebar.CurationSidebarManagerPrefs;

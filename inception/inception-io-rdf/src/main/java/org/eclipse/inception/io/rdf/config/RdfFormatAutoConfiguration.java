@@ -22,12 +22,11 @@ package org.eclipse.inception.io.rdf.config;
 
 import org.eclipse.inception.io.rdf.UimaRdfCasFormatSupport;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.ui.kb.feature.ConceptFeatureSupport;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.ui.kb.feature.ConceptFeatureSupport;
 
 @ConditionalOnWebApplication
 @Configuration

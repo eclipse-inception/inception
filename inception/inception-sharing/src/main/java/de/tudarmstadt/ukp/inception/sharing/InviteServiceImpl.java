@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.sharing;
 
-import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.NS_PROJECT;
 import static de.tudarmstadt.ukp.inception.sharing.model.Mandatoriness.NOT_ALLOWED;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
+import static org.eclipse.inception.ui.core.page.ProjectPageBase.NS_PROJECT;
 
 import java.io.IOException;
 import java.security.SecureRandom;

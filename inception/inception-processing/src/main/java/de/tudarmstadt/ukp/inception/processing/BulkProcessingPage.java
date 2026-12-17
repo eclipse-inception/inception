@@ -20,9 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.processing;
 
-import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.NS_PROJECT;
-import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.PAGE_PARAM_PROJECT;
 import static org.eclipse.inception.model.PermissionLevel.MANAGER;
+import static org.eclipse.inception.ui.core.page.ProjectPageBase.NS_PROJECT;
+import static org.eclipse.inception.ui.core.page.ProjectPageBase.PAGE_PARAM_PROJECT;
 
 import java.lang.invoke.MethodHandles;
 import java.util.List;
@@ -44,10 +44,9 @@ import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.lambda.LambdaBehavior;
 import org.eclipse.inception.support.markdown.MarkdownLabel;
+import org.eclipse.inception.ui.core.page.ProjectPageBase;
+import org.eclipse.inception.ui.scheduling.TaskMonitorPanel;
 import org.wicketstuff.annotation.mount.MountPath;
-
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase;
-import de.tudarmstadt.ukp.inception.ui.scheduling.TaskMonitorPanel;
 
 @MountPath(NS_PROJECT + "/${" + PAGE_PARAM_PROJECT + "}/process")
 public class BulkProcessingPage

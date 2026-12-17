@@ -20,8 +20,6 @@
  */
 package org.eclipse.inception.workload.matrix.management;
 
-import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.NS_PROJECT;
-import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.PAGE_PARAM_PROJECT;
 import static java.lang.String.format;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.time.Duration.ofMillis;
@@ -56,6 +54,8 @@ import static org.eclipse.inception.model.SourceDocumentStateTransition.CURATION
 import static org.eclipse.inception.support.lambda.HtmlElementEvents.INPUT_EVENT;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.enabledWhen;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
+import static org.eclipse.inception.ui.core.page.ProjectPageBase.NS_PROJECT;
+import static org.eclipse.inception.ui.core.page.ProjectPageBase.PAGE_PARAM_PROJECT;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -128,6 +128,9 @@ import org.eclipse.inception.support.wicket.AjaxDownloadLink;
 import org.eclipse.inception.support.wicket.ContextMenu;
 import org.eclipse.inception.support.wicket.PipedStreamResource;
 import org.eclipse.inception.support.wicket.SymbolLabel;
+import org.eclipse.inception.ui.core.config.DefaultMdcSetup;
+import org.eclipse.inception.ui.core.menu.ProjectMenuItem;
+import org.eclipse.inception.ui.core.page.ProjectPageBase;
 import org.eclipse.inception.workload.matrix.MatrixWorkloadExtension;
 import org.eclipse.inception.workload.matrix.management.event.AnnotatorColumnCellClickEvent;
 import org.eclipse.inception.workload.matrix.management.event.AnnotatorColumnCellOpenContextMenuEvent;
@@ -165,15 +168,12 @@ import de.agilecoders.wicket.core.markup.html.bootstrap.behavior.CssClassNameApp
 import de.agilecoders.wicket.core.markup.html.bootstrap.components.PopoverConfig;
 import de.agilecoders.wicket.core.markup.html.bootstrap.components.TooltipConfig.Placement;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.menu.ProjectMenuItem;
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase;
 import de.tudarmstadt.ukp.inception.curation.service.CurationDocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.documents.api.SourceDocumentStateStats;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
-import de.tudarmstadt.ukp.inception.ui.core.config.DefaultMdcSetup;
 
 @MountPath(NS_PROJECT + "/${" + PAGE_PARAM_PROJECT + "}/monitoring")
 public class MatrixWorkloadManagementPage

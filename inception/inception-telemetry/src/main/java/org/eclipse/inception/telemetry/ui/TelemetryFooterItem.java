@@ -21,9 +21,8 @@
 package org.eclipse.inception.telemetry.ui;
 
 import org.apache.wicket.Component;
+import org.eclipse.inception.ui.core.footer.FooterItem;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.footer.FooterItem;
 
 @Order(FooterItem.ORDER_LEFT)
 public class TelemetryFooterItem

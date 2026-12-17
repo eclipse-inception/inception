@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.ui.agreement.config.AgreementUiAutoConfiguration
+org.eclipse.inception.ui.agreement.config.AgreementUiAutoConfiguration

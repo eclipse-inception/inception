@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.project.export.task;
 
-import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.NS_PROJECT;
+import static org.eclipse.inception.ui.core.page.ProjectPageBase.NS_PROJECT;
 
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.logging.LogMessage;

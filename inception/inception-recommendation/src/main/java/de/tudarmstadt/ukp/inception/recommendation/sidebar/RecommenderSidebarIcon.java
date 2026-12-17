@@ -29,6 +29,7 @@ import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.rendering.editorstate.AnnotatorViewState;
 import org.eclipse.inception.security.UserDao;
+import org.eclipse.inception.ui.core.page.ProjectPageBase;
 import org.wicketstuff.event.annotation.OnEvent;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.image.Icon;
@@ -37,7 +38,6 @@ import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7I
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 import de.tudarmstadt.ukp.inception.recommendation.event.RecommendersResumedEvent;
 import de.tudarmstadt.ukp.inception.recommendation.event.RecommendersSuspendedEvent;
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase;
 
 public class RecommenderSidebarIcon
     extends GenericPanel<AnnotatorViewState>

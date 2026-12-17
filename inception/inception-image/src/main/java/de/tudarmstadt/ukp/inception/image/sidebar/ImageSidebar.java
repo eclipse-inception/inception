@@ -51,14 +51,14 @@ import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.spring.ApplicationEventPublisherHolder;
 import org.eclipse.inception.support.uima.ICasUtil;
+import org.eclipse.inception.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
+import org.eclipse.inception.ui.annotation.sidebar.SidebarContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.wicketstuff.event.annotation.OnEvent;
 
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.image.feature.ImageFeatureSupport;
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.SidebarContext;
 
 public class ImageSidebar
     extends AnnotationSidebar_ImplBase

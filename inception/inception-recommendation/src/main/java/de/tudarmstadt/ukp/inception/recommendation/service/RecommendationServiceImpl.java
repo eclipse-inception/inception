@@ -84,6 +84,7 @@ import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.eclipse.inception.support.logging.LogMessageGroup;
 import org.eclipse.inception.support.wicket.WicketExceptionUtil;
+import org.eclipse.inception.ui.annotation.AnnotationPage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -95,7 +96,6 @@ import org.springframework.security.core.session.SessionDestroyedEvent;
 import org.springframework.security.core.session.SessionRegistry;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.AnnotationPage;
 import de.tudarmstadt.ukp.inception.documents.event.AfterCasWrittenEvent;
 import de.tudarmstadt.ukp.inception.documents.event.AfterDocumentCreatedEvent;
 import de.tudarmstadt.ukp.inception.documents.event.AfterDocumentResetEvent;

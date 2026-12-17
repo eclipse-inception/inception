@@ -20,11 +20,11 @@
  */
 package de.tudarmstadt.ukp.inception.project.export.controller;
 
-import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.NS_PROJECT;
 import static de.tudarmstadt.ukp.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 import static java.lang.invoke.MethodHandles.lookup;
 import static java.util.Collections.emptyList;
 import static org.eclipse.inception.security.model.Role.ROLE_USER;
+import static org.eclipse.inception.ui.core.page.ProjectPageBase.NS_PROJECT;
 import static org.slf4j.LoggerFactory.getLogger;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 import static org.springframework.security.config.Customizer.withDefaults;

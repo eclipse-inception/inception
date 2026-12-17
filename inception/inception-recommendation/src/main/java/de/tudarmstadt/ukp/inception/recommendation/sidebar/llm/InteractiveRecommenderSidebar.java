@@ -56,8 +56,9 @@ import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.eclipse.inception.support.lambda.LambdaBehavior;
 import org.eclipse.inception.support.wicket.input.InputBehavior;
+import org.eclipse.inception.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
+import org.eclipse.inception.ui.annotation.sidebar.SidebarContext;
 
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
@@ -68,7 +69,6 @@ import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender_;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngineFactory;
 import de.tudarmstadt.ukp.inception.recommendation.tasks.PredictionTask;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.SidebarContext;
 import jakarta.persistence.EntityManager;
 import wicket.contrib.input.events.key.KeyType;
 

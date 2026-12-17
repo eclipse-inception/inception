@@ -12,6 +12,6 @@
     </Root>
     
 <!--     <Logger name="de.tudarmstadt.ukp.clarin.webanno.curation.casdiff" level="TRACE" /> -->
-<!--     <Logger name="de.tudarmstadt.ukp.inception.ui.curation.sidebar.render" level="TRACE" /> -->
+<!--     <Logger name="org.eclipse.inception.ui.curation.sidebar.render" level="TRACE" /> -->
   </Loggers>
 </Configuration>

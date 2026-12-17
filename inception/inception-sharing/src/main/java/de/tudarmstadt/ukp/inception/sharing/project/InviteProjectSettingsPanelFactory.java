@@ -23,9 +23,9 @@ package de.tudarmstadt.ukp.inception.sharing.project;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.ui.core.settings.ProjectSettingsPanelFactory;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.settings.ProjectSettingsPanelFactory;
 import de.tudarmstadt.ukp.inception.sharing.config.InviteServiceAutoConfiguration;
 
 /**

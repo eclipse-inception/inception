@@ -22,8 +22,7 @@ package de.tudarmstadt.ukp.inception.guidelines.settings;
 
 import org.apache.wicket.model.IModel;
 import org.eclipse.inception.model.Project;
-
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.settings.ProjectSettingsPanelBase;
+import org.eclipse.inception.ui.core.settings.ProjectSettingsPanelBase;
 
 /**
  * A Panel used to add Project Guidelines in a selected {@link Project}

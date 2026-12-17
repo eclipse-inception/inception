@@ -1,0 +1,83 @@
+/*
+ * Copyright (c) Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package org.eclipse.inception.ui.curation.sidebar;
+
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_FINISHED;
+import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
+
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
+import org.eclipse.inception.ui.curation.sidebar.config.CurationSidebarAutoConfiguration;
+import org.springframework.transaction.annotation.Transactional;
+
+import de.tudarmstadt.ukp.inception.curation.api.CurationSessionService;
+
+/**
+ * <p>
+ * This class is exposed as a Spring Component via
+ * {@link CurationSidebarAutoConfiguration#curationSidebarService}.
+ * </p>
+ */
+public class CurationSidebarServiceImpl
+    implements CurationSidebarService
+{
+    private final CurationSessionService curationSessionService;
+
+    public CurationSidebarServiceImpl(CurationSessionService aCurationSessionService)
+    {
+        curationSessionService = aCurationSessionService;
+    }
+
+    @Transactional
+    @Override
+    public boolean isShowAll(String aSessionOwner, Long aProjectId)
+    {
+        return curationSessionService.isShowAll(aSessionOwner, aProjectId);
+    }
+
+    @Transactional
+    @Override
+    public void setShowAll(String aSessionOwner, Long aProjectId, boolean aValue)
+    {
+        curationSessionService.setShowAll(aSessionOwner, aProjectId, aValue);
+    }
+
+    @Transactional
+    @Override
+    public boolean isShowScore(String aSessionOwner, Long aProjectId)
+    {
+        return curationSessionService.isShowScore(aSessionOwner, aProjectId);
+    }
+
+    @Transactional
+    @Override
+    public void setShowScore(String aSessionOwner, Long aProjectId, boolean aValue)
+    {
+        curationSessionService.setShowScore(aSessionOwner, aProjectId, aValue);
+    }
+
+    @Override
+    public boolean isCurationFinished(AnnotatorState aState)
+    {
+        var username = aState.getUser().getUsername();
+        var sourceDoc = aState.getDocument();
+        return username.equals(CURATION_USER) && sourceDoc.getState().equals(CURATION_FINISHED);
+    }
+}

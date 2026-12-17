@@ -20,12 +20,12 @@
  */
 package de.tudarmstadt.ukp.inception.app.config;
 
-import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.NS_PROJECT;
 import static de.tudarmstadt.ukp.inception.app.config.InceptionSecurityWebUIShared.accessToApplication;
 import static de.tudarmstadt.ukp.inception.app.config.InceptionSecurityWebUIShared.accessToRemoteApiAndSwagger;
 import static de.tudarmstadt.ukp.inception.app.config.InceptionSecurityWebUIShared.accessToStaticResources;
 import static de.tudarmstadt.ukp.inception.app.config.InceptionSecurityWebUIShared.requestCache;
 import static org.eclipse.inception.support.logging.BaseLoggers.BOOT_LOG;
+import static org.eclipse.inception.ui.core.page.ProjectPageBase.NS_PROJECT;
 
 import java.util.Optional;
 

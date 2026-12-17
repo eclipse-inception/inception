@@ -22,10 +22,9 @@ package de.tudarmstadt.ukp.clarin.webanno.webapp.remoteapi.menubar;
 
 import org.apache.wicket.Component;
 import org.apache.wicket.Page;
+import org.eclipse.inception.ui.core.menubar.MenuBarItemJusification;
+import org.eclipse.inception.ui.core.menubar.MenuBarItem_ImplBase;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.inception.ui.core.menubar.MenuBarItemJusification;
-import de.tudarmstadt.ukp.inception.ui.core.menubar.MenuBarItem_ImplBase;
 
 @Order(1200)
 public class SwaggerUiMenuBarItemSupport

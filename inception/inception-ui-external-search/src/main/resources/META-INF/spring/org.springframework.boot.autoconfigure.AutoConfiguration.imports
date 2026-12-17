@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.app.ui.externalsearch.config.ExternalSearchUIAutoConfiguration
+org.eclipse.inception.app.ui.externalsearch.config.ExternalSearchUIAutoConfiguration

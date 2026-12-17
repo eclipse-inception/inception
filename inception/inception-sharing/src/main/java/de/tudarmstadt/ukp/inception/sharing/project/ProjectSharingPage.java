@@ -20,13 +20,12 @@
  */
 package de.tudarmstadt.ukp.inception.sharing.project;
 
-import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.NS_PROJECT;
-import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.PAGE_PARAM_PROJECT;
+import static org.eclipse.inception.ui.core.page.ProjectPageBase.NS_PROJECT;
+import static org.eclipse.inception.ui.core.page.ProjectPageBase.PAGE_PARAM_PROJECT;
 
 import org.apache.wicket.request.mapper.parameter.PageParameters;
+import org.eclipse.inception.ui.core.dashboard.settings.ProjectSettingsDashboardPageBase;
 import org.wicketstuff.annotation.mount.MountPath;
-
-import de.tudarmstadt.ukp.inception.ui.core.dashboard.settings.ProjectSettingsDashboardPageBase;
 
 @MountPath(NS_PROJECT + "/${" + PAGE_PARAM_PROJECT + "}/settings/sharing")
 public class ProjectSharingPage

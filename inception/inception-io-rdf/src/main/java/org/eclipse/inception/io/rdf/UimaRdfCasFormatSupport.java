@@ -33,8 +33,7 @@ import org.eclipse.inception.api.format.UimaReaderWriterFormatSupport_ImplBase;
 import org.eclipse.inception.io.rdf.config.RdfFormatAutoConfiguration;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
-
-import de.tudarmstadt.ukp.inception.ui.kb.feature.ConceptFeatureSupport;
+import org.eclipse.inception.ui.kb.feature.ConceptFeatureSupport;
 
 /**
  * <p>

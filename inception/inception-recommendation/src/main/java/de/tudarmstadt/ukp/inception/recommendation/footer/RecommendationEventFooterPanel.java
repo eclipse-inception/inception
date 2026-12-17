@@ -42,11 +42,11 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.svelte.SvelteBehavior;
+import org.eclipse.inception.ui.core.feedback.FeedbackPanelExtensionBehavior;
+import org.eclipse.inception.ui.core.page.ProjectPageBase;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase;
-import de.tudarmstadt.ukp.inception.ui.core.feedback.FeedbackPanelExtensionBehavior;
 import jakarta.servlet.ServletContext;
 
 public class RecommendationEventFooterPanel

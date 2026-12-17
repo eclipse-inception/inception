@@ -33,11 +33,11 @@ import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
+import org.eclipse.inception.ui.annotation.sidebar.SidebarContext;
 
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
 import de.tudarmstadt.ukp.inception.guidelines.GuidelineResource;
 import de.tudarmstadt.ukp.inception.guidelines.GuidelinesService;
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.SidebarContext;
 
 public class GuidelinesSidebar
     extends AnnotationSidebar_ImplBase

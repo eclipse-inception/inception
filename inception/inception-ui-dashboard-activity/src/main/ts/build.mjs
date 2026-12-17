@@ -30,7 +30,7 @@ const argv = yargs(hideBin(process.argv)).argv
 
 const dev = Boolean(argv.live || argv.once)
 
-const packagePath = 'de/tudarmstadt/ukp/inception/ui/core/dashboard/activity'
+const packagePath = 'org/eclipse/inception/ui/core/dashboard/activity'
 
 let outbase = `../../../target/js/${packagePath}`
 if (dev) {

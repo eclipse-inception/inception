@@ -45,10 +45,10 @@ import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormSubmittingBehavior;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
+import org.eclipse.inception.ui.core.settings.ProjectSettingsPanelBase;
 import org.wicketstuff.clipboardjs.ClipboardJsBehavior;
 import org.wicketstuff.kendo.ui.form.datetime.DatePicker;
 
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.settings.ProjectSettingsPanelBase;
 import de.tudarmstadt.ukp.inception.sharing.InviteService;
 import de.tudarmstadt.ukp.inception.sharing.config.InviteServiceProperties;
 import de.tudarmstadt.ukp.inception.sharing.model.Mandatoriness;

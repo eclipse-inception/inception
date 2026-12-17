@@ -23,10 +23,9 @@ package de.tudarmstadt.ukp.inception.guidelines.settings;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.ui.core.settings.ProjectSettingsPanelFactory;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
-
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.settings.ProjectSettingsPanelFactory;
 
 @Component
 @Order(GuidelinesProjectSettingsPanelFactory.ORDER)

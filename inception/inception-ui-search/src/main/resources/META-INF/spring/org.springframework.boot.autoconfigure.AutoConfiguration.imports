@@ -1,2 +1,2 @@
-de.tudarmstadt.ukp.inception.app.ui.search.config.SearchServiceUIAutoConfiguration
-de.tudarmstadt.ukp.inception.app.ui.search.config.StatsServiceUIAutoConfiguration
+org.eclipse.inception.app.ui.search.config.SearchServiceUIAutoConfiguration
+org.eclipse.inception.app.ui.search.config.StatsServiceUIAutoConfiguration

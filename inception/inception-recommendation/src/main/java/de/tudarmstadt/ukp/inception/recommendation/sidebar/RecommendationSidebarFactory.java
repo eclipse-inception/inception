@@ -24,15 +24,15 @@ import org.apache.wicket.Component;
 import org.apache.wicket.model.IModel;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.rendering.editorstate.AnnotatorViewState;
+import org.eclipse.inception.ui.annotation.AnnotationPage;
+import org.eclipse.inception.ui.annotation.sidebar.AnnotationSidebarFactory_ImplBase;
+import org.eclipse.inception.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
+import org.eclipse.inception.ui.annotation.sidebar.SidebarContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.AnnotationPage;
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebarFactory_ImplBase;
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 import de.tudarmstadt.ukp.inception.recommendation.config.RecommenderServiceAutoConfiguration;
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.SidebarContext;
 
 /**
  * <p>

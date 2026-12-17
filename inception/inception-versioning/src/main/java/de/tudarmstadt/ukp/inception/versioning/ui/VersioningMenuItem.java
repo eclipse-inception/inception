@@ -22,11 +22,11 @@ package de.tudarmstadt.ukp.inception.versioning.ui;
 
 import org.apache.wicket.Component;
 import org.apache.wicket.Page;
+import org.eclipse.inception.ui.core.dashboard.settings.ProjectSettingsMenuItemBase;
 import org.springframework.core.annotation.Order;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.image.Icon;
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7IconType;
-import de.tudarmstadt.ukp.inception.ui.core.dashboard.settings.ProjectSettingsMenuItemBase;
 import de.tudarmstadt.ukp.inception.versioning.config.VersioningServiceAutoConfiguration;
 
 /**

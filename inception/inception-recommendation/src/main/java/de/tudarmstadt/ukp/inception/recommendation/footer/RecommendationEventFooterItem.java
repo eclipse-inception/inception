@@ -21,9 +21,9 @@
 package de.tudarmstadt.ukp.inception.recommendation.footer;
 
 import org.apache.wicket.Component;
+import org.eclipse.inception.ui.core.footer.FooterItem;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.footer.FooterItem;
 import de.tudarmstadt.ukp.inception.recommendation.config.RecommenderServiceAutoConfiguration;
 
 /**

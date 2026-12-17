@@ -23,12 +23,11 @@ package org.eclipse.inception.workload.project;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.ui.core.settings.ProjectSettingsPanelFactory;
 import org.eclipse.inception.workload.extension.WorkloadManagerExtensionPoint;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
-
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.settings.ProjectSettingsPanelFactory;
 
 @Order(ProjectWorkloadSettingsPanelFactory.ORDER)
 @Component

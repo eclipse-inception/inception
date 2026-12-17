@@ -41,9 +41,8 @@ import org.eclipse.inception.telemetry.TelemetryDetail;
 import org.eclipse.inception.telemetry.TelemetryService;
 import org.eclipse.inception.telemetry.TelemetrySupport;
 import org.eclipse.inception.telemetry.model.TelemetrySettings;
+import org.eclipse.inception.ui.core.page.ApplicationPageBase;
 import org.wicketstuff.annotation.mount.MountPath;
-
-import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ApplicationPageBase;
 
 @AuthorizeInstantiation("ROLE_ADMIN")
 @MountPath("/telemetry.html")

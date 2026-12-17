@@ -31,6 +31,7 @@ import org.apache.wicket.request.resource.ResourceReference;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.wicket.resource.Strings;
+import org.eclipse.inception.ui.kb.initializers.NamedEntityIdentifierFeatureInitializer;
 import org.springframework.context.ApplicationContext;
 import org.springframework.core.annotation.Order;
 
@@ -40,7 +41,6 @@ import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
 import de.tudarmstadt.ukp.inception.project.initializers.wikidatalinking.config.WikiDataLinkingProjectInitializersAutoConfiguration;
-import de.tudarmstadt.ukp.inception.ui.kb.initializers.NamedEntityIdentifierFeatureInitializer;
 
 /**
  * <p>
