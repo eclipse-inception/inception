@@ -24,6 +24,8 @@ import java.io.IOException;
 import java.io.InputStream;
 
 import org.apache.uima.UIMAException;
+import org.eclipse.inception.externalsearch.ExternalSearchService;
+import org.eclipse.inception.externalsearch.model.DocumentRepository;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.security.model.User;
@@ -31,8 +33,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import de.tudarmstadt.ukp.inception.app.ui.externalsearch.config.ExternalSearchUIAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.externalsearch.ExternalSearchService;
-import de.tudarmstadt.ukp.inception.externalsearch.model.DocumentRepository;
 
 /**
  * Imports documents from the external document repository into the project.

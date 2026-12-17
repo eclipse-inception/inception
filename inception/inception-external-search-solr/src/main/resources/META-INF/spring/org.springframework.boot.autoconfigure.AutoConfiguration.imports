@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.externalsearch.solr.config.SolrSearchDocumentRepositoryAutoConfiguration
+org.eclipse.inception.externalsearch.solr.config.SolrSearchDocumentRepositoryAutoConfiguration

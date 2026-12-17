@@ -48,6 +48,10 @@ import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.externalsearch.ExternalSearchResult;
+import org.eclipse.inception.externalsearch.ExternalSearchService;
+import org.eclipse.inception.externalsearch.event.ExternalSearchQueryEvent;
+import org.eclipse.inception.externalsearch.model.DocumentRepository;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.lambda.LambdaAjaxSubmitLink;
@@ -58,10 +62,6 @@ import org.wicketstuff.annotation.mount.MountPath;
 import org.wicketstuff.event.annotation.OnEvent;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase;
-import de.tudarmstadt.ukp.inception.externalsearch.ExternalSearchResult;
-import de.tudarmstadt.ukp.inception.externalsearch.ExternalSearchService;
-import de.tudarmstadt.ukp.inception.externalsearch.event.ExternalSearchQueryEvent;
-import de.tudarmstadt.ukp.inception.externalsearch.model.DocumentRepository;
 
 @MountPath(NS_PROJECT + "/${" + PAGE_PARAM_PROJECT + "}/search")
 public class SearchPage

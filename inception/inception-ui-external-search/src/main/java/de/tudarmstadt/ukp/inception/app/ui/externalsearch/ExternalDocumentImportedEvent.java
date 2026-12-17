@@ -21,9 +21,8 @@
 package de.tudarmstadt.ukp.inception.app.ui.externalsearch;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.externalsearch.ExternalSearchResult;
 import org.wicketstuff.event.annotation.AbstractAjaxAwareEvent;
-
-import de.tudarmstadt.ukp.inception.externalsearch.ExternalSearchResult;
 
 public class ExternalDocumentImportedEvent
     extends AbstractAjaxAwareEvent

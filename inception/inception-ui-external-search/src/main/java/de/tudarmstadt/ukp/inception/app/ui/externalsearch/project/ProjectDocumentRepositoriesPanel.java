@@ -22,10 +22,10 @@ package de.tudarmstadt.ukp.inception.app.ui.externalsearch.project;
 
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
+import org.eclipse.inception.externalsearch.model.DocumentRepository;
 import org.eclipse.inception.model.Project;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.settings.ProjectSettingsPanelBase;
-import de.tudarmstadt.ukp.inception.externalsearch.model.DocumentRepository;
 
 public class ProjectDocumentRepositoriesPanel
     extends ProjectSettingsPanelBase

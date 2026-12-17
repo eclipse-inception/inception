@@ -22,10 +22,9 @@ package de.tudarmstadt.ukp.inception.app.ui.externalsearch.utils;
 
 import java.io.IOException;
 
+import org.eclipse.inception.externalsearch.model.DocumentRepository;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.model.User;
-
-import de.tudarmstadt.ukp.inception.externalsearch.model.DocumentRepository;
 
 public interface DocumentImporter
 {
