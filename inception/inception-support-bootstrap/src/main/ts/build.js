@@ -21,7 +21,7 @@
 const fs = require('fs');
 const sass = require('sass');
 
-const target = '../../../target/js/de/tudarmstadt/ukp/inception/bootstrap/';
+const target = '../../../target/js/org/eclipse/inception/bootstrap/';
 
 if (!fs.existsSync(target)) {
   fs.mkdirSync(target, { recursive: true });
