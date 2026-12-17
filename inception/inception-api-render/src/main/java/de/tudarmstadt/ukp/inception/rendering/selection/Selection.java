@@ -20,13 +20,13 @@
  */
 package de.tudarmstadt.ukp.inception.rendering.selection;
 
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.FEAT_REL_SOURCE;
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.FEAT_REL_TARGET;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.getAddr;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 import static java.lang.Math.max;
 import static java.lang.Math.min;
 import static java.util.Collections.emptyList;
+import static org.eclipse.inception.support.WebAnnoConst.FEAT_REL_SOURCE;
+import static org.eclipse.inception.support.WebAnnoConst.FEAT_REL_TARGET;
+import static org.eclipse.inception.support.uima.ICasUtil.getAddr;
+import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 
 import java.io.Serializable;
 import java.util.List;

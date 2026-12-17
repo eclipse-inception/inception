@@ -23,6 +23,7 @@ package de.tudarmstadt.ukp.inception.annotation.layer.span.pivot;
 import static de.tudarmstadt.ukp.inception.pivot.api.extractor.AnnotationExtractor.RANGE;
 
 import org.apache.uima.jcas.tcas.Annotation;
+import org.eclipse.inception.support.uima.Range;
 
 import de.tudarmstadt.ukp.inception.annotation.layer.span.api.SpanLayerSupport;
 import de.tudarmstadt.ukp.inception.pivot.api.extractor.ContextualizedFS;
@@ -30,7 +31,6 @@ import de.tudarmstadt.ukp.inception.pivot.api.extractor.Extractor;
 import de.tudarmstadt.ukp.inception.pivot.api.extractor.ExtractorBinding;
 import de.tudarmstadt.ukp.inception.pivot.api.extractor.ExtractorSupport;
 import de.tudarmstadt.ukp.inception.pivot.api.extractor.LayerBinding;
-import de.tudarmstadt.ukp.inception.support.uima.Range;
 
 public class SpanRangeExtractorSupport
     implements ExtractorSupport

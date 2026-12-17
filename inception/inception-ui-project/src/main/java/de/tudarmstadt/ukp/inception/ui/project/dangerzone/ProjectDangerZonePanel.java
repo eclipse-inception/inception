@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.ui.project.dangerzone;
 
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.enabledWhen;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.enabledWhen;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
@@ -34,13 +34,13 @@ import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.bootstrap.dialog.ChallengeResponseDialog;
+import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxLink;
 
 public class ProjectDangerZonePanel
     extends Panel

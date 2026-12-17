@@ -21,10 +21,10 @@
 package de.tudarmstadt.ukp.inception.annotation.layer.relation.behavior;
 
 import static de.tudarmstadt.ukp.inception.rendering.vmodel.VCommentType.ERROR;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.isBeginEndInSameSentence;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.isBeginInSameSentence;
 import static java.util.Collections.emptyList;
 import static org.apache.uima.fit.util.CasUtil.getType;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.isBeginEndInSameSentence;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.isBeginInSameSentence;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,6 +36,9 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.jcas.tcas.Annotation;
+import org.eclipse.inception.support.logging.LogMessage;
+import org.eclipse.inception.support.uima.ICasUtil;
+import org.eclipse.inception.support.uima.WebAnnoCasUtil;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.exception.MultipleSentenceCoveredException;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
@@ -47,9 +50,6 @@ import de.tudarmstadt.ukp.inception.rendering.vmodel.VComment;
 import de.tudarmstadt.ukp.inception.rendering.vmodel.VDocument;
 import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
-import de.tudarmstadt.ukp.inception.support.uima.ICasUtil;
-import de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil;
 
 /**
  * <p>

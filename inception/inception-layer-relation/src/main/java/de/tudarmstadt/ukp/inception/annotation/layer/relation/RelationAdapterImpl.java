@@ -22,12 +22,12 @@ package de.tudarmstadt.ukp.inception.annotation.layer.relation;
 
 import static de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationLayerSupport.PREFIX_SOURCE;
 import static de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationLayerSupport.PREFIX_TARGET;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.hasSameType;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.selectByAddr;
 import static java.lang.System.currentTimeMillis;
 import static java.util.Collections.emptyList;
 import static org.apache.uima.cas.text.AnnotationPredicates.colocated;
 import static org.apache.uima.fit.util.CasUtil.getType;
+import static org.eclipse.inception.support.uima.ICasUtil.hasSameType;
+import static org.eclipse.inception.support.uima.ICasUtil.selectByAddr;
 
 import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
@@ -41,6 +41,8 @@ import org.apache.uima.cas.Feature;
 import org.apache.uima.cas.FeatureStructure;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.fit.util.FSUtil;
+import org.eclipse.inception.support.logging.LogMessage;
+import org.eclipse.inception.support.uima.ICasUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
@@ -63,8 +65,6 @@ import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupportRegistry;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
-import de.tudarmstadt.ukp.inception.support.uima.ICasUtil;
 
 /**
  * Manage interactions with annotations on a relation layer.

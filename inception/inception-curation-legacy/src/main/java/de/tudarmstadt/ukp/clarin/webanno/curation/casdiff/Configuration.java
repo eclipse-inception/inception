@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.curation.casdiff;
 
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.selectFsByAddr;
 import static java.util.stream.Collectors.joining;
+import static org.eclipse.inception.support.uima.ICasUtil.selectFsByAddr;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -34,10 +34,10 @@ import java.util.TreeMap;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.FeatureStructure;
 import org.apache.uima.jcas.cas.AnnotationBase;
+import org.eclipse.inception.support.uima.ICasUtil;
 
 import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.internal.AID;
 import de.tudarmstadt.ukp.inception.curation.api.Position;
-import de.tudarmstadt.ukp.inception.support.uima.ICasUtil;
 
 /**
  * A single configuration seen at a particular position. The configuration may have been observed in

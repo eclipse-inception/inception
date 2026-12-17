@@ -23,8 +23,6 @@ package de.tudarmstadt.ukp.inception.annotation.storage.driver.filesystem;
 import static de.tudarmstadt.ukp.inception.project.api.ProjectService.ANNOTATION_FOLDER;
 import static de.tudarmstadt.ukp.inception.project.api.ProjectService.DOCUMENT_FOLDER;
 import static de.tudarmstadt.ukp.inception.project.api.ProjectService.PROJECT_FOLDER;
-import static de.tudarmstadt.ukp.inception.support.logging.BaseLoggers.BOOT_LOG;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.setDocumentId;
 import static java.lang.System.currentTimeMillis;
 import static java.nio.file.Files.move;
 import static java.nio.file.Files.newInputStream;
@@ -33,6 +31,8 @@ import static java.util.regex.Pattern.compile;
 import static java.util.regex.Pattern.quote;
 import static org.apache.commons.io.comparator.LastModifiedFileComparator.LASTMODIFIED_COMPARATOR;
 import static org.apache.commons.lang3.time.DurationFormatUtils.formatDurationHMS;
+import static org.eclipse.inception.support.logging.BaseLoggers.BOOT_LOG;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.setDocumentId;
 
 import java.io.File;
 import java.io.FileFilter;
@@ -54,6 +54,8 @@ import org.apache.commons.lang3.Validate;
 import org.apache.uima.UIMAException;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.fit.util.FSUtil;
+import org.eclipse.inception.support.uima.WebAnnoCasUtil;
+import org.eclipse.inception.support.wicket.WicketUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -71,8 +73,6 @@ import de.tudarmstadt.ukp.inception.annotation.storage.config.CasStorageBackupPr
 import de.tudarmstadt.ukp.inception.annotation.storage.config.CasStorageProperties;
 import de.tudarmstadt.ukp.inception.annotation.storage.driver.CasStorageDriver;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
-import de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil;
-import de.tudarmstadt.ukp.inception.support.wicket.WicketUtil;
 import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasBackup;
 import java.util.stream.Stream;
 import java.util.List;

@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.ui.core.dashboard.admin.settings;
 
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
 import static de.tudarmstadt.ukp.inception.ui.core.dashboard.admin.settings.JavadocToMarkdownConverter.descriptionToMarkdown;
 import static java.lang.String.format;
 import static java.util.Collections.emptyList;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.util.HashSet;
 import java.util.List;
@@ -47,10 +47,10 @@ import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.support.markdown.MarkdownLabel;
 import org.wicketstuff.annotation.mount.MountPath;
 
 import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
-import de.tudarmstadt.ukp.inception.support.markdown.MarkdownLabel;
 import de.tudarmstadt.ukp.inception.ui.core.dashboard.admin.AdminSettingsDashboardPageBase;
 
 @MountPath("/admin/settings")

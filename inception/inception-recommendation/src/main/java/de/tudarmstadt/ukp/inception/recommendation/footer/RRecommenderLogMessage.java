@@ -27,14 +27,13 @@ import java.util.Collection;
 
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
+import org.eclipse.inception.support.logging.LogLevel;
+import org.eclipse.inception.support.logging.LogMessage;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
-import de.tudarmstadt.ukp.inception.support.logging.LogLevel;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 @JsonInclude(value = Include.NON_NULL)
 public record RRecommenderLogMessage(@JsonProperty(LEVEL) LogLevel level,

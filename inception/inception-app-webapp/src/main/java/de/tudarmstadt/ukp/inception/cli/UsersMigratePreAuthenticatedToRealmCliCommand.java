@@ -22,7 +22,7 @@ package de.tudarmstadt.ukp.inception.cli;
 
 import static com.nimbusds.oauth2.sdk.util.CollectionUtils.contains;
 import static de.tudarmstadt.ukp.clarin.webanno.security.model.Role.ROLE_REMOTE;
-import static de.tudarmstadt.ukp.inception.support.SettingsUtil.getPropApplicationHome;
+import static org.eclipse.inception.support.SettingsUtil.getPropApplicationHome;
 
 import java.util.concurrent.Callable;
 

@@ -28,6 +28,7 @@ import static org.springframework.security.oauth2.core.OAuth2AccessToken.TokenTy
 import java.time.Instant;
 import java.util.Map;
 
+import org.eclipse.inception.support.deployment.DeploymentModeService;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -54,7 +55,6 @@ import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.clarin.webanno.security.config.InceptionSecurityAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.security.config.SecurityAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.security.model.Role;
-import de.tudarmstadt.ukp.inception.support.deployment.DeploymentModeService;
 
 /**
  * End-to-end integration tests for OAuth2 role mapping that use a real Keycloak instance running in

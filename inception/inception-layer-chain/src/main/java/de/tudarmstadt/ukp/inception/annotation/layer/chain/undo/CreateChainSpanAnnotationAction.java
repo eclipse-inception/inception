@@ -24,6 +24,8 @@ import java.util.List;
 import java.util.Optional;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.support.logging.LogMessage;
+import org.eclipse.inception.support.uima.Range;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.PostAction;
@@ -34,8 +36,6 @@ import de.tudarmstadt.ukp.inception.annotation.layer.chain.api.event.ChainEvent;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
-import de.tudarmstadt.ukp.inception.support.uima.Range;
 
 public class CreateChainSpanAnnotationAction
     extends AnnotationAction_ImplBase

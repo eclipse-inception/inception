@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.curation.overview;
 
-import static de.tudarmstadt.ukp.inception.support.wicket.WicketUtil.wrapInTryCatch;
 import static org.apache.wicket.event.Broadcast.BUBBLE;
+import static org.eclipse.inception.support.wicket.WicketUtil.wrapInTryCatch;
 
 import org.apache.wicket.ajax.AjaxEventBehavior;
 import org.apache.wicket.ajax.AjaxRequestTarget;

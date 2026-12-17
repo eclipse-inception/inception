@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.support.standalone;
 
-import static de.tudarmstadt.ukp.inception.support.logging.BaseLoggers.BOOT_LOG;
 import static java.awt.BorderLayout.CENTER;
 import static java.awt.Component.CENTER_ALIGNMENT;
 import static java.awt.Desktop.getDesktop;
@@ -31,6 +30,7 @@ import static javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE;
 import static javax.swing.WindowConstants.HIDE_ON_CLOSE;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.commons.lang3.StringUtils.prependIfMissing;
+import static org.eclipse.inception.support.logging.BaseLoggers.BOOT_LOG;
 import static org.eclipse.inception.support.standalone.StandaloneUserInterface.ACTION_OPEN_BROWSER;
 import static org.eclipse.inception.support.standalone.StandaloneUserInterface.ACTION_SHUTDOWN;
 import static org.eclipse.inception.support.standalone.StandaloneUserInterface.bringToFront;
@@ -54,6 +54,7 @@ import javax.swing.JPanel;
 import javax.swing.UIManager;
 
 import org.apache.commons.lang3.StringUtils;
+import org.eclipse.inception.support.SettingsUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -68,8 +69,6 @@ import org.springframework.context.event.EventListener;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
-
-import de.tudarmstadt.ukp.inception.support.SettingsUtil;
 
 @ConditionalOnWebApplication
 @Component("standaloneShutdownDialogManager")

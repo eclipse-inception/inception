@@ -20,11 +20,11 @@
  */
 package de.tudarmstadt.ukp.inception.ui.kb.feature;
 
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 import static org.apache.wicket.event.Broadcast.BUBBLE;
 import static org.apache.wicket.extensions.ajax.markup.html.modal.ModalDialog.CONTENT_ID;
 import static org.apache.wicket.markup.head.JavaScriptHeaderItem.forReference;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.util.List;
 import java.util.Locale;
@@ -51,6 +51,8 @@ import org.apache.wicket.util.string.StringValue;
 import org.apache.wicket.validation.validator.UrlValidator;
 import org.danekja.java.util.function.serializable.SerializableFunction;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.support.kendo.KendoChoiceDescriptionScriptReference;
+import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.wicketstuff.event.annotation.OnEvent;
 import org.wicketstuff.jquery.core.JQueryBehavior;
 
@@ -68,8 +70,6 @@ import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureEditorValueChanged
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupport;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 import de.tudarmstadt.ukp.inception.schema.api.feature.SuggestionStatePanel;
-import de.tudarmstadt.ukp.inception.support.kendo.KendoChoiceDescriptionScriptReference;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxLink;
 import de.tudarmstadt.ukp.inception.ui.kb.IriInfoBadge;
 import de.tudarmstadt.ukp.inception.ui.kb.event.AjaxConceptSelectionEvent;
 import de.tudarmstadt.ukp.inception.ui.kb.event.AjaxInstanceSelectionEvent;

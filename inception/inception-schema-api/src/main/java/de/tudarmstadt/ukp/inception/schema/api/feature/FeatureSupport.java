@@ -22,10 +22,10 @@ package de.tudarmstadt.ukp.inception.schema.api.feature;
 
 import static de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService.FEATURE_SUFFIX_SEP;
 import static de.tudarmstadt.ukp.inception.schema.api.feature.FeatureUtil.setFeature;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.selectFsByAddr;
 import static java.lang.String.join;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
+import static org.eclipse.inception.support.uima.ICasUtil.selectFsByAddr;
 
 import java.io.IOException;
 import java.io.Serializable;
@@ -44,6 +44,8 @@ import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.markup.html.panel.EmptyPanel;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.support.extensionpoint.Extension;
+import org.eclipse.inception.support.json.JSONUtil;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.BeanNameAware;
 
@@ -57,8 +59,6 @@ import de.tudarmstadt.ukp.inception.rendering.editorstate.FeatureState;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.SuggestionState;
 import de.tudarmstadt.ukp.inception.rendering.vmodel.VLazyDetailGroup;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.Extension;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 /**
  * Extension point for new types of annotation features.

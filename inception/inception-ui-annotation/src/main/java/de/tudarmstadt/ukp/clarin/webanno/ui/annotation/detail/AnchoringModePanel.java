@@ -21,8 +21,8 @@
 package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.detail;
 
 import static de.tudarmstadt.ukp.clarin.webanno.api.annotation.config.KeyBindingsUtil.formatShortcut;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.enabledWhen;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.enabledWhen;
 import static wicket.contrib.input.events.EventType.click;
 
 import java.lang.invoke.MethodHandles;
@@ -39,16 +39,16 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.support.lambda.AjaxPayloadCallback;
+import org.eclipse.inception.support.lambda.LambdaAjaxLink;
+import org.eclipse.inception.support.wicket.SymbolLabel;
+import org.eclipse.inception.support.wicket.WicketExceptionUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.config.KeyBindingsProperties;
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.config.KeyCombo;
 import de.tudarmstadt.ukp.clarin.webanno.model.AnchoringMode;
-import de.tudarmstadt.ukp.inception.support.lambda.AjaxPayloadCallback;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxLink;
-import de.tudarmstadt.ukp.inception.support.wicket.SymbolLabel;
-import de.tudarmstadt.ukp.inception.support.wicket.WicketExceptionUtil;
 
 public class AnchoringModePanel
     extends GenericPanel<AnchoringMode>

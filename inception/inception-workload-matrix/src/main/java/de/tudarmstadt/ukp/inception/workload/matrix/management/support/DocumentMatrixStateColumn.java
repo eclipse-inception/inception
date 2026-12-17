@@ -30,10 +30,10 @@ import org.apache.wicket.extensions.markup.html.repeater.data.table.LambdaColumn
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
+import org.eclipse.inception.support.wicket.SymbolLabel;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
-import de.tudarmstadt.ukp.inception.support.wicket.SymbolLabel;
 
 public class DocumentMatrixStateColumn
     extends LambdaColumn<DocumentMatrixRow, DocumentMatrixSortKey>

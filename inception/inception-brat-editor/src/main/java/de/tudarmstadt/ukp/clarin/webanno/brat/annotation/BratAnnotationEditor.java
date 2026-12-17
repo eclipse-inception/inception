@@ -21,10 +21,10 @@
 package de.tudarmstadt.ukp.clarin.webanno.brat.annotation;
 
 import static de.tudarmstadt.ukp.clarin.webanno.brat.annotation.RenderType.FULL;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
-import static de.tudarmstadt.ukp.inception.support.wicket.ServletContextUtils.referenceToUrl;
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
+import static org.eclipse.inception.support.wicket.ServletContextUtils.referenceToUrl;
 
 import java.io.IOException;
 import java.io.Serializable;

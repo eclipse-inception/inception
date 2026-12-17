@@ -21,7 +21,7 @@
 package de.tudarmstadt.ukp.clarin.webanno.diag.repairs;
 
 import static de.tudarmstadt.ukp.clarin.webanno.diag.CasDoctorUtils.getNonIndexedFSes;
-import static de.tudarmstadt.ukp.inception.support.logging.LogLevel.INFO;
+import static org.eclipse.inception.support.logging.LogLevel.INFO;
 
 import java.util.HashMap;
 import java.util.LinkedHashSet;
@@ -31,13 +31,13 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.Feature;
 import org.apache.uima.cas.FeatureStructure;
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.support.logging.LogMessage;
 
 import de.tudarmstadt.ukp.clarin.webanno.diag.repairs.Repair.Safe;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationAdapter;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 import jakarta.persistence.NoResultException;
 
 /**

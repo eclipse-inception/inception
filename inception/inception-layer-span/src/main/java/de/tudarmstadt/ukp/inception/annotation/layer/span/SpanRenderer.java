@@ -22,12 +22,12 @@ package de.tudarmstadt.ukp.inception.annotation.layer.span;
 
 import static de.tudarmstadt.ukp.clarin.webanno.model.LinkMode.WITH_ROLE;
 import static de.tudarmstadt.ukp.clarin.webanno.model.MultiValueMode.ARRAY;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.selectAnnotationByAddr;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.selectByAddr;
 import static java.util.Collections.emptyList;
 import static java.util.Collections.emptySet;
 import static org.apache.commons.lang3.StringUtils.abbreviate;
 import static org.apache.uima.cas.text.AnnotationPredicates.overlapping;
+import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr;
+import static org.eclipse.inception.support.uima.ICasUtil.selectByAddr;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -40,6 +40,7 @@ import org.apache.uima.cas.TypeSystem;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.cas.text.AnnotationPredicates;
 import org.apache.uima.jcas.tcas.Annotation;
+import org.eclipse.inception.support.uima.ICasUtil;
 import org.springframework.core.annotation.AnnotationAwareOrderComparator;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.rendering.Renderer_ImplBase;
@@ -60,7 +61,6 @@ import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 import de.tudarmstadt.ukp.inception.schema.api.feature.LinkWithRoleModel;
 import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupportRegistry;
-import de.tudarmstadt.ukp.inception.support.uima.ICasUtil;
 
 public class SpanRenderer
     extends Renderer_ImplBase<SpanAdapter>

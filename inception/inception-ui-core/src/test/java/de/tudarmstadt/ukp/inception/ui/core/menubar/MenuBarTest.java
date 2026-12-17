@@ -29,14 +29,13 @@ import java.nio.file.Path;
 
 import org.apache.wicket.request.resource.UrlResourceReference;
 import org.apache.wicket.resource.FileSystemResourceReference;
+import org.eclipse.inception.support.help.ImageLinkDecl;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.api.parallel.Execution;
 import org.junit.jupiter.api.parallel.ExecutionMode;
-
-import de.tudarmstadt.ukp.inception.support.help.ImageLinkDecl;
 
 @Execution(ExecutionMode.SAME_THREAD)
 public class MenuBarTest

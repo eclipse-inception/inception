@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.processing.tagset;
 
-import static de.tudarmstadt.ukp.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
+import static org.eclipse.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
 
 import java.io.Serializable;
 import java.util.Collections;
@@ -37,6 +37,9 @@ import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.support.lambda.LambdaAjaxButton;
+import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
+import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature_;
@@ -49,9 +52,6 @@ import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxButton;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxLink;
 
 public class TagSetExtractionPanel
     extends GenericPanel<Project>

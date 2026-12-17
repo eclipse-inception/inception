@@ -27,12 +27,12 @@ import static de.tudarmstadt.ukp.inception.curation.service.CurationMergeMode.FI
 import static de.tudarmstadt.ukp.inception.curation.service.CurationMergeMode.LOAD_ONLY;
 import static de.tudarmstadt.ukp.inception.curation.service.CurationMergeMode.RECREATE;
 import static de.tudarmstadt.ukp.inception.curation.sidebar.CurationSidebarManagerPrefs.KEY_CURATION_SIDEBAR_MANAGER_PREFS;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.createCasCopy;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.getRealCas;
 import static java.lang.invoke.MethodHandles.lookup;
 import static java.util.Collections.emptyMap;
 import static org.apache.uima.cas.impl.Serialization.deserializeCASComplete;
 import static org.apache.uima.cas.impl.Serialization.serializeCASComplete;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.createCasCopy;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.getRealCas;
 import static org.slf4j.LoggerFactory.getLogger;
 
 import java.io.IOException;

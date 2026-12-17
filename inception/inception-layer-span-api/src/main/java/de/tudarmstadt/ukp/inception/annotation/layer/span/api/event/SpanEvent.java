@@ -21,11 +21,11 @@
 package de.tudarmstadt.ukp.inception.annotation.layer.span.api.event;
 
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.support.uima.Range;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.annotation.events.AnnotationEvent;
-import de.tudarmstadt.ukp.inception.support.uima.Range;
 
 public abstract class SpanEvent
     extends AnnotationEvent

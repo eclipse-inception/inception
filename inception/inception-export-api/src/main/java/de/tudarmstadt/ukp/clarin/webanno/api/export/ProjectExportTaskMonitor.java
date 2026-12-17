@@ -30,8 +30,9 @@ import java.io.File;
 import java.util.Deque;
 import java.util.concurrent.ConcurrentLinkedDeque;
 
+import org.eclipse.inception.support.logging.LogMessage;
+
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 public class ProjectExportTaskMonitor
 {

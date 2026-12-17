@@ -28,10 +28,10 @@ import static de.tudarmstadt.ukp.inception.project.initializers.basic.BasicRelat
 import static de.tudarmstadt.ukp.inception.project.initializers.basic.BasicRelationLayerInitializer.BASIC_RELATION_LAYER_NAME;
 import static de.tudarmstadt.ukp.inception.project.initializers.basic.BasicSpanLayerInitializer.BASIC_SPAN_LABEL_FEATURE_NAME;
 import static de.tudarmstadt.ukp.inception.project.initializers.basic.BasicSpanLayerInitializer.BASIC_SPAN_LAYER_NAME;
-import static de.tudarmstadt.ukp.inception.support.uima.AnnotationBuilder.buildAnnotation;
 import static java.util.Arrays.asList;
 import static org.apache.uima.fit.util.CasUtil.getAnnotationType;
 import static org.apache.uima.fit.util.CasUtil.getType;
+import static org.eclipse.inception.support.uima.AnnotationBuilder.buildAnnotation;
 import static org.eclipse.inception.testscenarios.ScenarioDocuments.importDocument;
 import static org.eclipse.inception.testscenarios.accounts.ScenarioAccount.ANNOTATOR_1;
 

@@ -22,7 +22,7 @@ package de.tudarmstadt.ukp.inception.io.html.dkprocore;
 
 import static de.tudarmstadt.ukp.inception.io.html.dkprocore.internal.JSoupUtil.appendNormalisedText;
 import static de.tudarmstadt.ukp.inception.io.html.dkprocore.internal.JSoupUtil.lastCharIsWhitespace;
-import static de.tudarmstadt.ukp.inception.support.text.TrimUtils.trim;
+import static org.eclipse.inception.support.text.TrimUtils.trim;
 
 import java.util.Map;
 

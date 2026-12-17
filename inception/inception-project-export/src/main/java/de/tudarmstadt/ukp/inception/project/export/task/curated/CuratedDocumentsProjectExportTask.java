@@ -23,9 +23,9 @@ package de.tudarmstadt.ukp.inception.project.export.task.curated;
 import static de.tudarmstadt.ukp.clarin.webanno.api.export.FullProjectExportRequest.FORMAT_AUTO;
 import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet.CURATION_SET;
 import static de.tudarmstadt.ukp.clarin.webanno.model.Mode.CURATION;
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.CURATION_USER;
 import static java.lang.invoke.MethodHandles.lookup;
 import static org.apache.commons.io.FileUtils.forceDelete;
+import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 import static org.slf4j.LoggerFactory.getLogger;
 
 import java.io.File;
@@ -33,6 +33,8 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 
 import org.apache.commons.io.FileUtils;
+import org.eclipse.inception.support.io.ZipUtils;
+import org.eclipse.inception.support.logging.LogMessage;
 import org.slf4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -44,8 +46,6 @@ import de.tudarmstadt.ukp.clarin.webanno.api.format.FormatSupport;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.export.task.ProjectExportTask_ImplBase;
-import de.tudarmstadt.ukp.inception.support.io.ZipUtils;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 public class CuratedDocumentsProjectExportTask
     extends ProjectExportTask_ImplBase<CuratedDocumentsProjectExportRequest>

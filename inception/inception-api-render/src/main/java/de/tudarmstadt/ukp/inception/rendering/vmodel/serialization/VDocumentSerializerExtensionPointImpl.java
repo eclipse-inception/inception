@@ -22,12 +22,12 @@ package de.tudarmstadt.ukp.inception.rendering.vmodel.serialization;
 
 import java.util.List;
 
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 
 import de.tudarmstadt.ukp.inception.rendering.config.RenderingAutoConfig;
 import de.tudarmstadt.ukp.inception.rendering.request.RenderRequest;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 
 /**
  * <p>

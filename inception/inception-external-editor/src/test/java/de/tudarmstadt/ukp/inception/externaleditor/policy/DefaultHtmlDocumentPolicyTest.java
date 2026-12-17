@@ -22,12 +22,12 @@ package de.tudarmstadt.ukp.inception.externaleditor.policy;
 
 import static de.tudarmstadt.ukp.inception.externaleditor.policy.DefaultHtmlDocumentPolicy.HTML_POLICY_OVERRIDE_YAML;
 import static de.tudarmstadt.ukp.inception.externaleditor.policy.SafetyNetDocumentPolicyTest.touch;
-import static de.tudarmstadt.ukp.inception.support.SettingsUtil.getPropApplicationHome;
 import static java.lang.System.setProperty;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Arrays.asList;
 import static org.apache.commons.io.FileUtils.write;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.support.SettingsUtil.getPropApplicationHome;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 import java.nio.file.Files;

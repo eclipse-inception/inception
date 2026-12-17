@@ -26,11 +26,11 @@ import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.IG
 import java.io.IOException;
 import java.util.Objects;
 
+import org.eclipse.inception.support.json.JSONUtil;
 import org.springframework.stereotype.Component;
 
 import de.tudarmstadt.ukp.inception.documents.event.AnnotationStateChangeEvent;
 import de.tudarmstadt.ukp.inception.log.api.model.StateChangeDetails;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 @Component
 public class AnnotationStateChangedEventAdapter

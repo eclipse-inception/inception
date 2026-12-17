@@ -21,13 +21,13 @@
 package de.tudarmstadt.ukp.inception.annotation.layer.chain.api;
 
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.support.WebAnnoConst;
 
 import de.tudarmstadt.ukp.inception.annotation.layer.relation.api.CreateRelationAnnotationRequest;
 import de.tudarmstadt.ukp.inception.annotation.layer.span.api.CreateSpanAnnotationRequest;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 import de.tudarmstadt.ukp.inception.rendering.selection.Selection;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
-import de.tudarmstadt.ukp.inception.support.WebAnnoConst;
 
 /**
  * Manage interactions with annotations on a chain layer.

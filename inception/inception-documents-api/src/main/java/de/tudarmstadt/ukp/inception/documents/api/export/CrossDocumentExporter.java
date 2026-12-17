@@ -25,6 +25,7 @@ import java.io.OutputStream;
 import java.util.List;
 import java.util.Map;
 
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 import org.springframework.http.MediaType;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
@@ -32,7 +33,6 @@ import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 
 public interface CrossDocumentExporter
 {

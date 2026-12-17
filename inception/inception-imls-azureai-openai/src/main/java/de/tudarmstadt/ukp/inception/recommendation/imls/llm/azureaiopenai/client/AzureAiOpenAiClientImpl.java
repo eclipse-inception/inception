@@ -41,12 +41,12 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import org.apache.commons.io.IOUtils;
+import org.eclipse.inception.support.json.JSONUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ServerSentEvent;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ServerSentEventReader;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 import tools.jackson.databind.ObjectMapper;
 
 public class AzureAiOpenAiClientImpl

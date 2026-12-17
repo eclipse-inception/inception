@@ -22,9 +22,9 @@ package de.tudarmstadt.ukp.inception.schema.api.feature;
 
 import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.ANNOTATOR;
 import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.CURATOR;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
 import static java.util.Arrays.asList;
 import static org.apache.wicket.extensions.ajax.markup.html.modal.ModalDialog.CONTENT_ID;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.extensions.ajax.markup.html.modal.ModalDialog;
@@ -35,11 +35,11 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
 import org.eclipse.inception.bootstrap.BootstrapCheckBoxMultipleChoice;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.support.lambda.HtmlElementEvents;
+import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 import de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel;
-import de.tudarmstadt.ukp.inception.support.lambda.HtmlElementEvents;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 
 public class RetainSuggestionInfoPanel
     extends GenericPanel<RecommendableFeatureTrait>

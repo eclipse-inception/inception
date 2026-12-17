@@ -21,8 +21,8 @@
 package de.tudarmstadt.ukp.inception.annotation.feature.number;
 
 import static de.tudarmstadt.ukp.inception.annotation.feature.number.NumberFeatureTraits.EditorType.SPINNER;
-import static de.tudarmstadt.ukp.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
+import static org.eclipse.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -37,6 +37,7 @@ import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.wicketstuff.jquery.core.Options;
 import org.wicketstuff.kendo.ui.form.NumberTextField;
 
@@ -44,7 +45,6 @@ import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 import de.tudarmstadt.ukp.inception.annotation.feature.misc.UimaPrimitiveFeatureSupport_ImplBase;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 
 public class NumberFeatureTraitsEditor
     extends Panel

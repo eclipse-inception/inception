@@ -21,7 +21,7 @@
 package de.tudarmstadt.ukp.inception.ui.core.dashboard.activity.panel;
 
 import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
-import static de.tudarmstadt.ukp.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
+import static org.eclipse.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -37,14 +37,14 @@ import org.apache.wicket.markup.html.panel.GenericPanel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
+import org.eclipse.inception.support.svelte.SvelteBehavior;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
-import de.tudarmstadt.ukp.inception.support.svelte.SvelteBehavior;
 import de.tudarmstadt.ukp.inception.ui.core.dashboard.activity.ActivitiesDashletController;
 
 public class ActivityPanel

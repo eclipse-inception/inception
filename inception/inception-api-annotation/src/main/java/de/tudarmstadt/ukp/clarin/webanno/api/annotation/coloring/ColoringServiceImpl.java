@@ -39,6 +39,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Queue;
 
+import org.eclipse.inception.support.findbugs.SuppressFBWarnings;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.event.EventListener;
 
@@ -55,7 +56,6 @@ import de.tudarmstadt.ukp.inception.rendering.editorstate.ColoringPreferences;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.event.LayerConfigurationChangedEvent;
 import de.tudarmstadt.ukp.inception.schema.api.layer.LayerTypes;
-import de.tudarmstadt.ukp.inception.support.findbugs.SuppressFBWarnings;
 
 /**
  * <p>

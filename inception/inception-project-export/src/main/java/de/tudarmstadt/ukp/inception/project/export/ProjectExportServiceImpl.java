@@ -58,6 +58,9 @@ import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.ClassUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.eclipse.inception.support.json.JSONUtil;
+import org.eclipse.inception.support.logging.BaseLoggers;
+import org.eclipse.inception.support.logging.LogMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.DisposableBean;
@@ -88,9 +91,6 @@ import de.tudarmstadt.ukp.inception.project.export.task.backup.BackupProjectExpo
 import de.tudarmstadt.ukp.inception.project.export.task.curated.CuratedDocumentsProjectExportRequest;
 import de.tudarmstadt.ukp.inception.project.export.task.curated.CuratedDocumentsProjectExportTask;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
-import de.tudarmstadt.ukp.inception.support.logging.BaseLoggers;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 /**
  * <p>

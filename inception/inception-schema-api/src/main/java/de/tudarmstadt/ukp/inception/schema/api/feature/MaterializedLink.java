@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.schema.api.feature;
 
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 import static java.util.Collections.emptyList;
+import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 
 import java.util.ArrayList;
 import java.util.List;

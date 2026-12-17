@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.image.feature;
 
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.form.OnChangeAjaxBehavior;

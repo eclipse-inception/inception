@@ -21,8 +21,7 @@
 package de.tudarmstadt.ukp.inception.ui.core.menubar;
 
 import org.apache.wicket.Page;
-
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint;
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
 
 public interface MenuBarItemRegistry
     extends ExtensionPoint<Page, MenuBarItem>

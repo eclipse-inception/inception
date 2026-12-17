@@ -30,8 +30,6 @@ import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.PAG
 import static de.tudarmstadt.ukp.inception.documents.api.export.CrossDocumentExporter.EXT_CSV;
 import static de.tudarmstadt.ukp.inception.documents.api.export.CrossDocumentExporter.EXT_JSON;
 import static de.tudarmstadt.ukp.inception.scheduling.TaskScope.LAST_USER_SESSION;
-import static de.tudarmstadt.ukp.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.enabledWhen;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
@@ -40,6 +38,8 @@ import static java.util.Comparator.naturalOrder;
 import static java.util.Comparator.nullsFirst;
 import static java.util.stream.Collectors.groupingBy;
 import static org.apache.commons.collections4.CollectionUtils.isEmpty;
+import static org.eclipse.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.enabledWhen;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -69,6 +69,12 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.support.help.DocLink;
+import org.eclipse.inception.support.lambda.LambdaAjaxButton;
+import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
+import org.eclipse.inception.support.lambda.LambdaAjaxLink;
+import org.eclipse.inception.support.wicket.AjaxDownloadBehavior;
+import org.eclipse.inception.support.wicket.PipedStreamResource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.MediaType;
@@ -100,12 +106,6 @@ import de.tudarmstadt.ukp.inception.documents.api.export.CrossDocumentExporter;
 import de.tudarmstadt.ukp.inception.documents.api.export.CrossDocumentExporterRegistry;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.support.help.DocLink;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxButton;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxLink;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
-import de.tudarmstadt.ukp.inception.support.wicket.AjaxDownloadBehavior;
-import de.tudarmstadt.ukp.inception.support.wicket.PipedStreamResource;
 import de.tudarmstadt.ukp.inception.ui.core.config.DefaultMdcSetup;
 
 @MountPath(NS_PROJECT + "/${" + PAGE_PARAM_PROJECT + "}/agreement")

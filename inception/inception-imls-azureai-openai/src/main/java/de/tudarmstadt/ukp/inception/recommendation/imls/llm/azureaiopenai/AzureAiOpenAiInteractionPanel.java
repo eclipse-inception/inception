@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.imls.llm.azureaiopenai;
 
-import static de.tudarmstadt.ukp.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
+import static org.eclipse.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
 
 import java.util.List;
 
@@ -35,6 +35,8 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
+import org.eclipse.inception.support.markdown.MarkdownLabel;
 
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
@@ -43,8 +45,6 @@ import de.tudarmstadt.ukp.inception.recommendation.api.recommender.Recommendatio
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.preset.Preset;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.prompt.PromptingModeSelect;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.response.ExtractionModeSelect;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
-import de.tudarmstadt.ukp.inception.support.markdown.MarkdownLabel;
 
 public class AzureAiOpenAiInteractionPanel
     extends AbstractTraitsEditor

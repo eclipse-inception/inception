@@ -28,8 +28,9 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
 
+import org.eclipse.inception.support.extensionpoint.Extension;
+
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ChatMessage;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.Extension;
 
 /**
  * Provider-neutral chat client. One implementation per provider (OpenAI / OpenAI-compatible, Azure

@@ -23,7 +23,7 @@ package de.tudarmstadt.ukp.inception.curation.merge;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
+import org.eclipse.inception.support.logging.LogMessage;
 
 public class PerCasMergeContext
 {

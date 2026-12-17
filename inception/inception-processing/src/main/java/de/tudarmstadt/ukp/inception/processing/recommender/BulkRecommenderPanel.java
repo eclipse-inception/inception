@@ -24,11 +24,11 @@ import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.IN
 import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.NEW;
 import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.ANNOTATOR;
 import static de.tudarmstadt.ukp.inception.recommendation.api.recommender.TrainingCapability.TRAINING_REQUIRED;
-import static de.tudarmstadt.ukp.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhenNot;
-import static de.tudarmstadt.ukp.inception.support.wicket.WicketUtil.wrapInTryCatch;
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhenNot;
+import static org.eclipse.inception.support.wicket.WicketUtil.wrapInTryCatch;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -54,6 +54,10 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.util.convert.ConversionException;
 import org.apache.wicket.util.convert.IConverter;
 import org.apache.wicket.validation.IValidatable;
+import org.eclipse.inception.support.lambda.LambdaAjaxButton;
+import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
+import org.eclipse.inception.support.lambda.LambdaAjaxLink;
+import org.eclipse.inception.support.lambda.LambdaBehavior;
 import org.wicketstuff.kendo.ui.KendoUIBehavior;
 import org.wicketstuff.kendo.ui.form.combobox.ComboBox;
 import org.wicketstuff.kendo.ui.form.combobox.ComboBoxBehavior;
@@ -75,10 +79,6 @@ import de.tudarmstadt.ukp.inception.rendering.editorstate.FeatureState;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxButton;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxLink;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior;
 
 public class BulkRecommenderPanel
     extends GenericPanel<Project>

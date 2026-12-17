@@ -31,12 +31,12 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.util.resource.IResourceStream;
+import org.eclipse.inception.support.wicket.AjaxDownloadLink;
+import org.eclipse.inception.support.wicket.WicketExceptionUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.inception.support.wicket.AjaxDownloadLink;
-import de.tudarmstadt.ukp.inception.support.wicket.WicketExceptionUtil;
 
 public class SourceDocumentTableExportActionColumn
     extends AbstractColumn<SourceDocumentTableRow, SourceDocumentTableSortKeys>

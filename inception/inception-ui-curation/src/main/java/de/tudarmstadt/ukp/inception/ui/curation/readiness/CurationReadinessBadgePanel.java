@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.ui.curation.readiness;
 
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.CURATION_USER;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
+import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.util.Optional;
 

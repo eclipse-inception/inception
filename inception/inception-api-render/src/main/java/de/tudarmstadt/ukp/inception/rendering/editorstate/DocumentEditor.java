@@ -21,8 +21,8 @@
 package de.tudarmstadt.ukp.inception.rendering.editorstate;
 
 import static de.tudarmstadt.ukp.inception.rendering.selection.FocusPosition.CENTERED;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.selectFsByAddr;
-import static de.tudarmstadt.ukp.inception.support.uima.Range.rangeClippedToDocument;
+import static org.eclipse.inception.support.uima.ICasUtil.selectFsByAddr;
+import static org.eclipse.inception.support.uima.Range.rangeClippedToDocument;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -30,8 +30,8 @@ import java.util.List;
 
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.support.uima.Range;
 
-import de.tudarmstadt.ukp.inception.support.uima.Range;
 import de.tudarmstadt.ukp.inception.rendering.paging.NoPagingStrategy;
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;

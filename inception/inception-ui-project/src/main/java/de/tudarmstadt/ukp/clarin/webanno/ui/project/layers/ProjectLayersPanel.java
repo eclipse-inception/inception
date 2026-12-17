@@ -20,16 +20,16 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.project.layers;
 
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.CHAIN_TYPE;
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.COREFERENCE_RELATION_FEATURE;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.enabledWhen;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhenModelIsNotNull;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhenNot;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
 import static org.apache.commons.collections4.CollectionUtils.isEmpty;
+import static org.eclipse.inception.support.WebAnnoConst.CHAIN_TYPE;
+import static org.eclipse.inception.support.WebAnnoConst.COREFERENCE_RELATION_FEATURE;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.enabledWhen;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhenModelIsNotNull;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhenNot;
 
 import java.io.BufferedInputStream;
 import java.io.IOException;
@@ -71,6 +71,13 @@ import org.apache.wicket.model.util.ListModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.bootstrap.BootstrapFileInputField;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.support.help.DocLink;
+import org.eclipse.inception.support.lambda.LambdaAjaxButton;
+import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
+import org.eclipse.inception.support.lambda.LambdaAjaxLink;
+import org.eclipse.inception.support.lambda.LambdaBehavior;
+import org.eclipse.inception.support.spring.ApplicationEventPublisherHolder;
+import org.eclipse.inception.support.wicket.WicketUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.wicketstuff.event.annotation.OnEvent;
@@ -96,13 +103,6 @@ import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties
 import de.tudarmstadt.ukp.inception.schema.api.event.LayerConfigurationChangedEvent;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupportRegistry;
-import de.tudarmstadt.ukp.inception.support.help.DocLink;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxButton;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxLink;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior;
-import de.tudarmstadt.ukp.inception.support.spring.ApplicationEventPublisherHolder;
-import de.tudarmstadt.ukp.inception.support.wicket.WicketUtil;
 import jakarta.persistence.NoResultException;
 
 /**

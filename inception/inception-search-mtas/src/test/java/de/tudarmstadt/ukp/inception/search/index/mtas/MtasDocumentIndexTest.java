@@ -51,6 +51,8 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.fit.factory.JCasBuilder;
 import org.apache.uima.fit.factory.JCasFactory;
 import org.apache.uima.fit.util.CasUtil;
+import org.eclipse.inception.support.spring.ApplicationContextProvider;
+import org.eclipse.inception.support.uima.WebAnnoCasUtil;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
@@ -118,8 +120,6 @@ import de.tudarmstadt.ukp.inception.search.SearchServiceImpl;
 import de.tudarmstadt.ukp.inception.search.config.SearchServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.search.index.mtas.config.MtasDocumentIndexAutoConfiguration;
 import de.tudarmstadt.ukp.inception.search.model.Index;
-import de.tudarmstadt.ukp.inception.support.spring.ApplicationContextProvider;
-import de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil;
 
 @EnableAutoConfiguration
 @EntityScan({ //

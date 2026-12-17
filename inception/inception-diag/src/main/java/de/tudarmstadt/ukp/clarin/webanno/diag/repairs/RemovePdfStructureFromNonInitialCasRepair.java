@@ -22,17 +22,17 @@ package de.tudarmstadt.ukp.clarin.webanno.diag.repairs;
 
 import static de.tudarmstadt.ukp.clarin.webanno.diag.checks.PdfStructurePresentInNonInitialCasCheck.PDF_CHUNK_TYPE;
 import static de.tudarmstadt.ukp.clarin.webanno.diag.checks.PdfStructurePresentInNonInitialCasCheck.PDF_PAGE_TYPE;
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.INITIAL_CAS_PSEUDO_USER;
+import static org.eclipse.inception.support.WebAnnoConst.INITIAL_CAS_PSEUDO_USER;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.FeatureStructure;
+import org.eclipse.inception.support.logging.LogMessage;
 
 import de.tudarmstadt.ukp.clarin.webanno.diag.repairs.Repair.Safe;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 @Safe(false)
 public class RemovePdfStructureFromNonInitialCasRepair

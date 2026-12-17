@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.annotation.layer.behavior;
 
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.selectOverlapping;
 import static org.apache.uima.fit.util.CasUtil.getType;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.selectOverlapping;
 
 import java.util.Arrays;
 

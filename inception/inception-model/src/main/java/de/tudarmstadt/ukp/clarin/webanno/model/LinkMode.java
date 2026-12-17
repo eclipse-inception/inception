@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.model;
 
-import de.tudarmstadt.ukp.inception.support.db.PersistentEnum;
+import org.eclipse.inception.support.db.PersistentEnum;
 
 /**
  * Link mode.

@@ -29,11 +29,11 @@ import static de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.open.Ann
 import static de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.open.AnnotationDocumentTableSortKeys.STATE;
 import static de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.open.AnnotationDocumentTableSortKeys.TOKENS;
 import static de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.open.AnnotationDocumentTableSortKeys.UPDATED;
-import static de.tudarmstadt.ukp.inception.support.lambda.HtmlElementEvents.INPUT_EVENT;
-import static de.tudarmstadt.ukp.inception.support.lambda.HtmlElementEvents.KEYDOWN_EVENT;
-import static de.tudarmstadt.ukp.inception.support.lambda.KeyCodes.ENTER;
 import static java.time.Duration.ofMillis;
 import static org.apache.wicket.event.Broadcast.BUBBLE;
+import static org.eclipse.inception.support.lambda.HtmlElementEvents.INPUT_EVENT;
+import static org.eclipse.inception.support.lambda.HtmlElementEvents.KEYDOWN_EVENT;
+import static org.eclipse.inception.support.lambda.KeyCodes.ENTER;
 
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
@@ -57,6 +57,10 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.model.ResourceModel;
 import org.danekja.java.util.function.serializable.SerializableFunction;
+import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
+import org.eclipse.inception.support.wicket.EmptyStateToolbar;
+import org.eclipse.inception.support.wicket.SymbolLambdaColumn;
+import org.eclipse.inception.support.wicket.WicketUtil;
 import org.wicketstuff.event.annotation.OnEvent;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
@@ -65,10 +69,6 @@ import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.annotation.filters.AnnotationDocumentFilterStateChanged;
 import de.tudarmstadt.ukp.inception.annotation.filters.AnnotationDocumentStateFilterPanel;
 import de.tudarmstadt.ukp.inception.search.DocumentStatistics;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
-import de.tudarmstadt.ukp.inception.support.wicket.EmptyStateToolbar;
-import de.tudarmstadt.ukp.inception.support.wicket.SymbolLambdaColumn;
-import de.tudarmstadt.ukp.inception.support.wicket.WicketUtil;
 
 public class AnnotationDocumentTable
     extends Panel

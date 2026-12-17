@@ -32,6 +32,7 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.request.Url;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.support.svelte.SvelteBehavior;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -41,7 +42,6 @@ import de.tudarmstadt.ukp.inception.assistant.AssistantWebsocketController;
 import de.tudarmstadt.ukp.inception.diam.editor.DiamAjaxBehavior;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditorManager;
-import de.tudarmstadt.ukp.inception.support.svelte.SvelteBehavior;
 import jakarta.servlet.ServletContext;
 
 public class AssistantPanel

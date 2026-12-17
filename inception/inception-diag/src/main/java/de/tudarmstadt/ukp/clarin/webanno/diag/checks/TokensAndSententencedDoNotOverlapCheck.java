@@ -27,11 +27,11 @@ import java.util.List;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.jcas.tcas.Annotation;
+import org.eclipse.inception.support.logging.LogMessage;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 public class TokensAndSententencedDoNotOverlapCheck
     implements Check

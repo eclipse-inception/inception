@@ -30,11 +30,11 @@ import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.danekja.java.util.function.serializable.SerializableSupplier;
+import org.eclipse.inception.support.svelte.SvelteBehavior;
 
 import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.config.DiffModeProperties;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.support.svelte.SvelteBehavior;
 
 /**
  * The strip between the two editors in diff mode, connecting corresponding parts of the documents.

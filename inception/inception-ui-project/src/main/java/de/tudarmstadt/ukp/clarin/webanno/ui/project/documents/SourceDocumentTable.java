@@ -24,12 +24,12 @@ import static de.tudarmstadt.ukp.clarin.webanno.ui.project.documents.SourceDocum
 import static de.tudarmstadt.ukp.clarin.webanno.ui.project.documents.SourceDocumentTableSortKeys.FORMAT;
 import static de.tudarmstadt.ukp.clarin.webanno.ui.project.documents.SourceDocumentTableSortKeys.NAME;
 import static de.tudarmstadt.ukp.clarin.webanno.ui.project.documents.SourceDocumentTableSortKeys.STATE;
-import static de.tudarmstadt.ukp.inception.support.lambda.HtmlElementEvents.INPUT_EVENT;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
 import static java.time.Duration.ofMillis;
 import static java.util.Arrays.asList;
 import static java.util.stream.Collectors.toList;
 import static org.apache.wicket.RuntimeConfigurationType.DEVELOPMENT;
+import static org.eclipse.inception.support.lambda.HtmlElementEvents.INPUT_EVENT;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
@@ -60,6 +60,14 @@ import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.util.resource.IResourceStream;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
+import org.eclipse.inception.support.lambda.LambdaAjaxLink;
+import org.eclipse.inception.support.wicket.AjaxDownloadLink;
+import org.eclipse.inception.support.wicket.EmptyStateToolbar;
+import org.eclipse.inception.support.wicket.PipedStreamResource;
+import org.eclipse.inception.support.wicket.SymbolLambdaColumn;
+import org.eclipse.inception.support.wicket.WicketExceptionUtil;
+import org.eclipse.inception.support.wicket.WicketUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.MediaType;
@@ -73,14 +81,6 @@ import de.tudarmstadt.ukp.inception.annotation.filters.SourceDocumentFilterState
 import de.tudarmstadt.ukp.inception.annotation.filters.SourceDocumentStateFilterPanel;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentStorageService;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxLink;
-import de.tudarmstadt.ukp.inception.support.wicket.AjaxDownloadLink;
-import de.tudarmstadt.ukp.inception.support.wicket.EmptyStateToolbar;
-import de.tudarmstadt.ukp.inception.support.wicket.PipedStreamResource;
-import de.tudarmstadt.ukp.inception.support.wicket.SymbolLambdaColumn;
-import de.tudarmstadt.ukp.inception.support.wicket.WicketExceptionUtil;
-import de.tudarmstadt.ukp.inception.support.wicket.WicketUtil;
 
 public class SourceDocumentTable
     extends Panel

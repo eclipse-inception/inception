@@ -23,11 +23,11 @@ package de.tudarmstadt.ukp.inception.conceptlinking.recommender;
 import static de.tudarmstadt.ukp.clarin.webanno.model.LinkMode.WITH_ROLE;
 import static de.tudarmstadt.ukp.inception.recommendation.api.recommender.TrainingCapability.TRAINING_SUPPORTED;
 import static de.tudarmstadt.ukp.inception.scheduling.ProgressScope.SCOPE_UNITS;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.selectAnnotationByAddr;
-import static de.tudarmstadt.ukp.inception.support.uima.Range.rangeCoveringAnnotations;
 import static java.util.Comparator.comparing;
 import static java.util.stream.Collectors.joining;
 import static org.apache.uima.cas.text.AnnotationPredicates.colocated;
+import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr;
+import static org.eclipse.inception.support.uima.Range.rangeCoveringAnnotations;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -38,6 +38,7 @@ import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.jcas.tcas.Annotation;
+import org.eclipse.inception.support.uima.Range;
 
 import de.tudarmstadt.ukp.inception.conceptlinking.service.ConceptLinkingService;
 import de.tudarmstadt.ukp.inception.kb.ConceptFeatureTraits;
@@ -56,7 +57,6 @@ import de.tudarmstadt.ukp.inception.recommendation.api.recommender.TrainingCapab
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 import de.tudarmstadt.ukp.inception.schema.api.feature.LinkWithRoleModel;
-import de.tudarmstadt.ukp.inception.support.uima.Range;
 
 public class NamedEntityLinker
     extends RecommendationEngine

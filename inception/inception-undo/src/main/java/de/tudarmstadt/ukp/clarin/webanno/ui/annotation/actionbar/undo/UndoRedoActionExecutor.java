@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo;
 
-import static de.tudarmstadt.ukp.inception.support.wicket.WicketExceptionUtil.handleException;
+import static org.eclipse.inception.support.wicket.WicketExceptionUtil.handleException;
 
 import java.io.IOException;
 import java.io.Serializable;
@@ -33,6 +33,7 @@ import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.feedback.IFeedback;
 import org.apache.wicket.request.cycle.RequestCycle;
+import org.eclipse.inception.support.logging.LogMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -41,7 +42,6 @@ import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.actions.Un
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 /**
  * Performs undo/redo against a given editor context.

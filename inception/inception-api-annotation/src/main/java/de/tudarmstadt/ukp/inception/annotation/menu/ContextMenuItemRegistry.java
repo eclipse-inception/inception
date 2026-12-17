@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.annotation.menu;
 
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint;
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
 
 public interface ContextMenuItemRegistry
     extends ExtensionPoint<ContextMenuItemContext, ContextMenuItemExtension>

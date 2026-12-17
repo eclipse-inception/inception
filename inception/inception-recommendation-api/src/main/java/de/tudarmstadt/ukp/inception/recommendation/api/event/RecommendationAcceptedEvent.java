@@ -21,11 +21,11 @@
 package de.tudarmstadt.ukp.inception.recommendation.api.event;
 
 import org.apache.uima.cas.AnnotationBaseFS;
+import org.eclipse.inception.support.uima.ICasUtil;
 import org.springframework.context.ApplicationEvent;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.inception.support.uima.ICasUtil;
 
 public class RecommendationAcceptedEvent
     extends ApplicationEvent

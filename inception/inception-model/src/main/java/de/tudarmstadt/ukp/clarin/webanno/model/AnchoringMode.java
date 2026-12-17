@@ -29,9 +29,8 @@ import java.lang.invoke.MethodHandles;
 import org.apache.commons.io.IOUtils;
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.util.resource.ResourceStreamNotFoundException;
-
-import de.tudarmstadt.ukp.inception.support.db.PersistentEnum;
-import de.tudarmstadt.ukp.inception.support.wicket.HasSymbol;
+import org.eclipse.inception.support.db.PersistentEnum;
+import org.eclipse.inception.support.wicket.HasSymbol;
 
 /**
  * Annotation anchoring mode.

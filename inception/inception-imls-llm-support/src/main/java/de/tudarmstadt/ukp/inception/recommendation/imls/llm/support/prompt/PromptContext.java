@@ -24,8 +24,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import org.apache.uima.cas.text.AnnotationFS;
-
-import de.tudarmstadt.ukp.inception.support.uima.Range;
+import org.eclipse.inception.support.uima.Range;
 
 public class PromptContext
 {

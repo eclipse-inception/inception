@@ -20,20 +20,20 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.diag.repairs;
 
-import static de.tudarmstadt.ukp.inception.support.logging.LogMessage.info;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.findAllFeatureStructures;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.getRealCas;
 import static java.lang.Math.max;
 import static java.lang.Math.min;
+import static org.eclipse.inception.support.logging.LogMessage.info;
+import static org.eclipse.inception.support.uima.ICasUtil.findAllFeatureStructures;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.getRealCas;
 
 import java.util.List;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.jcas.tcas.Annotation;
+import org.eclipse.inception.support.logging.LogMessage;
 
 import de.tudarmstadt.ukp.clarin.webanno.diag.repairs.Repair.Safe;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 /**
  * Clamps annotations whose offsets lie outside the document text - beyond its end or before its

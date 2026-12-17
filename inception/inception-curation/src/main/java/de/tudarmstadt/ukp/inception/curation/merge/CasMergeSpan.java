@@ -24,9 +24,9 @@ import static de.tudarmstadt.ukp.clarin.webanno.model.LinkMode.NONE;
 import static de.tudarmstadt.ukp.inception.curation.merge.CasMerge.copyFeatures;
 import static de.tudarmstadt.ukp.inception.curation.merge.CasMergeOperationResult.ResultState.CREATED;
 import static de.tudarmstadt.ukp.inception.curation.merge.CasMergeOperationResult.ResultState.UPDATED;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.getAddr;
 import static org.apache.uima.fit.util.CasUtil.selectAt;
 import static org.apache.uima.fit.util.CasUtil.selectCovered;
+import static org.eclipse.inception.support.uima.ICasUtil.getAddr;
 
 import java.util.stream.Stream;
 

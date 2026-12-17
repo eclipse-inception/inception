@@ -49,7 +49,8 @@ import java.util.function.Supplier;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
+import org.eclipse.inception.support.json.JSONUtil;
+
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;

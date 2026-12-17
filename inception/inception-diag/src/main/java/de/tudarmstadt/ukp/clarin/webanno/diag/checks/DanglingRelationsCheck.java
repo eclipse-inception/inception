@@ -22,7 +22,7 @@ package de.tudarmstadt.ukp.clarin.webanno.diag.checks;
 
 import static de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationLayerSupport.FEAT_REL_SOURCE;
 import static de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationLayerSupport.FEAT_REL_TARGET;
-import static de.tudarmstadt.ukp.inception.support.logging.LogLevel.INFO;
+import static org.eclipse.inception.support.logging.LogLevel.INFO;
 
 import java.util.HashMap;
 import java.util.List;
@@ -31,12 +31,12 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.Feature;
 import org.apache.uima.cas.Type;
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.support.logging.LogMessage;
+import org.eclipse.inception.support.uima.ICasUtil;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationAdapter;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
-import de.tudarmstadt.ukp.inception.support.uima.ICasUtil;
 
 /**
  * Checks if there are any relations that do not have a source or target. Note that relations

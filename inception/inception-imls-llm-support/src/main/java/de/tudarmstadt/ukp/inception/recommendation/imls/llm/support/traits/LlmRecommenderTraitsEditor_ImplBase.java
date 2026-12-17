@@ -20,12 +20,12 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.traits;
 
-import static de.tudarmstadt.ukp.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhenNot;
-import static de.tudarmstadt.ukp.inception.support.wicket.WicketUtil.wrapInTryCatch;
 import static java.lang.String.format;
 import static java.util.Collections.emptyList;
+import static org.eclipse.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhenNot;
+import static org.eclipse.inception.support.wicket.WicketUtil.wrapInTryCatch;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -46,6 +46,9 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.model.util.ListModel;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
+import org.eclipse.inception.support.lambda.LambdaBehavior;
+import org.eclipse.inception.support.markdown.MarkdownLabel;
 import org.wicketstuff.kendo.ui.KendoUIBehavior;
 import org.wicketstuff.kendo.ui.form.combobox.ComboBox;
 import org.wicketstuff.kendo.ui.form.combobox.ComboBoxBehavior;
@@ -60,9 +63,6 @@ import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.prompt.Promp
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.response.ExtractionModeSelect;
 import de.tudarmstadt.ukp.inception.security.client.auth.AuthenticationTraitsEditor;
 import de.tudarmstadt.ukp.inception.security.client.auth.NoAuthenticationTraitsEditor;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior;
-import de.tudarmstadt.ukp.inception.support.markdown.MarkdownLabel;
 
 public abstract class LlmRecommenderTraitsEditor_ImplBase
     extends AbstractTraitsEditor

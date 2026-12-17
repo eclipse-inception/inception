@@ -20,14 +20,14 @@
  */
 package de.tudarmstadt.ukp.inception.ui.core.dashboard.admin.users;
 
-import static de.tudarmstadt.ukp.inception.support.lambda.HtmlElementEvents.INPUT_EVENT;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
 import static de.tudarmstadt.ukp.inception.ui.core.dashboard.admin.users.UserTableSortKeys.CREATED;
 import static de.tudarmstadt.ukp.inception.ui.core.dashboard.admin.users.UserTableSortKeys.LAST_LOGIN;
 import static de.tudarmstadt.ukp.inception.ui.core.dashboard.admin.users.UserTableSortKeys.STATE;
 import static de.tudarmstadt.ukp.inception.ui.core.dashboard.admin.users.UserTableSortKeys.UI_NAME;
 import static java.time.Duration.ofMillis;
 import static java.util.stream.Collectors.toList;
+import static org.eclipse.inception.support.lambda.HtmlElementEvents.INPUT_EVENT;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -51,14 +51,14 @@ import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
+import org.eclipse.inception.support.lambda.LambdaAjaxLink;
+import org.eclipse.inception.support.wicket.SymbolLambdaColumn;
 import org.wicketstuff.event.annotation.OnEvent;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.behavior.CssClassNameAppender;
 import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxLink;
-import de.tudarmstadt.ukp.inception.support.wicket.SymbolLambdaColumn;
 
 public class UserTable
     extends Panel

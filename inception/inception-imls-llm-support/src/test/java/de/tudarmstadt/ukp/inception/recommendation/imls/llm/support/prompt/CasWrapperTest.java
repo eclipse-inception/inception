@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.prompt;
 
-import static de.tudarmstadt.ukp.inception.support.uima.AnnotationBuilder.buildAnnotation;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.support.uima.AnnotationBuilder.buildAnnotation;
 
 import java.util.Map;
 

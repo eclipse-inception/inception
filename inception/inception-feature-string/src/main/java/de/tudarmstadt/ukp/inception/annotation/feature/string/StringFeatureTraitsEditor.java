@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.annotation.feature.string;
 
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.util.Arrays;
 
@@ -37,6 +37,7 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.wicketstuff.jquery.core.Options;
 import org.wicketstuff.kendo.ui.form.NumberTextField;
 
@@ -48,7 +49,6 @@ import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 import de.tudarmstadt.ukp.inception.schema.api.feature.RecommendableFeatureTrait;
 import de.tudarmstadt.ukp.inception.schema.api.feature.RetainSuggestionInfoPanel;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 
 public class StringFeatureTraitsEditor
     extends GenericPanel<AnnotationFeature>

@@ -22,8 +22,6 @@ package de.tudarmstadt.ukp.clarin.webanno.brat.render;
 
 import static de.tudarmstadt.ukp.clarin.webanno.brat.schema.BratSchemaGeneratorImpl.getBratTypeName;
 import static de.tudarmstadt.ukp.clarin.webanno.model.ScriptDirection.RTL;
-import static de.tudarmstadt.ukp.inception.support.text.TrimUtils.trim;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 import static java.lang.Character.isWhitespace;
 import static java.lang.Character.toTitleCase;
 import static java.util.Arrays.asList;
@@ -35,6 +33,8 @@ import static org.apache.uima.cas.text.AnnotationPredicates.overlappingAtBegin;
 import static org.apache.uima.cas.text.AnnotationPredicates.overlappingAtEnd;
 import static org.apache.uima.fit.util.CasUtil.getType;
 import static org.apache.uima.fit.util.CasUtil.select;
+import static org.eclipse.inception.support.text.TrimUtils.trim;
+import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 
 import java.lang.invoke.MethodHandles;
 import java.text.BreakIterator;
@@ -46,6 +46,7 @@ import java.util.Map;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.support.text.TextUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -70,7 +71,6 @@ import de.tudarmstadt.ukp.inception.rendering.vmodel.VDocument;
 import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 import de.tudarmstadt.ukp.inception.rendering.vmodel.VSentenceMarker;
 import de.tudarmstadt.ukp.inception.rendering.vmodel.VTextMarker;
-import de.tudarmstadt.ukp.inception.support.text.TextUtils;
 
 /**
  * Render documents using brat. This class converts a UIMA annotation representation into the object

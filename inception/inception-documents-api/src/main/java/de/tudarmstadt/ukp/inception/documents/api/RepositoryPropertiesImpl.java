@@ -22,12 +22,11 @@ package de.tudarmstadt.ukp.inception.documents.api;
 
 import java.io.File;
 
+import org.eclipse.inception.support.SettingsUtil;
+import org.eclipse.inception.support.logging.Logging;
 import org.slf4j.MDC;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.jmx.export.annotation.ManagedResource;
-
-import de.tudarmstadt.ukp.inception.support.SettingsUtil;
-import de.tudarmstadt.ukp.inception.support.logging.Logging;
 
 /**
  * <p>

@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.annotation.feature.link.recommender;
 
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 import static org.apache.uima.fit.util.CasUtil.select;
+import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 
 import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;

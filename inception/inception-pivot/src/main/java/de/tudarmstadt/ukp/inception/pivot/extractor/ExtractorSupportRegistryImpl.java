@@ -22,13 +22,13 @@ package de.tudarmstadt.ukp.inception.pivot.extractor;
 
 import java.util.List;
 
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 
 import de.tudarmstadt.ukp.inception.pivot.api.extractor.ExtractorBinding;
 import de.tudarmstadt.ukp.inception.pivot.api.extractor.ExtractorSupport;
 import de.tudarmstadt.ukp.inception.pivot.api.extractor.ExtractorSupportRegistry;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 
 public class ExtractorSupportRegistryImpl
     extends ExtensionPoint_ImplBase<ExtractorBinding, ExtractorSupport>

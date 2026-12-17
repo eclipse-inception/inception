@@ -31,11 +31,11 @@ import static de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationPrefe
 import static de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationPreference.SIDEBAR_SIZE_MIN;
 import static de.tudarmstadt.ukp.inception.rendering.selection.FocusPosition.CENTERED;
 import static de.tudarmstadt.ukp.inception.rendering.selection.FocusPosition.TOP;
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.CURATION_USER;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
 import static java.lang.String.format;
 import static java.util.stream.Collectors.joining;
 import static org.apache.wicket.event.Broadcast.BREADTH;
+import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.io.IOException;
 import java.io.Serializable;
@@ -61,6 +61,9 @@ import org.apache.wicket.request.flow.RedirectToUrlException;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.util.string.StringValue;
+import org.eclipse.inception.support.kendo.AjaxSplitterBehavior;
+import org.eclipse.inception.support.spring.ApplicationEventPublisherHolder;
+import org.eclipse.inception.support.wicket.UrlFragmentBehavior;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeansException;
@@ -109,9 +112,6 @@ import de.tudarmstadt.ukp.inception.rendering.selection.AnnotatorViewportChanged
 import de.tudarmstadt.ukp.inception.rendering.selection.EditorContentReplacedEvent;
 import de.tudarmstadt.ukp.inception.rendering.selection.EditorSetChangedEvent;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.support.kendo.AjaxSplitterBehavior;
-import de.tudarmstadt.ukp.inception.support.spring.ApplicationEventPublisherHolder;
-import de.tudarmstadt.ukp.inception.support.wicket.UrlFragmentBehavior;
 
 public abstract class AnnotationPageBase2
     extends AnnotationPageBase

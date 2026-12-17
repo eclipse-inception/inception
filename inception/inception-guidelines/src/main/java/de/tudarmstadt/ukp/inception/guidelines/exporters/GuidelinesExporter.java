@@ -28,6 +28,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
+import org.eclipse.inception.support.io.ZipUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -40,7 +41,6 @@ import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.guidelines.GuidelinesService;
 import de.tudarmstadt.ukp.inception.guidelines.InvalidGuidelineException;
 import de.tudarmstadt.ukp.inception.guidelines.config.GuidelinesServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.support.io.ZipUtils;
 
 /**
  * <p>

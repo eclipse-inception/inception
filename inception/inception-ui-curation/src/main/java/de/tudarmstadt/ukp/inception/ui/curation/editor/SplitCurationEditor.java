@@ -24,7 +24,7 @@ import static de.tudarmstadt.ukp.inception.ui.curation.editor.SplitCurationEdito
 import static de.tudarmstadt.ukp.inception.ui.curation.editor.SplitCurationEditorLayoutState.EDITOR_SIZE_MAX;
 import static de.tudarmstadt.ukp.inception.ui.curation.editor.SplitCurationEditorLayoutState.EDITOR_SIZE_MIN;
 import static de.tudarmstadt.ukp.inception.ui.curation.editor.SplitCurationEditorLayoutState.KEY_SPLIT_CURATION_EDITOR_LAYOUT_STATE;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.util.LinkedList;
 import java.util.Optional;
@@ -36,6 +36,7 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.util.ListModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.support.kendo.AjaxSplitterBehavior;
 import org.apache.wicket.markup.head.IHeaderResponse;
 import org.wicketstuff.jquery.core.Options;
 
@@ -54,7 +55,6 @@ import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditorManager;
 import de.tudarmstadt.ukp.inception.rendering.selection.EditorContentReplacedEvent;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.support.kendo.AjaxSplitterBehavior;
 
 /**
  * Editor showing the curation document and the annotators' documents in a split pane.

@@ -20,9 +20,9 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.api.annotation.coloring;
 
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.enabledWhen;
 import static java.util.Collections.swap;
 import static org.apache.commons.lang3.StringUtils.isBlank;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.enabledWhen;
 
 import java.util.List;
 import java.util.Map;
@@ -43,15 +43,15 @@ import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.validation.validator.PatternValidator;
+import org.eclipse.inception.support.Coloring;
+import org.eclipse.inception.support.lambda.LambdaAjaxLink;
+import org.eclipse.inception.support.lambda.LambdaAjaxSubmitLink;
 
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.form.ColorPickerTextField;
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.inception.rendering.coloring.ColoringRule;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupportRegistry;
-import de.tudarmstadt.ukp.inception.support.Coloring;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxLink;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxSubmitLink;
 
 /**
  * Can be added to a feature support traits editor to configure coloring rules.

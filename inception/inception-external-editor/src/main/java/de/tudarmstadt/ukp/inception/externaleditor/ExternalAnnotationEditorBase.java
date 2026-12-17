@@ -21,14 +21,14 @@
 package de.tudarmstadt.ukp.inception.externaleditor;
 
 import static de.tudarmstadt.ukp.clarin.webanno.security.WicketSecurityUtils.getCsrfTokenFromSession;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
-import static de.tudarmstadt.ukp.inception.support.wicket.ServletContextUtils.referenceToUrl;
-import static de.tudarmstadt.ukp.inception.support.wicket.WicketUtil.wrapInTryCatch;
 import static de.tudarmstadt.ukp.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 import static java.lang.String.format;
 import static java.lang.invoke.MethodHandles.lookup;
 import static org.apache.wicket.markup.head.JavaScriptHeaderItem.forReference;
 import static org.apache.wicket.markup.head.OnDomReadyHeaderItem.forScript;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
+import static org.eclipse.inception.support.wicket.ServletContextUtils.referenceToUrl;
+import static org.eclipse.inception.support.wicket.WicketUtil.wrapInTryCatch;
 import static org.slf4j.LoggerFactory.getLogger;
 
 import java.io.IOException;
@@ -46,10 +46,12 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.request.Url;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.support.json.JSONUtil;
+import org.eclipse.inception.support.uima.Range;
+import org.eclipse.inception.support.wicket.ContextMenu;
 import org.slf4j.Logger;
 
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7CssReference;
-import de.tudarmstadt.ukp.inception.support.uima.Range;
 import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasProvider;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
@@ -82,8 +84,6 @@ import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditor;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditorManager;
 import de.tudarmstadt.ukp.inception.rendering.selection.ScrollToEvent;
 import de.tudarmstadt.ukp.inception.rendering.vmodel.VRange;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
-import de.tudarmstadt.ukp.inception.support.wicket.ContextMenu;
 import jakarta.servlet.ServletContext;
 
 public abstract class ExternalAnnotationEditorBase

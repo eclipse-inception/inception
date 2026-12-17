@@ -37,6 +37,7 @@ import javax.xml.bind.JAXBException;
 import javax.xml.stream.XMLStreamException;
 
 import org.apache.uima.UIMAException;
+import org.eclipse.inception.support.uima.WebAnnoCasUtil;
 
 import de.tudarmstadt.ukp.inception.externalsearch.ExternalSearchProvider;
 import de.tudarmstadt.ukp.inception.externalsearch.ExternalSearchResult;
@@ -47,7 +48,6 @@ import de.tudarmstadt.ukp.inception.externalsearch.pubmed.traits.PubMedProviderT
 import de.tudarmstadt.ukp.inception.io.bioc.BioCFormatSupport;
 import de.tudarmstadt.ukp.inception.io.bioc.model.BioCToCas;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil;
 
 public class PubMedCentralProvider
     implements ExternalSearchProvider<PubMedProviderTraits>

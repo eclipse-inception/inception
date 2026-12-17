@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.documents.cli;
 
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.fromJsonString;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.support.json.JSONUtil.fromJsonString;
 
 import java.util.Date;
 import java.util.List;

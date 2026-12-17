@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.scheduling;
 
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
+import org.eclipse.inception.support.logging.LogMessage;
 
 public interface ProgressUpdate
 {

@@ -20,7 +20,6 @@
  */
 package de.tudarmstadt.ukp.inception.ui.core.dashboard.admin.dashlet;
 
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
 import static java.util.Arrays.asList;
 import static java.util.Collections.list;
 import static java.util.Locale.ROOT;
@@ -30,6 +29,7 @@ import static org.apache.commons.lang3.StringUtils.startsWith;
 import static org.apache.commons.lang3.StringUtils.startsWithAny;
 import static org.apache.commons.lang3.StringUtils.substringBefore;
 import static org.apache.wicket.RuntimeConfigurationType.DEVELOPMENT;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.lang.invoke.MethodHandles;
 import java.net.URL;
@@ -51,6 +51,8 @@ import org.apache.wicket.model.StringResourceModel;
 import org.apache.wicket.protocol.http.servlet.ServletWebRequest;
 import org.apache.wicket.request.Url;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.support.markdown.MarkdownLabel;
+import org.eclipse.inception.support.spring.ApplicationContextProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory;
@@ -59,8 +61,6 @@ import org.springframework.web.filter.ForwardedHeaderFilter;
 import org.wicketstuff.event.annotation.OnEvent;
 
 import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
-import de.tudarmstadt.ukp.inception.support.markdown.MarkdownLabel;
-import de.tudarmstadt.ukp.inception.support.spring.ApplicationContextProvider;
 import de.tudarmstadt.ukp.inception.ui.core.dashboard.admin.dashlet.ClientUrlAjaxBehavior.ClientUrlChangedEvent;
 import de.tudarmstadt.ukp.inception.ui.core.dashboard.dashlet.Dashlet_ImplBase;
 

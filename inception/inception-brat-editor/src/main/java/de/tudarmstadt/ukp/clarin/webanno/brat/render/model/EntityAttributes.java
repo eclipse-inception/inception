@@ -23,12 +23,13 @@ package de.tudarmstadt.ukp.clarin.webanno.brat.render.model;
 import static org.apache.commons.lang3.StringUtils.removeEnd;
 import static org.apache.commons.lang3.StringUtils.removeStart;
 
+import org.eclipse.inception.support.json.NumericBooleanSerializer;
+
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
-import de.tudarmstadt.ukp.inception.support.json.NumericBooleanSerializer;
 import tools.jackson.databind.annotation.JsonSerialize;
 
 /**

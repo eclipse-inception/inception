@@ -20,9 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.ui.core.config;
 
-import static de.tudarmstadt.ukp.inception.support.logging.Logging.KEY_PROJECT_ID;
-import static de.tudarmstadt.ukp.inception.support.logging.Logging.KEY_REPOSITORY_PATH;
-import static de.tudarmstadt.ukp.inception.support.logging.Logging.KEY_USERNAME;
+import static org.eclipse.inception.support.logging.Logging.KEY_PROJECT_ID;
+import static org.eclipse.inception.support.logging.Logging.KEY_REPOSITORY_PATH;
+import static org.eclipse.inception.support.logging.Logging.KEY_USERNAME;
 
 import org.slf4j.MDC;
 

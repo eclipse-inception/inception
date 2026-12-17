@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.diam.editor.actions;
 
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 
 import java.io.IOException;
 import java.util.List;
@@ -29,6 +29,9 @@ import java.util.List;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.feedback.IFeedback;
 import org.apache.wicket.request.IRequestParameters;
+import org.eclipse.inception.support.lambda.LambdaMenuItem;
+import org.eclipse.inception.support.lambda.MenuCategoryHeader;
+import org.eclipse.inception.support.spring.ApplicationContextProvider;
 import org.springframework.core.annotation.Order;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.exception.IllegalPlacementException;
@@ -48,9 +51,6 @@ import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
 import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaMenuItem;
-import de.tudarmstadt.ukp.inception.support.lambda.MenuCategoryHeader;
-import de.tudarmstadt.ukp.inception.support.spring.ApplicationContextProvider;
 
 /**
  * <p>

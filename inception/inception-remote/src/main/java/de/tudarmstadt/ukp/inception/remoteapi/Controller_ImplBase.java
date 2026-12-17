@@ -21,13 +21,13 @@
 package de.tudarmstadt.ukp.inception.remoteapi;
 
 import static de.tudarmstadt.ukp.clarin.webanno.webapp.remoteapi.aero.model.RMessageLevel.ERROR;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.forceOverwriteSofa;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.selectSentences;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.selectTokens;
 import static java.io.File.createTempFile;
 import static java.util.stream.Collectors.toList;
 import static org.apache.commons.io.FilenameUtils.getExtension;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
+import static org.eclipse.inception.support.uima.ICasUtil.forceOverwriteSofa;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.selectSentences;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.selectTokens;
 import static org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR;
 import static org.springframework.http.HttpStatus.OK;
 import static org.springframework.http.MediaType.APPLICATION_JSON;

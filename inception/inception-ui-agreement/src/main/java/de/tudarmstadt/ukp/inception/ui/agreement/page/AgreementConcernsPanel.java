@@ -23,9 +23,9 @@ package de.tudarmstadt.ukp.inception.ui.agreement.page;
 import static de.tudarmstadt.ukp.clarin.webanno.agreement.diagnostics.AgreementConcerns.suggestSegmentationMeasures;
 import static de.tudarmstadt.ukp.clarin.webanno.agreement.diagnostics.AgreementDiagnosticType.BOUNDARY_DISAGREEMENT;
 import static de.tudarmstadt.ukp.clarin.webanno.agreement.measures.AgreementMeasureParadigm.CODING;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
 import static java.lang.Math.round;
 import static java.util.Collections.emptyList;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -44,6 +44,7 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.LambdaModel;
 import org.apache.wicket.model.StringResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 
 import de.tudarmstadt.ukp.clarin.webanno.agreement.AgreementResult_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.config.AgreementDiagnosticsProperties;
@@ -54,7 +55,6 @@ import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.AgreementMeasureSupp
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.AgreementMeasureSupportRegistry;
 import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxLink;
 
 /**
  * Collapsible panel reporting characteristics of the annotated data that affect how the agreement

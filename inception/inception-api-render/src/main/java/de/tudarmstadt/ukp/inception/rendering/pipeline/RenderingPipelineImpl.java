@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.rendering.pipeline;
 
-import static de.tudarmstadt.ukp.inception.support.wicket.WicketUtil.serverTiming;
 import static java.lang.System.currentTimeMillis;
+import static org.eclipse.inception.support.wicket.WicketUtil.serverTiming;
 
 import java.lang.invoke.MethodHandles;
 

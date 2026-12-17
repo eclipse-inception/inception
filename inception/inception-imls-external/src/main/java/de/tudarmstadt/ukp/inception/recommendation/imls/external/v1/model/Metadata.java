@@ -20,9 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.imls.external.v1.model;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import org.eclipse.inception.support.uima.Range;
 
-import de.tudarmstadt.ukp.inception.support.uima.Range;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class Metadata
 {

@@ -26,10 +26,10 @@ import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.extensions.markup.html.repeater.data.grid.ICellPopulator;
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.support.wicket.SymbolLambdaColumn;
+import org.eclipse.inception.support.wicket.resource.Strings;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.behavior.CssClassNameAppender;
-import de.tudarmstadt.ukp.inception.support.wicket.SymbolLambdaColumn;
-import de.tudarmstadt.ukp.inception.support.wicket.resource.Strings;
 
 /**
  * The document state column of the dynamic workload management page. Besides the state symbol, it

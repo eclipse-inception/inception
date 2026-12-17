@@ -22,12 +22,12 @@ package de.tudarmstadt.ukp.clarin.webanno.diag;
 
 import java.util.List;
 
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 
 import de.tudarmstadt.ukp.clarin.webanno.diag.checks.Check;
 import de.tudarmstadt.ukp.clarin.webanno.diag.config.CasDoctorAutoConfiguration;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 
 /**
  * <p>

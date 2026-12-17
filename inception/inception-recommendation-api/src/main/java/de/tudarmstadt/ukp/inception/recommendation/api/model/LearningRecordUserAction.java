@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.api.model;
 
-import de.tudarmstadt.ukp.inception.support.db.PersistentEnum;
+import org.eclipse.inception.support.db.PersistentEnum;
 
 public enum LearningRecordUserAction
     implements PersistentEnum

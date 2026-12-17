@@ -20,12 +20,12 @@
  */
 package de.tudarmstadt.ukp.inception.project.export;
 
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.CURATION_USER;
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.INITIAL_CAS_PSEUDO_USER;
 import static java.util.Arrays.asList;
 import static java.util.stream.Collectors.toList;
 import static org.apache.commons.io.FilenameUtils.removeExtension;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
+import static org.eclipse.inception.support.WebAnnoConst.INITIAL_CAS_PSEUDO_USER;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.when;

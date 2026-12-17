@@ -25,9 +25,9 @@ import java.util.Optional;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.request.resource.ResourceReference;
+import org.eclipse.inception.support.extensionpoint.Extension;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.Extension;
 
 public interface BulkProcessor
     extends Extension<Project>

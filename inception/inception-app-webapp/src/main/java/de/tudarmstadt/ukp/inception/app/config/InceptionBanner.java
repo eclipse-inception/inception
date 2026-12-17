@@ -22,13 +22,12 @@ package de.tudarmstadt.ukp.inception.app.config;
 
 import java.io.PrintStream;
 
+import org.eclipse.inception.support.SettingsUtil;
 import org.springframework.boot.Banner;
 import org.springframework.boot.ansi.AnsiColor;
 import org.springframework.boot.ansi.AnsiOutput;
 import org.springframework.boot.ansi.AnsiStyle;
 import org.springframework.core.env.Environment;
-
-import de.tudarmstadt.ukp.inception.support.SettingsUtil;
 
 public class InceptionBanner
     implements Banner

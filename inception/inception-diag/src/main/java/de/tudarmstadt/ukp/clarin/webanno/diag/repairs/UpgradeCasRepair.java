@@ -21,8 +21,8 @@
 package de.tudarmstadt.ukp.clarin.webanno.diag.repairs;
 
 import static de.tudarmstadt.ukp.clarin.webanno.diag.checks.UnreachableAnnotationsCheck.countFeatureStructures;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.getRealCas;
 import static org.apache.uima.cas.impl.Serialization.serializeCASComplete;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.getRealCas;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
@@ -32,14 +32,14 @@ import org.apache.uima.UIMAException;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.impl.CASCompleteSerializer;
 import org.apache.uima.cas.impl.CASImpl;
+import org.eclipse.inception.support.logging.LogMessage;
+import org.eclipse.inception.support.uima.WebAnnoCasUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.clarin.webanno.diag.repairs.Repair.Safe;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
-import de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil;
 
 /**
  * Ensures that the CAS is up-to-date with the project type system. It performs the same operation

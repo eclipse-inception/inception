@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.pivot.table;
 
-import static de.tudarmstadt.ukp.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
+import static org.eclipse.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -41,12 +41,12 @@ import org.apache.wicket.model.LambdaModel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.util.resource.IResourceStream;
+import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
+import org.eclipse.inception.support.wicket.AjaxDownloadLink;
+import org.eclipse.inception.support.wicket.PipedStreamResource;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.navigation.ajax.BootstrapAjaxPagingNavigator;
 import de.tudarmstadt.ukp.inception.pivot.api.aggregator.CellRenderer;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
-import de.tudarmstadt.ukp.inception.support.wicket.AjaxDownloadLink;
-import de.tudarmstadt.ukp.inception.support.wicket.PipedStreamResource;
 
 public class PivotTable<A extends Serializable, T>
     extends Panel

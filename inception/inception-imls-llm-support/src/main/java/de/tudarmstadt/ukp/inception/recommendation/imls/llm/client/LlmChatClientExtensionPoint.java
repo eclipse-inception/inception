@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.imls.llm.client;
 
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint;
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
 
 public interface LlmChatClientExtensionPoint
     extends ExtensionPoint<LlmEndpoint, LlmChatClient>

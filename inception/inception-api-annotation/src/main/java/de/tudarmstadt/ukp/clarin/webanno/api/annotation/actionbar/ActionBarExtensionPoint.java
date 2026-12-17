@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar;
 
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint;
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
 
 public interface ActionBarExtensionPoint
     extends ExtensionPoint<ActionBarContext, ActionBarExtension>

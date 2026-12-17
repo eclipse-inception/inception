@@ -44,12 +44,12 @@ import java.util.jar.Manifest;
 import java.util.zip.CRC32;
 import java.util.zip.ZipFile;
 
+import org.eclipse.inception.support.json.JSONUtil;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import de.tudarmstadt.ukp.inception.build.legal.LegalDocumentationGenerator.Conclusion;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 import picocli.CommandLine;
 import tools.jackson.databind.JsonNode;
 

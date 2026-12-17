@@ -26,8 +26,8 @@ import static de.tudarmstadt.ukp.inception.io.pdf.visual.PdfVModelUtils.contains
 import static de.tudarmstadt.ukp.inception.io.pdf.visual.PdfVModelUtils.transferPdfDocumentStructure;
 import static de.tudarmstadt.ukp.inception.io.xml.dkprocore.XmlNodeUtils.containsXmlDocumentStructure;
 import static de.tudarmstadt.ukp.inception.io.xml.dkprocore.XmlNodeUtils.transferXmlDocumentStructure;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.createCasCopy;
 import static org.apache.uima.fit.factory.AnalysisEngineFactory.createEngineDescription;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.createCasCopy;
 
 import java.io.File;
 import java.io.IOException;

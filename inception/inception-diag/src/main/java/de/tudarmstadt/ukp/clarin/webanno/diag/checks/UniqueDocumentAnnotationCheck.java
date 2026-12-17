@@ -24,9 +24,9 @@ import java.util.List;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.jcas.tcas.DocumentAnnotation;
+import org.eclipse.inception.support.logging.LogMessage;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 /**
  * Checks that there is only a single {@link DocumentAnnotation} (or subclass) in the CAS.

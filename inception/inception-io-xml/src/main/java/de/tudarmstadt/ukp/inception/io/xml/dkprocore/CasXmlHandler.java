@@ -41,12 +41,12 @@ import org.dkpro.core.api.xml.type.XmlDocument;
 import org.dkpro.core.api.xml.type.XmlElement;
 import org.dkpro.core.api.xml.type.XmlNode;
 import org.dkpro.core.api.xml.type.XmlTextNode;
+import org.eclipse.inception.support.uima.SegmentationUtils;
 import org.xml.sax.Attributes;
 import org.xml.sax.SAXException;
 import org.xml.sax.helpers.DefaultHandler;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
-import de.tudarmstadt.ukp.inception.support.uima.SegmentationUtils;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 
 public class CasXmlHandler

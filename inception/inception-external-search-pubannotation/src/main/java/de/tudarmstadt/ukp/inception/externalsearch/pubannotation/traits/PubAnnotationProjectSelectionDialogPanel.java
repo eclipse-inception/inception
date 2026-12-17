@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.externalsearch.pubannotation.traits;
 
-import static de.tudarmstadt.ukp.inception.support.lambda.HtmlElementEvents.INPUT_EVENT;
 import static java.util.Comparator.comparing;
+import static org.eclipse.inception.support.lambda.HtmlElementEvents.INPUT_EVENT;
 
 import java.util.List;
 import java.util.Locale;
@@ -38,10 +38,10 @@ import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.LambdaModel;
 import org.apache.wicket.model.PropertyModel;
 import org.danekja.java.util.function.serializable.SerializableBiConsumer;
+import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
+import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 
 import de.tudarmstadt.ukp.inception.externalsearch.pubannotation.model.PubAnnotationProject;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxLink;
 
 public class PubAnnotationProjectSelectionDialogPanel
     extends Panel

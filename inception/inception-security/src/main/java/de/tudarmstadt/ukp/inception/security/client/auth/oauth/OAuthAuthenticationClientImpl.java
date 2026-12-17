@@ -34,7 +34,7 @@ import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import de.tudarmstadt.ukp.inception.support.http.HttpClientImplBase;
+import org.eclipse.inception.support.http.HttpClientImplBase;
 
 public class OAuthAuthenticationClientImpl
     extends HttpClientImplBase

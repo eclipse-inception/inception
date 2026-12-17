@@ -22,12 +22,12 @@ package de.tudarmstadt.ukp.inception.annotation.layer.chain.log;
 
 import java.io.IOException;
 
+import org.eclipse.inception.support.json.JSONUtil;
 import org.springframework.stereotype.Component;
 
 import de.tudarmstadt.ukp.inception.annotation.layer.chain.api.event.ChainSpanEvent;
 import de.tudarmstadt.ukp.inception.log.adapter.EventLoggingAdapter;
 import de.tudarmstadt.ukp.inception.log.model.AnnotationDetails;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 @Component
 public class ChainSpanEventAdapter

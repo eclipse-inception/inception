@@ -27,13 +27,14 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 
+import org.eclipse.inception.support.json.JSONUtil;
+
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.assistant.CommandDispatcher;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.AnnotationEditorContext;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ToolInvoker;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ToolDescriptor;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 import tools.jackson.databind.JsonNode;
 
 /**

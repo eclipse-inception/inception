@@ -46,6 +46,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.apache.commons.lang3.Validate;
 import org.apache.uima.cas.AnnotationBaseFS;
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.support.WebAnnoConst;
+import org.eclipse.inception.support.logging.LogMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -73,8 +75,6 @@ import de.tudarmstadt.ukp.inception.scheduling.ProjectTask;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.FeatureValueUpdateContext;
-import de.tudarmstadt.ukp.inception.support.WebAnnoConst;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 public class BulkPredictionTask
     extends RecommendationTask_ImplBase

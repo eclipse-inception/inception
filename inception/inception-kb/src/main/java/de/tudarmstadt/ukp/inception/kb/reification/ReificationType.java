@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.kb.reification;
 
-import de.tudarmstadt.ukp.inception.support.db.PersistentEnumUserType;
+import org.eclipse.inception.support.db.PersistentEnumUserType;
 
 /**
  * Implementation of {@link PersistentEnumUserType}

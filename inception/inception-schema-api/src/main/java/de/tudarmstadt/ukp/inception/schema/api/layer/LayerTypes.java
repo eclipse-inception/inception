@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.schema.api.layer;
 
-import de.tudarmstadt.ukp.inception.support.WebAnnoConst;
+import org.eclipse.inception.support.WebAnnoConst;
 
 /**
  * @deprecated Use the {@code TYPE} constant of the appropriate layer support if at all possible!

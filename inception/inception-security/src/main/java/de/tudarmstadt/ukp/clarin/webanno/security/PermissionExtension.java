@@ -22,9 +22,8 @@ package de.tudarmstadt.ukp.clarin.webanno.security;
 
 import java.io.Serializable;
 
+import org.eclipse.inception.support.extensionpoint.Extension;
 import org.springframework.security.core.Authentication;
-
-import de.tudarmstadt.ukp.inception.support.extensionpoint.Extension;
 
 public interface PermissionExtension<D, P>
     extends Extension<Object>

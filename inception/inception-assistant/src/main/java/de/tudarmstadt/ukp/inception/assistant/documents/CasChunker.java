@@ -25,11 +25,11 @@ import java.util.List;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.jcas.tcas.Annotation;
+import org.eclipse.inception.support.text.TrimUtils;
 
 import com.knuddels.jtokkit.api.Encoding;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
-import de.tudarmstadt.ukp.inception.support.text.TrimUtils;
 
 public class CasChunker
     implements Chunker<CAS>

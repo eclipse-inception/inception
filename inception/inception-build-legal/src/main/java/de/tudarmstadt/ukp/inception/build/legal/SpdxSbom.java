@@ -22,12 +22,12 @@ package de.tudarmstadt.ukp.inception.build.legal;
 
 import static de.tudarmstadt.ukp.inception.build.legal.LegalDocumentationGenerator.embeddedLicense;
 import static de.tudarmstadt.ukp.inception.build.legal.LegalDocumentationGenerator.licenseExpression;
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.getObjectMapper;
 import static java.lang.String.join;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.time.ZoneOffset.UTC;
 import static java.time.format.DateTimeFormatter.ofPattern;
 import static java.util.regex.Pattern.compile;
+import static org.eclipse.inception.support.json.JSONUtil.getObjectMapper;
 
 import java.io.IOException;
 import java.time.Instant;
@@ -39,11 +39,12 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.regex.Pattern;
 
+import org.eclipse.inception.support.about.SpdxPackage;
+
 import com.networknt.schema.SchemaRegistry;
 import com.networknt.schema.dialect.Dialects;
 
 import de.tudarmstadt.ukp.inception.build.legal.LegalDocumentationGenerator.Component;
-import de.tudarmstadt.ukp.inception.support.about.SpdxPackage;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.ObjectNode;
 

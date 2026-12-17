@@ -21,12 +21,12 @@
 package de.tudarmstadt.ukp.inception.assistant;
 
 import static de.tudarmstadt.ukp.inception.assistant.model.MChatRoles.USER;
-import static de.tudarmstadt.ukp.inception.support.logging.Logging.KEY_PROJECT_ID;
-import static de.tudarmstadt.ukp.inception.support.logging.Logging.KEY_REPOSITORY_PATH;
-import static de.tudarmstadt.ukp.inception.support.logging.Logging.KEY_USERNAME;
 import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_DOCUMENT;
 import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_PROJECT;
 import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_USER;
+import static org.eclipse.inception.support.logging.Logging.KEY_PROJECT_ID;
+import static org.eclipse.inception.support.logging.Logging.KEY_REPOSITORY_PATH;
+import static org.eclipse.inception.support.logging.Logging.KEY_USERNAME;
 
 import java.io.IOException;
 import java.security.Principal;

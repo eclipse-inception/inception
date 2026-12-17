@@ -20,8 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.pivot.api.extractor;
 
+import org.eclipse.inception.support.extensionpoint.Extension;
+
 import de.tudarmstadt.ukp.inception.pivot.api.report.ExtractorDef;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.Extension;
 
 /**
  * Builds an extractor for a given {@link ExtractorBinding}. A support handles exactly the binding

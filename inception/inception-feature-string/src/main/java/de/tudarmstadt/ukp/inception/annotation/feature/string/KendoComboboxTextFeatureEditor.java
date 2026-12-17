@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.annotation.feature.string;
 
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
-import static de.tudarmstadt.ukp.inception.support.wicket.WicketUtil.wrapInTryCatch;
 import static java.lang.String.format;
 import static org.apache.wicket.markup.head.JavaScriptHeaderItem.forReference;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
+import static org.eclipse.inception.support.wicket.WicketUtil.wrapInTryCatch;
 
 import java.util.Objects;
 
@@ -34,6 +34,7 @@ import org.apache.wicket.markup.html.form.AbstractTextComponent;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.request.cycle.RequestCycle;
+import org.eclipse.inception.support.kendo.KendoChoiceDescriptionScriptReference;
 import org.wicketstuff.event.annotation.OnEvent;
 import org.wicketstuff.jquery.core.JQueryBehavior;
 import org.wicketstuff.jquery.core.template.IJQueryTemplate;
@@ -47,7 +48,6 @@ import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationActionHandle
 import de.tudarmstadt.ukp.inception.rendering.editorstate.FeatureState;
 import de.tudarmstadt.ukp.inception.schema.api.event.TagEvent;
 import de.tudarmstadt.ukp.inception.schema.api.feature.SuggestionStatePanel;
-import de.tudarmstadt.ukp.inception.support.kendo.KendoChoiceDescriptionScriptReference;
 
 /**
  * String feature editor using a Kendo ComboBox field.

@@ -40,6 +40,7 @@ import org.apache.wicket.Application;
 import org.apache.wicket.request.resource.ResourceReference;
 import org.apache.wicket.request.resource.ResourceReferenceRegistry;
 import org.apache.wicket.resource.FileSystemResourceReference;
+import org.eclipse.inception.support.io.WatchedResourceFile;
 import org.eclipse.inception.support.xml.sanitizer.PolicyCollection;
 import org.eclipse.inception.support.xml.sanitizer.PolicyCollectionIOUtils;
 import org.slf4j.Logger;
@@ -50,7 +51,6 @@ import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.io.xml.dkprocore.XmlDocumentReader;
 import de.tudarmstadt.ukp.inception.io.xml.dkprocore.XmlNodeUtils;
-import de.tudarmstadt.ukp.inception.support.io.WatchedResourceFile;
 
 public class CustomXmlFormatFactory
     extends UimaReaderWriterFormatSupport_ImplBase

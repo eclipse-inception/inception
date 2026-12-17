@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.security;
 
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint;
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
 
 public interface PermissionExtensionPoint
     extends ExtensionPoint<Object, PermissionExtension<?, ?>>

@@ -39,11 +39,11 @@ import org.apache.uima.fit.factory.CasFactory;
 import org.apache.uima.fit.factory.TypeSystemDescriptionFactory;
 import org.apache.uima.fit.util.FSUtil;
 import org.apache.uima.util.CasCreationUtils;
+import org.eclipse.inception.support.uima.AnnotationBuilder;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.type.CASMetadata;
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
-import de.tudarmstadt.ukp.inception.support.uima.AnnotationBuilder;
 
 class AgreementServiceImplTest
 {

@@ -31,6 +31,7 @@ import java.lang.invoke.MethodHandles;
 import java.util.Objects;
 
 import org.apache.commons.lang3.Validate;
+import org.eclipse.inception.support.uima.WebAnnoCasUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,7 +44,6 @@ import de.tudarmstadt.ukp.inception.scheduling.Progress;
 import de.tudarmstadt.ukp.inception.scheduling.Task;
 import de.tudarmstadt.ukp.inception.search.ReindexTask;
 import de.tudarmstadt.ukp.inception.search.SearchService;
-import de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil;
 
 /**
  * (Re)indexes the annotation document for a specific user.

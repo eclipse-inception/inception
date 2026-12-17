@@ -33,8 +33,6 @@ import static de.tudarmstadt.ukp.inception.curation.merge.CurationTestUtils.link
 import static de.tudarmstadt.ukp.inception.curation.merge.CurationTestUtils.makeLinkFS;
 import static de.tudarmstadt.ukp.inception.curation.merge.CurationTestUtils.makeLinkHostFS;
 import static de.tudarmstadt.ukp.inception.schema.api.feature.MaterializedLink.toMaterializedLinks;
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.toJsonString;
-import static de.tudarmstadt.ukp.inception.support.uima.AnnotationBuilder.buildAnnotation;
 import static java.util.Arrays.asList;
 import static org.apache.uima.fit.factory.JCasFactory.createJCas;
 import static org.apache.uima.fit.util.FSUtil.getFeature;
@@ -42,6 +40,8 @@ import static org.apache.uima.fit.util.FSUtil.setFeature;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.InstanceOfAssertFactories.list;
+import static org.eclipse.inception.support.json.JSONUtil.toJsonString;
+import static org.eclipse.inception.support.uima.AnnotationBuilder.buildAnnotation;
 import static org.junit.jupiter.api.parallel.ExecutionMode.CONCURRENT;
 
 import java.lang.invoke.MethodHandles;

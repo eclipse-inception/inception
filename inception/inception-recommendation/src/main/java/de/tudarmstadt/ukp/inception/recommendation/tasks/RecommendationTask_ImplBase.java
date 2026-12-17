@@ -25,8 +25,9 @@ import static java.util.Collections.unmodifiableList;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.eclipse.inception.support.logging.LogMessage;
+
 import de.tudarmstadt.ukp.inception.scheduling.Task;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 public abstract class RecommendationTask_ImplBase
     extends Task

@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.imls.elg;
 
+import org.eclipse.inception.support.json.JSONUtil;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.inception.recommendation.imls.elg.model.ElgResponseContainer;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 public class ElgServiceModelDeserializationTest
 {

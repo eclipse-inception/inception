@@ -20,8 +20,9 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.diag;
 
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
+
 import de.tudarmstadt.ukp.clarin.webanno.diag.repairs.Repair;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint;
 
 public interface RepairsRegistry
     extends ExtensionPoint<Void, Repair>

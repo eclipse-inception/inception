@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.apacheannotatoreditor;
 
-import static de.tudarmstadt.ukp.inception.support.wicket.ServletContextUtils.referenceToUrl;
+import static org.eclipse.inception.support.wicket.ServletContextUtils.referenceToUrl;
 
 import java.util.ArrayList;
 import java.util.List;

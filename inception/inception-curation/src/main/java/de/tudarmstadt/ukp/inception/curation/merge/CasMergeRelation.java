@@ -24,10 +24,10 @@ import static de.tudarmstadt.ukp.inception.curation.merge.CasMerge.copyFeatures;
 import static de.tudarmstadt.ukp.inception.curation.merge.CasMergeOperationResult.ResultState.CREATED;
 import static de.tudarmstadt.ukp.inception.curation.merge.CasMergeOperationResult.ResultState.UPDATED;
 import static de.tudarmstadt.ukp.inception.curation.merge.CasMergeSpan.selectCandidateSpansAt;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.getAddr;
 import static java.util.Collections.emptyList;
 import static org.apache.uima.fit.util.CasUtil.selectCovered;
 import static org.apache.uima.fit.util.FSUtil.getFeature;
+import static org.eclipse.inception.support.uima.ICasUtil.getAddr;
 
 import java.util.List;
 import java.util.stream.Stream;

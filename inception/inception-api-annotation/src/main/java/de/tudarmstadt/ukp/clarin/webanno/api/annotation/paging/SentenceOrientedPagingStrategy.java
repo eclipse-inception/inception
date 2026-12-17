@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.api.annotation.paging;
 
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.selectSentences;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.selectSentences;
 
 import java.util.ArrayList;
 import java.util.List;

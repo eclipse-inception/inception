@@ -25,6 +25,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import org.eclipse.inception.support.json.JSONUtil;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
@@ -33,7 +35,6 @@ import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 import de.tudarmstadt.ukp.inception.assistant.CommandDispatcher;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.AnnotationEditorContext;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolUtils;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 public record MToolCall(String id, String actor, @JsonIgnore Object instance,
         @JsonIgnore Method method, @JsonIgnore boolean stop, String name,

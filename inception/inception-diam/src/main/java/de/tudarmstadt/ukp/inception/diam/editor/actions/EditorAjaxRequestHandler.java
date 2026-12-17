@@ -22,10 +22,10 @@ package de.tudarmstadt.ukp.inception.diam.editor.actions;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.request.Request;
+import org.eclipse.inception.support.extensionpoint.Extension;
 
 import de.tudarmstadt.ukp.inception.diam.editor.DiamRequest;
 import de.tudarmstadt.ukp.inception.diam.model.ajax.AjaxResponse;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.Extension;
 import jakarta.servlet.http.HttpServletRequest;
 
 public interface EditorAjaxRequestHandler

@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.security.client.auth.apikey;
 
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhenNot;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhenNot;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.markup.html.basic.Label;
@@ -36,9 +36,9 @@ import org.apache.wicket.validation.IValidationError;
 import org.apache.wicket.validation.ValidationError;
 import org.apache.wicket.validation.validator.PatternValidator;
 import org.apache.wicket.validation.validator.StringValidator;
+import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 
 import de.tudarmstadt.ukp.inception.security.client.auth.AuthenticationTraitsEditor;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxLink;
 
 public class ApiKeyAuthenticationTraitsEditor
     extends AuthenticationTraitsEditor<ApiKeyAuthenticationTraits>

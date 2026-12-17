@@ -23,11 +23,10 @@ package de.tudarmstadt.ukp.inception.ui.core.menubar;
 import java.util.List;
 
 import org.apache.wicket.Page;
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
-
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 
 @Component
 public class MenuBarItemRegistryImpl

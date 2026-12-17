@@ -22,13 +22,13 @@ package de.tudarmstadt.ukp.inception.pivot.aggregator;
 
 import java.util.List;
 
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 
 import de.tudarmstadt.ukp.inception.pivot.api.aggregator.AggregatorSupport;
 import de.tudarmstadt.ukp.inception.pivot.api.aggregator.AggregatorSupportRegistry;
 import de.tudarmstadt.ukp.inception.pivot.api.extractor.Extractor;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 
 @SuppressWarnings("rawtypes")
 public class AggregatorSupportRegistryImpl

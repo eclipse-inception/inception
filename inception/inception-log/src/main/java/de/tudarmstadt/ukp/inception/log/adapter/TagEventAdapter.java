@@ -22,13 +22,13 @@ package de.tudarmstadt.ukp.inception.log.adapter;
 
 import java.io.IOException;
 
+import org.eclipse.inception.support.json.JSONUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import de.tudarmstadt.ukp.inception.log.model.TagDetails;
 import de.tudarmstadt.ukp.inception.schema.api.event.TagEvent;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 @Component
 public class TagEventAdapter

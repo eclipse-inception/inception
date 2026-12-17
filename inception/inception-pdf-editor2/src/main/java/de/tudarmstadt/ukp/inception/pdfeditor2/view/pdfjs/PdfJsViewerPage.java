@@ -39,6 +39,7 @@ import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.util.resource.IResourceStream;
 import org.apache.wicket.util.value.AttributeMap;
+import org.eclipse.inception.support.wicket.InputStreamResourceStream;
 import org.wicketstuff.annotation.mount.MountPath;
 
 import de.tudarmstadt.ukp.inception.pdfeditor2.config.PdfAnnotationEditor2WebMvcConfiguration;
@@ -46,7 +47,6 @@ import de.tudarmstadt.ukp.inception.pdfeditor2.resources.PdfJsJavaScriptReferenc
 import de.tudarmstadt.ukp.inception.pdfeditor2.resources.PdfJsOptionsJavaScriptReference;
 import de.tudarmstadt.ukp.inception.pdfeditor2.resources.PdfJsViewerJavaCssReference;
 import de.tudarmstadt.ukp.inception.pdfeditor2.resources.PdfJsViewerJavaScriptReference;
-import de.tudarmstadt.ukp.inception.support.wicket.InputStreamResourceStream;
 import jakarta.servlet.ServletContext;
 
 @MountPath(PdfAnnotationEditor2WebMvcConfiguration.BASE_URL + "/viewer.html")

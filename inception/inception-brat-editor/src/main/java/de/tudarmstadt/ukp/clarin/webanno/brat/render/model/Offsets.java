@@ -26,9 +26,10 @@ import static tools.jackson.core.JsonToken.VALUE_NUMBER_INT;
 
 import java.util.Objects;
 
+import org.eclipse.inception.support.json.BeanAsArraySerializer;
+
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
-import de.tudarmstadt.ukp.inception.support.json.BeanAsArraySerializer;
 import tools.jackson.core.JsonParser;
 import tools.jackson.databind.DeserializationContext;
 import tools.jackson.databind.ValueDeserializer;

@@ -25,9 +25,9 @@ import java.util.stream.Stream;
 
 import org.apache.uima.cas.CAS;
 import org.dkpro.core.api.xml.type.XmlElement;
+import org.eclipse.inception.support.text.TrimUtils;
 
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngine;
-import de.tudarmstadt.ukp.inception.support.text.TrimUtils;
 
 public class PerParagraphContextGenerator
     implements PromptContextGenerator

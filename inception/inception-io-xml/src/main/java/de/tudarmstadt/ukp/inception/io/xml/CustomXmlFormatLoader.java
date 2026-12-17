@@ -20,9 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.io.xml;
 
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.fromJsonStream;
-import static de.tudarmstadt.ukp.inception.support.logging.BaseLoggers.BOOT_LOG;
 import static java.nio.file.Files.isDirectory;
+import static org.eclipse.inception.support.json.JSONUtil.fromJsonStream;
+import static org.eclipse.inception.support.logging.BaseLoggers.BOOT_LOG;
 
 import java.io.File;
 import java.io.IOException;
@@ -34,6 +34,7 @@ import java.util.Collections;
 import java.util.List;
 
 import org.apache.wicket.protocol.http.WebApplication;
+import org.eclipse.inception.support.SettingsUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeansException;
@@ -44,8 +45,6 @@ import org.springframework.beans.factory.support.BeanDefinitionRegistryPostProce
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.support.SettingsUtil;
 
 @ConditionalOnWebApplication
 @ConditionalOnProperty(prefix = "format.custom-xml", name = "enabled", havingValue = "true", matchIfMissing = false)

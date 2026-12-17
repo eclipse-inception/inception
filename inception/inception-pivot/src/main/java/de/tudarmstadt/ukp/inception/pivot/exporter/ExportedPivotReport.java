@@ -22,6 +22,8 @@ package de.tudarmstadt.ukp.inception.pivot.exporter;
 
 import static org.apache.commons.lang3.StringUtils.isBlank;
 
+import org.eclipse.inception.support.json.RawJsonDeserializer;
+
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
@@ -29,7 +31,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRawValue;
 
-import de.tudarmstadt.ukp.inception.support.json.RawJsonDeserializer;
 import tools.jackson.databind.annotation.JsonDeserialize;
 
 @JsonPropertyOrder(alphabetic = true)

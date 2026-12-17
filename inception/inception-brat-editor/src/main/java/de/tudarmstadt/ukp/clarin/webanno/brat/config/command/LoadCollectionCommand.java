@@ -24,11 +24,11 @@ import static java.lang.String.format;
 
 import java.io.IOException;
 
+import org.eclipse.inception.support.json.JSONUtil;
 import org.springframework.core.annotation.Order;
 
 import de.tudarmstadt.ukp.clarin.webanno.brat.message.GetCollectionInformationResponse;
 import de.tudarmstadt.ukp.inception.externaleditor.command.EditorCommand;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 @Order(10)
 public class LoadCollectionCommand

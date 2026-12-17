@@ -24,7 +24,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
+import org.eclipse.inception.support.logging.LogMessage;
 
 class LogMessageSet
     implements Serializable

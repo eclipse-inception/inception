@@ -28,12 +28,12 @@ import static de.tudarmstadt.ukp.inception.externaleditor.xhtml.XHtmlConstants.H
 import static de.tudarmstadt.ukp.inception.externaleditor.xhtml.XHtmlConstants.P;
 import static de.tudarmstadt.ukp.inception.externaleditor.xhtml.XHtmlConstants.SPAN;
 import static de.tudarmstadt.ukp.inception.externaleditor.xhtml.XHtmlConstants.XHTML_NS_URI;
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.toJsonString;
 import static java.lang.invoke.MethodHandles.lookup;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Optional.ofNullable;
 import static javax.xml.XMLConstants.DEFAULT_NS_PREFIX;
 import static org.apache.commons.lang3.StringUtils.isBlank;
+import static org.eclipse.inception.support.json.JSONUtil.toJsonString;
 import static org.slf4j.LoggerFactory.getLogger;
 import static org.springframework.http.HttpStatus.OK;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
@@ -56,6 +56,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.uima.cas.CAS;
 import org.dkpro.core.api.xml.type.XmlDocument;
 import org.dkpro.core.api.xml.type.XmlElement;
+import org.eclipse.inception.support.wicket.ServletContextUtils;
 import org.eclipse.inception.support.xml.NamespaceDecodingContentHandlerAdapter;
 import org.slf4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -86,7 +87,6 @@ import de.tudarmstadt.ukp.inception.externaleditor.config.ExternalEditorProperti
 import de.tudarmstadt.ukp.inception.externaleditor.policy.DefaultHtmlDocumentPolicy;
 import de.tudarmstadt.ukp.inception.externaleditor.policy.SafetyNetDocumentPolicy;
 import de.tudarmstadt.ukp.inception.externaleditor.xml.XmlCas2SaxEvents;
-import de.tudarmstadt.ukp.inception.support.wicket.ServletContextUtils;
 import jakarta.servlet.ServletContext;
 
 @ConditionalOnWebApplication

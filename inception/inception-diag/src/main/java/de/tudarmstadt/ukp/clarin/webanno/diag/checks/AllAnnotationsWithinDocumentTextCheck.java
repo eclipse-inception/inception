@@ -20,17 +20,17 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.diag.checks;
 
-import static de.tudarmstadt.ukp.inception.support.logging.LogMessage.error;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.findAllFeatureStructures;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.getRealCas;
+import static org.eclipse.inception.support.logging.LogMessage.error;
+import static org.eclipse.inception.support.uima.ICasUtil.findAllFeatureStructures;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.getRealCas;
 
 import java.util.List;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.jcas.tcas.Annotation;
+import org.eclipse.inception.support.logging.LogMessage;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 /**
  * Checks that no annotation lies outside the document text - neither extending beyond its end nor

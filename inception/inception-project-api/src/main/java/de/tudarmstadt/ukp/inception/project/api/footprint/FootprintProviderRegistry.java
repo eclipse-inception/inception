@@ -20,8 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.project.api.footprint;
 
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
+
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint;
 
 public interface FootprintProviderRegistry
     extends ExtensionPoint<Project, FootprintProvider>

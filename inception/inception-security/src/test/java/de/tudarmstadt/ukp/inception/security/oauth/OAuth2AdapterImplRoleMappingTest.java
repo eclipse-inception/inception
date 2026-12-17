@@ -29,6 +29,7 @@ import static org.springframework.security.oauth2.core.OAuth2AccessToken.TokenTy
 
 import java.util.List;
 
+import org.eclipse.inception.support.deployment.DeploymentModeService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
@@ -46,7 +47,6 @@ import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.clarin.webanno.security.config.InceptionSecurityAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.security.config.SecurityAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.security.model.Role;
-import de.tudarmstadt.ukp.inception.support.deployment.DeploymentModeService;
 import net.minidev.json.JSONArray;
 
 /**

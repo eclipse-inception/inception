@@ -20,12 +20,12 @@
  */
 package de.tudarmstadt.ukp.inception.io.xmi;
 
-import static de.tudarmstadt.ukp.inception.support.io.ZipUtils.zipFolder;
 import static java.io.File.createTempFile;
 import static org.apache.uima.fit.factory.AnalysisEngineFactory.createEngine;
 import static org.apache.uima.fit.factory.ConfigurationParameterFactory.addConfigurationParameters;
 import static org.apache.uima.fit.util.LifeCycleUtil.collectionProcessComplete;
 import static org.apache.uima.fit.util.LifeCycleUtil.destroy;
+import static org.eclipse.inception.support.io.ZipUtils.zipFolder;
 
 import java.io.File;
 import java.io.IOException;

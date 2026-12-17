@@ -20,13 +20,12 @@
  */
 package de.tudarmstadt.ukp.inception.diam.editing;
 
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.COREFERENCE_RELATION_FEATURE;
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.COREFERENCE_TYPE_FEATURE;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.getAddr;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.selectAnnotationByAddr;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.selectFsByAddr;
-
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.support.WebAnnoConst.COREFERENCE_RELATION_FEATURE;
+import static org.eclipse.inception.support.WebAnnoConst.COREFERENCE_TYPE_FEATURE;
+import static org.eclipse.inception.support.uima.ICasUtil.getAddr;
+import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr;
+import static org.eclipse.inception.support.uima.ICasUtil.selectFsByAddr;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -41,6 +40,8 @@ import org.apache.uima.cas.FeatureStructure;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.fit.util.CasUtil;
 import org.apache.uima.fit.util.FSUtil;
+import org.eclipse.inception.support.logging.LogMessage;
+import org.eclipse.inception.support.uima.ICasUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -65,8 +66,6 @@ import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureUtil;
 import de.tudarmstadt.ukp.inception.schema.api.feature.LinkWithRoleModel;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
-import de.tudarmstadt.ukp.inception.support.uima.ICasUtil;
 
 /**
  * Default implementation of {@link AnnotationEditingService}.

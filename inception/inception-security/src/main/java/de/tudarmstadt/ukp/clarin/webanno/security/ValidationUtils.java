@@ -20,13 +20,13 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.security;
 
-import static de.tudarmstadt.ukp.inception.support.text.TextUtils.containsAnyCharacterMatching;
-import static de.tudarmstadt.ukp.inception.support.text.TextUtils.startsWithMatching;
 import static org.apache.commons.lang3.StringUtils.contains;
 import static org.apache.commons.lang3.StringUtils.containsAny;
 import static org.apache.commons.lang3.StringUtils.isEmpty;
+import static org.eclipse.inception.support.text.TextUtils.containsAnyCharacterMatching;
+import static org.eclipse.inception.support.text.TextUtils.startsWithMatching;
 
-import de.tudarmstadt.ukp.inception.support.text.TextUtils;
+import org.eclipse.inception.support.text.TextUtils;
 
 public final class ValidationUtils
 {

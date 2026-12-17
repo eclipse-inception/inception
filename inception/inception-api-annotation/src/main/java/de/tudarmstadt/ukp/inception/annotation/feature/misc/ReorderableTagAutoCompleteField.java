@@ -29,6 +29,8 @@ import org.apache.wicket.markup.head.IHeaderResponse;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.util.convert.ConversionException;
 import org.apache.wicket.util.convert.IConverter;
+import org.eclipse.inception.support.kendo.KendoChoiceDescriptionScriptReference;
+import org.eclipse.inception.support.kendo.KendoStyleUtils;
 import org.wicketstuff.jquery.core.JQueryBehavior;
 import org.wicketstuff.jquery.core.Options;
 import org.wicketstuff.jquery.core.template.IJQueryTemplate;
@@ -37,8 +39,6 @@ import org.wicketstuff.kendo.ui.form.autocomplete.AutoCompleteTextField;
 import de.tudarmstadt.ukp.clarin.webanno.model.ReorderableTag;
 import de.tudarmstadt.ukp.clarin.webanno.model.Tag;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.FeatureState;
-import de.tudarmstadt.ukp.inception.support.kendo.KendoChoiceDescriptionScriptReference;
-import de.tudarmstadt.ukp.inception.support.kendo.KendoStyleUtils;
 
 public class ReorderableTagAutoCompleteField
     extends AutoCompleteTextField<ReorderableTag>

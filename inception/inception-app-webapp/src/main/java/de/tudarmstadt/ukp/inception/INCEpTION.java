@@ -22,9 +22,9 @@ package de.tudarmstadt.ukp.inception;
 
 import static de.tudarmstadt.ukp.inception.INCEpTION.INCEPTION_BASE_PACKAGE;
 import static de.tudarmstadt.ukp.inception.INCEpTION.WEBANNO_BASE_PACKAGE;
-import static de.tudarmstadt.ukp.inception.support.SettingsUtil.getApplicationHome;
-import static de.tudarmstadt.ukp.inception.support.SettingsUtil.setGlobalLogFolder;
 import static org.apache.uima.cas.impl.CASImpl.ALWAYS_HOLD_ONTO_FSS;
+import static org.eclipse.inception.support.SettingsUtil.getApplicationHome;
+import static org.eclipse.inception.support.SettingsUtil.setGlobalLogFolder;
 import static org.springframework.boot.WebApplicationType.NONE;
 import static org.springframework.boot.WebApplicationType.SERVLET;
 
@@ -34,6 +34,8 @@ import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.LogManager;
 
+import org.eclipse.inception.support.db.EmbeddedDatabaseBackupHandler;
+import org.eclipse.inception.support.deployment.DeploymentModeService;
 import org.eclipse.inception.support.standalone.LoadingSplashScreen;
 import org.eclipse.inception.support.standalone.LoadingSplashScreen.SplashWindow;
 import org.slf4j.bridge.SLF4JBridgeHandler;
@@ -49,8 +51,6 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 
 import de.tudarmstadt.ukp.inception.app.config.InceptionApplicationContextInitializer;
 import de.tudarmstadt.ukp.inception.app.config.InceptionBanner;
-import de.tudarmstadt.ukp.inception.support.db.EmbeddedDatabaseBackupHandler;
-import de.tudarmstadt.ukp.inception.support.deployment.DeploymentModeService;
 
 /**
  * Boots INCEpTION in standalone JAR or WAR modes.

@@ -26,10 +26,10 @@ import static de.tudarmstadt.ukp.inception.assistant.model.MChatRoles.SYSTEM;
 import static de.tudarmstadt.ukp.inception.assistant.model.MChatRoles.USER;
 import static de.tudarmstadt.ukp.inception.scheduling.MatchResult.NO_MATCH;
 import static de.tudarmstadt.ukp.inception.scheduling.MatchResult.QUEUE_THIS;
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.toPrettyJsonString;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 import static java.lang.String.join;
 import static java.util.Objects.requireNonNull;
+import static org.eclipse.inception.support.json.JSONUtil.toPrettyJsonString;
+import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 
 import java.io.IOException;
 import java.util.Objects;

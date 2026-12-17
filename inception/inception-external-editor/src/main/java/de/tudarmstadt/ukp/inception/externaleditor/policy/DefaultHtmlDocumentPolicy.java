@@ -23,11 +23,10 @@ package de.tudarmstadt.ukp.inception.externaleditor.policy;
 import java.io.File;
 import java.io.IOException;
 
+import org.eclipse.inception.support.SettingsUtil;
+import org.eclipse.inception.support.io.WatchedResourceFile;
 import org.eclipse.inception.support.xml.sanitizer.PolicyCollection;
 import org.eclipse.inception.support.xml.sanitizer.PolicyCollectionIOUtils;
-
-import de.tudarmstadt.ukp.inception.support.SettingsUtil;
-import de.tudarmstadt.ukp.inception.support.io.WatchedResourceFile;
 
 public class DefaultHtmlDocumentPolicy
 {

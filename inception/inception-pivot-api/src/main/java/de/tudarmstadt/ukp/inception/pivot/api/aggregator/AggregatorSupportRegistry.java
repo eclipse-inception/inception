@@ -22,8 +22,9 @@ package de.tudarmstadt.ukp.inception.pivot.api.aggregator;
 
 import java.util.List;
 
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
+
 import de.tudarmstadt.ukp.inception.pivot.api.extractor.Extractor;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint;
 
 @SuppressWarnings("rawtypes")
 public interface AggregatorSupportRegistry

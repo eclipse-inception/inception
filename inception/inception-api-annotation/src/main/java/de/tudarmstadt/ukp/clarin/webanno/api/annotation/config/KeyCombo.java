@@ -22,7 +22,8 @@ package de.tudarmstadt.ukp.clarin.webanno.api.annotation.config;
 
 import java.io.Serializable;
 
-import de.tudarmstadt.ukp.inception.support.wicket.input.InputBehavior;
+import org.eclipse.inception.support.wicket.input.InputBehavior;
+
 import wicket.contrib.input.events.EventType;
 import wicket.contrib.input.events.key.KeyType;
 

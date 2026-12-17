@@ -24,13 +24,13 @@ import java.util.List;
 
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.eclipse.inception.support.logging.LogMessage;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 
 import de.tudarmstadt.ukp.inception.scheduling.TaskMonitor;
 import de.tudarmstadt.ukp.inception.scheduling.TaskState;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 public class MTaskStateUpdate
 {

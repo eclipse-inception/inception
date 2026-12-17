@@ -23,11 +23,11 @@ package de.tudarmstadt.ukp.inception.log.adapter;
 import java.io.IOException;
 import java.util.Set;
 
+import org.eclipse.inception.support.json.JSONUtil;
 import org.springframework.security.web.session.HttpSessionDestroyedEvent;
 import org.springframework.stereotype.Component;
 
 import de.tudarmstadt.ukp.inception.log.model.SessionDetails;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 @Component
 public class HttpSessionDestroyedEventAdapter

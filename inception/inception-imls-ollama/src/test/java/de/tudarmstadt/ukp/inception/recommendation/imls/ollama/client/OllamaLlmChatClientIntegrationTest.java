@@ -30,6 +30,7 @@ import java.net.http.HttpClient;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.support.test.http.HttpTestUtils;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -49,7 +50,6 @@ import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ollama.client.Ollama
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ollama.client.OllamaLlmChatClient;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ollama.client.OllamaMetricsImpl;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.response.ResponseFormat;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 /**
  * Exercises {@link OllamaLlmChatClient} against a locally running Ollama. Requires {@code

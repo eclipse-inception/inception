@@ -22,7 +22,6 @@ package de.tudarmstadt.ukp.inception.ui.core.dashboard.activity;
 
 import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.CURATOR;
 import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.CURATION_USER;
 import static java.time.Month.DECEMBER;
 import static java.time.Month.JANUARY;
 import static java.time.ZoneOffset.UTC;
@@ -33,6 +32,7 @@ import static java.util.function.Function.identity;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Collectors.toMap;
 import static org.apache.commons.collections4.SetUtils.unmodifiableSet;
+import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 
 import java.time.Instant;
 import java.time.LocalDate;

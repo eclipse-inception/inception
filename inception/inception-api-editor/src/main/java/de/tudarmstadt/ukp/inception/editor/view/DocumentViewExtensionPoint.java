@@ -20,8 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.editor.view;
 
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
+
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint;
 
 public interface DocumentViewExtensionPoint
     extends ExtensionPoint<SourceDocument, DocumentViewFactory>

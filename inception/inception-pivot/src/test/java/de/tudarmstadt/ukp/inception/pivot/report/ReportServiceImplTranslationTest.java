@@ -31,6 +31,7 @@ import static org.mockito.Mockito.when;
 
 import java.util.Optional;
 
+import org.eclipse.inception.support.logging.LogMessage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -57,7 +58,6 @@ import de.tudarmstadt.ukp.inception.pivot.api.report.AggregatorDef;
 import de.tudarmstadt.ukp.inception.pivot.api.report.ExtractorDef;
 import de.tudarmstadt.ukp.inception.pivot.api.report.ReportDef;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 @ExtendWith(MockitoExtension.class)
 class ReportServiceImplTranslationTest

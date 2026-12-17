@@ -20,13 +20,13 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.telemetry.matomo;
 
-import static de.tudarmstadt.ukp.inception.support.SettingsUtil.PROP_VERSION;
-import static de.tudarmstadt.ukp.inception.support.SettingsUtil.getVersionProperties;
 import static java.lang.String.format;
 import static java.time.temporal.ChronoUnit.SECONDS;
 import static java.util.Arrays.asList;
 import static java.util.Collections.newSetFromMap;
 import static org.apache.commons.lang3.StringUtils.prependIfMissing;
+import static org.eclipse.inception.support.SettingsUtil.PROP_VERSION;
+import static org.eclipse.inception.support.SettingsUtil.getVersionProperties;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
@@ -42,6 +42,7 @@ import java.util.concurrent.TimeUnit;
 
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.support.json.JSONUtil;
 import org.matomo.java.tracking.MatomoRequest;
 import org.matomo.java.tracking.MatomoTracker;
 import org.matomo.java.tracking.TrackerConfiguration;
@@ -67,7 +68,6 @@ import de.tudarmstadt.ukp.clarin.webanno.telemetry.config.TelemetryServiceAutoCo
 import de.tudarmstadt.ukp.clarin.webanno.telemetry.event.TelemetrySettingsSavedEvent;
 import de.tudarmstadt.ukp.clarin.webanno.telemetry.identity.InstanceIdentityService;
 import de.tudarmstadt.ukp.clarin.webanno.telemetry.model.TelemetrySettings;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 /**
  * <p>

@@ -22,8 +22,8 @@ package org.eclipse.inception.testscenarios.recommender;
 
 import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.ANNOTATOR;
 import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
-import static de.tudarmstadt.ukp.inception.support.uima.AnnotationBuilder.buildAnnotation;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.support.uima.AnnotationBuilder.buildAnnotation;
 import static org.eclipse.inception.testscenarios.ScenarioDocuments.importDocument;
 
 import java.io.IOException;

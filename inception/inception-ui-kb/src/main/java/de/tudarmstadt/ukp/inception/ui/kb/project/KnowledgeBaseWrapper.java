@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.ui.kb.project;
 
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.fromJsonString;
 import static java.util.Collections.unmodifiableList;
+import static org.eclipse.inception.support.json.JSONUtil.fromJsonString;
 
 import java.io.File;
 import java.io.IOException;

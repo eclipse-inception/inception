@@ -35,6 +35,8 @@ import java.nio.file.Path;
 import java.util.Date;
 
 import org.apache.commons.lang3.RandomStringUtils;
+import org.eclipse.inception.support.deployment.DeploymentModeServiceImpl;
+import org.eclipse.inception.support.spring.ApplicationContextProvider;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;
@@ -64,8 +66,6 @@ import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.search.config.SearchServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.support.deployment.DeploymentModeServiceImpl;
-import de.tudarmstadt.ukp.inception.support.spring.ApplicationContextProvider;
 import de.tudarmstadt.ukp.inception.ui.core.dashboard.config.DashboardAutoConfiguration;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;

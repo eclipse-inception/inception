@@ -24,10 +24,10 @@ import static de.tudarmstadt.ukp.inception.feature.lookup.LookupServiceImpl.PARA
 import static de.tudarmstadt.ukp.inception.feature.lookup.LookupServiceImpl.PARAM_LIMIT;
 import static de.tudarmstadt.ukp.inception.feature.lookup.LookupServiceImpl.PARAM_QUERY;
 import static de.tudarmstadt.ukp.inception.feature.lookup.LookupServiceImpl.PARAM_QUERY_CONTEXT;
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.toJsonString;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Arrays.asList;
 import static java.util.stream.Collectors.toMap;
+import static org.eclipse.inception.support.json.JSONUtil.toJsonString;
 
 import java.io.IOException;
 import java.net.SocketTimeoutException;

@@ -20,13 +20,14 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo;
 
-import static de.tudarmstadt.ukp.inception.support.wicket.WicketExceptionUtil.handleException;
+import static org.eclipse.inception.support.wicket.WicketExceptionUtil.handleException;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.support.uima.Range;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -34,7 +35,6 @@ import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
-import de.tudarmstadt.ukp.inception.support.uima.Range;
 
 public class PostActionScrollToAndHighlight
     implements PostAction

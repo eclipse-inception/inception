@@ -20,13 +20,14 @@
  */
 package de.tudarmstadt.ukp.inception.ui.curation.sidebar;
 
-import static de.tudarmstadt.ukp.inception.support.spring.ApplicationContextProvider.getApplicationContext;
 import static org.apache.wicket.event.Broadcast.BREADTH;
+import static org.eclipse.inception.support.spring.ApplicationContextProvider.getApplicationContext;
 
 import java.io.IOException;
 import java.util.Objects;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.support.lambda.LambdaMenuItem;
 import org.wicketstuff.jquery.ui.widget.menu.IMenuItem;
 
 import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
@@ -35,7 +36,6 @@ import de.tudarmstadt.ukp.inception.annotation.menu.ContextMenuItemContext;
 import de.tudarmstadt.ukp.inception.annotation.menu.ContextMenuItemExtension;
 import de.tudarmstadt.ukp.inception.curation.api.CurationVID;
 import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaMenuItem;
 
 public class ShowSuggestionDetailsContextMenuItem
     implements ContextMenuItemExtension

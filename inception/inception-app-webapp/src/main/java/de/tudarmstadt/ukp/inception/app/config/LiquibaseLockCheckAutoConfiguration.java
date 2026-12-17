@@ -22,6 +22,9 @@ package de.tudarmstadt.ukp.inception.app.config;
 
 import javax.sql.DataSource;
 
+import org.eclipse.inception.support.db.LiquibaseLockManager;
+import org.eclipse.inception.support.db.LockRemovedException;
+import org.eclipse.inception.support.db.NotLockedException;
 import org.springframework.beans.factory.config.BeanFactoryPostProcessor;
 import org.springframework.boot.autoconfigure.AbstractDependsOnBeanFactoryPostProcessor;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
@@ -30,9 +33,6 @@ import org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfigur
 import org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration;
 import org.springframework.context.annotation.Bean;
 
-import de.tudarmstadt.ukp.inception.support.db.LiquibaseLockManager;
-import de.tudarmstadt.ukp.inception.support.db.LockRemovedException;
-import de.tudarmstadt.ukp.inception.support.db.NotLockedException;
 import liquibase.exception.LockException;
 import liquibase.integration.spring.SpringLiquibase;
 

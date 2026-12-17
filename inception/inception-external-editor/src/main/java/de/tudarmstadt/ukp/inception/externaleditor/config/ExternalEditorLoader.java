@@ -20,9 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.externaleditor.config;
 
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.fromJsonStream;
-import static de.tudarmstadt.ukp.inception.support.logging.BaseLoggers.BOOT_LOG;
 import static java.nio.file.Files.isDirectory;
+import static org.eclipse.inception.support.json.JSONUtil.fromJsonStream;
+import static org.eclipse.inception.support.logging.BaseLoggers.BOOT_LOG;
 
 import java.io.File;
 import java.io.IOException;
@@ -35,6 +35,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.stream.Stream;
 
+import org.eclipse.inception.support.SettingsUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeansException;
@@ -49,7 +50,6 @@ import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import de.tudarmstadt.ukp.inception.externaleditor.ExternalAnnotationEditorFactory;
-import de.tudarmstadt.ukp.inception.support.SettingsUtil;
 
 @ConditionalOnWebApplication
 @Configuration(proxyBeanMethods = false)

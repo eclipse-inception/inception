@@ -25,6 +25,8 @@ import java.util.Set;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.jcas.tcas.Annotation;
+import org.eclipse.inception.support.text.TrimUtils;
+import org.eclipse.inception.support.uima.ICasUtil;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.exception.IllegalPlacementException;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
@@ -36,8 +38,6 @@ import de.tudarmstadt.ukp.inception.annotation.layer.span.api.MoveSpanAnnotation
 import de.tudarmstadt.ukp.inception.annotation.layer.span.api.SpanAdapter;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
-import de.tudarmstadt.ukp.inception.support.text.TrimUtils;
-import de.tudarmstadt.ukp.inception.support.uima.ICasUtil;
 
 public class SegmentationUnitAdapter
 {

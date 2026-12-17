@@ -21,10 +21,10 @@
 package de.tudarmstadt.ukp.inception.annotation.events;
 
 import org.apache.uima.cas.AnnotationBaseFS;
+import org.eclipse.inception.support.wicket.event.HybridApplicationUIEvent;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.inception.support.wicket.event.HybridApplicationUIEvent;
 
 public interface AnnotationCreatedEvent
     extends HybridApplicationUIEvent

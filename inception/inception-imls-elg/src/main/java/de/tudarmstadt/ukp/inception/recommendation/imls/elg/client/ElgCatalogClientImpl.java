@@ -31,10 +31,11 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
 
+import org.eclipse.inception.support.http.HttpClientImplBase;
+
 import de.tudarmstadt.ukp.inception.recommendation.imls.elg.model.ElgCatalogEntity;
 import de.tudarmstadt.ukp.inception.recommendation.imls.elg.model.ElgCatalogEntityDetails;
 import de.tudarmstadt.ukp.inception.recommendation.imls.elg.model.ElgCatalogSearchResponse;
-import de.tudarmstadt.ukp.inception.support.http.HttpClientImplBase;
 
 public class ElgCatalogClientImpl
     extends HttpClientImplBase

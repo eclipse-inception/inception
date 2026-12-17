@@ -23,12 +23,12 @@ package de.tudarmstadt.ukp.inception.annotation.layer.document.sidebar;
 import java.util.Map;
 
 import org.apache.wicket.model.Model;
+import org.eclipse.inception.support.svelte.SvelteBehavior;
 import org.wicketstuff.event.annotation.OnEvent;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
 import de.tudarmstadt.ukp.inception.diam.editor.DiamAjaxBehavior;
 import de.tudarmstadt.ukp.inception.recommendation.api.event.PredictionsSwitchedEvent;
-import de.tudarmstadt.ukp.inception.support.svelte.SvelteBehavior;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.SidebarContext;
 import de.tudarmstadt.ukp.inception.rendering.selection.ActiveEditorChangedEvent;
 

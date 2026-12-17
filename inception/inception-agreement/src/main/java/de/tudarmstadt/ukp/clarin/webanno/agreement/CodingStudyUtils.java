@@ -26,9 +26,9 @@ import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Tag.INCOMPLETE_
 import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Tag.INCOMPLETE_POSITION;
 import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Tag.STACKED;
 import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Tag.USED;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.getFeature;
 import static org.apache.commons.collections4.CollectionUtils.containsAny;
 import static org.apache.uima.fit.util.FSUtil.getFeature;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.getFeature;
 
 import java.io.PrintStream;
 import java.util.Collection;

@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.pdfeditor2;
 
-import static de.tudarmstadt.ukp.inception.support.wicket.ServletContextUtils.referenceToUrl;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.support.wicket.ServletContextUtils.referenceToUrl;
 
 import java.util.List;
 

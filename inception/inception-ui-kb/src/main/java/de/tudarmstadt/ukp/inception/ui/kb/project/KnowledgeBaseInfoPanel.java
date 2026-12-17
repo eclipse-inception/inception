@@ -20,16 +20,16 @@
  */
 package de.tudarmstadt.ukp.inception.ui.kb.project;
 
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.link.ExternalLink;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.CompoundPropertyModel;
+import org.eclipse.inception.support.markdown.MarkdownLabel;
 
 import de.tudarmstadt.ukp.inception.kb.yaml.KnowledgeBaseInfo;
-import de.tudarmstadt.ukp.inception.support.markdown.MarkdownLabel;
 
 public class KnowledgeBaseInfoPanel
     extends Panel

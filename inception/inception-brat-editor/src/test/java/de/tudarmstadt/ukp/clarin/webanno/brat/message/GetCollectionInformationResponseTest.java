@@ -28,13 +28,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.eclipse.inception.support.json.JSONUtil;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.clarin.webanno.model.Tag;
 import de.tudarmstadt.ukp.clarin.webanno.model.TagSet;
 import de.tudarmstadt.ukp.inception.annotation.layer.span.api.SpanLayerSupport;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 public class GetCollectionInformationResponseTest
 {
@@ -87,11 +87,11 @@ public class GetCollectionInformationResponseTest
         // collectionInformation.setSearchConfig(new ArrayList<>());
 
         List<String> tagSetNames = new ArrayList<>();
-        tagSetNames.add(de.tudarmstadt.ukp.inception.support.WebAnnoConst.POS);
-        tagSetNames.add(de.tudarmstadt.ukp.inception.support.WebAnnoConst.DEPENDENCY);
-        tagSetNames.add(de.tudarmstadt.ukp.inception.support.WebAnnoConst.NAMEDENTITY);
-        tagSetNames.add(de.tudarmstadt.ukp.inception.support.WebAnnoConst.COREFERENCE);
-        tagSetNames.add(de.tudarmstadt.ukp.inception.support.WebAnnoConst.COREFRELTYPE);
+        tagSetNames.add(org.eclipse.inception.support.WebAnnoConst.POS);
+        tagSetNames.add(org.eclipse.inception.support.WebAnnoConst.DEPENDENCY);
+        tagSetNames.add(org.eclipse.inception.support.WebAnnoConst.NAMEDENTITY);
+        tagSetNames.add(org.eclipse.inception.support.WebAnnoConst.COREFERENCE);
+        tagSetNames.add(org.eclipse.inception.support.WebAnnoConst.COREFRELTYPE);
 
         JSONUtil.generatePrettyJson(collectionInformation, new File(jsonFilePath));
 

@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.api.model;
 
-import de.tudarmstadt.ukp.inception.support.db.PersistentEnumUserType;
+import org.eclipse.inception.support.db.PersistentEnumUserType;
 
 public class LearningRecordChangeLocationType
     extends PersistentEnumUserType<LearningRecordChangeLocation>

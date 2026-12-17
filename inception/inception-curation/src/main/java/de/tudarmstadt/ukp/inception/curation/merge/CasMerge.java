@@ -20,17 +20,17 @@
  */
 package de.tudarmstadt.ukp.inception.curation.merge;
 
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.getAddr;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.copyDocumentMetadata;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.createDocumentMetadata;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.createSentence;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.createToken;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.exists;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.selectSentences;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.selectTokens;
 import static java.util.function.Function.identity;
 import static java.util.stream.Collectors.toMap;
 import static org.apache.uima.fit.util.CasUtil.getType;
+import static org.eclipse.inception.support.uima.ICasUtil.getAddr;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.copyDocumentMetadata;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.createDocumentMetadata;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.createSentence;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.createToken;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.exists;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.selectSentences;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.selectTokens;
 
 import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
@@ -42,6 +42,8 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.FeatureStructure;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.jcas.cas.AnnotationBase;
+import org.eclipse.inception.support.logging.LogMessage;
+import org.eclipse.inception.support.uima.WebAnnoCasUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
@@ -67,8 +69,6 @@ import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.IllegalFeatureValueException;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
-import de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil;
 
 public class CasMerge
 {

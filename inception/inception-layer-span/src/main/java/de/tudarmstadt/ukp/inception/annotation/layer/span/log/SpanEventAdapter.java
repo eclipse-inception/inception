@@ -22,10 +22,11 @@ package de.tudarmstadt.ukp.inception.annotation.layer.span.log;
 
 import java.io.IOException;
 
+import org.eclipse.inception.support.json.JSONUtil;
+
 import de.tudarmstadt.ukp.inception.annotation.layer.span.api.event.SpanEvent;
 import de.tudarmstadt.ukp.inception.log.adapter.EventLoggingAdapter;
 import de.tudarmstadt.ukp.inception.log.model.AnnotationDetails;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 public class SpanEventAdapter
     implements EventLoggingAdapter<SpanEvent>

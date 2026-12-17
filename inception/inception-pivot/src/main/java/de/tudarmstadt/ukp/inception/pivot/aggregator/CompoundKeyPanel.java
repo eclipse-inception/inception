@@ -29,10 +29,10 @@ import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
 import org.apache.wicket.markup.html.panel.GenericPanel;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.support.lambda.LambdaClassAttributeModifier;
 
 import de.tudarmstadt.ukp.inception.pivot.table.CompoundKey;
 import de.tudarmstadt.ukp.inception.pivot.table.PivotTable;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaClassAttributeModifier;
 
 public class CompoundKeyPanel
     extends GenericPanel<CompoundKey>

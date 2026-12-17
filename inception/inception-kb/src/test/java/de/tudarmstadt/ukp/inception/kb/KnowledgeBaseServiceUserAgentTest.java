@@ -21,15 +21,16 @@
 package de.tudarmstadt.ukp.inception.kb;
 
 import static de.tudarmstadt.ukp.inception.kb.RepositoryType.REMOTE;
-import static de.tudarmstadt.ukp.inception.support.SettingsUtil.PROP_VERSION;
-import static de.tudarmstadt.ukp.inception.support.SettingsUtil.getVersionProperties;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.support.SettingsUtil.PROP_VERSION;
+import static org.eclipse.inception.support.SettingsUtil.getVersionProperties;
 
 import java.io.File;
 import java.net.InetSocketAddress;
 import java.util.concurrent.atomic.AtomicReference;
 
+import org.eclipse.inception.support.config.InstanceMetadataPropertiesImpl;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -49,7 +50,6 @@ import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryPropertiesImpl;
 import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBasePropertiesImpl;
 import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
-import de.tudarmstadt.ukp.inception.support.config.InstanceMetadataPropertiesImpl;
 
 @Transactional
 @DataJpaTest( //

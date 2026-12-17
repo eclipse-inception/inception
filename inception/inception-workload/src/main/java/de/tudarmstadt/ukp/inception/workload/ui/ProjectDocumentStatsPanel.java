@@ -25,17 +25,17 @@ import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.ANNOTA
 import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_FINISHED;
 import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_IN_PROGRESS;
 import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.NEW;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.panel.GenericPanel;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.support.lambda.LambdaClassAttributeModifier;
+import org.eclipse.inception.support.lambda.LambdaStyleAttributeModifier;
+import org.eclipse.inception.support.wicket.SymbolLabel;
 
 import de.tudarmstadt.ukp.inception.documents.api.SourceDocumentStateStats;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaClassAttributeModifier;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaStyleAttributeModifier;
-import de.tudarmstadt.ukp.inception.support.wicket.SymbolLabel;
 
 public class ProjectDocumentStatsPanel
     extends GenericPanel<SourceDocumentStateStats>

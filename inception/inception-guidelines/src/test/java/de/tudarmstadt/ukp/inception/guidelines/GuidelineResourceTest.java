@@ -20,12 +20,12 @@
  */
 package de.tudarmstadt.ukp.inception.guidelines;
 
-import static de.tudarmstadt.ukp.inception.support.http.HttpHeaderConstants.NOSNIFF;
-import static de.tudarmstadt.ukp.inception.support.http.HttpHeaderConstants.X_CONTENT_TYPE_OPTIONS;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.apache.wicket.request.resource.ContentDisposition.ATTACHMENT;
 import static org.apache.wicket.request.resource.ContentDisposition.INLINE;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.support.http.HttpHeaderConstants.NOSNIFF;
+import static org.eclipse.inception.support.http.HttpHeaderConstants.X_CONTENT_TYPE_OPTIONS;
 
 import java.io.File;
 import java.nio.file.Files;

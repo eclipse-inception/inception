@@ -31,14 +31,14 @@ import java.io.IOException;
 import java.io.Serializable;
 import java.util.Optional;
 
+import org.eclipse.inception.support.http.ServerTimingWatch;
+import org.eclipse.inception.support.json.JSONUtil;
 import org.slf4j.Logger;
 
 import com.flipkart.zjsonpatch.Jackson3JsonDiff;
 
 import de.tudarmstadt.ukp.clarin.webanno.brat.message.GetDocumentResponse;
 import de.tudarmstadt.ukp.clarin.webanno.brat.metrics.BratMetrics;
-import de.tudarmstadt.ukp.inception.support.http.ServerTimingWatch;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.ArrayNode;
 

@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.project.api;
 
-import static de.tudarmstadt.ukp.inception.support.logging.Logging.KEY_PROJECT_ID;
-import static de.tudarmstadt.ukp.inception.support.logging.Logging.KEY_REPOSITORY_PATH;
+import static org.eclipse.inception.support.logging.Logging.KEY_PROJECT_ID;
+import static org.eclipse.inception.support.logging.Logging.KEY_REPOSITORY_PATH;
 
 import java.io.File;
 import java.io.IOException;
@@ -34,6 +34,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import org.apache.commons.lang3.Validate;
+import org.eclipse.inception.support.logging.MDCContext;
 import org.slf4j.MDC;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
@@ -47,7 +48,6 @@ import de.tudarmstadt.ukp.clarin.webanno.model.TagSet;
 import de.tudarmstadt.ukp.clarin.webanno.security.Realm;
 import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 import de.tudarmstadt.ukp.inception.project.api.event.ProjectStateChangedEvent;
-import de.tudarmstadt.ukp.inception.support.logging.MDCContext;
 
 public interface ProjectService
 {

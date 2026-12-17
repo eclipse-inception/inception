@@ -20,11 +20,11 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.security.model;
 
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.CURATION_USER;
 import static jakarta.persistence.FetchType.EAGER;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Arrays.asList;
 import static org.apache.commons.lang3.StringUtils.isBlank;
+import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 import static org.hibernate.annotations.CacheConcurrencyStrategy.READ_WRITE;
 
 import java.io.Serializable;
@@ -34,12 +34,12 @@ import java.util.Set;
 
 import org.apache.commons.codec.binary.Hex;
 import org.apache.commons.codec.digest.DigestUtils;
+import org.eclipse.inception.support.spring.ApplicationContextProvider;
 import org.hibernate.annotations.Cache;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import de.tudarmstadt.ukp.clarin.webanno.security.Realm;
-import de.tudarmstadt.ukp.inception.support.spring.ApplicationContextProvider;
 import jakarta.persistence.Cacheable;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;

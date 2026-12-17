@@ -20,13 +20,13 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.diag.checks;
 
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.findAllFeatureStructures;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.getRealCas;
 import static java.util.function.Function.identity;
 import static java.util.stream.Collectors.counting;
 import static java.util.stream.Collectors.groupingBy;
 import static org.apache.uima.cas.impl.Serialization.deserializeCASComplete;
 import static org.apache.uima.cas.impl.Serialization.serializeCASComplete;
+import static org.eclipse.inception.support.uima.ICasUtil.findAllFeatureStructures;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.getRealCas;
 
 import java.util.List;
 import java.util.Map;
@@ -34,10 +34,10 @@ import java.util.Map;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.impl.CASImpl;
 import org.apache.uima.resource.ResourceInitializationException;
+import org.eclipse.inception.support.logging.LogMessage;
+import org.eclipse.inception.support.uima.WebAnnoCasUtil;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
-import de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil;
 
 public class UnreachableAnnotationsCheck
     implements Check

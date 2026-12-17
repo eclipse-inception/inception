@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.curation.merge.strategy;
 
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.CURATION_USER;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
 import static org.apache.commons.lang3.builder.ToStringStyle.SHORT_PREFIX_STYLE;
+import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 
 import java.util.List;
 

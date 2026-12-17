@@ -32,6 +32,9 @@ import static org.springframework.security.config.http.SessionCreationPolicy.STA
 
 import java.io.File;
 
+import org.eclipse.inception.support.findbugs.SuppressFBWarnings;
+import org.eclipse.inception.support.logging.Logging;
+import org.eclipse.inception.support.spring.ApplicationContextProvider;
 import org.eclipse.inception.support.test.websocket.WebSocketStompTestClient;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -73,9 +76,6 @@ import de.tudarmstadt.ukp.inception.export.config.DocumentImportExportServiceAut
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.project.export.config.ProjectExportServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.schema.config.AnnotationSchemaServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.support.findbugs.SuppressFBWarnings;
-import de.tudarmstadt.ukp.inception.support.logging.Logging;
-import de.tudarmstadt.ukp.inception.support.spring.ApplicationContextProvider;
 import de.tudarmstadt.ukp.inception.websocket.config.WebsocketAutoConfiguration;
 import de.tudarmstadt.ukp.inception.websocket.config.WebsocketSecurityConfig;
 import jakarta.persistence.EntityManager;

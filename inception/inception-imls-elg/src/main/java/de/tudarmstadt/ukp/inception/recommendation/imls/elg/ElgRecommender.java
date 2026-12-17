@@ -29,6 +29,8 @@ import java.util.Map.Entry;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.CASRuntimeException;
+import org.eclipse.inception.support.json.JSONUtil;
+import org.eclipse.inception.support.uima.Range;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -42,8 +44,6 @@ import de.tudarmstadt.ukp.inception.recommendation.imls.elg.model.ElgServiceResp
 import de.tudarmstadt.ukp.inception.recommendation.imls.elg.model.ElgSession;
 import de.tudarmstadt.ukp.inception.recommendation.imls.elg.model.ElgTextsResponse;
 import de.tudarmstadt.ukp.inception.recommendation.imls.elg.service.ElgService;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
-import de.tudarmstadt.ukp.inception.support.uima.Range;
 
 public class ElgRecommender
     extends NonTrainableRecommenderEngineImplBase

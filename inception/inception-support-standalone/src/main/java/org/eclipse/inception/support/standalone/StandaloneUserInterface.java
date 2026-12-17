@@ -20,9 +20,6 @@
  */
 package org.eclipse.inception.support.standalone;
 
-import static de.tudarmstadt.ukp.inception.support.SettingsUtil.getGlobalLogFile;
-import static de.tudarmstadt.ukp.inception.support.SettingsUtil.getGlobalLogFolder;
-import static de.tudarmstadt.ukp.inception.support.SettingsUtil.getSettingsFileLocation;
 import static java.awt.Desktop.getDesktop;
 import static java.awt.Font.BOLD;
 import static java.awt.Font.SANS_SERIF;
@@ -34,6 +31,9 @@ import static javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS;
 import static javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS;
 import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
 import static org.apache.commons.lang3.exception.ExceptionUtils.getRootCauseMessage;
+import static org.eclipse.inception.support.SettingsUtil.getGlobalLogFile;
+import static org.eclipse.inception.support.SettingsUtil.getGlobalLogFolder;
+import static org.eclipse.inception.support.SettingsUtil.getSettingsFileLocation;
 import static org.slf4j.LoggerFactory.getLogger;
 
 import java.awt.AWTException;
@@ -72,11 +72,10 @@ import javax.swing.JTextField;
 import javax.swing.Timer;
 import javax.swing.text.DefaultCaret;
 
+import org.eclipse.inception.support.SettingsUtil;
+import org.eclipse.inception.support.about.ApplicationInformation;
+import org.eclipse.inception.support.logging.RingBufferAppender;
 import org.slf4j.Logger;
-
-import de.tudarmstadt.ukp.inception.support.SettingsUtil;
-import de.tudarmstadt.ukp.inception.support.about.ApplicationInformation;
-import de.tudarmstadt.ukp.inception.support.logging.RingBufferAppender;
 
 public class StandaloneUserInterface
 {

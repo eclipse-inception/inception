@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.core.menu;
 
-import static de.tudarmstadt.ukp.inception.support.logging.BaseLoggers.BOOT_LOG;
 import static java.util.Collections.emptyList;
+import static org.eclipse.inception.support.logging.BaseLoggers.BOOT_LOG;
 
 import java.util.ArrayList;
 import java.util.Collections;

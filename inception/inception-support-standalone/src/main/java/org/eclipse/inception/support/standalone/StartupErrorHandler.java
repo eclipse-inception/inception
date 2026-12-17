@@ -20,12 +20,12 @@
  */
 package org.eclipse.inception.support.standalone;
 
-import static de.tudarmstadt.ukp.inception.support.db.LiquibaseLockManager.PROP_FORCE_RELEASE_LOCK;
 import static javax.swing.JOptionPane.ERROR_MESSAGE;
 import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
 import static org.apache.commons.lang3.exception.ExceptionUtils.getRootCause;
 import static org.apache.commons.lang3.exception.ExceptionUtils.getRootCauseMessage;
 import static org.apache.commons.text.WordUtils.wrap;
+import static org.eclipse.inception.support.db.LiquibaseLockManager.PROP_FORCE_RELEASE_LOCK;
 
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -34,10 +34,10 @@ import java.net.BindException;
 import javax.swing.JDialog;
 import javax.swing.JOptionPane;
 
+import org.eclipse.inception.support.db.LockRemovedException;
+import org.eclipse.inception.support.db.NotLockedException;
 import org.springframework.boot.context.event.ApplicationFailedEvent;
 
-import de.tudarmstadt.ukp.inception.support.db.LockRemovedException;
-import de.tudarmstadt.ukp.inception.support.db.NotLockedException;
 import liquibase.exception.LockException;
 
 public class StartupErrorHandler

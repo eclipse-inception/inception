@@ -20,12 +20,13 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.brat.preferences;
 
+import org.eclipse.inception.support.spring.ApplicationContextProvider;
+
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.preferences.AnnotationEditorDefaultPreferencesProperties;
 import de.tudarmstadt.ukp.inception.preferences.PreferenceKey;
 import de.tudarmstadt.ukp.inception.preferences.PreferenceValue;
-import de.tudarmstadt.ukp.inception.support.spring.ApplicationContextProvider;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class BratAnnotationEditorManagerPrefs

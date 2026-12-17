@@ -22,6 +22,7 @@ package de.tudarmstadt.ukp.clarin.webanno.telemetry.ui;
 
 import org.apache.wicket.Page;
 import org.apache.wicket.RestartResponseException;
+import org.eclipse.inception.support.interceptors.GlobalInterceptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -31,7 +32,6 @@ import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.clarin.webanno.telemetry.TelemetryService;
 import de.tudarmstadt.ukp.clarin.webanno.telemetry.TelemetrySupport;
 import de.tudarmstadt.ukp.clarin.webanno.telemetry.config.TelemetryServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.support.interceptors.GlobalInterceptor;
 
 /**
  * Make sure that administrator users are force to provide valid choices for telemetry collection

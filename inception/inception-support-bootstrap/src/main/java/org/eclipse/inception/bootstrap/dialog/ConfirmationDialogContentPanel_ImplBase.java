@@ -31,11 +31,10 @@ import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.request.RequestHandlerExecutor.ReplaceHandlerException;
+import org.eclipse.inception.support.lambda.AjaxCallback;
+import org.eclipse.inception.support.lambda.LambdaAjaxButton;
+import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.support.lambda.AjaxCallback;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxButton;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxLink;
 
 public abstract class ConfirmationDialogContentPanel_ImplBase
     extends Panel

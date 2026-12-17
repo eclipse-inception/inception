@@ -24,10 +24,10 @@ import static de.tudarmstadt.ukp.clarin.webanno.model.Mode.ANNOTATION;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.markup.html.panel.Panel;
+import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.preferences.AnnotationPreferencesDialog;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.AnnotationPageBase2;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxLink;
 
 public class PreferencesSidebarFooterItem
     extends Panel

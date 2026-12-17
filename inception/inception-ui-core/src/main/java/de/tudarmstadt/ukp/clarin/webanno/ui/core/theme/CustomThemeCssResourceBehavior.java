@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.core.theme;
 
-import static de.tudarmstadt.ukp.inception.support.SettingsUtil.getApplicationHome;
+import static org.eclipse.inception.support.SettingsUtil.getApplicationHome;
 
 import java.io.File;
 

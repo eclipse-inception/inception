@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.ui.core.dashboard.activity;
 
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.CURATION_USER;
+import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

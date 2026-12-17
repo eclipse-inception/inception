@@ -32,11 +32,11 @@ import java.net.http.HttpRequest.BodyPublishers;
 import java.net.http.HttpResponse;
 import java.util.List;
 
+import org.eclipse.inception.support.json.JSONUtil;
 import org.springframework.http.HttpHeaders;
 
 import de.tudarmstadt.ukp.inception.recommendation.imls.hf.model.HfEntityGroup;
 import de.tudarmstadt.ukp.inception.recommendation.imls.hf.model.HfTokenClassificationTaskRequest;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 public class HfInferenceClientImpl
     extends HfClientImplBase

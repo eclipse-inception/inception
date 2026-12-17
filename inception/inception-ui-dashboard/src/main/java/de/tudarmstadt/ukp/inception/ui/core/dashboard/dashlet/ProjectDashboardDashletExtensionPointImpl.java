@@ -22,11 +22,11 @@ package de.tudarmstadt.ukp.inception.ui.core.dashboard.dashlet;
 
 import java.util.List;
 
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 
 public class ProjectDashboardDashletExtensionPointImpl
     extends ExtensionPoint_ImplBase<Project, ProjectDashboardDashletExtension>

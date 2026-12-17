@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import org.apache.uima.UIMAFramework;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.util.CasCreationUtils;
+import org.eclipse.inception.support.logging.LogMessage;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -37,7 +38,6 @@ import org.slf4j.LoggerFactory;
 import de.tudarmstadt.ukp.clarin.webanno.diag.CasDoctorImpl;
 import de.tudarmstadt.ukp.clarin.webanno.diag.ChecksRegistryImpl;
 import de.tudarmstadt.ukp.clarin.webanno.diag.RepairsRegistryImpl;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 public class AllAnnotationsIndexedCheckTest
 {

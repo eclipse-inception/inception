@@ -30,12 +30,12 @@ import static de.tudarmstadt.ukp.clarin.webanno.ui.curation.component.model.Anno
 import static de.tudarmstadt.ukp.clarin.webanno.ui.curation.component.model.AnnotationState.ANNOTATORS_INCOMPLETE;
 import static de.tudarmstadt.ukp.clarin.webanno.ui.curation.component.model.AnnotationState.REJECTED_BY_CURATOR;
 import static de.tudarmstadt.ukp.inception.rendering.selection.FocusPosition.CENTERED;
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.CURATION_USER;
 import static java.lang.String.format;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Collectors.toSet;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.uima.fit.util.CasUtil.select;
+import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -59,6 +59,11 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.support.lambda.LambdaMenuItem;
+import org.eclipse.inception.support.spring.ApplicationEventPublisherHolder;
+import org.eclipse.inception.support.uima.ICasUtil;
+import org.eclipse.inception.support.wicket.AjaxComponentRespondListener;
+import org.eclipse.inception.support.wicket.ContextMenu;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.wicketstuff.jquery.ui.widget.menu.IMenuItem;
@@ -95,11 +100,6 @@ import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
 import de.tudarmstadt.ukp.inception.schema.api.feature.TypeUtil;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaMenuItem;
-import de.tudarmstadt.ukp.inception.support.spring.ApplicationEventPublisherHolder;
-import de.tudarmstadt.ukp.inception.support.uima.ICasUtil;
-import de.tudarmstadt.ukp.inception.support.wicket.AjaxComponentRespondListener;
-import de.tudarmstadt.ukp.inception.support.wicket.ContextMenu;
 import de.tudarmstadt.ukp.inception.ui.curation.page.CuratableDocumentPage;
 
 /**

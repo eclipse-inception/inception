@@ -45,6 +45,8 @@ import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.bootstrap.BootstrapFeedbackPanel;
+import org.eclipse.inception.support.interceptors.GlobalInterceptorsRegistry;
+import org.eclipse.inception.support.wicket.PreserveScrollBehavior;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -52,8 +54,6 @@ import org.springframework.security.web.csrf.CsrfToken;
 
 import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.footer.FooterItemRegistry;
-import de.tudarmstadt.ukp.inception.support.interceptors.GlobalInterceptorsRegistry;
-import de.tudarmstadt.ukp.inception.support.wicket.PreserveScrollBehavior;
 import de.tudarmstadt.ukp.inception.ui.core.darkmode.DarkModeWrapper;
 import jakarta.servlet.http.HttpServletRequest;
 

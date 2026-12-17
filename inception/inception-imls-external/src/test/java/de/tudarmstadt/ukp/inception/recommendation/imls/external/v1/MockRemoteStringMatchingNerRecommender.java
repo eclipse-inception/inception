@@ -21,8 +21,8 @@
 package de.tudarmstadt.ukp.inception.recommendation.imls.external.v1;
 
 import static de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService.FEATURE_NAME_IS_PREDICTION;
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.fromJsonString;
 import static java.nio.charset.StandardCharsets.UTF_8;
+import static org.eclipse.inception.support.json.JSONUtil.fromJsonString;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -40,6 +40,7 @@ import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.fit.factory.JCasFactory;
 import org.apache.uima.fit.util.CasUtil;
 import org.apache.uima.util.XMLInputSource;
+import org.eclipse.inception.support.json.JSONUtil;
 import org.xml.sax.SAXException;
 
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
@@ -51,7 +52,6 @@ import de.tudarmstadt.ukp.inception.recommendation.imls.external.v1.messages.MPr
 import de.tudarmstadt.ukp.inception.recommendation.imls.external.v1.messages.MTrainingRequest;
 import de.tudarmstadt.ukp.inception.recommendation.imls.stringmatch.span.StringMatchingRecommender;
 import de.tudarmstadt.ukp.inception.recommendation.imls.stringmatch.span.StringMatchingRecommenderTraits;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 public class MockRemoteStringMatchingNerRecommender
 {

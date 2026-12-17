@@ -20,7 +20,6 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.core;
 
-import static de.tudarmstadt.ukp.inception.support.SettingsUtil.getApplicationHome;
 import static java.lang.System.currentTimeMillis;
 import static java.util.Arrays.asList;
 import static org.apache.wicket.RuntimeConfigurationType.DEVELOPMENT;
@@ -45,6 +44,7 @@ import static org.apache.wicket.csp.CSPDirectiveSrcValue.STRICT_DYNAMIC;
 import static org.apache.wicket.csp.CSPDirectiveSrcValue.UNSAFE_EVAL;
 import static org.apache.wicket.csp.CSPDirectiveSrcValue.UNSAFE_INLINE;
 import static org.apache.wicket.settings.ExceptionSettings.SHOW_INTERNAL_ERROR_PAGE;
+import static org.eclipse.inception.support.SettingsUtil.getApplicationHome;
 
 import java.io.File;
 import java.lang.invoke.MethodHandles;
@@ -74,6 +74,15 @@ import org.apache.wicket.resource.loader.IStringResourceLoader;
 import org.apache.wicket.resource.loader.NestedStringResourceLoader;
 import org.eclipse.inception.bootstrap.InceptionBootstrapCssReference;
 import org.eclipse.inception.bootstrap.InceptionBootstrapResourceReference;
+import org.eclipse.inception.support.jquery.JQueryJavascriptBehavior;
+import org.eclipse.inception.support.jquery.JQueryUIResourceBehavior;
+import org.eclipse.inception.support.kendo.KendoFixDisabledInputComponentStylingBehavior;
+import org.eclipse.inception.support.kendo.KendoResourceBehavior;
+import org.eclipse.inception.support.kendo.WicketJQueryFocusPatchBehavior;
+import org.eclipse.inception.support.wicket.PatternMatchingCrossOriginEmbedderPolicyRequestCycleListener;
+import org.eclipse.inception.support.wicket.WicketTagPlaceholderCheckFilter;
+import org.eclipse.inception.support.wicket.WicketUtil;
+import org.eclipse.inception.support.wicket.resource.ContextSensitivePackageStringResourceLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -92,15 +101,6 @@ import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ApplicationPageBase;
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.WebAnnoJavascriptBehavior;
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.theme.CustomThemeCssResourceBehavior;
 import de.tudarmstadt.ukp.inception.security.config.CspProperties;
-import de.tudarmstadt.ukp.inception.support.jquery.JQueryJavascriptBehavior;
-import de.tudarmstadt.ukp.inception.support.jquery.JQueryUIResourceBehavior;
-import de.tudarmstadt.ukp.inception.support.kendo.KendoFixDisabledInputComponentStylingBehavior;
-import de.tudarmstadt.ukp.inception.support.kendo.KendoResourceBehavior;
-import de.tudarmstadt.ukp.inception.support.kendo.WicketJQueryFocusPatchBehavior;
-import de.tudarmstadt.ukp.inception.support.wicket.PatternMatchingCrossOriginEmbedderPolicyRequestCycleListener;
-import de.tudarmstadt.ukp.inception.support.wicket.WicketTagPlaceholderCheckFilter;
-import de.tudarmstadt.ukp.inception.support.wicket.WicketUtil;
-import de.tudarmstadt.ukp.inception.support.wicket.resource.ContextSensitivePackageStringResourceLoader;
 import de.tudarmstadt.ukp.inception.ui.core.ErrorListener;
 import de.tudarmstadt.ukp.inception.ui.core.ErrorTestPage;
 import de.tudarmstadt.ukp.inception.ui.core.config.DebugProperties;

@@ -21,7 +21,7 @@
 package de.tudarmstadt.ukp.inception.build.legal;
 
 import static de.tudarmstadt.ukp.inception.build.legal.LegalDocumentationGenerator.licenseExpression;
-import static de.tudarmstadt.ukp.inception.support.about.ApplicationInformation.loadEmbeddedSpdxDependencies;
+import static org.eclipse.inception.support.about.ApplicationInformation.loadEmbeddedSpdxDependencies;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -29,8 +29,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import de.tudarmstadt.ukp.inception.support.about.SpdxExternalRef;
-import de.tudarmstadt.ukp.inception.support.about.SpdxPackage;
+import org.eclipse.inception.support.about.SpdxExternalRef;
+import org.eclipse.inception.support.about.SpdxPackage;
 
 /**
  * Third-party code shaded or copied into a third-party library, which the library's own metadata

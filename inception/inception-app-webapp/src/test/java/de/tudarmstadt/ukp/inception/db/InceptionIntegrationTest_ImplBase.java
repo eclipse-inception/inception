@@ -20,14 +20,14 @@
  */
 package de.tudarmstadt.ukp.inception.db;
 
-import static de.tudarmstadt.ukp.inception.support.deployment.DeploymentModeService.PROFILE_APPLICATION_MODE;
-import static de.tudarmstadt.ukp.inception.support.deployment.DeploymentModeService.PROFILE_AUTH_MODE_DATABASE;
-import static de.tudarmstadt.ukp.inception.support.deployment.DeploymentModeService.PROFILE_INTERNAL_SERVER;
-import static de.tudarmstadt.ukp.inception.support.deployment.DeploymentModeService.PROFILE_PRODUCTION_MODE;
 import static java.util.Arrays.asList;
 import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
+import static org.eclipse.inception.support.deployment.DeploymentModeService.PROFILE_APPLICATION_MODE;
+import static org.eclipse.inception.support.deployment.DeploymentModeService.PROFILE_AUTH_MODE_DATABASE;
+import static org.eclipse.inception.support.deployment.DeploymentModeService.PROFILE_INTERNAL_SERVER;
+import static org.eclipse.inception.support.deployment.DeploymentModeService.PROFILE_PRODUCTION_MODE;
 
 import java.lang.invoke.MethodHandles;
 import java.sql.SQLException;
@@ -40,6 +40,7 @@ import java.util.zip.ZipFile;
 
 import javax.sql.DataSource;
 
+import org.eclipse.inception.support.logging.Logging;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -78,7 +79,6 @@ import de.tudarmstadt.ukp.inception.project.export.ProjectExportService;
 import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecord;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.support.logging.Logging;
 
 @ActiveProfiles({ //
         PROFILE_APPLICATION_MODE, //

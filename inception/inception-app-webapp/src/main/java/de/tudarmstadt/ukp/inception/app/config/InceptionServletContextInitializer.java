@@ -28,6 +28,9 @@ import static java.util.Arrays.asList;
 import java.io.IOException;
 import java.util.EventListener;
 
+import org.eclipse.inception.support.logging.LoggingFilter;
+import org.eclipse.inception.support.logging.LoggingProperties;
+import org.eclipse.inception.support.logging.LoggingPropertiesImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
@@ -39,9 +42,6 @@ import org.springframework.security.web.session.HttpSessionEventPublisher;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
-import de.tudarmstadt.ukp.inception.support.logging.LoggingFilter;
-import de.tudarmstadt.ukp.inception.support.logging.LoggingProperties;
-import de.tudarmstadt.ukp.inception.support.logging.LoggingPropertiesImpl;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

@@ -20,12 +20,13 @@
  */
 package de.tudarmstadt.ukp.inception.assistant.contextmenu;
 
-import static de.tudarmstadt.ukp.inception.support.spring.ApplicationContextProvider.getApplicationContext;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.selectAnnotationByAddr;
+import static org.eclipse.inception.support.spring.ApplicationContextProvider.getApplicationContext;
+import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 
 import java.io.IOException;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.support.lambda.LambdaMenuItem;
 import org.wicketstuff.jquery.ui.widget.menu.IMenuItem;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationPageBase;
@@ -37,7 +38,6 @@ import de.tudarmstadt.ukp.inception.annotation.menu.ContextMenuItemExtension;
 import de.tudarmstadt.ukp.inception.assistant.sidebar.AssistantSidebarFactory;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaMenuItem;
 
 public class CheckAnnotationContextMenuItem
     implements ContextMenuItemExtension

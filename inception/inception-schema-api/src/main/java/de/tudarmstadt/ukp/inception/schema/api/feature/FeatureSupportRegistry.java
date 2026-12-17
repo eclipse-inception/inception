@@ -24,10 +24,10 @@ import java.util.List;
 import java.util.Optional;
 
 import org.danekja.java.util.function.serializable.SerializableSupplier;
+import org.eclipse.inception.support.extensionpoint.ContextLookupExtensionPoint;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ContextLookupExtensionPoint;
 
 public interface FeatureSupportRegistry
     extends ContextLookupExtensionPoint<AnnotationFeature, FeatureSupport<?>>

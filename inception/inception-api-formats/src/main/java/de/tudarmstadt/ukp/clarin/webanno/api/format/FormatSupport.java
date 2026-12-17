@@ -48,13 +48,13 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.CASException;
 import org.apache.uima.fit.factory.JCasFactory;
 import org.apache.wicket.request.resource.ResourceReference;
+import org.eclipse.inception.support.io.ZipUtils;
+import org.eclipse.inception.support.uima.CasObfuscationUtils;
 import org.eclipse.inception.support.xml.sanitizer.PolicyCollection;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.session.CasStorageSession;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.dkpro.core.api.metadata.type.DocumentMetaData;
-import de.tudarmstadt.ukp.inception.support.io.ZipUtils;
-import de.tudarmstadt.ukp.inception.support.uima.CasObfuscationUtils;
 
 public interface FormatSupport
 {

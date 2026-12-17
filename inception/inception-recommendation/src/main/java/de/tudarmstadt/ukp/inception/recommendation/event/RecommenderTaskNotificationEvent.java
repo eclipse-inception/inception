@@ -21,10 +21,10 @@
 package de.tudarmstadt.ukp.inception.recommendation.event;
 
 import org.apache.commons.lang3.Validate;
+import org.eclipse.inception.support.logging.LogMessage;
 import org.springframework.context.ApplicationEvent;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 public class RecommenderTaskNotificationEvent
     extends ApplicationEvent

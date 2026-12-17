@@ -23,7 +23,7 @@ package de.tudarmstadt.ukp.inception.documents.api.export;
 import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
 import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
 import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_DOCUMENT_STATES;
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.CURATION_USER;
+import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 
 import java.io.IOException;
 import java.util.List;

@@ -21,10 +21,10 @@
 package de.tudarmstadt.ukp.inception.guidelines;
 
 import static java.nio.file.Files.newInputStream;
-import static de.tudarmstadt.ukp.inception.support.http.HttpHeaderConstants.NOSNIFF;
-import static de.tudarmstadt.ukp.inception.support.http.HttpHeaderConstants.X_CONTENT_TYPE_OPTIONS;
 import static org.apache.wicket.request.resource.ContentDisposition.ATTACHMENT;
 import static org.apache.wicket.request.resource.ContentDisposition.INLINE;
+import static org.eclipse.inception.support.http.HttpHeaderConstants.NOSNIFF;
+import static org.eclipse.inception.support.http.HttpHeaderConstants.X_CONTENT_TYPE_OPTIONS;
 import static org.springframework.http.MediaType.APPLICATION_OCTET_STREAM_VALUE;
 import static org.springframework.http.MediaType.APPLICATION_PDF_VALUE;
 

@@ -24,13 +24,13 @@ import static de.tudarmstadt.ukp.inception.assistant.config.AssistantChatPropert
 import static de.tudarmstadt.ukp.inception.assistant.config.AssistantChatProperties.CAP_COMPLETION;
 import static de.tudarmstadt.ukp.inception.assistant.config.AssistantChatProperties.CAP_TOOLS;
 import static de.tudarmstadt.ukp.inception.assistant.model.MChatRoles.SYSTEM;
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.toPrettyJsonString;
 import static java.lang.String.join;
 import static java.util.Arrays.asList;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toCollection;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
+import static org.eclipse.inception.support.json.JSONUtil.toPrettyJsonString;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
@@ -43,6 +43,8 @@ import java.util.Set;
 import java.util.UUID;
 
 import org.apache.commons.lang3.Validate;
+import org.eclipse.inception.support.io.WatchedResourceFile;
+import org.eclipse.inception.support.json.JSONUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.event.ContextRefreshedEvent;
@@ -80,8 +82,6 @@ import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.LlmChatClient
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.LlmEndpoint;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ModelCapability;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ModelDetails;
-import de.tudarmstadt.ukp.inception.support.io.WatchedResourceFile;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 public class AssistantServiceImpl
     implements AssistantService, ClientSideUserPreferencesProvider

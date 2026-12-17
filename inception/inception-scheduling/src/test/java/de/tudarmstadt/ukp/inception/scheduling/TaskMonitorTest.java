@@ -22,10 +22,10 @@ package de.tudarmstadt.ukp.inception.scheduling;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import org.eclipse.inception.support.logging.LogMessage;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 public class TaskMonitorTest
 {

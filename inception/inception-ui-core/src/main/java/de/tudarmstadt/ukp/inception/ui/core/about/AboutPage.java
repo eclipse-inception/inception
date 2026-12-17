@@ -20,9 +20,6 @@
  */
 package de.tudarmstadt.ukp.inception.ui.core.about;
 
-import static de.tudarmstadt.ukp.inception.support.about.ApplicationInformation.LOGO;
-import static de.tudarmstadt.ukp.inception.support.about.ApplicationInformation.LOGO_2X;
-import static de.tudarmstadt.ukp.inception.support.about.ApplicationInformation.loadJsonDependencies;
 import static java.lang.String.CASE_INSENSITIVE_ORDER;
 import static java.lang.String.join;
 import static java.util.Comparator.comparing;
@@ -30,6 +27,9 @@ import static java.util.function.Function.identity;
 import static java.util.stream.Collectors.groupingBy;
 import static org.apache.commons.lang3.StringUtils.defaultString;
 import static org.apache.wicket.RuntimeConfigurationType.DEVELOPMENT;
+import static org.eclipse.inception.support.about.ApplicationInformation.LOGO;
+import static org.eclipse.inception.support.about.ApplicationInformation.LOGO_2X;
+import static org.eclipse.inception.support.about.ApplicationInformation.loadJsonDependencies;
 
 import java.time.Year;
 
@@ -38,11 +38,11 @@ import org.apache.wicket.markup.html.image.Image;
 import org.apache.wicket.markup.html.link.BookmarkablePageLink;
 import org.apache.wicket.model.StringResourceModel;
 import org.apache.wicket.request.resource.PackageResourceReference;
+import org.eclipse.inception.support.about.ApplicationInformation;
+import org.eclipse.inception.support.about.Dependency;
 import org.wicketstuff.annotation.mount.MountPath;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ApplicationPageBase;
-import de.tudarmstadt.ukp.inception.support.about.ApplicationInformation;
-import de.tudarmstadt.ukp.inception.support.about.Dependency;
 
 @MountPath("/about")
 public class AboutPage

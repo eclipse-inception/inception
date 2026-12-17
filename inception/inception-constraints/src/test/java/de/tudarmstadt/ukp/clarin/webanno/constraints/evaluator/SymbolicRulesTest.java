@@ -21,12 +21,12 @@
 package de.tudarmstadt.ukp.clarin.webanno.constraints.evaluator;
 
 import static de.tudarmstadt.ukp.clarin.webanno.constraints.grammar.ConstraintsParser.parse;
-import static de.tudarmstadt.ukp.inception.support.uima.AnnotationBuilder.buildAnnotation;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.nio.file.Files.createTempFile;
 import static java.nio.file.Files.write;
 import static org.apache.uima.fit.factory.CollectionReaderFactory.createReader;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.support.uima.AnnotationBuilder.buildAnnotation;
 
 import java.io.IOException;
 

@@ -22,10 +22,10 @@ package de.tudarmstadt.ukp.clarin.webanno.model;
 
 import java.io.Serializable;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import org.eclipse.inception.support.db.PersistentEnum;
+import org.eclipse.inception.support.wicket.HasSymbol;
 
-import de.tudarmstadt.ukp.inception.support.db.PersistentEnum;
-import de.tudarmstadt.ukp.inception.support.wicket.HasSymbol;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
  * Permission levels for a project. {@link PermissionLevel#ANNOTATOR} is an annotator while

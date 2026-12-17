@@ -21,10 +21,10 @@
 package de.tudarmstadt.ukp.inception.ui.scheduling;
 
 import static de.tudarmstadt.ukp.clarin.webanno.security.WicketSecurityUtils.getCsrfTokenFromSession;
-import static de.tudarmstadt.ukp.inception.support.wicket.WicketUtil.constructEndpointUrl;
-import static de.tudarmstadt.ukp.inception.support.wicket.WicketUtil.constructWsEndpointUrl;
 import static de.tudarmstadt.ukp.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 import static org.apache.commons.lang3.StringUtils.isBlank;
+import static org.eclipse.inception.support.wicket.WicketUtil.constructEndpointUrl;
+import static org.eclipse.inception.support.wicket.WicketUtil.constructWsEndpointUrl;
 
 import java.util.Map;
 
@@ -33,11 +33,11 @@ import org.apache.wicket.authroles.authorization.strategies.role.annotations.Aut
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.support.svelte.SvelteBehavior;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.scheduling.controller.SchedulerController;
 import de.tudarmstadt.ukp.inception.scheduling.controller.SchedulerWebsocketController;
-import de.tudarmstadt.ukp.inception.support.svelte.SvelteBehavior;
 import jakarta.servlet.ServletContext;
 
 @AuthorizeAction(action = Action.RENDER, roles = "ROLE_USER")

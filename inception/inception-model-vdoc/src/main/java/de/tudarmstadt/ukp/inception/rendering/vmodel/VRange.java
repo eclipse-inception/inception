@@ -25,8 +25,7 @@ import java.util.Optional;
 
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.cas.text.AnnotationPredicates;
-
-import de.tudarmstadt.ukp.inception.support.annotation.OffsetSpan;
+import org.eclipse.inception.support.annotation.OffsetSpan;
 
 public class VRange
     implements Serializable

@@ -20,11 +20,16 @@
  */
 package de.tudarmstadt.ukp.inception.app.config;
 
-import static de.tudarmstadt.ukp.inception.support.logging.BaseLoggers.BOOT_LOG;
+import static org.eclipse.inception.support.logging.BaseLoggers.BOOT_LOG;
 
 import java.io.IOException;
 import java.util.HashMap;
 
+import org.eclipse.inception.support.SettingsUtil;
+import org.eclipse.inception.support.db.InceptionHSQLDialect;
+import org.eclipse.inception.support.db.InceptionMySQLDialect;
+import org.eclipse.inception.support.logging.BaseLoggers;
+import org.eclipse.inception.support.logging.LoggingFilter;
 import org.springframework.context.ApplicationContextInitializer;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.core.env.ConfigurableEnvironment;
@@ -32,12 +37,6 @@ import org.springframework.core.env.MapPropertySource;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.support.ResourcePropertySource;
 import org.springframework.util.unit.DataSize;
-
-import de.tudarmstadt.ukp.inception.support.SettingsUtil;
-import de.tudarmstadt.ukp.inception.support.db.InceptionHSQLDialect;
-import de.tudarmstadt.ukp.inception.support.db.InceptionMySQLDialect;
-import de.tudarmstadt.ukp.inception.support.logging.BaseLoggers;
-import de.tudarmstadt.ukp.inception.support.logging.LoggingFilter;
 
 public class InceptionApplicationContextInitializer
     implements ApplicationContextInitializer<ConfigurableApplicationContext>

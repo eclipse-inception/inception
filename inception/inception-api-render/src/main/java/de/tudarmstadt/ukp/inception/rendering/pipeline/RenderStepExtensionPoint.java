@@ -20,8 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.rendering.pipeline;
 
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
+
 import de.tudarmstadt.ukp.inception.rendering.request.RenderRequest;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint;
 
 public interface RenderStepExtensionPoint
     extends ExtensionPoint<RenderRequest, RenderStep>

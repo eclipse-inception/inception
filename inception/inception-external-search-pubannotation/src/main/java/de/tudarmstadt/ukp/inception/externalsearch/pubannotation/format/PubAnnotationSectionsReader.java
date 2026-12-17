@@ -29,10 +29,10 @@ import org.apache.uima.collection.CollectionException;
 import org.apache.uima.jcas.JCas;
 import org.dkpro.core.api.io.JCasResourceCollectionReader_ImplBase;
 import org.dkpro.core.api.resources.CompressionUtils;
+import org.eclipse.inception.support.json.JSONUtil;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Div;
 import de.tudarmstadt.ukp.inception.externalsearch.pubannotation.model.PubAnnotationDocumentSection;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 public class PubAnnotationSectionsReader
     extends JCasResourceCollectionReader_ImplBase

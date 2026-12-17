@@ -20,10 +20,11 @@
  */
 package de.tudarmstadt.ukp.inception.documents.cli;
 
+import org.eclipse.inception.support.logging.BaseLoggers;
+
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.log.api.EventRepository;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.support.logging.BaseLoggers;
 
 public class StateUpdatedFieldsMigration
 {

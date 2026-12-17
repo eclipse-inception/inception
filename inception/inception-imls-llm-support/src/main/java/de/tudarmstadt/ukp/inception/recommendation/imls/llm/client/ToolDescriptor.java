@@ -30,13 +30,14 @@ import static de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolUtils.isP
 
 import java.lang.reflect.Method;
 
+import org.eclipse.inception.support.json.JSONUtil;
+
 import com.github.victools.jsonschema.generator.Option;
 import com.github.victools.jsonschema.generator.SchemaGenerator;
 import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
 import com.github.victools.jsonschema.module.jackson.JacksonModule;
 import com.github.victools.jsonschema.module.jackson.JacksonOption;
 
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.ObjectNode;
 

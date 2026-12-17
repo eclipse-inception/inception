@@ -35,6 +35,7 @@ import org.apache.uima.cas.AnnotationBaseFS;
 import org.apache.uima.cas.Feature;
 import org.apache.uima.cas.FeatureStructure;
 import org.apache.uima.fit.util.FSUtil;
+import org.eclipse.inception.support.uima.ICasUtil;
 import org.springframework.beans.factory.BeanNameAware;
 import org.springframework.context.ApplicationEventPublisher;
 
@@ -52,7 +53,6 @@ import de.tudarmstadt.ukp.inception.rendering.editorstate.SuggestionState;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 import de.tudarmstadt.ukp.inception.schema.api.feature.RecommendableFeatureTrait;
-import de.tudarmstadt.ukp.inception.support.uima.ICasUtil;
 
 public abstract class SuggestionSupport_ImplBase
     implements SuggestionSupport, BeanNameAware

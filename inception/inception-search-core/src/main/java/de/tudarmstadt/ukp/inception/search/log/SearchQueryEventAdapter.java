@@ -22,11 +22,12 @@ package de.tudarmstadt.ukp.inception.search.log;
 
 import java.io.IOException;
 
+import org.eclipse.inception.support.json.JSONUtil;
+
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.log.adapter.EventLoggingAdapter;
 import de.tudarmstadt.ukp.inception.search.config.SearchServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.search.event.SearchQueryEvent;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 /**
  * <p>

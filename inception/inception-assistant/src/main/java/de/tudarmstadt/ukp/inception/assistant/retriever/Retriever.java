@@ -25,9 +25,10 @@ import static java.util.Collections.emptyList;
 import java.util.Collection;
 import java.util.List;
 
+import org.eclipse.inception.support.extensionpoint.Extension;
+
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.assistant.model.MTextMessage;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.Extension;
 
 public interface Retriever
     extends Extension<Project>

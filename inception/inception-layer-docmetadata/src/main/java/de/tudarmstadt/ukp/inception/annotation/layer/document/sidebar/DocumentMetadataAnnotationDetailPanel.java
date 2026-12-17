@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.annotation.layer.document.sidebar;
 
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.selectAnnotationByAddr;
-import static de.tudarmstadt.ukp.inception.support.wicket.WicketExceptionUtil.handleException;
 import static java.util.Collections.emptyList;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
+import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr;
+import static org.eclipse.inception.support.wicket.WicketExceptionUtil.handleException;
 
 import java.io.IOException;
 import java.io.Serializable;
@@ -43,6 +43,8 @@ import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.support.uima.ICasUtil;
+import org.eclipse.inception.support.wicket.DescriptionTooltipBehavior;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.wicketstuff.event.annotation.OnEvent;
@@ -66,8 +68,6 @@ import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureEditor;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureEditorValueChangedEvent;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
-import de.tudarmstadt.ukp.inception.support.uima.ICasUtil;
-import de.tudarmstadt.ukp.inception.support.wicket.DescriptionTooltipBehavior;
 
 public class DocumentMetadataAnnotationDetailPanel
     extends Panel

@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.prompt;
 
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.selectOverlapping;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.selectOverlapping;
 
 import java.util.Map;
 import java.util.stream.Stream;

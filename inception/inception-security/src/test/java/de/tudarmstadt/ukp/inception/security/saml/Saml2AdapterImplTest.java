@@ -26,6 +26,8 @@ import static org.assertj.core.api.Assertions.assertThatNoException;
 
 import java.util.Set;
 
+import org.eclipse.inception.support.deployment.DeploymentModeService;
+import org.eclipse.inception.support.spring.ApplicationContextProvider;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -51,8 +53,6 @@ import de.tudarmstadt.ukp.clarin.webanno.security.config.SecurityAutoConfigurati
 import de.tudarmstadt.ukp.clarin.webanno.security.model.Role;
 import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 import de.tudarmstadt.ukp.clarin.webanno.security.model.User_;
-import de.tudarmstadt.ukp.inception.support.deployment.DeploymentModeService;
-import de.tudarmstadt.ukp.inception.support.spring.ApplicationContextProvider;
 
 @Transactional
 @ActiveProfiles(DeploymentModeService.PROFILE_AUTH_MODE_DATABASE)

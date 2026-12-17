@@ -22,13 +22,13 @@ package de.tudarmstadt.ukp.inception.project.export.model;
 
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.eclipse.inception.support.logging.LogMessage;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskMonitor;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskState;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 public class MProjectExportStateUpdate
 {

@@ -23,8 +23,9 @@ package de.tudarmstadt.ukp.clarin.webanno.telemetry;
 import java.util.List;
 import java.util.Optional;
 
+import org.eclipse.inception.support.deployment.DeploymentMode;
+
 import de.tudarmstadt.ukp.clarin.webanno.telemetry.model.TelemetrySettings;
-import de.tudarmstadt.ukp.inception.support.deployment.DeploymentMode;
 
 public interface TelemetryService
 {

@@ -26,6 +26,7 @@ import java.util.Properties;
 import javax.sql.DataSource;
 
 import org.apache.commons.lang3.StringUtils;
+import org.eclipse.inception.support.SettingsUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.InitializingBean;
@@ -34,8 +35,6 @@ import org.springframework.security.config.annotation.authentication.configurati
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.provisioning.JdbcUserDetailsManager;
-
-import de.tudarmstadt.ukp.inception.support.SettingsUtil;
 
 public class OverridableUserDetailsManager
     extends JdbcUserDetailsManager

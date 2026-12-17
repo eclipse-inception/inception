@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.diam.sidebar.preferences;
 
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.enabledWhen;
 import static java.util.Collections.swap;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.enabledWhen;
 
 import java.util.List;
 
@@ -33,9 +33,8 @@ import org.apache.wicket.markup.html.list.ListView;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
-
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxLink;
+import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
+import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 
 public class PinnedGroupsPanel
     extends Panel

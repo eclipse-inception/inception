@@ -20,16 +20,16 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.telemetry;
 
-import static de.tudarmstadt.ukp.inception.support.deployment.DeploymentMode.DESKTOP;
-import static de.tudarmstadt.ukp.inception.support.deployment.DeploymentMode.SERVER_JAR;
-import static de.tudarmstadt.ukp.inception.support.deployment.DeploymentMode.SERVER_JAR_DOCKER;
-import static de.tudarmstadt.ukp.inception.support.deployment.DeploymentMode.SERVER_WAR;
-import static de.tudarmstadt.ukp.inception.support.deployment.DeploymentMode.SERVER_WAR_DOCKER;
-import static de.tudarmstadt.ukp.inception.support.logging.BaseLoggers.BOOT_LOG;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Collections.unmodifiableList;
 import static java.util.Objects.isNull;
 import static org.apache.commons.io.FileUtils.readFileToString;
+import static org.eclipse.inception.support.deployment.DeploymentMode.DESKTOP;
+import static org.eclipse.inception.support.deployment.DeploymentMode.SERVER_JAR;
+import static org.eclipse.inception.support.deployment.DeploymentMode.SERVER_JAR_DOCKER;
+import static org.eclipse.inception.support.deployment.DeploymentMode.SERVER_WAR;
+import static org.eclipse.inception.support.deployment.DeploymentMode.SERVER_WAR_DOCKER;
+import static org.eclipse.inception.support.logging.BaseLoggers.BOOT_LOG;
 
 import java.awt.GraphicsEnvironment;
 import java.io.File;
@@ -37,6 +37,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import org.eclipse.inception.support.deployment.DeploymentMode;
+import org.eclipse.inception.support.deployment.DeploymentModeServiceImpl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,8 +57,6 @@ import de.tudarmstadt.ukp.clarin.webanno.telemetry.config.TelemetryServiceAutoCo
 import de.tudarmstadt.ukp.clarin.webanno.telemetry.config.TelemetryServiceProperties;
 import de.tudarmstadt.ukp.clarin.webanno.telemetry.event.TelemetrySettingsSavedEvent;
 import de.tudarmstadt.ukp.clarin.webanno.telemetry.model.TelemetrySettings;
-import de.tudarmstadt.ukp.inception.support.deployment.DeploymentMode;
-import de.tudarmstadt.ukp.inception.support.deployment.DeploymentModeServiceImpl;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 

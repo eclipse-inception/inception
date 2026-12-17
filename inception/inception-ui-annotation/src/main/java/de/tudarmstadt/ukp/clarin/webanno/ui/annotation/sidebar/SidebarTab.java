@@ -24,9 +24,9 @@ import org.apache.wicket.Component;
 import org.apache.wicket.extensions.markup.html.tabs.AbstractTab;
 import org.apache.wicket.markup.html.panel.EmptyPanel;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.support.spring.ApplicationContextProvider;
 
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorViewState;
-import de.tudarmstadt.ukp.inception.support.spring.ApplicationContextProvider;
 
 public abstract class SidebarTab
     extends AbstractTab

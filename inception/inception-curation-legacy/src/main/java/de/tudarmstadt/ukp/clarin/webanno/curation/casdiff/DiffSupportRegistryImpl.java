@@ -22,13 +22,13 @@ package de.tudarmstadt.ukp.clarin.webanno.curation.casdiff;
 
 import java.util.List;
 
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.inception.curation.api.DiffSupport;
 import de.tudarmstadt.ukp.inception.curation.api.DiffSupportRegistry;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 
 public class DiffSupportRegistryImpl
     extends ExtensionPoint_ImplBase<AnnotationLayer, DiffSupport>

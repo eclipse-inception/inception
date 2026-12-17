@@ -23,7 +23,7 @@ package de.tudarmstadt.ukp.inception.curation.merge;
 import static de.tudarmstadt.ukp.inception.curation.merge.CasMerge.copyFeatures;
 import static de.tudarmstadt.ukp.inception.curation.merge.CasMergeOperationResult.ResultState.CREATED;
 import static de.tudarmstadt.ukp.inception.curation.merge.CasMergeOperationResult.ResultState.UPDATED;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.getAddr;
+import static org.eclipse.inception.support.uima.ICasUtil.getAddr;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.jcas.cas.AnnotationBase;

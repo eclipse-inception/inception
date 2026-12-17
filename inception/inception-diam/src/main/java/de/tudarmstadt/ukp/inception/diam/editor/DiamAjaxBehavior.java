@@ -30,6 +30,8 @@ import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.danekja.java.util.function.serializable.SerializableSupplier;
+import org.eclipse.inception.support.http.ServerTimingWatch;
+import org.eclipse.inception.support.wicket.ContextMenu;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -37,8 +39,6 @@ import de.tudarmstadt.ukp.inception.diam.editor.actions.EditorAjaxRequestHandler
 import de.tudarmstadt.ukp.inception.diam.editor.actions.EditorAjaxRequestHandlerExtensionPoint;
 import de.tudarmstadt.ukp.inception.editor.ContextMenuLookup;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
-import de.tudarmstadt.ukp.inception.support.http.ServerTimingWatch;
-import de.tudarmstadt.ukp.inception.support.wicket.ContextMenu;
 
 public class DiamAjaxBehavior
     extends AbstractDefaultAjaxBehavior

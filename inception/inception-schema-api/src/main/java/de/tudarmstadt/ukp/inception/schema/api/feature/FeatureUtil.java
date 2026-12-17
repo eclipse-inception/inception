@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.schema.api.feature;
 
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.selectFsByAddr;
+import static org.eclipse.inception.support.uima.ICasUtil.selectFsByAddr;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -34,9 +34,9 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.Feature;
 import org.apache.uima.cas.FeatureStructure;
 import org.apache.uima.cas.Type;
+import org.eclipse.inception.support.uima.ICasUtil;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.inception.support.uima.ICasUtil;
 
 public class FeatureUtil
 {

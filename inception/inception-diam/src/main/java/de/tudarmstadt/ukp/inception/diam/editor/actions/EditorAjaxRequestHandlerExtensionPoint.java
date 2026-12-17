@@ -22,8 +22,9 @@ package de.tudarmstadt.ukp.inception.diam.editor.actions;
 
 import java.util.Optional;
 
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
+
 import de.tudarmstadt.ukp.inception.diam.editor.DiamRequest;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint;
 
 public interface EditorAjaxRequestHandlerExtensionPoint
     extends ExtensionPoint<DiamRequest, EditorAjaxRequestHandler>

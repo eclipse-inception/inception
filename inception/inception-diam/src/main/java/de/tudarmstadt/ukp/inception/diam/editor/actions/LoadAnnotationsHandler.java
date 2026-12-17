@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.diam.editor.actions;
 
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.toInterpretableJsonString;
+import static org.eclipse.inception.support.json.JSONUtil.toInterpretableJsonString;
 
 import java.io.IOException;
 

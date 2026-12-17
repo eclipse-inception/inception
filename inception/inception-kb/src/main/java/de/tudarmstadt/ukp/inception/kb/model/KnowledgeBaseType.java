@@ -20,8 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.kb.model;
 
+import org.eclipse.inception.support.PersistentEnumIntegerUserType;
+
 import de.tudarmstadt.ukp.inception.kb.RepositoryType;
-import de.tudarmstadt.ukp.inception.support.PersistentEnumIntegerUserType;
 
 public class KnowledgeBaseType
     extends PersistentEnumIntegerUserType<RepositoryType>

@@ -28,6 +28,7 @@ import java.util.List;
 
 import org.apache.commons.lang3.ClassUtils;
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.support.logging.BaseLoggers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,7 +42,6 @@ import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
 import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
-import de.tudarmstadt.ukp.inception.support.logging.BaseLoggers;
 
 /**
  * <p>

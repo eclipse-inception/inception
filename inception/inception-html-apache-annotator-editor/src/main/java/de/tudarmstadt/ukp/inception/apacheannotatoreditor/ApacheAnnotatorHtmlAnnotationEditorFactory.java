@@ -24,6 +24,9 @@ import java.io.IOException;
 import java.util.Optional;
 
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.support.io.WatchedResourceFile;
+import org.eclipse.inception.support.json.JSONUtil;
+import org.eclipse.inception.support.wicket.resource.Strings;
 
 import com.networknt.schema.Schema;
 
@@ -45,9 +48,6 @@ import de.tudarmstadt.ukp.inception.preferences.ClientSideUserPreferencesProvide
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationActionHandler;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditorManager;
-import de.tudarmstadt.ukp.inception.support.io.WatchedResourceFile;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
-import de.tudarmstadt.ukp.inception.support.wicket.resource.Strings;
 
 /**
  * Support for HTML-oriented editor component.

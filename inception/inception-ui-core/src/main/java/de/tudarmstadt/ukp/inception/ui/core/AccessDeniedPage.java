@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.ui.core;
 
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.toPrettyJsonString;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.support.json.JSONUtil.toPrettyJsonString;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.http.MediaType.parseMediaTypes;
 

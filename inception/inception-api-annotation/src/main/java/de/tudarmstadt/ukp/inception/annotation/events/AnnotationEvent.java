@@ -21,13 +21,13 @@
 package de.tudarmstadt.ukp.inception.annotation.events;
 
 import org.apache.commons.lang3.Validate;
+import org.eclipse.inception.support.uima.Range;
+import org.eclipse.inception.support.wicket.event.HybridApplicationUIEvent;
 import org.springframework.context.ApplicationEvent;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.inception.support.uima.Range;
-import de.tudarmstadt.ukp.inception.support.wicket.event.HybridApplicationUIEvent;
 
 public abstract class AnnotationEvent
     extends ApplicationEvent

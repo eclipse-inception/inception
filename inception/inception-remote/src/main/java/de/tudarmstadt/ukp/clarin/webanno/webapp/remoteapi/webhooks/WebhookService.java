@@ -20,11 +20,11 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.webapp.remoteapi.webhooks;
 
-import static de.tudarmstadt.ukp.inception.support.logging.BaseLoggers.BOOT_LOG;
 import static java.util.Collections.unmodifiableList;
 import static java.util.Collections.unmodifiableMap;
 import static java.util.stream.Collectors.toCollection;
 import static org.apache.commons.lang3.ClassUtils.getAbbreviatedName;
+import static org.eclipse.inception.support.logging.BaseLoggers.BOOT_LOG;
 
 import java.lang.invoke.MethodHandles;
 import java.security.GeneralSecurityException;

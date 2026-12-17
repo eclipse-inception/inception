@@ -22,10 +22,9 @@ package de.tudarmstadt.ukp.clarin.webanno.security;
 
 import java.util.List;
 
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
-
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 
 public class PermissionExtensionPointImpl
     extends ExtensionPoint_ImplBase<Object, PermissionExtension<?, ?>>

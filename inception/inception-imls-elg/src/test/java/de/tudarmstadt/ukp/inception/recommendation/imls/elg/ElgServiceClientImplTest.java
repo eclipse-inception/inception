@@ -20,6 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.imls.elg;
 
+import org.eclipse.inception.support.json.JSONUtil;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -27,7 +28,6 @@ import org.junit.jupiter.api.Test;
 import de.tudarmstadt.ukp.inception.recommendation.imls.elg.client.ElgServiceClient;
 import de.tudarmstadt.ukp.inception.recommendation.imls.elg.client.ElgServiceClientImpl;
 import de.tudarmstadt.ukp.inception.recommendation.imls.elg.model.ElgServiceResponse;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 public class ElgServiceClientImplTest
 {

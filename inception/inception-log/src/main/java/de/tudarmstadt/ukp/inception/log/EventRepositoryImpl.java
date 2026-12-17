@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.log;
 
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.fromJsonString;
 import static java.lang.String.join;
 import static java.time.temporal.ChronoUnit.DAYS;
 import static java.util.Comparator.comparing;
+import static org.eclipse.inception.support.json.JSONUtil.fromJsonString;
 
 import java.lang.invoke.MethodHandles;
 import java.time.Duration;

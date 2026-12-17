@@ -22,9 +22,8 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.actions;
 
 import java.util.Optional;
 
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
 import org.springframework.context.ApplicationEvent;
-
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint;
 
 public interface UndoableActionSupportRegistry
     extends ExtensionPoint<ApplicationEvent, UndoableAnnotationActionSupport>

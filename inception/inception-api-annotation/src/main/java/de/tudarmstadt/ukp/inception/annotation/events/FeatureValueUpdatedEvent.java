@@ -22,13 +22,13 @@ package de.tudarmstadt.ukp.inception.annotation.events;
 
 import org.apache.uima.cas.FeatureStructure;
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.support.uima.ICasUtil;
+import org.eclipse.inception.support.uima.Range;
+import org.eclipse.inception.support.wicket.event.HybridApplicationUIEvent;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.inception.support.uima.ICasUtil;
-import de.tudarmstadt.ukp.inception.support.uima.Range;
-import de.tudarmstadt.ukp.inception.support.wicket.event.HybridApplicationUIEvent;
 
 public class FeatureValueUpdatedEvent
     extends AnnotationEvent

@@ -29,9 +29,8 @@ import org.apache.wicket.extensions.ajax.markup.html.modal.ModalDialog;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.util.ListModel;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
-
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessageGroup;
+import org.eclipse.inception.support.logging.LogMessage;
+import org.eclipse.inception.support.logging.LogMessageGroup;
 
 public class LogDialog
     extends BootstrapModalDialog

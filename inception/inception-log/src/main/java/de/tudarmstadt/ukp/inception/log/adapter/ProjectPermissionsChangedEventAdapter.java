@@ -25,11 +25,11 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 
+import org.eclipse.inception.support.json.JSONUtil;
 import org.springframework.stereotype.Component;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel;
 import de.tudarmstadt.ukp.inception.project.api.event.ProjectPermissionsChangedEvent;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 @Component
 public class ProjectPermissionsChangedEventAdapter

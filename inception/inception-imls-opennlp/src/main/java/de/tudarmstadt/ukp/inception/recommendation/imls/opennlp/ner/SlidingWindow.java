@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.imls.opennlp.ner;
 
-import static de.tudarmstadt.ukp.inception.support.uima.Range.rangeCoveringDocument;
 import static org.apache.commons.lang3.StringUtils.isBlank;
+import static org.eclipse.inception.support.uima.Range.rangeCoveringDocument;
 
 import java.util.Collections;
 import java.util.Iterator;
@@ -30,8 +30,7 @@ import java.util.List;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.jcas.tcas.Annotation;
-
-import de.tudarmstadt.ukp.inception.support.uima.Range;
+import org.eclipse.inception.support.uima.Range;
 
 class SlidingWindow<T extends Annotation>
     implements Iterable<List<T>>

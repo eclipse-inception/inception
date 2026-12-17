@@ -23,7 +23,7 @@ package de.tudarmstadt.ukp.inception.pivot.report;
 import java.io.Serializable;
 import java.util.List;
 
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
+import org.eclipse.inception.support.logging.LogMessage;
 
 public record ResolvedReport(ReportDecl decl, List<LogMessage> problems)
     implements Serializable

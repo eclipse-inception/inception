@@ -21,11 +21,10 @@
 package de.tudarmstadt.ukp.inception.log.model;
 
 import org.apache.uima.cas.FeatureStructure;
+import org.eclipse.inception.support.uima.ICasUtil;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
-
-import de.tudarmstadt.ukp.inception.support.uima.ICasUtil;
 
 @JsonInclude(Include.NON_NULL)
 public class RelationDetails

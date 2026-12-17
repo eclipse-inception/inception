@@ -25,9 +25,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 
+import org.eclipse.inception.support.json.JSONUtil;
 import org.junit.jupiter.api.Test;
-
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 class ChatCompletionMessageTest
 {

@@ -22,8 +22,9 @@ package de.tudarmstadt.ukp.inception.curation.api;
 
 import java.util.Set;
 
+import org.eclipse.inception.support.extensionpoint.Extension;
+
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.Extension;
 
 public interface DiffSupport
     extends Extension<AnnotationLayer>

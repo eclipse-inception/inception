@@ -22,9 +22,9 @@ package de.tudarmstadt.ukp.inception.ui.core.dashboard.dashlet;
 
 import org.apache.wicket.Component;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.support.extensionpoint.Extension;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.Extension;
 
 public interface ProjectDashboardDashletExtension
     extends Extension<Project>

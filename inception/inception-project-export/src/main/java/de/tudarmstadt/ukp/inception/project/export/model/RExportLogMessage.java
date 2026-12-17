@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.project.export.model;
 
-import de.tudarmstadt.ukp.inception.support.logging.LogLevel;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
+import org.eclipse.inception.support.logging.LogLevel;
+import org.eclipse.inception.support.logging.LogMessage;
 
 public class RExportLogMessage
 {

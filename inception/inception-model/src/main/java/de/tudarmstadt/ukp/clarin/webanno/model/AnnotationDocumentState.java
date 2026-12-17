@@ -25,10 +25,10 @@ import static java.util.stream.Collectors.toUnmodifiableList;
 import java.util.List;
 import java.util.stream.Stream;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import org.eclipse.inception.support.db.PersistentEnum;
+import org.eclipse.inception.support.wicket.HasSymbol;
 
-import de.tudarmstadt.ukp.inception.support.db.PersistentEnum;
-import de.tudarmstadt.ukp.inception.support.wicket.HasSymbol;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
  * Variables for the different states of a {@link AnnotationDocument} workflow.

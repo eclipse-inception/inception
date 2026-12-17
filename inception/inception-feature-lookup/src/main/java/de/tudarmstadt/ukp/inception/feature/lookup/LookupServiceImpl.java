@@ -40,12 +40,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import org.eclipse.inception.support.http.HttpClientImplBase;
 import org.springframework.http.HttpHeaders;
 
 import de.tudarmstadt.ukp.inception.feature.lookup.config.LookupServiceProperties;
 import de.tudarmstadt.ukp.inception.security.client.auth.AuthenticationType;
 import de.tudarmstadt.ukp.inception.security.client.auth.header.HeaderAuthenticationTraits;
-import de.tudarmstadt.ukp.inception.support.http.HttpClientImplBase;
 
 public class LookupServiceImpl
     extends HttpClientImplBase

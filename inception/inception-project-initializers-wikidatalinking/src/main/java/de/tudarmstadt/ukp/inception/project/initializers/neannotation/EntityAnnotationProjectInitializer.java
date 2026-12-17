@@ -31,6 +31,7 @@ import java.util.Optional;
 import org.apache.uima.UIMAException;
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.request.resource.ResourceReference;
+import org.eclipse.inception.support.wicket.resource.Strings;
 import org.springframework.context.ApplicationContext;
 import org.springframework.core.annotation.Order;
 
@@ -51,7 +52,6 @@ import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
 import de.tudarmstadt.ukp.inception.project.initializers.wikidatalinking.config.WikiDataLinkingProjectInitializersAutoConfiguration;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.support.wicket.resource.Strings;
 
 /**
  * <p>

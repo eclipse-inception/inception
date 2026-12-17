@@ -20,9 +20,9 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.core.login;
 
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.enabledWhenNot;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.enabledWhenNot;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.lang.invoke.MethodHandles;
 import java.util.LinkedHashMap;
@@ -47,6 +47,7 @@ import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.request.parameter.UrlRequestParametersAdapter;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.util.string.StringValue;
+import org.eclipse.inception.support.markdown.MarkdownLabel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
@@ -55,7 +56,6 @@ import org.springframework.security.web.savedrequest.SavedRequest;
 
 import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.clarin.webanno.security.config.LoginProperties;
-import de.tudarmstadt.ukp.inception.support.markdown.MarkdownLabel;
 
 public class LocalLoginPanel
     extends Panel

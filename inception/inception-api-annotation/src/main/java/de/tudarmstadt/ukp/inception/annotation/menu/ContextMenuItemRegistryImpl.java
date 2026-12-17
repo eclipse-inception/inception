@@ -22,10 +22,9 @@ package de.tudarmstadt.ukp.inception.annotation.menu;
 
 import java.util.List;
 
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
-
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 
 public class ContextMenuItemRegistryImpl
     extends ExtensionPoint_ImplBase<ContextMenuItemContext, ContextMenuItemExtension>

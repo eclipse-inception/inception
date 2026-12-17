@@ -24,8 +24,7 @@ import java.lang.invoke.MethodHandles;
 
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.request.resource.PackageResourceReference;
-
-import de.tudarmstadt.ukp.inception.support.wicket.SymbolLabel;
+import org.eclipse.inception.support.wicket.SymbolLabel;
 
 public class AssistantSidebarIcon
     extends Panel

@@ -27,6 +27,7 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.support.test.http.HttpTestUtils;
 import org.eclipse.inception.support.test.llm.OllamazureContainer;
 import org.junit.jupiter.api.BeforeAll;
@@ -37,7 +38,6 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ToolDescriptor;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 /**
  * Exercises {@link AzureAiOpenAiClientImpl} end-to-end against the Azure OpenAI wire protocol,

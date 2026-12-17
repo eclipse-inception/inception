@@ -21,10 +21,10 @@
 package de.tudarmstadt.ukp.clarin.webanno.constraints.evaluator;
 
 import static de.tudarmstadt.ukp.clarin.webanno.constraints.grammar.ConstraintsParser.parseFile;
-import static de.tudarmstadt.ukp.inception.support.uima.AnnotationBuilder.buildAnnotation;
-import static de.tudarmstadt.ukp.inception.support.uima.FeatureStructureBuilder.buildFS;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.support.uima.AnnotationBuilder.buildAnnotation;
+import static org.eclipse.inception.support.uima.FeatureStructureBuilder.buildFS;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.fit.factory.TypeSystemDescriptionFactory;

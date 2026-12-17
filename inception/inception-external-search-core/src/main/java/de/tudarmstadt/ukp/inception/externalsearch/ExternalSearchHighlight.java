@@ -27,8 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.commons.lang3.Validate;
-
-import de.tudarmstadt.ukp.inception.support.annotation.OffsetSpan;
+import org.eclipse.inception.support.annotation.OffsetSpan;
 
 /**
  * This class represents a highlight from external search result. A highlight is a section of text

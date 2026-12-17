@@ -35,10 +35,10 @@ import org.apache.wicket.protocol.http.WebSession;
 import org.apache.wicket.protocol.http.request.WebClientInfo;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.support.db.DatabaseDriverService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.inception.support.db.DatabaseDriverService;
 import de.tudarmstadt.ukp.inception.ui.core.config.WarningsProperties;
 
 public class WarningsFooterPanel

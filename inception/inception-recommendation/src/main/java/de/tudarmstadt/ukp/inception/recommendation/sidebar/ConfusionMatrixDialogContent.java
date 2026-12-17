@@ -37,11 +37,11 @@ import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.markup.repeater.RefreshingView;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.support.lambda.LambdaAjaxLink;
+import org.eclipse.inception.support.wicket.DefaultRefreshingView;
 
 import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.ConfusionMatrix;
 import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.EvaluationResult;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxLink;
-import de.tudarmstadt.ukp.inception.support.wicket.DefaultRefreshingView;
 
 public class ConfusionMatrixDialogContent
     extends Panel

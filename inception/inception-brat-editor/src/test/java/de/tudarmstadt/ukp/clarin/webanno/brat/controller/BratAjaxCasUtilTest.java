@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.brat.controller;
 
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.isBeginEndInSameSentence;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.isBeginInSameSentence;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.isBeginEndInSameSentence;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.isBeginInSameSentence;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 

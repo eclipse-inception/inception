@@ -41,6 +41,7 @@ import java.util.Arrays;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.Feature;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
+import org.eclipse.inception.support.uima.Range;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -62,7 +63,6 @@ import de.tudarmstadt.ukp.inception.recommendation.api.model.Predictions;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.SpanSuggestion;
 import de.tudarmstadt.ukp.inception.schema.service.AnnotationSchemaServiceImpl;
-import de.tudarmstadt.ukp.inception.support.uima.Range;
 
 @ExtendWith(MockitoExtension.class)
 class PredictionTaskTest

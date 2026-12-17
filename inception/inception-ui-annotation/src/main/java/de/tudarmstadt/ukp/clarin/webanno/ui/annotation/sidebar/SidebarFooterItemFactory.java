@@ -21,10 +21,10 @@
 package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar;
 
 import org.apache.wicket.markup.html.panel.Panel;
+import org.eclipse.inception.support.extensionpoint.Extension;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationPageBase;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.AnnotationPageBase2;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.Extension;
 
 public interface SidebarFooterItemFactory
     extends Extension<AnnotationPageBase>

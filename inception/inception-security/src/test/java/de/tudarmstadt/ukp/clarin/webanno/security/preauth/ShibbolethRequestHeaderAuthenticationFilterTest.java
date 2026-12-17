@@ -29,6 +29,7 @@ import static org.assertj.core.api.Assertions.assertThatNoException;
 
 import java.util.Set;
 
+import org.eclipse.inception.support.spring.ApplicationContextProvider;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -55,7 +56,6 @@ import de.tudarmstadt.ukp.clarin.webanno.security.config.PreauthenticationProper
 import de.tudarmstadt.ukp.clarin.webanno.security.config.SecurityAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 import de.tudarmstadt.ukp.clarin.webanno.security.model.User_;
-import de.tudarmstadt.ukp.inception.support.spring.ApplicationContextProvider;
 
 @Transactional
 @DataJpaTest( //

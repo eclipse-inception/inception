@@ -22,15 +22,16 @@ package de.tudarmstadt.ukp.inception.log.adapter;
 
 import static de.tudarmstadt.ukp.clarin.webanno.model.AnchoringMode.TOKENS;
 import static de.tudarmstadt.ukp.clarin.webanno.model.OverlapMode.STACKING_ONLY;
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.toPrettyJsonString;
 import static org.apache.uima.cas.CAS.TYPE_NAME_ANNOTATION;
 import static org.apache.uima.cas.CAS.TYPE_NAME_STRING;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.support.json.JSONUtil.toPrettyJsonString;
 
 import java.time.Instant;
 
 import org.apache.uima.fit.factory.CasFactory;
 import org.apache.uima.resource.metadata.impl.TypeSystemDescription_impl;
+import org.eclipse.inception.support.WebAnnoConst;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
@@ -40,7 +41,6 @@ import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.annotation.events.FeatureValueUpdatedEvent;
 import de.tudarmstadt.ukp.inception.log.exporter.ExportedLoggedEvent;
 import de.tudarmstadt.ukp.inception.log.model.LoggedEventEntity;
-import de.tudarmstadt.ukp.inception.support.WebAnnoConst;
 
 public class FeatureValueUpdatedEventAdapterTest
 {

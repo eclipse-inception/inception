@@ -30,11 +30,11 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpRequest.BodyPublishers;
 import java.net.http.HttpResponse;
 
+import org.eclipse.inception.support.http.HttpClientImplBase;
 import org.springframework.http.HttpHeaders;
 
 import de.tudarmstadt.ukp.inception.recommendation.imls.elg.model.ElgResponseContainer;
 import de.tudarmstadt.ukp.inception.recommendation.imls.elg.model.ElgServiceResponse;
-import de.tudarmstadt.ukp.inception.support.http.HttpClientImplBase;
 
 public class ElgServiceClientImpl
     extends HttpClientImplBase

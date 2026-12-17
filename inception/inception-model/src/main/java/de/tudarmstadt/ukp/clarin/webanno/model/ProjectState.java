@@ -25,8 +25,8 @@ import static java.util.stream.Collectors.toUnmodifiableList;
 import java.util.List;
 import java.util.stream.Stream;
 
-import de.tudarmstadt.ukp.inception.support.db.PersistentEnum;
-import de.tudarmstadt.ukp.inception.support.wicket.HasSymbol;
+import org.eclipse.inception.support.db.PersistentEnum;
+import org.eclipse.inception.support.wicket.HasSymbol;
 
 /**
  * Variables for the different states of a {@link Project} workflow.

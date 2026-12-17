@@ -31,9 +31,8 @@ import java.util.random.RandomGenerator;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.fit.factory.CasFactory;
 import org.apache.uima.jcas.tcas.Annotation;
+import org.eclipse.inception.support.logging.LogMessage;
 import org.junit.jupiter.api.Test;
-
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 class RemoveBomRepairTest
 {

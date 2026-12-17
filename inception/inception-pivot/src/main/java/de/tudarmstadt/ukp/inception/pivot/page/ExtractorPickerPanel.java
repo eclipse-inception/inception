@@ -31,13 +31,13 @@ import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
 import org.apache.wicket.markup.html.panel.GenericPanel;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.support.lambda.AjaxPayloadCallback;
+import org.eclipse.inception.support.lambda.LambdaAjaxLink;
+import org.eclipse.inception.support.wicket.WicketExceptionUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.inception.pivot.report.ExtractorDecl;
-import de.tudarmstadt.ukp.inception.support.lambda.AjaxPayloadCallback;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxLink;
-import de.tudarmstadt.ukp.inception.support.wicket.WicketExceptionUtil;
 
 public class ExtractorPickerPanel
     extends GenericPanel<List<ExtractorPickerPanel.LayerGroup>>

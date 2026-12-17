@@ -23,13 +23,13 @@ package de.tudarmstadt.ukp.inception.recommendation.imls.llm;
 import java.util.List;
 import java.util.Optional;
 
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.response.AnnotationTaskCodec;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.traits.LlmRecommenderTraits;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 
 public class AnnotationTaskCodecExtensionPointImpl
     extends ExtensionPoint_ImplBase<AnnotationTaskCodecQuery, AnnotationTaskCodec>

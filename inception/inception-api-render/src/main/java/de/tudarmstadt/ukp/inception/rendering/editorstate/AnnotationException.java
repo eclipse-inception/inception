@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.rendering.editorstate;
 
-import de.tudarmstadt.ukp.inception.support.wicket.CommonException;
+import org.eclipse.inception.support.wicket.CommonException;
 
 public class AnnotationException
     extends CommonException

@@ -24,8 +24,9 @@ import static java.util.Collections.emptyList;
 
 import java.util.Collection;
 
+import org.eclipse.inception.support.extensionpoint.Extension;
+
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.Extension;
 
 public interface ToolLibrary
     extends Extension<Project>

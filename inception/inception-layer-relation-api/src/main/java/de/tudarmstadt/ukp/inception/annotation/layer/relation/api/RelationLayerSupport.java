@@ -20,9 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.annotation.layer.relation.api;
 
+import org.eclipse.inception.support.WebAnnoConst;
+
 import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupport;
 import de.tudarmstadt.ukp.inception.schema.api.layer.LayerTypes;
-import de.tudarmstadt.ukp.inception.support.WebAnnoConst;
 
 public interface RelationLayerSupport
     extends LayerSupport<RelationAdapter, RelationLayerTraits>

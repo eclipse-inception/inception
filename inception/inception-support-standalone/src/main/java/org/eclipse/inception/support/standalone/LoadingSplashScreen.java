@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.support.standalone;
 
-import static de.tudarmstadt.ukp.inception.support.about.ApplicationInformation.LOGO;
 import static java.awt.BorderLayout.CENTER;
 import static java.awt.BorderLayout.SOUTH;
 import static java.awt.Color.WHITE;
 import static javax.swing.BorderFactory.createEmptyBorder;
+import static org.eclipse.inception.support.about.ApplicationInformation.LOGO;
 import static org.slf4j.LoggerFactory.getLogger;
 
 import java.awt.AWTException;
@@ -43,6 +43,8 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 
+import org.eclipse.inception.support.about.ApplicationInformation;
+import org.eclipse.inception.support.spring.StartupProgressInfoEvent;
 import org.slf4j.Logger;
 import org.springframework.boot.availability.AvailabilityChangeEvent;
 import org.springframework.boot.context.event.ApplicationContextInitializedEvent;
@@ -55,9 +57,6 @@ import org.springframework.boot.context.event.ApplicationStartingEvent;
 import org.springframework.boot.web.server.servlet.context.ServletWebServerInitializedEvent;
 import org.springframework.context.ApplicationEvent;
 import org.springframework.context.event.ContextRefreshedEvent;
-
-import de.tudarmstadt.ukp.inception.support.about.ApplicationInformation;
-import de.tudarmstadt.ukp.inception.support.spring.StartupProgressInfoEvent;
 
 public class LoadingSplashScreen
 {

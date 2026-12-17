@@ -20,12 +20,12 @@
  */
 package de.tudarmstadt.ukp.inception.documents.exporters;
 
-import static de.tudarmstadt.ukp.inception.support.logging.BaseLoggers.BOOT_LOG;
 import static java.lang.invoke.MethodHandles.lookup;
 import static java.util.Collections.emptyList;
 import static java.util.Collections.unmodifiableList;
 import static java.util.stream.Collectors.toList;
 import static org.apache.commons.lang3.ClassUtils.getAbbreviatedName;
+import static org.eclipse.inception.support.logging.BaseLoggers.BOOT_LOG;
 import static org.slf4j.LoggerFactory.getLogger;
 
 import java.util.ArrayList;

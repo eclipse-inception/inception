@@ -20,10 +20,11 @@
  */
 package de.tudarmstadt.ukp.inception.diam.model.compact;
 
+import org.eclipse.inception.support.json.BeanAsArraySerializer;
+
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
-import de.tudarmstadt.ukp.inception.support.json.BeanAsArraySerializer;
 import tools.jackson.databind.annotation.JsonSerialize;
 
 /**

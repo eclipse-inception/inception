@@ -20,6 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.imls.hf;
 
+import org.eclipse.inception.support.json.JSONUtil;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -28,7 +29,6 @@ import de.tudarmstadt.ukp.inception.recommendation.imls.hf.client.HfHubClient;
 import de.tudarmstadt.ukp.inception.recommendation.imls.hf.client.HfHubClientImpl;
 import de.tudarmstadt.ukp.inception.recommendation.imls.hf.model.HfModelCard;
 import de.tudarmstadt.ukp.inception.recommendation.imls.hf.model.HfModelDetails;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 public class HfHubClientImplTest
 {

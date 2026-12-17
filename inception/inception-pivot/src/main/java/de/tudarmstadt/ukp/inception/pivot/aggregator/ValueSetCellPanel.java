@@ -36,10 +36,10 @@ import org.apache.wicket.markup.html.panel.GenericPanel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.util.ListModel;
+import org.eclipse.inception.support.lambda.LambdaClassAttributeModifier;
 
 import de.tudarmstadt.ukp.inception.pivot.table.CompoundKey;
 import de.tudarmstadt.ukp.inception.pivot.table.PivotTable;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaClassAttributeModifier;
 
 public class ValueSetCellPanel
     extends GenericPanel<LinkedHashSet<Serializable>>

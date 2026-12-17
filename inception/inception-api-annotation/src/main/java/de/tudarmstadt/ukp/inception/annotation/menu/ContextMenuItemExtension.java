@@ -20,9 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.annotation.menu;
 
+import org.eclipse.inception.support.extensionpoint.Extension;
 import org.wicketstuff.jquery.ui.widget.menu.IMenuItem;
-
-import de.tudarmstadt.ukp.inception.support.extensionpoint.Extension;
 
 public interface ContextMenuItemExtension
     extends Extension<ContextMenuItemContext>

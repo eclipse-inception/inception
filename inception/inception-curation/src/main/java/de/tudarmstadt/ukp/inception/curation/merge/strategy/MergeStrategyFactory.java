@@ -22,10 +22,10 @@ package de.tudarmstadt.ukp.inception.curation.merge.strategy;
 
 import org.apache.wicket.Component;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.support.extensionpoint.Extension;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.curation.model.CurationWorkflow;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.Extension;
 
 public interface MergeStrategyFactory<T>
     extends Extension<Project>

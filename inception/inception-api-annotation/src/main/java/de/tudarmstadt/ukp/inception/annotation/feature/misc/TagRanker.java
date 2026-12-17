@@ -36,9 +36,9 @@ import java.util.ListIterator;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
+import org.eclipse.inception.support.text.NaturalStringComparator;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.ReorderableTag;
-import de.tudarmstadt.ukp.inception.support.text.NaturalStringComparator;
 
 public class TagRanker
 {

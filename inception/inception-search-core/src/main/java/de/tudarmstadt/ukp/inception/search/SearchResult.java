@@ -24,8 +24,7 @@ import java.io.Serializable;
 
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
-
-import de.tudarmstadt.ukp.inception.support.uima.IRange;
+import org.eclipse.inception.support.uima.IRange;
 
 public class SearchResult
     implements Serializable, IRange

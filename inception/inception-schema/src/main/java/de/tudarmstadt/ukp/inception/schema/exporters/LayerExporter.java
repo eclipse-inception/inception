@@ -22,10 +22,10 @@ package de.tudarmstadt.ukp.inception.schema.exporters;
 
 import static de.tudarmstadt.ukp.clarin.webanno.model.OverlapMode.ANY_OVERLAP;
 import static de.tudarmstadt.ukp.clarin.webanno.model.OverlapMode.OVERLAP_ONLY;
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.CHAIN_TYPE;
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.COREFERENCE_RELATION_FEATURE;
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.COREFERENCE_TYPE_FEATURE;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.support.WebAnnoConst.CHAIN_TYPE;
+import static org.eclipse.inception.support.WebAnnoConst.COREFERENCE_RELATION_FEATURE;
+import static org.eclipse.inception.support.WebAnnoConst.COREFERENCE_TYPE_FEATURE;
 
 import java.io.IOException;
 import java.util.ArrayList;

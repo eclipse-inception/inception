@@ -44,6 +44,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import org.apache.uima.util.CasCreationUtils;
+import org.eclipse.inception.support.json.JSONUtil;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -69,7 +70,6 @@ import de.tudarmstadt.ukp.inception.documents.config.DocumentServiceAutoConfigur
 import de.tudarmstadt.ukp.inception.log.api.model.StateChangeDetails;
 import de.tudarmstadt.ukp.inception.log.api.model.SummarizedLoggedEvent;
 import de.tudarmstadt.ukp.inception.log.model.LoggedEventEntity;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 import jakarta.persistence.EntityManager;
 
 @EnableAutoConfiguration

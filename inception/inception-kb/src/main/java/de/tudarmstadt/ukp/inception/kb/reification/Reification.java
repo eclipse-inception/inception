@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.kb.reification;
 
-import de.tudarmstadt.ukp.inception.support.db.PersistentEnum;
+import org.eclipse.inception.support.db.PersistentEnum;
 
 public enum Reification
     implements PersistentEnum

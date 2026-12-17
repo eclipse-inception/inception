@@ -21,12 +21,12 @@
 package de.tudarmstadt.ukp.inception.assistant.recommender;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.support.uima.Range;
 
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.NonTrainableRecommenderEngineImplBase;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.PredictionContext;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationException;
-import de.tudarmstadt.ukp.inception.support.uima.Range;
 
 /**
  * A no-op recommendation engine for the AI Assistant. This engine never actually runs - it exists

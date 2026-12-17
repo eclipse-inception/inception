@@ -25,10 +25,10 @@ import static de.tudarmstadt.ukp.inception.annotation.layer.relation.api.Relatio
 import static de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationLayerSupport.PREFIX_SOURCE;
 import static de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationLayerSupport.PREFIX_TARGET;
 import static java.util.Arrays.asList;
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.hasSameType;
 import static java.util.Collections.emptyList;
 import static org.apache.commons.lang3.StringUtils.substringAfter;
 import static org.apache.uima.cas.text.AnnotationPredicates.colocated;
+import static org.eclipse.inception.support.uima.ICasUtil.hasSameType;
 
 import java.io.Serializable;
 import java.lang.invoke.MethodHandles;

@@ -22,7 +22,7 @@ package de.tudarmstadt.ukp.clarin.webanno.diag;
 
 import java.util.List;
 
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
+import org.eclipse.inception.support.logging.LogMessage;
 
 public class CasDoctorException
     extends RuntimeException

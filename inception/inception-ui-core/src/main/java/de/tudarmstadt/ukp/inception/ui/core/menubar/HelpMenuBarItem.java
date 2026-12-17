@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.ui.core.menubar;
 
-import static de.tudarmstadt.ukp.inception.support.help.DocLink.Book.USER_GUIDE;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
+import static org.eclipse.inception.support.help.DocLink.Book.USER_GUIDE;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.util.MissingResourceException;
 
@@ -29,10 +29,10 @@ import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.support.help.DocLink;
 
 import de.tudarmstadt.ukp.clarin.webanno.security.UserDao;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.support.help.DocLink;
 
 public class HelpMenuBarItem
     extends Panel

@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.preferences;
 
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.toJsonString;
 import static java.util.Objects.requireNonNull;
+import static org.eclipse.inception.support.json.JSONUtil.toJsonString;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
@@ -31,6 +31,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import org.apache.commons.lang3.exception.ExceptionUtils;
+import org.eclipse.inception.support.json.JSONUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Transactional;
@@ -42,7 +43,6 @@ import de.tudarmstadt.ukp.inception.preferences.model.DefaultProjectPreference;
 import de.tudarmstadt.ukp.inception.preferences.model.UserPreference;
 import de.tudarmstadt.ukp.inception.preferences.model.UserProjectPreference;
 import de.tudarmstadt.ukp.inception.preferences.model.UserProjectPreference_;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;

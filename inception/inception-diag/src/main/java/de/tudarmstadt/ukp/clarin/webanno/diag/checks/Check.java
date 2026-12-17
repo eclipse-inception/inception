@@ -23,10 +23,10 @@ package de.tudarmstadt.ukp.clarin.webanno.diag.checks;
 import java.util.List;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.support.extensionpoint.Extension;
+import org.eclipse.inception.support.logging.LogMessage;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.inception.support.extensionpoint.Extension;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 public interface Check
     extends Extension<Void>

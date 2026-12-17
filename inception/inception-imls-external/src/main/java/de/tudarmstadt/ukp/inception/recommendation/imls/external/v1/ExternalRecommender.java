@@ -21,12 +21,12 @@
 package de.tudarmstadt.ukp.inception.recommendation.imls.external.v1;
 
 import static de.tudarmstadt.ukp.inception.recommendation.api.recommender.TrainingCapability.TRAINING_REQUIRED;
-import static de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil.getRealCas;
 import static java.lang.String.format;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Arrays.stream;
 import static java.util.Collections.emptyList;
 import static org.apache.commons.lang3.Strings.CS;
+import static org.eclipse.inception.support.uima.WebAnnoCasUtil.getRealCas;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 import java.io.IOException;
@@ -59,6 +59,9 @@ import org.apache.uima.cas.impl.XmiCasSerializer;
 import org.apache.uima.fit.util.JCasUtil;
 import org.apache.uima.util.TypeSystemUtil;
 import org.apache.uima.util.XMLSerializer;
+import org.eclipse.inception.support.json.JSONUtil;
+import org.eclipse.inception.support.uima.Range;
+import org.eclipse.inception.support.uima.WebAnnoCasUtil;
 import org.eclipse.inception.support.xml.sanitizer.IllegalXmlCharacterSanitizingContentHandler;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -87,9 +90,6 @@ import de.tudarmstadt.ukp.inception.recommendation.imls.external.v1.messages.MTr
 import de.tudarmstadt.ukp.inception.recommendation.imls.external.v1.model.Document;
 import de.tudarmstadt.ukp.inception.recommendation.imls.external.v1.model.Metadata;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
-import de.tudarmstadt.ukp.inception.support.uima.Range;
-import de.tudarmstadt.ukp.inception.support.uima.WebAnnoCasUtil;
 
 public class ExternalRecommender
     extends RecommendationEngine

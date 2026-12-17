@@ -20,11 +20,6 @@
  */
 package de.tudarmstadt.ukp.inception.diam.service;
 
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.CURATION_USER;
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.fromJsonString;
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.toJsonString;
-import static de.tudarmstadt.ukp.inception.support.logging.Logging.KEY_REPOSITORY_PATH;
-import static de.tudarmstadt.ukp.inception.support.logging.Logging.KEY_USERNAME;
 import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_DOCUMENT;
 import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_PROJECT;
 import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_USER;
@@ -32,6 +27,11 @@ import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.T
 import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_PROJECT;
 import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_USER;
 import static java.lang.Integer.MAX_VALUE;
+import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
+import static org.eclipse.inception.support.json.JSONUtil.fromJsonString;
+import static org.eclipse.inception.support.json.JSONUtil.toJsonString;
+import static org.eclipse.inception.support.logging.Logging.KEY_REPOSITORY_PATH;
+import static org.eclipse.inception.support.logging.Logging.KEY_USERNAME;
 import static org.springframework.messaging.simp.SimpMessageType.MESSAGE;
 
 import java.io.IOException;
@@ -39,6 +39,7 @@ import java.lang.invoke.MethodHandles;
 import java.security.Principal;
 import java.time.Duration;
 
+import org.eclipse.inception.support.json.JSONUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -83,7 +84,6 @@ import de.tudarmstadt.ukp.inception.rendering.pipeline.RenderingPipeline;
 import de.tudarmstadt.ukp.inception.rendering.request.RenderRequest;
 import de.tudarmstadt.ukp.inception.rendering.vmodel.serialization.VDocumentSerializerExtensionPoint;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 import jakarta.persistence.NoResultException;
 import jakarta.servlet.ServletContext;
 import tools.jackson.databind.JsonNode;

@@ -23,8 +23,8 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.url;
 import static de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationPageBase.PAGE_PARAM_DATA_OWNER;
 import static de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationPageBase.PAGE_PARAM_DOCUMENT;
 import static de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationPageBase.PAGE_PARAM_FOCUS;
-import static de.tudarmstadt.ukp.inception.support.WebAnnoConst.CURATION_USER;
 import static java.util.Collections.emptyMap;
+import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;

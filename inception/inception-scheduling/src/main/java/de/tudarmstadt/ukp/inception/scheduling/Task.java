@@ -24,11 +24,11 @@ import static de.tudarmstadt.ukp.inception.scheduling.TaskState.CANCELLED;
 import static de.tudarmstadt.ukp.inception.scheduling.TaskState.COMPLETED;
 import static de.tudarmstadt.ukp.inception.scheduling.TaskState.FAILED;
 import static de.tudarmstadt.ukp.inception.scheduling.TaskState.RUNNING;
-import static de.tudarmstadt.ukp.inception.support.logging.Logging.KEY_PROJECT_ID;
-import static de.tudarmstadt.ukp.inception.support.logging.Logging.KEY_REPOSITORY_PATH;
-import static de.tudarmstadt.ukp.inception.support.logging.Logging.KEY_USERNAME;
 import static org.apache.commons.lang3.Validate.isTrue;
 import static org.apache.commons.lang3.Validate.notNull;
+import static org.eclipse.inception.support.logging.Logging.KEY_PROJECT_ID;
+import static org.eclipse.inception.support.logging.Logging.KEY_REPOSITORY_PATH;
+import static org.eclipse.inception.support.logging.Logging.KEY_USERNAME;
 
 import java.lang.invoke.MethodHandles;
 import java.util.Objects;
@@ -36,6 +36,7 @@ import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
 
+import org.eclipse.inception.support.logging.LogMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -46,7 +47,6 @@ import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.scheduling.controller.SchedulerWebsocketController;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 public abstract class Task
     implements Runnable, InitializingBean

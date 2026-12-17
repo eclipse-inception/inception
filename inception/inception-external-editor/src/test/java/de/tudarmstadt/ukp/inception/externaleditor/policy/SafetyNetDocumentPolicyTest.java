@@ -21,11 +21,11 @@
 package de.tudarmstadt.ukp.inception.externaleditor.policy;
 
 import static de.tudarmstadt.ukp.inception.externaleditor.policy.SafetyNetDocumentPolicy.SAFETY_NET_POLICY_OVERRIDE_YAML;
-import static de.tudarmstadt.ukp.inception.support.SettingsUtil.getPropApplicationHome;
 import static java.lang.System.setProperty;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.apache.commons.io.FileUtils.write;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.support.SettingsUtil.getPropApplicationHome;
 import static org.eclipse.inception.support.xml.XmlParserUtils.makeXmlSerializer;
 
 import java.io.IOException;

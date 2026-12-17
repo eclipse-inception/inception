@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.pivot.api.extractor;
 
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint;
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
 
 public interface ExtractorSupportRegistry
     extends ExtensionPoint<ExtractorBinding, ExtractorSupport>

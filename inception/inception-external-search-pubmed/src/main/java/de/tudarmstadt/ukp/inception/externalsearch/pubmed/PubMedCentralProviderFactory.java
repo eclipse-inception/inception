@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.externalsearch.pubmed;
 
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.fromJsonString;
-import static de.tudarmstadt.ukp.inception.support.json.JSONUtil.toJsonString;
+import static org.eclipse.inception.support.json.JSONUtil.fromJsonString;
+import static org.eclipse.inception.support.json.JSONUtil.toJsonString;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;

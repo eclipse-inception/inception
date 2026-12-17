@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.rendering.vmodel;
 
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.getAddr;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
+import static org.eclipse.inception.support.uima.ICasUtil.getAddr;
 
 import java.io.Serializable;
 import java.util.regex.Matcher;

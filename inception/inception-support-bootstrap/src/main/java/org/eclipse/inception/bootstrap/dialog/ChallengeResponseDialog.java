@@ -25,8 +25,7 @@ import org.apache.wicket.extensions.ajax.markup.html.modal.ModalDialog;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.ResourceModel;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
-
-import de.tudarmstadt.ukp.inception.support.lambda.AjaxCallback;
+import org.eclipse.inception.support.lambda.AjaxCallback;
 
 /**
  * @deprecated Use {@link BootstrapModalDialog#open(org.apache.wicket.Component, AjaxRequestTarget)}

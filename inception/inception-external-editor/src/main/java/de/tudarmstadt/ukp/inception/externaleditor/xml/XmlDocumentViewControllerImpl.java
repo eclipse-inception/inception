@@ -20,9 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.externaleditor.xml;
 
-import static de.tudarmstadt.ukp.inception.support.wicket.ServletContextUtils.referenceToUrl;
 import static java.util.stream.Collectors.toList;
 import static org.apache.uima.fit.util.JCasUtil.selectSingle;
+import static org.eclipse.inception.support.wicket.ServletContextUtils.referenceToUrl;
 
 import java.io.IOException;
 import java.io.StringWriter;

@@ -20,8 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.annotation.layer.chain.api;
 
+import org.eclipse.inception.support.WebAnnoConst;
+
 import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupport;
-import de.tudarmstadt.ukp.inception.support.WebAnnoConst;
 
 /**
  * <p>

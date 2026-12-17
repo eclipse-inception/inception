@@ -23,8 +23,8 @@ package de.tudarmstadt.ukp.inception.recommendation.imls.weblicht.traits;
 import static de.tudarmstadt.ukp.inception.recommendation.imls.weblicht.WeblichtRecommenderFactoryImpl.DEFAULT_WEBLICHT_URL;
 import static de.tudarmstadt.ukp.inception.recommendation.imls.weblicht.traits.WeblichtFormat.PLAIN_TEXT;
 import static de.tudarmstadt.ukp.inception.recommendation.imls.weblicht.traits.WeblichtFormat.TCF;
-import static de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior.visibleWhen;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.io.IOException;
 import java.util.Date;
@@ -46,6 +46,8 @@ import org.apache.wicket.model.util.ListModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.validation.validator.UrlValidator;
 import org.eclipse.inception.bootstrap.BootstrapFileInput;
+import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
+import org.eclipse.inception.support.lambda.LambdaBehavior;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.wicketstuff.kendo.ui.form.combobox.ComboBox;
@@ -58,8 +60,6 @@ import de.tudarmstadt.ukp.inception.recommendation.imls.weblicht.WeblichtRecomme
 import de.tudarmstadt.ukp.inception.recommendation.imls.weblicht.WeblichtRecommenderFactory;
 import de.tudarmstadt.ukp.inception.recommendation.imls.weblicht.chains.WeblichtChainService;
 import de.tudarmstadt.ukp.inception.recommendation.imls.weblicht.model.WeblichtChain;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior;
 
 public class WeblichtRecommenderTraitsEditor
     extends AbstractTraitsEditor

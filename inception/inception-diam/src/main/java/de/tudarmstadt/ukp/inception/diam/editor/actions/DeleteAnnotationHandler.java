@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.diam.editor.actions;
 
-import static de.tudarmstadt.ukp.inception.support.uima.ICasUtil.selectAnnotationByAddr;
+import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.springframework.core.annotation.Order;

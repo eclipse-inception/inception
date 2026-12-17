@@ -28,13 +28,12 @@ import java.util.List;
 import java.util.NoSuchElementException;
 
 import org.apache.commons.lang3.builder.CompareToBuilder;
+import org.eclipse.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 import org.slf4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.core.annotation.AnnotationAwareOrderComparator;
 import org.springframework.stereotype.Component;
-
-import de.tudarmstadt.ukp.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 
 @Component
 public class AnnotationSidebarRegistryImpl

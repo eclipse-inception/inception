@@ -27,6 +27,7 @@ import static org.mockito.Mockito.mock;
 
 import java.lang.reflect.Method;
 
+import org.eclipse.inception.support.json.JSONUtil;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
@@ -36,7 +37,6 @@ import de.tudarmstadt.ukp.inception.assistant.CommandDispatcher;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.AnnotationEditorContext;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.Tool;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolParam;
-import de.tudarmstadt.ukp.inception.support.json.JSONUtil;
 
 class AssistantToolInvokerTest
 {

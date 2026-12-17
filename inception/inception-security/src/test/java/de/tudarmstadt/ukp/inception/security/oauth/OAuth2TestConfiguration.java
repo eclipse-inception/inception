@@ -20,13 +20,12 @@
  */
 package de.tudarmstadt.ukp.inception.security.oauth;
 
+import org.eclipse.inception.support.spring.ApplicationContextProvider;
 import org.springframework.boot.SpringBootConfiguration;
 import org.springframework.boot.autoconfigure.AutoConfigurationPackage;
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.authentication.AuthenticationEventPublisher;
 import org.springframework.security.authentication.DefaultAuthenticationEventPublisher;
-
-import de.tudarmstadt.ukp.inception.support.spring.ApplicationContextProvider;
 
 /**
  * Shared {@link SpringBootConfiguration} discovered automatically by all {@code @DataJpaTest}

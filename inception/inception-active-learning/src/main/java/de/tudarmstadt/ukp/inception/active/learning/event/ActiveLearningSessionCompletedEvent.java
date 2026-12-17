@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.active.learning.event;
 
+import org.eclipse.inception.support.wicket.event.HybridApplicationUIEvent;
 import org.springframework.context.ApplicationEvent;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.inception.support.wicket.event.HybridApplicationUIEvent;
 
 public class ActiveLearningSessionCompletedEvent
     extends ApplicationEvent

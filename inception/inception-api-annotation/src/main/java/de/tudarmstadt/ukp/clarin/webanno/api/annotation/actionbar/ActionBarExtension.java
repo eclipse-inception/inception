@@ -21,8 +21,7 @@
 package de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar;
 
 import org.apache.wicket.Component;
-
-import de.tudarmstadt.ukp.inception.support.extensionpoint.Extension;
+import org.eclipse.inception.support.extensionpoint.Extension;
 
 public interface ActionBarExtension
     extends Extension<ActionBarContext>

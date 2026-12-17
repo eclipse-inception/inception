@@ -25,11 +25,11 @@ import static java.util.Collections.unmodifiableSet;
 import java.util.EnumSet;
 import java.util.Set;
 
+import org.eclipse.inception.support.db.PersistentEnum;
+import org.eclipse.inception.support.wicket.HasSymbol;
+
 import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
-import de.tudarmstadt.ukp.inception.support.db.PersistentEnum;
-import de.tudarmstadt.ukp.inception.support.wicket.HasSymbol;
 
 /**
  * Variables for the different states of a {@link SourceDocument} workflow.

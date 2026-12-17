@@ -26,6 +26,8 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 import java.util.List;
 
+import org.eclipse.inception.support.logging.LogLevel;
+import org.eclipse.inception.support.logging.LogMessage;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -41,8 +43,6 @@ import de.tudarmstadt.ukp.inception.scheduling.ProjectTask;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 import de.tudarmstadt.ukp.inception.scheduling.Task;
 import de.tudarmstadt.ukp.inception.scheduling.controller.SchedulerController;
-import de.tudarmstadt.ukp.inception.support.logging.LogLevel;
-import de.tudarmstadt.ukp.inception.support.logging.LogMessage;
 
 @ConditionalOnWebApplication
 @RestController

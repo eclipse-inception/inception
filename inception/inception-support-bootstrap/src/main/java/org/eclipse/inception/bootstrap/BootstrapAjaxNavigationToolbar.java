@@ -21,12 +21,12 @@
 package org.eclipse.inception.bootstrap;
 
 import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
+import org.eclipse.inception.support.lambda.LambdaBehavior;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.navigation.BootstrapPagingNavigator;
 import de.agilecoders.wicket.core.markup.html.bootstrap.navigation.BootstrapPagingNavigator.Size;
 import de.agilecoders.wicket.core.markup.html.bootstrap.navigation.ajax.BootstrapAjaxPagingNavigator;
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.table.toolbars.BootstrapNavigationToolbar;
-import de.tudarmstadt.ukp.inception.support.lambda.LambdaBehavior;
 
 public class BootstrapAjaxNavigationToolbar
     extends BootstrapNavigationToolbar
