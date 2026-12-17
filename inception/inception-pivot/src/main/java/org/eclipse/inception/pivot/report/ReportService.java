@@ -23,11 +23,10 @@ package org.eclipse.inception.pivot.report;
 import java.util.List;
 import java.util.Optional;
 
+import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.pivot.api.model.PivotReport;
 import org.eclipse.inception.pivot.api.report.ReportDef;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 public interface ReportService
 {

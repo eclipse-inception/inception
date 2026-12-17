@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.project.export.controller;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.model.PermissionLevel.MANAGER;
 import static org.eclipse.inception.security.model.Role.ROLE_USER;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
@@ -29,6 +29,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.setup.MockMvcBuilders.standaloneSetup;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.logging.LogMessage;
@@ -41,7 +42,6 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskHandle;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskMonitor;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.project.export.ProjectExportService;
 

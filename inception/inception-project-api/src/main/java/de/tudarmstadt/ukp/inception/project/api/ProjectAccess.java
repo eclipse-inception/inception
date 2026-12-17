@@ -20,10 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.project.api;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.AccessCheckingBean;
 import org.eclipse.inception.security.model.User;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 public interface ProjectAccess
     extends AccessCheckingBean

@@ -36,13 +36,13 @@ import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.model.ReorderableTag;
 import org.eclipse.inception.support.kendo.KendoChoiceDescriptionScriptReference;
 import org.wicketstuff.jquery.core.JQueryBehavior;
 import org.wicketstuff.jquery.core.template.IJQueryTemplate;
 import org.wicketstuff.kendo.ui.form.multiselect.lazy.MultiSelect;
 import org.wicketstuff.kendo.ui.renderer.ChoiceRenderer;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.ReorderableTag;
 import de.tudarmstadt.ukp.inception.annotation.feature.misc.ConstraintsInUseIndicator;
 import de.tudarmstadt.ukp.inception.annotation.feature.string.StringFeatureSupportProperties;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationActionHandler;

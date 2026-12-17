@@ -21,16 +21,16 @@
 package de.tudarmstadt.ukp.clarin.webanno.agreement;
 
 import static de.tudarmstadt.ukp.clarin.webanno.agreement.AgreementService.isCurationToEvaluate;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.ANNOTATION_IN_PROGRESS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_IN_PROGRESS;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.model.SourceDocumentState.ANNOTATION_IN_PROGRESS;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_FINISHED;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_IN_PROGRESS;
 
+import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.model.SourceDocumentState;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.DefaultAgreementTraits;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
 
 class AgreementServiceTest
 {

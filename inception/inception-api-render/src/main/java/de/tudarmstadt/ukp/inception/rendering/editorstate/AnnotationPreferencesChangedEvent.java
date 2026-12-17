@@ -21,8 +21,7 @@
 package de.tudarmstadt.ukp.inception.rendering.editorstate;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
 
 /**
  * Broadcast when the user's annotation preferences have been changed and saved, so that every

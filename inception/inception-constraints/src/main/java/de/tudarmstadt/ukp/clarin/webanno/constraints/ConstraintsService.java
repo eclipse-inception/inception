@@ -25,9 +25,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 
+import org.eclipse.inception.model.ConstraintSet;
+import org.eclipse.inception.model.Project;
+
 import de.tudarmstadt.ukp.clarin.webanno.constraints.model.ParsedConstraints;
-import de.tudarmstadt.ukp.clarin.webanno.model.ConstraintSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 public interface ConstraintsService
 {

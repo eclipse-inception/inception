@@ -20,10 +20,10 @@
  */
 package org.eclipse.inception.pivot.api.report;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.IN_PROGRESS;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.model.AnnotationDocumentState.FINISHED;
+import static org.eclipse.inception.model.AnnotationDocumentState.IN_PROGRESS;
 
 import org.eclipse.inception.pivot.api.report.AggregatorDef;
 import org.eclipse.inception.pivot.api.report.ExtractorDef;

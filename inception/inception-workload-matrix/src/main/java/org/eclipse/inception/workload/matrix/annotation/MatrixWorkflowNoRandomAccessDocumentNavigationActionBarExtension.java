@@ -20,7 +20,7 @@
  */
 package org.eclipse.inception.workload.matrix.annotation;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
+import static org.eclipse.inception.model.PermissionLevel.MANAGER;
 import static org.eclipse.inception.workload.matrix.MatrixWorkloadExtension.MATRIX_WORKLOAD_MANAGER_EXTENSION_ID;
 
 import java.io.Serializable;

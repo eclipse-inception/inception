@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.curation.actionbar;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_FINISHED;
 import static de.tudarmstadt.ukp.inception.curation.settings.CurationNavigationUserPrefs.KEY_CURATION_NAVIGATION_USER_PREFS;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_FINISHED;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.util.List;
@@ -32,6 +32,7 @@ import org.apache.wicket.feedback.IFeedback;
 import org.apache.wicket.markup.html.panel.GenericPanel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 
@@ -41,7 +42,6 @@ import de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.export.ExportD
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.config.KeyBindingsProperties;
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.config.KeyBindingsUtil;
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationPageBase;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentAccess;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;

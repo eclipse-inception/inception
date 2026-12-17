@@ -20,8 +20,8 @@
  */
 package org.eclipse.inception.workload.matrix.management.support;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet.CURATION_SET;
 import static org.apache.wicket.event.Broadcast.BUBBLE;
+import static org.eclipse.inception.model.AnnotationSet.CURATION_SET;
 import static org.eclipse.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
 
 import java.util.Iterator;
@@ -38,10 +38,9 @@ import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.markup.repeater.RefreshingView;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
+import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.eclipse.inception.workload.matrix.management.event.AnnotatorColumnSelectionChangedEvent;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
 
 public class AnnotationSetSelectionToolbar
     extends AbstractToolbar

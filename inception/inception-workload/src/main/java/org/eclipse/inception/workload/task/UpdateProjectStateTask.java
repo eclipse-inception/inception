@@ -26,9 +26,9 @@ import static java.time.Duration.ofSeconds;
 
 import java.util.Objects;
 
+import org.eclipse.inception.model.Project;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.scheduling.DebouncingTask;

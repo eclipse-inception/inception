@@ -22,6 +22,7 @@ package de.tudarmstadt.ukp.inception.rendering.vmodel;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import org.eclipse.inception.rendering.vmodel.VID;
 import org.junit.jupiter.api.Test;
 
 public class VIDTest

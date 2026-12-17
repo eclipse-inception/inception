@@ -21,9 +21,9 @@
 package de.tudarmstadt.ukp.inception.annotation.layer.document.api.event;
 
 import org.apache.uima.cas.AnnotationBaseFS;
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.model.SourceDocument;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.annotation.events.AnnotationCreatedEvent;
 
 public class DocumentMetadataCreatedEvent

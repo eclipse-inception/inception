@@ -20,14 +20,14 @@
  */
 package de.tudarmstadt.ukp.inception.curation.service;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet.CURATION_SET;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.ANNOTATION_FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.ANNOTATION_IN_PROGRESS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_DOCUMENT_STATES;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_IN_PROGRESS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentStateTransition.ANNOTATION_IN_PROGRESS_TO_CURATION_IN_PROGRESS;
 import static java.lang.String.join;
+import static org.eclipse.inception.model.AnnotationSet.CURATION_SET;
+import static org.eclipse.inception.model.SourceDocumentState.ANNOTATION_FINISHED;
+import static org.eclipse.inception.model.SourceDocumentState.ANNOTATION_IN_PROGRESS;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_DOCUMENT_STATES;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_FINISHED;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_IN_PROGRESS;
+import static org.eclipse.inception.model.SourceDocumentStateTransition.ANNOTATION_IN_PROGRESS_TO_CURATION_IN_PROGRESS;
 import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 
 import java.io.IOException;
@@ -40,6 +40,13 @@ import java.util.Optional;
 import org.apache.commons.lang3.Validate;
 import org.apache.uima.UIMAException;
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.model.AnnotationDocument;
+import org.eclipse.inception.model.AnnotationDocumentState;
+import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.model.SourceDocumentState;
+import org.eclipse.inception.model.SourceDocument_;
 import org.eclipse.inception.security.model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -49,13 +56,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasStorageService;
 import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.ConcurentCasModificationException;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument_;
 import de.tudarmstadt.ukp.inception.curation.config.CurationDocumentServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.event.AfterCasWrittenEvent;

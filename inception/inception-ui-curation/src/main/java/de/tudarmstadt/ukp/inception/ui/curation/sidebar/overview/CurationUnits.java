@@ -28,8 +28,9 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
+import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.model.SourceDocument;
+
 import de.tudarmstadt.ukp.clarin.webanno.ui.curation.overview.CurationUnit;
 
 /**

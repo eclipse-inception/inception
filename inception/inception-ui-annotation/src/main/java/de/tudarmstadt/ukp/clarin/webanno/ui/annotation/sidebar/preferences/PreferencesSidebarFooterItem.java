@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.preferences;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.Mode.ANNOTATION;
+import static org.eclipse.inception.model.Mode.ANNOTATION;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.markup.html.panel.Panel;

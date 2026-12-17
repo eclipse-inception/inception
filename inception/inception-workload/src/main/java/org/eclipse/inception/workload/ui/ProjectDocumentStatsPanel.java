@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.workload.ui;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.ANNOTATION_FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.ANNOTATION_IN_PROGRESS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_IN_PROGRESS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.NEW;
+import static org.eclipse.inception.model.SourceDocumentState.ANNOTATION_FINISHED;
+import static org.eclipse.inception.model.SourceDocumentState.ANNOTATION_IN_PROGRESS;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_FINISHED;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_IN_PROGRESS;
+import static org.eclipse.inception.model.SourceDocumentState.NEW;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import org.apache.wicket.markup.html.WebMarkupContainer;

@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.app.ui.externalsearch;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.ANNOTATOR;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.CURATOR;
 import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.NS_PROJECT;
 import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.PAGE_PARAM_PROJECT;
+import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
+import static org.eclipse.inception.model.PermissionLevel.CURATOR;
 
 import java.io.Serializable;
 import java.util.ArrayList;

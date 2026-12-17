@@ -31,14 +31,14 @@ import java.util.Optional;
 import org.apache.uima.UIMAException;
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.request.resource.ResourceReference;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.wicket.resource.Strings;
 import org.springframework.context.ApplicationContext;
 import org.springframework.core.annotation.Order;
 
 import de.tudarmstadt.ukp.clarin.webanno.brat.annotation.BratTokenWrappingAnnotationEditorFactory;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.clarin.webanno.project.initializers.QuickProjectInitializer;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.io.jsoncas.UimaJsonCasFormatSupport;

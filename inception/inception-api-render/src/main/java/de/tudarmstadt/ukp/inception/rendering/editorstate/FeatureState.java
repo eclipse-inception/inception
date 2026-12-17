@@ -27,12 +27,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.MultiValueMode;
+import org.eclipse.inception.model.ReorderableTag;
+import org.eclipse.inception.rendering.vmodel.VID;
+
 import de.tudarmstadt.ukp.clarin.webanno.constraints.evaluator.PossibleValue;
 import de.tudarmstadt.ukp.clarin.webanno.constraints.evaluator.RulesIndicator;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.MultiValueMode;
-import de.tudarmstadt.ukp.clarin.webanno.model.ReorderableTag;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 
 public class FeatureState
     implements Serializable

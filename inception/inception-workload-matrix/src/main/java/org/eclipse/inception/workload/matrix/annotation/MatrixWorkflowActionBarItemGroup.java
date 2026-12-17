@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.workload.matrix.annotation;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.IN_PROGRESS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentStateChangeFlag.EXPLICIT_ANNOTATOR_USER_ACTION;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.CURATOR;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
+import static org.eclipse.inception.model.AnnotationDocumentState.FINISHED;
+import static org.eclipse.inception.model.AnnotationDocumentState.IN_PROGRESS;
+import static org.eclipse.inception.model.AnnotationDocumentStateChangeFlag.EXPLICIT_ANNOTATOR_USER_ACTION;
+import static org.eclipse.inception.model.PermissionLevel.CURATOR;
+import static org.eclipse.inception.model.PermissionLevel.MANAGER;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.enabledWhen;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
@@ -44,6 +44,9 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.model.AnnotationDocumentState;
+import org.eclipse.inception.model.AnnotationDocumentStateChangeFlag;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.workload.matrix.MatrixWorkloadExtension;
@@ -59,9 +62,6 @@ import de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.finish.FinishD
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.finish.FinishDocumentDialogModel;
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.exception.ValidationException;
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationPageBase;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentStateChangeFlag;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;

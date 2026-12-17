@@ -23,7 +23,7 @@ package de.tudarmstadt.ukp.inception.schema.api.feature;
 import java.io.Serializable;
 import java.util.List;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel;
+import org.eclipse.inception.model.PermissionLevel;
 
 public interface RecommendableFeatureTrait
     extends Serializable

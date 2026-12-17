@@ -27,13 +27,12 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 import org.eclipse.inception.workload.config.WorkloadManagementAutoConfiguration;
 import org.eclipse.inception.workload.model.WorkloadManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 /**
  * <p>

@@ -29,10 +29,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 import org.apache.uima.fit.factory.CasFactory;
+import org.eclipse.inception.model.SourceDocument;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 class PerseusFormatSupportTest
 {

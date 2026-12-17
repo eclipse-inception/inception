@@ -33,8 +33,7 @@ import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.panel.Fragment;
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.model.IModel;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
+import org.eclipse.inception.model.SourceDocument;
 
 public class CurationDocumentOpenActionColumn
     extends AbstractColumn<SourceDocument, CurationDocumentTableSortKeys>

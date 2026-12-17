@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.remoteapi.next.model;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectPermission;
+import org.eclipse.inception.model.ProjectPermission;
 
 public class RPermission
 {

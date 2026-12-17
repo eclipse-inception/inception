@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.annotation.layer.relation.behavior;
 
-import static de.tudarmstadt.ukp.inception.rendering.vmodel.VCommentType.ERROR;
 import static java.util.Collections.emptyList;
 import static org.apache.uima.fit.util.CasUtil.getType;
 import static org.apache.uima.fit.util.CasUtil.select;
+import static org.eclipse.inception.rendering.vmodel.VCommentType.ERROR;
 import static org.eclipse.inception.support.uima.WebAnnoCasUtil.isSame;
 
 import java.util.ArrayList;
@@ -40,19 +40,19 @@ import org.apache.uima.cas.Feature;
 import org.apache.uima.cas.FeatureStructure;
 import org.apache.uima.cas.Type;
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.model.OverlapMode;
+import org.eclipse.inception.rendering.vmodel.VArc;
+import org.eclipse.inception.rendering.vmodel.VComment;
+import org.eclipse.inception.rendering.vmodel.VDocument;
+import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.support.logging.LogMessage;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.exception.IllegalPlacementException;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.model.OverlapMode;
 import de.tudarmstadt.ukp.inception.annotation.layer.relation.api.CreateRelationAnnotationRequest;
 import de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationAdapter;
 import de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationLayerSupport;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VArc;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VComment;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VDocument;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.AnnotationComparator;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 

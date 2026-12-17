@@ -24,8 +24,8 @@ import static de.tudarmstadt.ukp.clarin.webanno.agreement.AgreementService.isCur
 import static de.tudarmstadt.ukp.clarin.webanno.agreement.SkipReason.FAILED;
 import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
 import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet.CURATION_SET;
 import static java.util.Comparator.comparing;
+import static org.eclipse.inception.model.AnnotationSet.CURATION_SET;
 import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 
 import java.io.IOException;
@@ -38,6 +38,11 @@ import java.util.Map;
 import java.util.Set;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.model.AnnotationDocument;
+import org.eclipse.inception.model.AnnotationDocumentState;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.model.SourceDocument;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,11 +53,6 @@ import de.tudarmstadt.ukp.clarin.webanno.agreement.PerDocumentAgreementResult;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.AgreementMeasure;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.DefaultAgreementTraits;
 import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.session.CasStorageSession;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.scheduling.Task;
 

@@ -22,10 +22,11 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.actions;
 
 import java.io.Serializable;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.rendering.vmodel.VID;
+
 import de.tudarmstadt.ukp.inception.annotation.events.AnnotationEvent;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 
 public abstract class AnnotationAction_ImplBase
     implements Serializable

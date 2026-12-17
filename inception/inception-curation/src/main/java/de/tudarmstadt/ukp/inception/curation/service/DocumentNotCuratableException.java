@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.curation.service;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
+import org.eclipse.inception.model.SourceDocument;
 
 /**
  * Thrown when a document cannot be opened for curation at all - because it has not reached a

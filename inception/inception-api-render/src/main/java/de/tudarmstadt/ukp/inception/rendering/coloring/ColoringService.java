@@ -23,7 +23,8 @@ package de.tudarmstadt.ukp.inception.rendering.coloring;
 import java.util.Map;
 import java.util.Queue;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
+import org.eclipse.inception.model.AnnotationLayer;
+
 import de.tudarmstadt.ukp.inception.rendering.editorstate.ColoringPreferences;
 
 public interface ColoringService

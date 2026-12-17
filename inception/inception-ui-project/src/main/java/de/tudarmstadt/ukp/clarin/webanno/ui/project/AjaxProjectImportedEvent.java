@@ -25,8 +25,7 @@ import static java.util.Arrays.asList;
 import java.util.List;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
 
 public class AjaxProjectImportedEvent
 {

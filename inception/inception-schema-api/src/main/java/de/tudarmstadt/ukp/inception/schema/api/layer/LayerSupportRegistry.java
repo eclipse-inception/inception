@@ -26,9 +26,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.support.extensionpoint.ContextLookupExtensionPoint;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 
 public interface LayerSupportRegistry

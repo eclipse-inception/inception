@@ -20,16 +20,16 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.project.detail;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.ANNOTATOR;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.CURATOR;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
-import static de.tudarmstadt.ukp.clarin.webanno.model.Project.isValidProjectName;
-import static de.tudarmstadt.ukp.clarin.webanno.model.Project.isValidProjectSlug;
 import static java.util.Objects.isNull;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 import static org.apache.commons.lang3.exception.ExceptionUtils.getRootCauseMessage;
 import static org.apache.wicket.RuntimeConfigurationType.DEVELOPMENT;
+import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
+import static org.eclipse.inception.model.PermissionLevel.CURATOR;
+import static org.eclipse.inception.model.PermissionLevel.MANAGER;
+import static org.eclipse.inception.model.Project.isValidProjectName;
+import static org.eclipse.inception.model.Project.isValidProjectSlug;
 
 import java.io.IOException;
 import java.util.Optional;
@@ -52,13 +52,13 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.IValidator;
 import org.apache.wicket.validation.ValidationError;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;

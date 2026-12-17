@@ -22,8 +22,8 @@ package de.tudarmstadt.ukp.clarin.webanno.webapp.remoteapi.webhooks.json;
 
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
+import org.eclipse.inception.model.ProjectState;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectState;
 import de.tudarmstadt.ukp.inception.project.api.event.ProjectStateChangedEvent;
 
 public class ProjectStateChangeMessage

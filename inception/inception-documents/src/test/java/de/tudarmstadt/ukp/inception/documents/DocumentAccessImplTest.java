@@ -20,20 +20,20 @@
  */
 package de.tudarmstadt.ukp.inception.documents;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.IGNORE;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.IN_PROGRESS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.ANNOTATOR;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.CURATOR;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.ANNOTATION_FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.ANNOTATION_IN_PROGRESS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_IN_PROGRESS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.NEW;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNoException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.eclipse.inception.model.AnnotationDocumentState.FINISHED;
+import static org.eclipse.inception.model.AnnotationDocumentState.IGNORE;
+import static org.eclipse.inception.model.AnnotationDocumentState.IN_PROGRESS;
+import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
+import static org.eclipse.inception.model.PermissionLevel.CURATOR;
+import static org.eclipse.inception.model.PermissionLevel.MANAGER;
+import static org.eclipse.inception.model.SourceDocumentState.ANNOTATION_FINISHED;
+import static org.eclipse.inception.model.SourceDocumentState.ANNOTATION_IN_PROGRESS;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_FINISHED;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_IN_PROGRESS;
+import static org.eclipse.inception.model.SourceDocumentState.NEW;
 import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doReturn;
@@ -42,6 +42,12 @@ import static org.mockito.Mockito.when;
 
 import java.util.List;
 
+import org.eclipse.inception.model.AnnotationDocument;
+import org.eclipse.inception.model.AnnotationDocumentState;
+import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.model.PermissionLevel;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.workload.extension.WorkloadManagerExtension;
@@ -57,12 +63,6 @@ import org.mockito.quality.Strictness;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.security.access.AccessDeniedException;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 

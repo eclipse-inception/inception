@@ -20,11 +20,11 @@
  */
 package de.tudarmstadt.ukp.inception.documents;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.workload.task.UpdateProjectStateTask;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.documents.event.AfterDocumentCreatedEvent;
 import de.tudarmstadt.ukp.inception.documents.event.BeforeDocumentRemovedEvent;
 import de.tudarmstadt.ukp.inception.documents.event.DocumentStateChangedEvent;

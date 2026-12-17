@@ -33,9 +33,9 @@ import org.apache.wicket.authroles.authorization.strategies.role.annotations.Aut
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.svelte.SvelteBehavior;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.scheduling.controller.SchedulerController;
 import de.tudarmstadt.ukp.inception.scheduling.controller.SchedulerWebsocketController;
 import jakarta.servlet.ServletContext;

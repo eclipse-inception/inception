@@ -20,9 +20,8 @@
  */
 package org.eclipse.inception.pivot.api.extractor;
 
+import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.pivot.api.report.ExtractorDef;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 
 /**
  * Binds an extractor to a specific layer.

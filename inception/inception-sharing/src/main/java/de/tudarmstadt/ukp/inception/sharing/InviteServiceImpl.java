@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.sharing;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.ANNOTATOR;
 import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.NS_PROJECT;
 import static de.tudarmstadt.ukp.inception.sharing.model.Mandatoriness.NOT_ALLOWED;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
+import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
 
 import java.io.IOException;
 import java.security.SecureRandom;
@@ -36,14 +36,14 @@ import org.apache.commons.lang3.Validate;
 import org.apache.wicket.request.Url;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.ProjectState;
 import org.eclipse.inception.security.Realm;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.context.event.EventListener;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectState;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.project.api.event.BeforeProjectRemovedEvent;
 import de.tudarmstadt.ukp.inception.sharing.config.InviteServiceAutoConfiguration;

@@ -30,8 +30,7 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.model.StringResourceModel;
 import org.eclipse.inception.bootstrap.dialog.ChallengeResponseDialogContentPanel_ImplBase;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
 
 public class DeleteProjectConfirmationDialogContentPanel
     extends ChallengeResponseDialogContentPanel_ImplBase

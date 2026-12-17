@@ -20,11 +20,11 @@
  */
 package de.tudarmstadt.ukp.inception.project.initializers.phi;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnchoringMode.TOKENS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.OverlapMode.OVERLAP_ONLY;
 import static de.tudarmstadt.ukp.inception.project.initializers.phi.PhiSpanTagSetInitializer.PHI_SPAN_TAG_SET_NAME;
 import static java.util.Arrays.asList;
 import static org.apache.uima.cas.CAS.TYPE_NAME_STRING;
+import static org.eclipse.inception.model.AnchoringMode.TOKENS;
+import static org.eclipse.inception.model.OverlapMode.OVERLAP_ONLY;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
@@ -33,12 +33,12 @@ import java.util.Optional;
 
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.request.resource.ResourceReference;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.wicket.resource.Strings;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.project.initializers.LayerInitializer;
 import de.tudarmstadt.ukp.clarin.webanno.project.initializers.TokenLayerInitializer;
 import de.tudarmstadt.ukp.inception.annotation.layer.span.api.SpanLayerSupport;

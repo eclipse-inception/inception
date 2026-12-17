@@ -24,11 +24,11 @@ import static de.tudarmstadt.ukp.inception.image.feature.ImageFeatureSupport.TYP
 
 import org.apache.wicket.Component;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.model.Project;
 import org.springframework.core.annotation.Order;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.image.Icon;
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7IconType;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebarFactory_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
 import de.tudarmstadt.ukp.inception.image.config.ImageSupportAutoConfiguration;

@@ -20,9 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.schema.api.event;
 
+import org.eclipse.inception.model.Project;
 import org.springframework.context.ApplicationEvent;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 public class LayerConfigurationChangedEvent
     extends ApplicationEvent

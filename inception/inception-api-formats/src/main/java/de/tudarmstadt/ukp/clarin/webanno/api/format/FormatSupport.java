@@ -20,7 +20,6 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.api.format;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet.INITIAL_SET;
 import static java.io.File.createTempFile;
 import static java.nio.file.Files.copy;
 import static java.nio.file.Files.createTempDirectory;
@@ -33,6 +32,7 @@ import static java.util.Optional.empty;
 import static org.apache.commons.io.FileUtils.deleteQuietly;
 import static org.apache.commons.io.FilenameUtils.getExtension;
 import static org.apache.commons.io.IOUtils.closeQuietly;
+import static org.eclipse.inception.model.AnnotationSet.INITIAL_SET;
 
 import java.io.File;
 import java.io.FilterInputStream;
@@ -48,12 +48,12 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.CASException;
 import org.apache.uima.fit.factory.JCasFactory;
 import org.apache.wicket.request.resource.ResourceReference;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.io.ZipUtils;
 import org.eclipse.inception.support.uima.CasObfuscationUtils;
 import org.eclipse.inception.support.xml.sanitizer.PolicyCollection;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.session.CasStorageSession;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.dkpro.core.api.metadata.type.DocumentMetaData;
 
 public interface FormatSupport

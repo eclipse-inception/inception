@@ -28,9 +28,10 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.function.Function;
 
+import org.eclipse.inception.model.AnnotationFeature;
+
 import de.tudarmstadt.ukp.clarin.webanno.agreement.diagnostics.AgreementDiagnostics;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.DefaultAgreementTraits;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 
 public class PairwiseAgreementResult
     extends AgreementResult_ImplBase

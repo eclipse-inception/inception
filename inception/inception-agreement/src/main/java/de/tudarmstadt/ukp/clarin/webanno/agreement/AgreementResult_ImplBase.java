@@ -32,9 +32,10 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
 
+import org.eclipse.inception.model.AnnotationFeature;
+
 import de.tudarmstadt.ukp.clarin.webanno.agreement.diagnostics.AgreementDiagnostic;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.DefaultAgreementTraits;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 
 public class AgreementResult_ImplBase
     implements Serializable

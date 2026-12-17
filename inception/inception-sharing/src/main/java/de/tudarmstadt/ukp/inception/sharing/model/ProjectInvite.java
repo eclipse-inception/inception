@@ -27,9 +27,9 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.Objects;
 
+import org.eclipse.inception.model.Project;
 import org.hibernate.annotations.Type;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.schema.api.event;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Tag;
+import org.eclipse.inception.model.Tag;
 
 public class TagCreatedEvent
     extends TagEvent

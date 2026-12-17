@@ -26,10 +26,10 @@ import static org.hibernate.annotations.OnDeleteAction.CASCADE;
 import java.io.Serializable;
 import java.util.Objects;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.workload.config.WorkloadManagementAutoConfiguration;
 import org.hibernate.annotations.OnDelete;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

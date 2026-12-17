@@ -28,13 +28,13 @@ import java.util.ArrayList;
 import org.apache.uima.UIMAFramework;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.util.CasCreationUtils;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.logging.LogLevel;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.type.CASMetadata;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 class CASMetadataTypeIsPresentCheckTest
 {

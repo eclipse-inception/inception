@@ -20,11 +20,11 @@
  */
 package de.tudarmstadt.ukp.inception.ui.core.menubar;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
 import static java.lang.Integer.toHexString;
 import static java.util.Comparator.comparing;
 import static java.util.Optional.empty;
 import static java.util.stream.Collectors.toList;
+import static org.eclipse.inception.model.PermissionLevel.MANAGER;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.util.ArrayList;
@@ -44,6 +44,8 @@ import org.apache.wicket.request.resource.ResourceReference;
 import org.apache.wicket.request.resource.UrlResourceReference;
 import org.apache.wicket.resource.FileSystemResourceReference;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.model.PermissionLevel;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.SettingsUtil;
@@ -52,8 +54,6 @@ import org.eclipse.inception.support.wicket.ImageLink;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.logout.LogoutPanel;
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectContext;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;

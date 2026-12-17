@@ -32,6 +32,8 @@ import java.util.List;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
+import org.eclipse.inception.export.model.ExportedProject;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.pivot.api.model.PivotReport;
 import org.eclipse.inception.pivot.exporter.ExportedPivotReport;
 import org.eclipse.inception.pivot.exporter.PivotReportExporter;
@@ -47,8 +49,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.FullProjectExportRequest;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskMonitor;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectImportRequest;
-import de.tudarmstadt.ukp.clarin.webanno.export.model.ExportedProject;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 @ExtendWith(MockitoExtension.class)
 public class PivotReportExporterTest

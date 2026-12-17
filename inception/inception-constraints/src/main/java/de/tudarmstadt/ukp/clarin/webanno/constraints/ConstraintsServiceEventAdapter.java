@@ -20,11 +20,11 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.constraints;
 
+import org.eclipse.inception.model.ConstraintSet;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.ConstraintSet;
 import de.tudarmstadt.ukp.inception.project.api.event.BeforeProjectRemovedEvent;
 
 @Component

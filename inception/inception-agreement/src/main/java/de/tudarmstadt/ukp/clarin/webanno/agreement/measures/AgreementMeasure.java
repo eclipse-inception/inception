@@ -24,9 +24,8 @@ import java.io.Serializable;
 import java.util.Map;
 
 import org.apache.uima.cas.CAS;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationLayer;
 
 public interface AgreementMeasure<R extends Serializable>
 {

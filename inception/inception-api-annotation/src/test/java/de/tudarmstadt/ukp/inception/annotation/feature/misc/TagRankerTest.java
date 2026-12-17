@@ -27,10 +27,9 @@ import static org.assertj.core.api.Assertions.tuple;
 
 import java.util.List;
 
+import org.eclipse.inception.model.ReorderableTag;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.ReorderableTag;
 
 public class TagRankerTest
 {

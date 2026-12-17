@@ -20,11 +20,12 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.api;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.rendering.vmodel.VDocument;
+
 import de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionDocumentGroup;
 import de.tudarmstadt.ukp.inception.rendering.request.RenderRequest;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VDocument;
 
 /**
  * Type Adapters for span, arc, and chain annotations

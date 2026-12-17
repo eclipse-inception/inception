@@ -22,10 +22,10 @@ package de.tudarmstadt.ukp.inception.active.learning.sidebar;
 
 import org.apache.wicket.Component;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.AnnotationPage;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebarFactory_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebar_ImplBase;

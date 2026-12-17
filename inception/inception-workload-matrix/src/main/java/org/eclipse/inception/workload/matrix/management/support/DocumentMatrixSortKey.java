@@ -20,16 +20,15 @@
  */
 package org.eclipse.inception.workload.matrix.management.support;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.NEW;
+import static org.eclipse.inception.model.AnnotationDocumentState.NEW;
 
 import java.io.Serializable;
 
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
+import org.eclipse.inception.model.AnnotationDocument;
+import org.eclipse.inception.model.AnnotationDocumentState;
+import org.eclipse.inception.model.AnnotationSet;
 
 public abstract class DocumentMatrixSortKey
     implements Serializable

@@ -21,10 +21,10 @@
 package de.tudarmstadt.ukp.clarin.webanno.agreement.results.coding;
 
 import static de.tudarmstadt.ukp.clarin.webanno.agreement.results.SkipDescriptions.describeSkips;
-import static de.tudarmstadt.ukp.clarin.webanno.model.LinkMode.NONE;
 import static java.lang.String.format;
 import static java.util.stream.Collectors.joining;
 import static org.apache.wicket.event.Broadcast.BUBBLE;
+import static org.eclipse.inception.model.LinkMode.NONE;
 import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 import static org.eclipse.inception.support.WebAnnoConst.INITIAL_CAS_PSEUDO_USER;
 import static org.eclipse.inception.support.lambda.HtmlElementEvents.CLICK_EVENT;

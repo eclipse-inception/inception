@@ -20,9 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.ui.core.dashboard.dashlet;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 public interface ProjectDashboardDashletExtensionPoint
     extends ExtensionPoint<Project, ProjectDashboardDashletExtension>

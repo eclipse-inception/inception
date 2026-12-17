@@ -20,9 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.imls.llm;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 public interface ToolLibraryExtensionPoint
     extends ExtensionPoint<Project, ToolLibrary>

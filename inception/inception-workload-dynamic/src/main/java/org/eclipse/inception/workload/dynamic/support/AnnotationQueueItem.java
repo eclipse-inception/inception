@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.workload.dynamic.support;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.ANNOTATION_FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.ANNOTATION_IN_PROGRESS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_DOCUMENT_STATES;
 import static java.util.concurrent.TimeUnit.DAYS;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
+import static org.eclipse.inception.model.SourceDocumentState.ANNOTATION_FINISHED;
+import static org.eclipse.inception.model.SourceDocumentState.ANNOTATION_IN_PROGRESS;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_DOCUMENT_STATES;
 
 import java.io.Serializable;
 import java.time.Duration;
@@ -36,11 +36,10 @@ import java.util.TreeSet;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.time.DateFormatUtils;
+import org.eclipse.inception.model.AnnotationDocument;
+import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.model.SourceDocumentState;
 import org.eclipse.inception.workload.dynamic.DynamicCurationReadiness;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
 
 public class AnnotationQueueItem
     implements Serializable

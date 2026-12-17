@@ -32,6 +32,8 @@ import static org.springframework.security.config.http.SessionCreationPolicy.STA
 
 import java.io.File;
 
+import org.eclipse.inception.model.PermissionLevel;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.InceptionDaoAuthenticationProvider;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.config.InceptionSecurityAutoConfiguration;
@@ -65,8 +67,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 import de.tudarmstadt.ukp.clarin.webanno.diag.config.CasDoctorAutoConfiguration;
-import de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.annotation.storage.config.CasStorageServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryAutoConfiguration;
@@ -102,7 +102,7 @@ import jakarta.persistence.EntityManager;
         AnnotationSchemaServiceAutoConfiguration.class, //
         DocumentImportExportServiceAutoConfiguration.class })
 @EntityScan({ //
-        "de.tudarmstadt.ukp.clarin.webanno.model", //
+        "org.eclipse.inception.model", //
         "org.eclipse.inception.security.model", //
         "org.eclipse.inception.log.model" })
 class ExportServiceControllerImplTest

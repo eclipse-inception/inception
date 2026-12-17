@@ -20,19 +20,19 @@
  */
 package de.tudarmstadt.ukp.inception.curation.merge.strategy;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.OverlapMode.ANY_OVERLAP;
-import static de.tudarmstadt.ukp.clarin.webanno.model.OverlapMode.NO_OVERLAP;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.model.OverlapMode.ANY_OVERLAP;
+import static org.eclipse.inception.model.OverlapMode.NO_OVERLAP;
 
 import java.util.List;
 
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.model.OverlapMode;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Configuration;
 import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.ConfigurationSet;
 import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.internal.AID;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.model.OverlapMode;
 import de.tudarmstadt.ukp.inception.annotation.layer.span.api.SpanPosition;
 
 class ThresholdBasedMergeStrategyTest

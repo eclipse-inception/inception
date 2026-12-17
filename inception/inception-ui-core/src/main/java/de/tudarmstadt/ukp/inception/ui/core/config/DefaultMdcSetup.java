@@ -24,10 +24,10 @@ import static org.eclipse.inception.support.logging.Logging.KEY_PROJECT_ID;
 import static org.eclipse.inception.support.logging.Logging.KEY_REPOSITORY_PATH;
 import static org.eclipse.inception.support.logging.Logging.KEY_USERNAME;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.model.User;
 import org.slf4j.MDC;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 
 public class DefaultMdcSetup

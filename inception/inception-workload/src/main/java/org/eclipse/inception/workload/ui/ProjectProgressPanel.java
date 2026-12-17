@@ -28,9 +28,8 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.svelte.SvelteBehavior;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 public class ProjectProgressPanel
     extends WebMarkupContainer

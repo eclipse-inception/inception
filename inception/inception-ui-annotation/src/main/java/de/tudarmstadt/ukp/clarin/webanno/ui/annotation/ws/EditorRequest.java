@@ -23,8 +23,8 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.ws;
 import java.io.Serializable;
 import java.util.Optional;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
+import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.model.SourceDocument;
 
 /**
  * Describes which document/data owner/location a document should be opened at.

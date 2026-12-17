@@ -23,7 +23,7 @@ package de.tudarmstadt.ukp.inception.rendering.editorstate;
 import java.util.List;
 import java.util.function.Predicate;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
+import org.eclipse.inception.model.AnnotationLayer;
 
 public interface LayerSelectionState
 {

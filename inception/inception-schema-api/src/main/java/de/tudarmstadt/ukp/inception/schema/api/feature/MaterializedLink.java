@@ -29,8 +29,7 @@ import java.util.List;
 import org.apache.uima.cas.ArrayFS;
 import org.apache.uima.cas.FeatureStructure;
 import org.apache.uima.jcas.tcas.Annotation;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationFeature;
 
 public record MaterializedLink(String feature, String role, String targetType, int targetBegin,
         int targetEnd)

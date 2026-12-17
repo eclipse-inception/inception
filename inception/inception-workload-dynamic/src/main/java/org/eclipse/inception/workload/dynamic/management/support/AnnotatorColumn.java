@@ -29,12 +29,11 @@ import org.apache.wicket.extensions.markup.html.repeater.data.grid.ICellPopulato
 import org.apache.wicket.extensions.markup.html.repeater.data.table.LambdaColumn;
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.model.AnnotationDocument;
+import org.eclipse.inception.model.AnnotationDocumentState;
+import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.workload.dynamic.support.AnnotationQueueItem;
 import org.eclipse.inception.workload.dynamic.support.AnnotationQueueSortKeys;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
 
 public class AnnotatorColumn
     extends LambdaColumn<AnnotationQueueItem, AnnotationQueueSortKeys>

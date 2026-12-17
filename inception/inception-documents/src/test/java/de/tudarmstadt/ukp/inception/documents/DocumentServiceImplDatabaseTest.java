@@ -20,17 +20,17 @@
  */
 package de.tudarmstadt.ukp.inception.documents;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.IGNORE;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentStateChangeFlag.EXPLICIT_ANNOTATOR_USER_ACTION;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSetMarker.DEACTIVATED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSetMarker.FORMER_ANNOTATOR;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSetMarker.MISSING;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.ANNOTATOR;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.CURATOR;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
+import static org.eclipse.inception.model.AnnotationDocumentState.IGNORE;
+import static org.eclipse.inception.model.AnnotationDocumentStateChangeFlag.EXPLICIT_ANNOTATOR_USER_ACTION;
+import static org.eclipse.inception.model.AnnotationSetMarker.DEACTIVATED;
+import static org.eclipse.inception.model.AnnotationSetMarker.FORMER_ANNOTATOR;
+import static org.eclipse.inception.model.AnnotationSetMarker.MISSING;
+import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
+import static org.eclipse.inception.model.PermissionLevel.CURATOR;
+import static org.eclipse.inception.model.PermissionLevel.MANAGER;
 import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 import static org.eclipse.inception.support.WebAnnoConst.INITIAL_CAS_PSEUDO_USER;
 import static org.eclipse.inception.support.logging.Logging.KEY_REPOSITORY_PATH;
@@ -41,6 +41,12 @@ import static org.mockito.Mockito.when;
 import java.util.Date;
 import java.util.Optional;
 
+import org.eclipse.inception.model.AnnotationDocument;
+import org.eclipse.inception.model.AnnotationDocumentState;
+import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.ProjectPermission;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.security.model.User;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -57,12 +63,6 @@ import org.springframework.context.ApplicationEventPublisher;
 import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasStorageService;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
 import de.tudarmstadt.ukp.clarin.webanno.api.format.FormatSupport;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectPermission;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentStorageService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import jakarta.persistence.EntityManager;
@@ -79,7 +79,7 @@ import jakarta.persistence.EntityManager;
 @DataJpaTest(showSql = false, //
         properties = { "spring.main.banner-mode=off" })
 @EntityScan({ //
-        "de.tudarmstadt.ukp.clarin.webanno.model", //
+        "org.eclipse.inception.model", //
         "org.eclipse.inception.security.model" })
 class DocumentServiceImplDatabaseTest
 {

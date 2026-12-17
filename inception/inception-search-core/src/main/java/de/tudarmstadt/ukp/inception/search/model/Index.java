@@ -23,7 +23,8 @@ package de.tudarmstadt.ukp.inception.search.model;
 import java.io.Serializable;
 import java.util.Date;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
+
 import de.tudarmstadt.ukp.inception.search.index.PhysicalIndex;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

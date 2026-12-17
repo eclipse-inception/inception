@@ -42,15 +42,16 @@ import org.apache.wicket.markup.repeater.RepeatingView;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.danekja.java.util.function.serializable.SerializableFunction;
+import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.rendering.vmodel.VRange;
 import org.eclipse.inception.support.uima.Range;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.wicketstuff.event.annotation.OnEvent;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.AnnotationPageBase2;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.editor.DocumentEditorPanel;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.editor.PausableSwitch;
@@ -67,7 +68,6 @@ import de.tudarmstadt.ukp.inception.rendering.selection.ActiveEditorChangedEvent
 import de.tudarmstadt.ukp.inception.rendering.selection.AnnotatorViewportChangedEvent;
 import de.tudarmstadt.ukp.inception.rendering.selection.EditorContentReplacedEvent;
 import de.tudarmstadt.ukp.inception.rendering.selection.EditorSetChangedEvent;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VRange;
 
 /**
  * Hosts up to {@code maxEditors} {@link DocumentEditorPanel}s side by side.

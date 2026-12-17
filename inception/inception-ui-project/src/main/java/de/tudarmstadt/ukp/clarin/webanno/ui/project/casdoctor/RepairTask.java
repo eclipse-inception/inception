@@ -21,12 +21,12 @@
 package de.tudarmstadt.ukp.clarin.webanno.ui.project.casdoctor;
 
 import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasAccessMode.UNMANAGED_NON_INITIALIZING_ACCESS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet.CURATION_SET;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet.INITIAL_SET;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_IN_PROGRESS;
 import static de.tudarmstadt.ukp.inception.scheduling.TaskScope.PROJECT;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.model.AnnotationSet.CURATION_SET;
+import static org.eclipse.inception.model.AnnotationSet.INITIAL_SET;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_FINISHED;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_IN_PROGRESS;
 import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 
 import java.io.FileNotFoundException;
@@ -35,6 +35,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.commons.lang3.Validate;
+import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -44,7 +45,6 @@ import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasStorageService;
 import de.tudarmstadt.ukp.clarin.webanno.diag.CasDoctorImpl;
 import de.tudarmstadt.ukp.clarin.webanno.diag.ChecksRegistry;
 import de.tudarmstadt.ukp.clarin.webanno.diag.RepairsRegistry;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 public class RepairTask

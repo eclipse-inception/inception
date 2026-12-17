@@ -38,13 +38,13 @@ import java.io.InputStream;
 import java.io.SequenceInputStream;
 import java.util.List;
 
+import org.eclipse.inception.model.Project;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryPropertiesImpl;
 
 class GuidelinesServiceImplTest

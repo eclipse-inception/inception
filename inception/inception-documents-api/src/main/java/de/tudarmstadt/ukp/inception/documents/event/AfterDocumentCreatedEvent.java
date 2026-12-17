@@ -21,9 +21,8 @@
 package de.tudarmstadt.ukp.inception.documents.event;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.model.SourceDocument;
 import org.springframework.context.ApplicationEvent;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 public class AfterDocumentCreatedEvent
     extends ApplicationEvent

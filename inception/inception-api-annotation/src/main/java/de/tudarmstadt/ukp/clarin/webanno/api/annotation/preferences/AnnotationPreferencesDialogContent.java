@@ -21,12 +21,12 @@
 package de.tudarmstadt.ukp.clarin.webanno.api.annotation.preferences;
 
 import static de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationEditorManagerPrefs.KEY_ANNOTATION_EDITOR_MANAGER_PREFS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.Mode.ANNOTATION;
-import static de.tudarmstadt.ukp.clarin.webanno.model.Mode.CURATION;
 import static de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationPreference.FONT_ZOOM_MAX;
 import static de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationPreference.FONT_ZOOM_MIN;
 import static java.util.Arrays.asList;
 import static java.util.stream.Collectors.toList;
+import static org.eclipse.inception.model.Mode.ANNOTATION;
+import static org.eclipse.inception.model.Mode.CURATION;
 import static org.eclipse.inception.support.WebAnnoConst.CHAIN_TYPE;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 import static org.slf4j.LoggerFactory.getLogger;
@@ -57,6 +57,9 @@ import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.model.Mode;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.AjaxCallback;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
@@ -64,9 +67,6 @@ import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehav
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.slf4j.Logger;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.model.Mode;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationPreference;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationPreferencesChangedEvent;
 import de.tudarmstadt.ukp.inception.editor.AnnotationEditorFactory;

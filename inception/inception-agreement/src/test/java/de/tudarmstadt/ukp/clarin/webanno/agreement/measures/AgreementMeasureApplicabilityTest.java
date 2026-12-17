@@ -20,17 +20,20 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.agreement.measures;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnchoringMode.CHARACTERS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnchoringMode.SENTENCES;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnchoringMode.SINGLE_TOKEN;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnchoringMode.TOKENS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.LinkMode.WITH_ROLE;
-import static de.tudarmstadt.ukp.clarin.webanno.model.MultiValueMode.ARRAY;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.model.AnchoringMode.CHARACTERS;
+import static org.eclipse.inception.model.AnchoringMode.SENTENCES;
+import static org.eclipse.inception.model.AnchoringMode.SINGLE_TOKEN;
+import static org.eclipse.inception.model.AnchoringMode.TOKENS;
+import static org.eclipse.inception.model.LinkMode.WITH_ROLE;
+import static org.eclipse.inception.model.MultiValueMode.ARRAY;
 
 import java.util.List;
 import java.util.stream.Stream;
 
+import org.eclipse.inception.model.AnchoringMode;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationLayer;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -42,9 +45,6 @@ import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.gwetac1.GwetAC1Agree
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.gwetac2.GwetAC2AgreementMeasureSupport;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.krippendorffalpha.KrippendorffAlphaAgreementMeasureSupport;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.krippendorffalphaunitizing.KrippendorffAlphaUnitizingAgreementMeasureSupport;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnchoringMode;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.inception.schema.api.layer.LayerTypes;
 
 /**

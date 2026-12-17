@@ -27,12 +27,12 @@ import java.lang.invoke.MethodHandles;
 
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.rendering.vmodel.VID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 
 public class PostActionScrollToAndSelect
     implements PostAction

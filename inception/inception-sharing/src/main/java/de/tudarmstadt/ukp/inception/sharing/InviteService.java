@@ -22,7 +22,8 @@ package de.tudarmstadt.ukp.inception.sharing;
 
 import java.util.Date;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
+
 import de.tudarmstadt.ukp.inception.sharing.model.ProjectInvite;
 
 public interface InviteService

@@ -24,9 +24,8 @@ import java.util.List;
 import java.util.Set;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.logging.LogMessage;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 public interface CasDoctor
 {

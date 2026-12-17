@@ -31,15 +31,15 @@ import java.util.concurrent.Callable;
 
 import org.eclipse.inception.log.api.EventRepository;
 import org.eclipse.inception.log.api.model.StateChangeDetails;
+import org.eclipse.inception.model.AnnotationDocumentState;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.ProjectState;
+import org.eclipse.inception.model.SourceDocumentState;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnNotWebApplication;
 import org.springframework.stereotype.Component;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectState;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;

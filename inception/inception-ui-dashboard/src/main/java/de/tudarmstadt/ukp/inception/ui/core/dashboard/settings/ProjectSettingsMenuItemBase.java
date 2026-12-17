@@ -20,12 +20,12 @@
  */
 package de.tudarmstadt.ukp.inception.ui.core.dashboard.settings;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
+import static org.eclipse.inception.model.PermissionLevel.MANAGER;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.UserDao;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.menu.ProjectMenuItem;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import wicket.contrib.input.events.key.KeyType;

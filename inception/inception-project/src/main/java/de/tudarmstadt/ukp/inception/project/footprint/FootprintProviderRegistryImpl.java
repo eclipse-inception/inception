@@ -22,11 +22,11 @@ package de.tudarmstadt.ukp.inception.project.footprint;
 
 import java.util.List;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.project.api.footprint.FootprintProvider;
 import de.tudarmstadt.ukp.inception.project.api.footprint.FootprintProviderRegistry;

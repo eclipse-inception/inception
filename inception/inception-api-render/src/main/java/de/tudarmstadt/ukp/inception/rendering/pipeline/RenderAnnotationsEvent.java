@@ -22,10 +22,10 @@ package de.tudarmstadt.ukp.inception.rendering.pipeline;
 
 import org.apache.commons.lang3.Validate;
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.rendering.vmodel.VDocument;
 
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
 import de.tudarmstadt.ukp.inception.rendering.request.RenderRequest;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VDocument;
 
 public class RenderAnnotationsEvent
 {

@@ -26,10 +26,10 @@ import java.io.IOException;
 import java.io.InputStream;
 
 import org.apache.commons.io.IOUtils;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.Tag;
+import org.eclipse.inception.model.TagSet;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.Tag;
-import de.tudarmstadt.ukp.clarin.webanno.model.TagSet;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class TagsetImportExportUtils
@@ -46,7 +46,7 @@ public class TagsetImportExportUtils
         var tagSetName = "";
         var tagSetDescription = "";
         var tagsetLanguage = "";
-        de.tudarmstadt.ukp.clarin.webanno.model.TagSet tagSet = null;
+        org.eclipse.inception.model.TagSet tagSet = null;
         for (String key : listOfTagsFromFile) {
             // the first key is the tagset name and its
             // description

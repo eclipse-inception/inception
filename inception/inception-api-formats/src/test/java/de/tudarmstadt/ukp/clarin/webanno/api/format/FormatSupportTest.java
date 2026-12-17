@@ -24,10 +24,10 @@ import static de.tudarmstadt.ukp.clarin.webanno.api.format.FormatSupport.addOrUp
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.apache.uima.fit.factory.JCasFactory;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
 import org.junit.jupiter.api.Test;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.dkpro.core.api.metadata.type.DocumentMetaData;
 
 public class FormatSupportTest

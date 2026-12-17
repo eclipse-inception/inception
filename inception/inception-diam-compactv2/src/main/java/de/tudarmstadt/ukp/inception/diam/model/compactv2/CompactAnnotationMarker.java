@@ -24,12 +24,12 @@ import static java.util.Arrays.asList;
 
 import java.util.List;
 
+import org.eclipse.inception.rendering.vmodel.VAnnotationMarker;
+import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.support.json.BeanAsArraySerializer;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VAnnotationMarker;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 import tools.jackson.databind.annotation.JsonSerialize;
 
 @JsonSerialize(using = BeanAsArraySerializer.class)

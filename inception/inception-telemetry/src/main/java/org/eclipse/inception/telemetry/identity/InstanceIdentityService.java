@@ -20,7 +20,7 @@
  */
 package org.eclipse.inception.telemetry.identity;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.InstanceIdentity;
+import org.eclipse.inception.model.InstanceIdentity;
 
 public interface InstanceIdentityService
 {

@@ -20,22 +20,21 @@
  */
 package org.eclipse.inception.workload.dynamic.support;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.ANNOTATION_FINISHED;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.model.AnnotationDocumentState.FINISHED;
+import static org.eclipse.inception.model.SourceDocumentState.ANNOTATION_FINISHED;
 
 import java.time.Duration;
 import java.util.List;
 
+import org.eclipse.inception.model.AnnotationDocument;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.model.SourceDocumentState;
 import org.eclipse.inception.workload.dynamic.support.AnnotationQueueItem;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
 
 class AnnotationQueueItemTest
 {

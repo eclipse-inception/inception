@@ -22,11 +22,10 @@ package org.eclipse.inception.workload.dynamic.workflow;
 
 import java.util.List;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
 import org.eclipse.inception.workload.dynamic.config.DynamicWorkloadManagerAutoConfiguration;
 import org.eclipse.inception.workload.dynamic.workflow.types.WorkflowType;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 /**
  * <p>

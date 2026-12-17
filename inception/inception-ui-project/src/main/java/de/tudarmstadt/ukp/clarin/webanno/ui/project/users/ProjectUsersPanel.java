@@ -22,9 +22,9 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.project.users;
 
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.ProjectUserPermissions;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectUserPermissions;
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.settings.ProjectSettingsPanelBase;
 
 /**

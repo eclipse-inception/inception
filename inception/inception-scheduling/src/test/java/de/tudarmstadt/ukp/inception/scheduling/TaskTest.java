@@ -23,10 +23,9 @@ package de.tudarmstadt.ukp.inception.scheduling;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.model.User;
 import org.junit.jupiter.api.Test;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 public class TaskTest
 {

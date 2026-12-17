@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.scheduling;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
 
 /**
  * Marks a task as belonging to a project. That implies that all project managers can perform

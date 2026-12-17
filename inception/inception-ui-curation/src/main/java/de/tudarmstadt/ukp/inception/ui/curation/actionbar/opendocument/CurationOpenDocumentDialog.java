@@ -27,9 +27,8 @@ import org.apache.wicket.extensions.ajax.markup.html.modal.ModalDialog;
 import org.apache.wicket.model.IModel;
 import org.danekja.java.util.function.serializable.SerializableBiConsumer;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
 
 public class CurationOpenDocumentDialog
     extends BootstrapModalDialog

@@ -20,11 +20,11 @@
  */
 package de.tudarmstadt.ukp.inception.diam.messages;
 
+import org.eclipse.inception.rendering.vmodel.VID;
+import org.eclipse.inception.rendering.vmodel.VSpan;
+
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VSpan;
 
 public class MSpan
     extends MAnnotation

@@ -23,6 +23,7 @@ package org.eclipse.inception.telemetry.identity;
 import java.util.List;
 import java.util.UUID;
 
+import org.eclipse.inception.model.InstanceIdentity;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
@@ -31,7 +32,6 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.InstanceIdentity;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 

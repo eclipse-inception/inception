@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.project.users;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.ANNOTATOR;
+import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
 
 import java.io.Serializable;
 
@@ -34,12 +34,12 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.ValidationError;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.ProjectUserPermissions;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectUserPermissions;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class AddProjectUserPanel

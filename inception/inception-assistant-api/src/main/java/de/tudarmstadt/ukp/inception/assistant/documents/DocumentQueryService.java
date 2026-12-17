@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.assistant.documents;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
 
 public interface DocumentQueryService
 {

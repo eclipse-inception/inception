@@ -22,12 +22,11 @@ package org.eclipse.inception.workload.dynamic;
 
 import java.util.Optional;
 
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.workload.dynamic.trait.DynamicWorkloadTraits;
 import org.eclipse.inception.workload.extension.WorkloadManagerExtension;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 public interface DynamicWorkloadExtension
     extends WorkloadManagerExtension<DynamicWorkloadTraits>

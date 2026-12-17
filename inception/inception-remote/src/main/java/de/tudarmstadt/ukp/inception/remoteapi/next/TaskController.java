@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.remoteapi.next;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
+import static org.eclipse.inception.model.PermissionLevel.MANAGER;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 import java.util.List;

@@ -20,18 +20,18 @@
  */
 package de.tudarmstadt.ukp.inception.documents.api;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.ANNOTATION_FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.ANNOTATION_IN_PROGRESS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_IN_PROGRESS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.NEW;
+import static org.eclipse.inception.model.SourceDocumentState.ANNOTATION_FINISHED;
+import static org.eclipse.inception.model.SourceDocumentState.ANNOTATION_IN_PROGRESS;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_FINISHED;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_IN_PROGRESS;
+import static org.eclipse.inception.model.SourceDocumentState.NEW;
 
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectState;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
+import org.eclipse.inception.model.ProjectState;
+import org.eclipse.inception.model.SourceDocumentState;
 
 public final class SourceDocumentStateStats
     implements Serializable

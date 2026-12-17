@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.webapp.remoteapi.aero;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
+import static org.eclipse.inception.model.PermissionLevel.MANAGER;
 import static org.eclipse.rdf4j.query.QueryLanguage.SPARQL;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 

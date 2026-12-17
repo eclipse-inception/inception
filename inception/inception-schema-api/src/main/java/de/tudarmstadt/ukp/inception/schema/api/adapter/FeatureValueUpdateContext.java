@@ -20,7 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.schema.api.adapter;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationFeature;
+
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 
 public interface FeatureValueUpdateContext

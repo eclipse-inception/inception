@@ -25,8 +25,7 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.ResourceModel;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
+import org.eclipse.inception.model.AnnotationSet;
 
 /**
  * Header for an annotator column in the document matrix. Shows the data owner's name and, for data

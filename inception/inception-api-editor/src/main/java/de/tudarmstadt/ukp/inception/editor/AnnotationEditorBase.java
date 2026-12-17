@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.editor;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.Mode.CURATION;
+import static org.eclipse.inception.model.Mode.CURATION;
 import static org.eclipse.inception.support.WebAnnoConst.CHAIN_TYPE;
 import static org.slf4j.LoggerFactory.getLogger;
 
@@ -41,12 +41,12 @@ import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.wicket.AjaxComponentRespondListener;
 import org.slf4j.Logger;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasProvider;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationActionHandler;

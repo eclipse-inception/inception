@@ -20,10 +20,10 @@
  */
 package org.eclipse.inception.log.model;
 
+import org.eclipse.inception.model.Tag;
+
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Tag;
 
 @JsonInclude(Include.NON_NULL)
 public class TagDetails

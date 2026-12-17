@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.ui.core.dashboard.settings;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
+import static org.eclipse.inception.model.PermissionLevel.MANAGER;
 
 import java.util.List;
 

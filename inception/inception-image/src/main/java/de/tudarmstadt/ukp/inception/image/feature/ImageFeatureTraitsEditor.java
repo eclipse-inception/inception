@@ -22,8 +22,7 @@ package de.tudarmstadt.ukp.inception.image.feature;
 
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationFeature;
 
 /**
  * Component for editing the traits of image features in the feature detail editor of the project

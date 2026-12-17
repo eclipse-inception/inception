@@ -23,7 +23,7 @@ package de.tudarmstadt.ukp.inception.search;
 import java.util.List;
 import java.util.Optional;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationFeature;
 
 public interface FeatureIndexingSupportRegistry
 {

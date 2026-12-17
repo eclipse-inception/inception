@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.ui.curation.sidebar;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.CURATOR;
 import static java.lang.invoke.MethodHandles.lookup;
+import static org.eclipse.inception.model.PermissionLevel.CURATOR;
 import static org.slf4j.LoggerFactory.getLogger;
 
 import org.apache.wicket.Component;

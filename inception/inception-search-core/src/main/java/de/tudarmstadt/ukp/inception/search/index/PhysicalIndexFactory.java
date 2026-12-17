@@ -23,7 +23,7 @@ package de.tudarmstadt.ukp.inception.search.index;
 import java.io.File;
 import java.io.IOException;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
 
 public interface PhysicalIndexFactory
 {

@@ -29,9 +29,8 @@ import org.apache.commons.lang3.function.FailableConsumer;
 import org.eclipse.inception.log.api.model.LoggedEvent;
 import org.eclipse.inception.log.api.model.SummarizedLoggedEvent;
 import org.eclipse.inception.log.api.model.UserSessionStats;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocumentState;
 
 public interface EventRepository
 {

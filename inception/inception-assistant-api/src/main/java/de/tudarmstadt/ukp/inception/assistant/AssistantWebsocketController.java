@@ -24,7 +24,7 @@ import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.P
 import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_PROJECT;
 import static org.eclipse.inception.security.config.InceptionSecurityWebUIApiAutoConfiguration.BASE_API_URL;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
 
 public interface AssistantWebsocketController
 {

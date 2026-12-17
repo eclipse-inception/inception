@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.annotation.feature.string.pivot;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.MultiValueMode.NONE;
 import static org.apache.uima.cas.CAS.TYPE_NAME_STRING;
+import static org.eclipse.inception.model.MultiValueMode.NONE;
 
 import org.eclipse.inception.pivot.api.extractor.Extractor;
 import org.eclipse.inception.pivot.api.extractor.ExtractorBinding;

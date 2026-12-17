@@ -22,10 +22,9 @@ package de.tudarmstadt.ukp.inception.project.api.event;
 
 import java.util.zip.ZipFile;
 
+import org.eclipse.inception.export.model.ExportedProject;
+import org.eclipse.inception.model.Project;
 import org.springframework.context.ApplicationEvent;
-
-import de.tudarmstadt.ukp.clarin.webanno.export.model.ExportedProject;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 @Deprecated
 public class ProjectImportEvent
@@ -56,7 +55,7 @@ public class ProjectImportEvent
         return zip;
     }
 
-    public de.tudarmstadt.ukp.clarin.webanno.export.model.ExportedProject getExportedProject()
+    public org.eclipse.inception.export.model.ExportedProject getExportedProject()
     {
         return exportedProject;
     }

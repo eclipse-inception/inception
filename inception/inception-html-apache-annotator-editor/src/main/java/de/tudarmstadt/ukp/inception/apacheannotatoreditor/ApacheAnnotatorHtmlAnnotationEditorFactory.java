@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.Optional;
 
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.io.WatchedResourceFile;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.support.wicket.resource.Strings;
@@ -32,7 +33,6 @@ import com.networknt.schema.Schema;
 
 import de.tudarmstadt.ukp.inception.rendering.paging.NoPagingStrategy;
 import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasProvider;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.apacheannotatoreditor.config.ApacheAnnotatorHtmlAnnotationEditorSupportAutoConfiguration;
 import de.tudarmstadt.ukp.inception.editor.AnnotationEditorBase;
 import de.tudarmstadt.ukp.inception.editor.AnnotationEditorFactoryImplBase;

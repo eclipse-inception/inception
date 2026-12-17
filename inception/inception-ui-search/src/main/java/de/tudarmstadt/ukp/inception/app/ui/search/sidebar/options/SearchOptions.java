@@ -22,9 +22,10 @@ package de.tudarmstadt.ukp.inception.app.ui.search.sidebar.options;
 
 import java.io.Serializable;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.model.AnnotationSet;
+
 import de.tudarmstadt.ukp.inception.search.SearchResult;
 
 public class SearchOptions

@@ -21,10 +21,9 @@
 package de.tudarmstadt.ukp.inception.annotation.layer.chain.pivot;
 
 import org.apache.uima.jcas.tcas.Annotation;
+import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.pivot.api.extractor.AnnotationExtractor_ImplBase;
 import org.eclipse.inception.pivot.api.extractor.ContextualizedFS;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 
 public class ChainRangeExtractor<T extends Annotation>
     extends AnnotationExtractor_ImplBase<T, String>

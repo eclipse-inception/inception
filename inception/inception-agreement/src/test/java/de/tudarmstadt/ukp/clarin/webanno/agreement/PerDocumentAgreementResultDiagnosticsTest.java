@@ -28,6 +28,9 @@ import static org.assertj.core.api.Assertions.within;
 import java.util.List;
 
 import org.dkpro.statistics.agreement.coding.CodingAnnotationStudy;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.model.SourceDocument;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.clarin.webanno.agreement.config.AgreementDiagnosticsPropertiesImpl;
@@ -35,9 +38,6 @@ import de.tudarmstadt.ukp.clarin.webanno.agreement.diagnostics.AgreementDiagnost
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.DefaultAgreementTraits;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.coding.FullCodingAgreementResult;
 import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.ConfigurationSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 class PerDocumentAgreementResultDiagnosticsTest
 {

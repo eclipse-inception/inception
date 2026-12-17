@@ -23,7 +23,7 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.project.documents;
 import java.io.Serializable;
 import java.util.Objects;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
+import org.eclipse.inception.model.SourceDocument;
 
 public class SourceDocumentTableRow
     implements Serializable

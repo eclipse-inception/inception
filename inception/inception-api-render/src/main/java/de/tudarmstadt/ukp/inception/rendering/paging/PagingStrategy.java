@@ -29,12 +29,12 @@ import java.util.List;
 import org.apache.uima.cas.CAS;
 import org.apache.wicket.Component;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.rendering.vmodel.VRange;
 
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorViewState;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
 import de.tudarmstadt.ukp.inception.rendering.selection.FocusPosition;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VRange;
 
 public interface PagingStrategy
     extends Serializable

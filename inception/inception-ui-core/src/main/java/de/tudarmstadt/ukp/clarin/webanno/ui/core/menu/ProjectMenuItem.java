@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.core.menu;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
 
 public interface ProjectMenuItem
     extends MenuItem

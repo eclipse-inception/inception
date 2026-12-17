@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.export;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnchoringMode.SINGLE_TOKEN;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnchoringMode.TOKENS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.OverlapMode.ANY_OVERLAP;
-import static de.tudarmstadt.ukp.clarin.webanno.model.OverlapMode.OVERLAP_ONLY;
+import static org.eclipse.inception.model.AnchoringMode.SINGLE_TOKEN;
+import static org.eclipse.inception.model.AnchoringMode.TOKENS;
+import static org.eclipse.inception.model.OverlapMode.ANY_OVERLAP;
+import static org.eclipse.inception.model.OverlapMode.OVERLAP_ONLY;
 import static org.eclipse.inception.support.WebAnnoConst.COREFERENCE_RELATION_FEATURE;
 import static org.eclipse.inception.support.WebAnnoConst.COREFERENCE_TYPE_FEATURE;
 
@@ -41,23 +41,23 @@ import java.util.StringTokenizer;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.export.model.ExportedAnnotationFeature;
+import org.eclipse.inception.export.model.ExportedAnnotationLayer;
+import org.eclipse.inception.export.model.ExportedAnnotationLayerReference;
+import org.eclipse.inception.export.model.ExportedTag;
+import org.eclipse.inception.export.model.ExportedTagSet;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.model.LinkMode;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.Tag;
+import org.eclipse.inception.model.TagSet;
+import org.eclipse.inception.model.ValidationMode;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.clarin.webanno.export.model.ExportedAnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.export.model.ExportedAnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.export.model.ExportedAnnotationLayerReference;
-import de.tudarmstadt.ukp.clarin.webanno.export.model.ExportedTag;
-import de.tudarmstadt.ukp.clarin.webanno.export.model.ExportedTagSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.model.LinkMode;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.Tag;
-import de.tudarmstadt.ukp.clarin.webanno.model.TagSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.ValidationMode;
 import de.tudarmstadt.ukp.dkpro.core.api.lexmorph.type.morph.MorphologicalFeatures;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Lemma;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;

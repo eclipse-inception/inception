@@ -21,9 +21,8 @@
 package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.open;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.model.AnnotationDocument;
 import org.wicketstuff.event.annotation.AbstractAjaxAwareEvent;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
 
 /**
  * Fired when a user clicks to open a document.

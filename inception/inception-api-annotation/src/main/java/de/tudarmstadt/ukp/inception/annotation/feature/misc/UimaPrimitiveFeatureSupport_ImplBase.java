@@ -25,9 +25,9 @@ import java.io.Serializable;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.resource.metadata.TypeDescription;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
+import org.eclipse.inception.model.AnnotationFeature;
 import org.springframework.beans.factory.InitializingBean;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupport;
 
 public abstract class UimaPrimitiveFeatureSupport_ImplBase<T>

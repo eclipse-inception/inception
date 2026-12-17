@@ -20,9 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.curation.merge.strategy;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 public interface MergeStrategyFactoryExtensionPoint
     extends ExtensionPoint<Project, MergeStrategyFactory<?>>

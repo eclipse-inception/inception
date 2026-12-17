@@ -26,11 +26,11 @@ import static java.time.Duration.ofSeconds;
 
 import java.util.Objects;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.workload.extension.WorkloadManagerExtension;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.scheduling.DebouncingTask;
 import de.tudarmstadt.ukp.inception.scheduling.MatchResult;

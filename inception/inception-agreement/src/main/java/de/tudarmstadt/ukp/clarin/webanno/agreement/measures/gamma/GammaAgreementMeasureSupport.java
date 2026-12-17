@@ -22,8 +22,8 @@ package de.tudarmstadt.ukp.clarin.webanno.agreement.measures.gamma;
 
 import static de.tudarmstadt.ukp.clarin.webanno.agreement.measures.AgreementMeasureCapability.CHANCE_CORRECTED;
 import static de.tudarmstadt.ukp.clarin.webanno.agreement.measures.AgreementMeasureParadigm.ALIGNING;
-import static de.tudarmstadt.ukp.clarin.webanno.model.LinkMode.NONE;
 import static java.util.EnumSet.of;
+import static org.eclipse.inception.model.LinkMode.NONE;
 
 import java.util.Optional;
 import java.util.Set;
@@ -32,6 +32,8 @@ import org.apache.wicket.markup.html.panel.EmptyPanel;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
 import org.dkpro.statistics.agreement.aligning.AligningAnnotationStudy;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationLayer;
 
 import de.tudarmstadt.ukp.clarin.webanno.agreement.AgreementResult_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.AgreementMeasureCapability;
@@ -44,8 +46,6 @@ import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.DefaultAgreementTrai
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.aligning.FullAligningAgreementResult;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.perdoc.PerDocumentAgreementTable;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.unitizing.PairwiseUnitizingAgreementTable;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.inception.annotation.layer.span.api.SpanLayerSupport;
 
 public class GammaAgreementMeasureSupport

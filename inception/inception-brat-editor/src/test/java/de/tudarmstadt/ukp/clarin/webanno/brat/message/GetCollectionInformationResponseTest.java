@@ -28,12 +28,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.model.Tag;
+import org.eclipse.inception.model.TagSet;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.junit.jupiter.api.Test;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.model.Tag;
-import de.tudarmstadt.ukp.clarin.webanno.model.TagSet;
 import de.tudarmstadt.ukp.inception.annotation.layer.span.api.SpanLayerSupport;
 
 public class GetCollectionInformationResponseTest

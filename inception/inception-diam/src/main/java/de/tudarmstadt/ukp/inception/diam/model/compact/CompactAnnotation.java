@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.diam.model.compact;
 
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
+import org.eclipse.inception.rendering.vmodel.VID;
 
 public interface CompactAnnotation
 {

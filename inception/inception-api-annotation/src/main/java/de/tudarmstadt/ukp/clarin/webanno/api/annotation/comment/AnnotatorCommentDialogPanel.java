@@ -25,9 +25,8 @@ import org.apache.wicket.extensions.ajax.markup.html.modal.ModalDialog;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
 
 public class AnnotatorCommentDialogPanel
     extends Panel

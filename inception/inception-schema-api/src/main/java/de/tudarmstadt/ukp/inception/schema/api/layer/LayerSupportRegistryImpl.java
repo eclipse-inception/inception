@@ -23,11 +23,11 @@ package de.tudarmstadt.ukp.inception.schema.api.layer;
 import java.util.List;
 import java.util.Optional;
 
+import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.support.extensionpoint.CachingContextLookupExtensionPoint_ImplBase;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 
 /**

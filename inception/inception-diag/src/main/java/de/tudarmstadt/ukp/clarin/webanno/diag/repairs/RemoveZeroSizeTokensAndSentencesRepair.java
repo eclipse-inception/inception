@@ -28,11 +28,11 @@ import java.util.List;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.fit.util.FSUtil;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.eclipse.inception.support.uima.WebAnnoCasUtil;
 
 import de.tudarmstadt.ukp.clarin.webanno.diag.repairs.Repair.Safe;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 @Safe(false)
 public class RemoveZeroSizeTokensAndSentencesRepair

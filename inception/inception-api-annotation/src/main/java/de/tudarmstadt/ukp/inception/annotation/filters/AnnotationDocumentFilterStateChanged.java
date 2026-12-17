@@ -23,9 +23,8 @@ package de.tudarmstadt.ukp.inception.annotation.filters;
 import java.util.List;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.model.AnnotationDocumentState;
 import org.wicketstuff.event.annotation.AbstractAjaxAwareEvent;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
 
 public class AnnotationDocumentFilterStateChanged
     extends AbstractAjaxAwareEvent

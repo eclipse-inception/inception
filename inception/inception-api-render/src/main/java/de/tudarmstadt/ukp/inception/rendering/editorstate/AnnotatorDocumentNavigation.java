@@ -22,7 +22,8 @@ package de.tudarmstadt.ukp.inception.rendering.editorstate;
 
 import java.util.List;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
+import org.eclipse.inception.model.SourceDocument;
+
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 public interface AnnotatorDocumentNavigation

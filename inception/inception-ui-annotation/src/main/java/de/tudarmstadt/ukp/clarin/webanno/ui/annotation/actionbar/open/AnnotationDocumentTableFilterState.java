@@ -24,7 +24,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
+import org.eclipse.inception.model.AnnotationDocumentState;
 
 public class AnnotationDocumentTableFilterState
     implements Serializable

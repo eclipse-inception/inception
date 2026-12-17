@@ -34,7 +34,8 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.util.List;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
+
 import de.tudarmstadt.ukp.inception.project.api.footprint.Footprint;
 import de.tudarmstadt.ukp.inception.project.api.footprint.FootprintProvider;
 

@@ -22,8 +22,7 @@ package org.eclipse.inception.workload.matrix.management.support;
 
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.model.IModel;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
+import org.eclipse.inception.model.SourceDocumentState;
 
 public class CurationStateSymbolLabel
     extends Label

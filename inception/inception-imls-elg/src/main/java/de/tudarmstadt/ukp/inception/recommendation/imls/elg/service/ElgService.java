@@ -23,7 +23,8 @@ package de.tudarmstadt.ukp.inception.recommendation.imls.elg.service;
 import java.io.IOException;
 import java.util.Optional;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
+
 import de.tudarmstadt.ukp.inception.recommendation.imls.elg.model.ElgServiceResponse;
 import de.tudarmstadt.ukp.inception.recommendation.imls.elg.model.ElgSession;
 

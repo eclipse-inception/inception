@@ -23,7 +23,7 @@ package de.tudarmstadt.ukp.inception.curation.api;
 import java.util.Collection;
 import java.util.List;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
+import org.eclipse.inception.model.AnnotationLayer;
 
 public interface DiffAdapterRegistry
 {

@@ -29,10 +29,10 @@ import static org.mockito.Mockito.when;
 
 import java.util.Optional;
 
+import org.eclipse.inception.model.SourceDocument;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.editor.PausableSwitch;
 import de.tudarmstadt.ukp.inception.editor.AnnotationEditorFactory;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;

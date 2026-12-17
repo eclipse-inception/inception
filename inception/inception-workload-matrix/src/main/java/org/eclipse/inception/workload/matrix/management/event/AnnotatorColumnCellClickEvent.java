@@ -21,10 +21,9 @@
 package org.eclipse.inception.workload.matrix.management.event;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.model.SourceDocument;
 import org.wicketstuff.event.annotation.AbstractAjaxAwareEvent;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 /**
  * Fired when a user clicks on a cell in an annotator column.

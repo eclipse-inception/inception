@@ -22,9 +22,8 @@ package de.tudarmstadt.ukp.inception.curation.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import org.eclipse.inception.rendering.vmodel.VID;
 import org.junit.jupiter.api.Test;
-
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 
 public class CurationVIDTest
 {

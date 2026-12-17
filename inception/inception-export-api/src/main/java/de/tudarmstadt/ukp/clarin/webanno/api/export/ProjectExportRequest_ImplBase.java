@@ -22,7 +22,7 @@ package de.tudarmstadt.ukp.clarin.webanno.api.export;
 
 import java.io.Serializable;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
 
 public abstract class ProjectExportRequest_ImplBase
     implements Serializable

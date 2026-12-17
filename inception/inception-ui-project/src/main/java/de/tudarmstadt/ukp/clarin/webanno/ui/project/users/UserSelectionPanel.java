@@ -20,11 +20,11 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.project.users;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.ANNOTATOR;
 import static java.util.Collections.emptySet;
 import static java.util.Comparator.comparing;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
+import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -38,6 +38,8 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.util.CollectionModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.ProjectUserPermissions;
 import org.eclipse.inception.security.Realm;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
@@ -51,8 +53,6 @@ import org.wicketstuff.kendo.ui.KendoDataSource;
 import org.wicketstuff.kendo.ui.form.multiselect.lazy.MultiSelect;
 import org.wicketstuff.kendo.ui.renderer.ChoiceRenderer;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectUserPermissions;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 class UserSelectionPanel

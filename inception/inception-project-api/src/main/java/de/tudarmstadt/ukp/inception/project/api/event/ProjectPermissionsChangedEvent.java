@@ -26,8 +26,8 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectPermission;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.ProjectPermission;
 
 public class ProjectPermissionsChangedEvent
     extends ProjectPermissionsEvent

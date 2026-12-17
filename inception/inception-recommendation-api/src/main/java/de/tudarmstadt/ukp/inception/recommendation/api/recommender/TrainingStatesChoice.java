@@ -31,8 +31,8 @@ import org.apache.wicket.markup.html.form.EnumChoiceRenderer;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.util.value.AttributeMap;
 import org.apache.wicket.util.value.IValueMap;
+import org.eclipse.inception.model.AnnotationDocumentState;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 
 public class TrainingStatesChoice

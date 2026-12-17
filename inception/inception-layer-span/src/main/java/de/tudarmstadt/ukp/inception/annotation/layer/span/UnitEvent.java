@@ -21,9 +21,9 @@
 package de.tudarmstadt.ukp.inception.annotation.layer.span;
 
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.model.SourceDocument;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.annotation.events.AnnotationEvent;
 
 public abstract class UnitEvent

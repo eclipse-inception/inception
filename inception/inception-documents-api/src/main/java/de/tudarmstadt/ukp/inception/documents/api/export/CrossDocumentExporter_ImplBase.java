@@ -22,18 +22,18 @@ package de.tudarmstadt.ukp.inception.documents.api.export;
 
 import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
 import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_DOCUMENT_STATES;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_DOCUMENT_STATES;
 import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 
 import java.io.IOException;
 import java.util.List;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.model.AnnotationDocument;
+import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.model.SourceDocument;
 import org.springframework.http.MediaType;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 public abstract class CrossDocumentExporter_ImplBase

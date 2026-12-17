@@ -39,6 +39,7 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.model.AnchoringMode;
 import org.eclipse.inception.support.lambda.AjaxPayloadCallback;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.wicket.SymbolLabel;
@@ -48,7 +49,6 @@ import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.config.KeyBindingsProperties;
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.config.KeyCombo;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnchoringMode;
 
 public class AnchoringModePanel
     extends GenericPanel<AnchoringMode>

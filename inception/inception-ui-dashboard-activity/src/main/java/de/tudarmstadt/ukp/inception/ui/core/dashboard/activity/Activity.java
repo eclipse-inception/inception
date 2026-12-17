@@ -23,10 +23,9 @@ package de.tudarmstadt.ukp.inception.ui.core.dashboard.activity;
 import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 
 import org.eclipse.inception.log.api.model.LoggedEvent;
+import org.eclipse.inception.model.SourceDocument;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 class Activity
 {

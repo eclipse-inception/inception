@@ -24,12 +24,11 @@ import java.util.Collection;
 import java.util.stream.Collectors;
 
 import org.apache.uima.cas.FeatureStructure;
+import org.eclipse.inception.model.AnnotationFeature;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 
 @JsonInclude(Include.NON_NULL)
 @JsonPropertyOrder({ "feature", "value", "previousValue", "annotation" })

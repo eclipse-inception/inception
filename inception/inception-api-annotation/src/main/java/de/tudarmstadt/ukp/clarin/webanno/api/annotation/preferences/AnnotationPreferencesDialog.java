@@ -23,10 +23,9 @@ package de.tudarmstadt.ukp.clarin.webanno.api.annotation.preferences;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.model.IModel;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.model.Mode;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.lambda.AjaxCallback;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Mode;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 /**
  * Dialog providing access to the per-user annotation preferences.

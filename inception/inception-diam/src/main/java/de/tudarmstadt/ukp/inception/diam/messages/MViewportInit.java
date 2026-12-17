@@ -24,10 +24,10 @@ import static java.util.stream.Collectors.toList;
 
 import java.util.List;
 
+import org.eclipse.inception.rendering.vmodel.VDocument;
+
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VDocument;
 
 public class MViewportInit
 {

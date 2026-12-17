@@ -22,8 +22,7 @@ package org.eclipse.inception.pivot.api.extractor;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.FeatureStructure;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
+import org.eclipse.inception.model.AnnotationSet;
 
 public record ContextualizedFS<T extends FeatureStructure>(AnnotationSet dataOwner, T fs) {
 

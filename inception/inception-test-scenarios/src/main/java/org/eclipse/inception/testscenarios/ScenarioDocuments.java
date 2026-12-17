@@ -27,9 +27,9 @@ import java.io.IOException;
 import java.io.InputStream;
 
 import org.apache.uima.UIMAException;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.clarin.webanno.text.TextFormatSupport;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 

@@ -27,10 +27,9 @@ import java.util.List;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.logging.LogLevel;
 import org.eclipse.inception.support.logging.LogMessage;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 public class NoZeroSizeTokensAndSentencesCheck
     implements Check

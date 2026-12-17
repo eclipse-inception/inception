@@ -20,18 +20,22 @@
  */
 package org.eclipse.inception.workload.matrix.service;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.IGNORE;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.IN_PROGRESS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.ANNOTATOR;
 import static java.util.Comparator.comparing;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
+import static org.eclipse.inception.model.AnnotationDocumentState.FINISHED;
+import static org.eclipse.inception.model.AnnotationDocumentState.IGNORE;
+import static org.eclipse.inception.model.AnnotationDocumentState.IN_PROGRESS;
+import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
 
 import java.lang.invoke.MethodHandles;
 import java.nio.file.Path;
 
 import org.eclipse.inception.log.config.EventLoggingAutoConfiguration;
+import org.eclipse.inception.model.AnnotationDocument;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.model.SourceDocumentState;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.config.SecurityAutoConfiguration;
 import org.eclipse.inception.security.model.User;
@@ -57,10 +61,6 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasStorageService;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
 import de.tudarmstadt.ukp.clarin.webanno.constraints.config.ConstraintsServiceAutoConfiguration;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
 import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryAutoConfiguration;
@@ -76,7 +76,7 @@ import de.tudarmstadt.ukp.inception.schema.exporters.AnnotationDocumentExporter;
                 "workload.matrix.enabled=true" })
 @EntityScan({ //
         "org.eclipse.inception.security.model", //
-        "de.tudarmstadt.ukp.clarin.webanno.model" })
+        "org.eclipse.inception.model" })
 @Import({ //
         EventLoggingAutoConfiguration.class, //
         ConstraintsServiceAutoConfiguration.class, //

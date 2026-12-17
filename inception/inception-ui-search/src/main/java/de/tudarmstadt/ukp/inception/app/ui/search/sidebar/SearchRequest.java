@@ -22,12 +22,11 @@ package de.tudarmstadt.ukp.inception.app.ui.search.sidebar;
 
 import java.io.Serializable;
 
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.security.model.User;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 public record SearchRequest(User dataOwner, Project project, String query,
         SourceDocument limitToDocument, AnnotationLayer groupingLayer,

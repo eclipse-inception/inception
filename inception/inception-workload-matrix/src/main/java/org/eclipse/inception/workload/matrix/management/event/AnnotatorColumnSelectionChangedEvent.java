@@ -22,9 +22,8 @@ package org.eclipse.inception.workload.matrix.management.event;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.model.AnnotationSet;
 import org.wicketstuff.event.annotation.AbstractAjaxAwareEvent;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
 
 /**
  * Fired when a user selects or de-selects a column.

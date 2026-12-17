@@ -24,8 +24,8 @@ import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.StringResourceModel;
 import org.eclipse.inception.bootstrap.dialog.ConfirmationDialogContentPanel_ImplBase;
+import org.eclipse.inception.model.AnnotationLayer;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.inception.diam.editing.AttachStatus;
 
 public class DeleteAnnotationConfirmationDialogPanel

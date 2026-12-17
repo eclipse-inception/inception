@@ -26,10 +26,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.jcas.JCas;
 import org.apache.uima.jcas.tcas.Annotation;
+import org.eclipse.inception.rendering.vmodel.VID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 
 /**
  * Reproduces the bounds violation reported in issue #6246, where an annotation reaches beyond the

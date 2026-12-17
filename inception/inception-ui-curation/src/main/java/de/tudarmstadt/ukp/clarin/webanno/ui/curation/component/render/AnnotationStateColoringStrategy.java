@@ -25,12 +25,12 @@ import static de.tudarmstadt.ukp.clarin.webanno.ui.curation.component.model.Anno
 import java.util.Map;
 
 import org.apache.commons.lang3.Validate;
+import org.eclipse.inception.rendering.vmodel.VID;
+import org.eclipse.inception.rendering.vmodel.VObject;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.curation.component.model.AnnotationState;
 import de.tudarmstadt.ukp.inception.rendering.coloring.ColoringRules;
 import de.tudarmstadt.ukp.inception.rendering.coloring.ColoringStrategy;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VObject;
 
 public class AnnotationStateColoringStrategy
     implements ColoringStrategy

@@ -36,6 +36,7 @@ import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.help.DocLink;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
@@ -44,8 +45,6 @@ import org.eclipse.inception.workload.extension.WorkloadManagerExtensionPoint;
 import org.eclipse.inception.workload.extension.WorkloadManagerType;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.eclipse.inception.workload.model.WorkloadManager;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 /**
  * This class represents the panel "workload" shown in any projects settings. It can be used to

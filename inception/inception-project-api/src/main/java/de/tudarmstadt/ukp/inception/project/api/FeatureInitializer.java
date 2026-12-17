@@ -25,8 +25,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.apache.wicket.request.resource.ResourceReference;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
+import org.eclipse.inception.model.AnnotationLayer;
 
 public interface FeatureInitializer
 {

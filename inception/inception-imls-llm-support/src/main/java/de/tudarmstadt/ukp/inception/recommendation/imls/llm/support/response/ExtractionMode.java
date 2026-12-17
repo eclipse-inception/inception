@@ -20,9 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.response;
 
+import org.eclipse.inception.model.AnnotationLayer;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.inception.annotation.layer.span.api.SpanLayerSupport;
 
 public enum ExtractionMode

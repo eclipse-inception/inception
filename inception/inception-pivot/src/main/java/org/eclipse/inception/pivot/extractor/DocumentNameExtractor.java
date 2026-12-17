@@ -21,11 +21,11 @@
 package org.eclipse.inception.pivot.extractor;
 
 import org.apache.uima.jcas.cas.AnnotationBase;
+import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.pivot.api.extractor.ContextualizedFS;
 import org.eclipse.inception.pivot.api.extractor.FeatureStructureExtractor_ImplBase;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.type.CASMetadata;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 
 public class DocumentNameExtractor
     extends FeatureStructureExtractor_ImplBase<AnnotationBase, String>

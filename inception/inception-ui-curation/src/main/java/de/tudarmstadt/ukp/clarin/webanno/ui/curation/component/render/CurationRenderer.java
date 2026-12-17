@@ -23,10 +23,10 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.curation.component.render;
 import java.io.IOException;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.rendering.vmodel.VDocument;
 
 import de.tudarmstadt.ukp.inception.rendering.coloring.ColoringStrategy;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VDocument;
 
 public interface CurationRenderer
 {

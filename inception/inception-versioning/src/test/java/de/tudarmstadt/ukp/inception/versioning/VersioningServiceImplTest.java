@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.versioning;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.ANNOTATOR;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.CURATOR;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
+import static org.eclipse.inception.model.PermissionLevel.CURATOR;
+import static org.eclipse.inception.model.PermissionLevel.MANAGER;
 
 import java.io.File;
 import java.io.InputStream;
@@ -36,6 +36,8 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 import org.eclipse.inception.log.config.EventLoggingAutoConfiguration;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.config.SecurityAutoConfiguration;
 import org.eclipse.inception.security.model.User;
@@ -60,8 +62,6 @@ import org.springframework.test.context.DynamicPropertySource;
 import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.session.CasStorageSession;
 import de.tudarmstadt.ukp.clarin.webanno.constraints.config.ConstraintsServiceAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.diag.config.CasDoctorAutoConfiguration;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.text.config.TextFormatsAutoConfiguration;
 import de.tudarmstadt.ukp.inception.annotation.storage.config.CasStorageServiceAutoConfiguration;
@@ -84,7 +84,7 @@ import de.tudarmstadt.ukp.inception.versioning.config.VersioningServiceAutoConfi
                 "document-import.run-cas-doctor-on-import=OFF" })
 @EnableAutoConfiguration
 @EntityScan({ //
-        "de.tudarmstadt.ukp.clarin.webanno.model",
+        "org.eclipse.inception.model",
         "org.eclipse.inception.security.model" })
 @Import({ //
         EventLoggingAutoConfiguration.class, //

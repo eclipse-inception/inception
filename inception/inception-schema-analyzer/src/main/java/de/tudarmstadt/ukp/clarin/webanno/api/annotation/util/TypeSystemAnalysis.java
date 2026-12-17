@@ -20,10 +20,6 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.api.annotation.util;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnchoringMode.CHARACTERS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.LinkMode.WITH_ROLE;
-import static de.tudarmstadt.ukp.clarin.webanno.model.MultiValueMode.ARRAY;
-import static de.tudarmstadt.ukp.clarin.webanno.model.OverlapMode.ANY_OVERLAP;
 import static de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureSupport.FEATURE_NAME_ROLE;
 import static de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureSupport.FEATURE_NAME_TARGET;
 import static de.tudarmstadt.ukp.inception.annotation.layer.chain.api.ChainLayerSupport.FEATURE_NAME_FIRST;
@@ -42,6 +38,10 @@ import static org.apache.uima.cas.CAS.TYPE_NAME_DOCUMENT_ANNOTATION;
 import static org.apache.uima.cas.CAS.TYPE_NAME_STRING_ARRAY;
 import static org.apache.uima.cas.CAS.TYPE_NAME_TOP;
 import static org.apache.uima.fit.util.FSUtil.isMultiValuedFeature;
+import static org.eclipse.inception.model.AnchoringMode.CHARACTERS;
+import static org.eclipse.inception.model.LinkMode.WITH_ROLE;
+import static org.eclipse.inception.model.MultiValueMode.ARRAY;
+import static org.eclipse.inception.model.OverlapMode.ANY_OVERLAP;
 
 import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
@@ -60,12 +60,12 @@ import org.apache.uima.resource.ResourceInitializationException;
 import org.apache.uima.resource.metadata.FeatureDescription;
 import org.apache.uima.resource.metadata.TypeDescription;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.support.uima.WebAnnoCasUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
 import de.tudarmstadt.ukp.inception.annotation.layer.chain.api.ChainLayerSupport;

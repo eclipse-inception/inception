@@ -34,9 +34,8 @@ import java.util.zip.ZipOutputStream;
 
 import org.apache.commons.io.output.CloseShieldOutputStream;
 import org.apache.commons.lang3.function.FailableConsumer;
-
-import de.tudarmstadt.ukp.clarin.webanno.export.model.ExportedProject;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.export.model.ExportedProject;
+import org.eclipse.inception.model.Project;
 
 public interface ProjectExporter
 {

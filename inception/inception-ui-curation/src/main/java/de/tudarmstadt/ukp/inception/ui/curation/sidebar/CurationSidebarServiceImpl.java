@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.ui.curation.sidebar;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_FINISHED;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_FINISHED;
 import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 
 import org.springframework.transaction.annotation.Transactional;

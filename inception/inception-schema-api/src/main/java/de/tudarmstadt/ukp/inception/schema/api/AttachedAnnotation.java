@@ -21,8 +21,7 @@
 package de.tudarmstadt.ukp.inception.schema.api;
 
 import org.apache.uima.cas.text.AnnotationFS;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
+import org.eclipse.inception.model.AnnotationLayer;
 
 public class AttachedAnnotation
 {

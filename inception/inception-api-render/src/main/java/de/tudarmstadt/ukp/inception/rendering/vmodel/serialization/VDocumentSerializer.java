@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.rendering.vmodel.serialization;
 
+import org.eclipse.inception.rendering.vmodel.VDocument;
 import org.eclipse.inception.support.extensionpoint.Extension;
 
 import de.tudarmstadt.ukp.inception.rendering.request.RenderRequest;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VDocument;
 
 public interface VDocumentSerializer<T>
     extends Extension<RenderRequest>

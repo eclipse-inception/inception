@@ -21,10 +21,9 @@
 package org.eclipse.inception.pivot.extractor;
 
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.pivot.api.extractor.AnnotationExtractor_ImplBase;
 import org.eclipse.inception.pivot.api.extractor.ContextualizedFS;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 
 public class AnnotatorExtractor
     extends AnnotationExtractor_ImplBase<AnnotationFS, String>

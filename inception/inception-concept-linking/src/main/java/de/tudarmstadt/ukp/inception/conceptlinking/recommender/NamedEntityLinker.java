@@ -20,12 +20,12 @@
  */
 package de.tudarmstadt.ukp.inception.conceptlinking.recommender;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.LinkMode.WITH_ROLE;
 import static de.tudarmstadt.ukp.inception.recommendation.api.recommender.TrainingCapability.TRAINING_SUPPORTED;
 import static de.tudarmstadt.ukp.inception.scheduling.ProgressScope.SCOPE_UNITS;
 import static java.util.Comparator.comparing;
 import static java.util.stream.Collectors.joining;
 import static org.apache.uima.cas.text.AnnotationPredicates.colocated;
+import static org.eclipse.inception.model.LinkMode.WITH_ROLE;
 import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 import static org.eclipse.inception.support.uima.Range.rangeCoveringAnnotations;
 

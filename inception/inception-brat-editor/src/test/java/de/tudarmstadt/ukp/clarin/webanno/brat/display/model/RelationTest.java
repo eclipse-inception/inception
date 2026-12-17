@@ -25,12 +25,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.IOException;
 
+import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.clarin.webanno.brat.render.model.Argument;
 import de.tudarmstadt.ukp.clarin.webanno.brat.render.model.Relation;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 
 public class RelationTest
 {

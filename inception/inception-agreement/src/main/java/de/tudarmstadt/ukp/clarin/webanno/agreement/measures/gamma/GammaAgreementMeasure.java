@@ -42,14 +42,14 @@ import org.dkpro.statistics.agreement.aligning.data.AnnotationSet;
 import org.dkpro.statistics.agreement.aligning.data.Rater;
 import org.dkpro.statistics.agreement.aligning.disorder.StatisticalContinuumDisorderSampler;
 import org.dkpro.statistics.agreement.aligning.dissimilarity.CombinedCategoricalDissimilarity;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationLayer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.AgreementMeasure_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.DefaultAgreementTraits;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.aligning.FullAligningAgreementResult;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 
 public class GammaAgreementMeasure
     extends AgreementMeasure_ImplBase<//

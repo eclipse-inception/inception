@@ -22,7 +22,7 @@ package de.tudarmstadt.ukp.inception.ui.core.config;
 
 import java.util.Set;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel;
+import org.eclipse.inception.model.PermissionLevel;
 
 public interface DashboardProperties
 {

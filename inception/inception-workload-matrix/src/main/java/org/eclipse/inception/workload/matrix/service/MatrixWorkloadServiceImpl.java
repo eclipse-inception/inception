@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.workload.matrix.service;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.IGNORE;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.NEW;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.ANNOTATOR;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_DOCUMENT_STATES;
 import static java.util.Comparator.comparing;
+import static org.eclipse.inception.model.AnnotationDocumentState.IGNORE;
+import static org.eclipse.inception.model.AnnotationDocumentState.NEW;
+import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_DOCUMENT_STATES;
 
 import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
@@ -34,12 +34,12 @@ import java.util.LinkedHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import org.apache.commons.lang3.Validate;
+import org.eclipse.inception.model.AnnotationDocument;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 

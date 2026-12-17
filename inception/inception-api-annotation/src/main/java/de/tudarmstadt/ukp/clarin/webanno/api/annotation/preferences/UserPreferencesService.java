@@ -22,8 +22,9 @@ package de.tudarmstadt.ukp.clarin.webanno.api.annotation.preferences;
 
 import java.io.IOException;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Mode;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Mode;
+import org.eclipse.inception.model.Project;
+
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationPreference;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
 

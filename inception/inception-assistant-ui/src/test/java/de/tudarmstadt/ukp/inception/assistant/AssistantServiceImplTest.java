@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.assistant;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.ANNOTATOR;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
 import static de.tudarmstadt.ukp.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 import static java.lang.invoke.MethodHandles.lookup;
+import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
+import static org.eclipse.inception.model.PermissionLevel.MANAGER;
 import static org.eclipse.inception.security.model.Role.ROLE_USER;
 import static org.slf4j.LoggerFactory.getLogger;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -34,6 +34,7 @@ import java.io.File;
 import java.io.IOException;
 
 import org.eclipse.inception.log.config.EventLoggingAutoConfiguration;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.InceptionDaoAuthenticationProvider;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.config.SecurityAutoConfiguration;
@@ -69,7 +70,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 import de.tudarmstadt.ukp.clarin.webanno.diag.config.CasDoctorAutoConfiguration;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.annotation.storage.config.CasStorageServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.assistant.config.AssistantAutoConfiguration;
@@ -115,7 +115,7 @@ import jakarta.persistence.EntityManager;
         DocumentImportExportServiceAutoConfiguration.class, //
         DocumentServiceAutoConfiguration.class })
 @EntityScan({ //
-        "de.tudarmstadt.ukp.clarin.webanno.model", //
+        "org.eclipse.inception.model", //
         "org.eclipse.inception.security.model" })
 class AssistantServiceImplTest
 {

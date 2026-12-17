@@ -33,10 +33,9 @@ import org.apache.wicket.markup.html.list.ListView;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.ResourceModel;
+import org.eclipse.inception.model.SourceDocumentState;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.wicket.SymbolLabel;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
 
 public class SourceDocumentStateFilterPanel
     extends Panel

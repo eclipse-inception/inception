@@ -23,9 +23,8 @@ package de.tudarmstadt.ukp.inception.annotation.layer.document.api;
 import java.util.Optional;
 
 import org.apache.uima.cas.CAS;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnchoringMode;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
+import org.eclipse.inception.model.AnchoringMode;
+import org.eclipse.inception.model.SourceDocument;
 
 public abstract class DocumentAnnotationRequest_ImplBase<T extends DocumentAnnotationRequest_ImplBase<T>>
 {

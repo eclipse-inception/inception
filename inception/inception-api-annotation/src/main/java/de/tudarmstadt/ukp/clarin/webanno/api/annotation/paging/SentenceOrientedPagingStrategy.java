@@ -31,13 +31,13 @@ import org.apache.uima.fit.util.CasUtil;
 import org.apache.uima.fit.util.FSUtil;
 import org.apache.wicket.Component;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.rendering.vmodel.VID;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
 import de.tudarmstadt.ukp.inception.rendering.paging.PagingStrategy_ImplBase;
 import de.tudarmstadt.ukp.inception.rendering.paging.Unit;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 
 public class SentenceOrientedPagingStrategy
     extends PagingStrategy_ImplBase

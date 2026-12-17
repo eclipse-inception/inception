@@ -24,10 +24,10 @@ import java.io.Serializable;
 import java.util.Optional;
 
 import org.apache.commons.lang3.Validate;
+import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.model.Project;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.AnnotationPageBase2;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditor;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditorManager;
 

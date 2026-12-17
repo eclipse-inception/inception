@@ -53,7 +53,7 @@ import de.tudarmstadt.ukp.inception.project.api.ProjectService;
                 "spring.main.banner-mode=off" })
 @EnableAutoConfiguration
 @EntityScan({ //
-        "de.tudarmstadt.ukp.clarin.webanno.model", //
+        "org.eclipse.inception.model", //
         "org.eclipse.inception.security.model", //
         "de.tudarmstadt.ukp.inception.preferences.model" })
 @Import({ //

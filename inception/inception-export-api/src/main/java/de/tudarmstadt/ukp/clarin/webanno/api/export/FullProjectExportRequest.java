@@ -20,8 +20,9 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.api.export;
 
+import org.eclipse.inception.model.Project;
+
 import de.tudarmstadt.ukp.clarin.webanno.api.format.FormatSupport;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 public class FullProjectExportRequest
     extends ProjectExportRequest_ImplBase

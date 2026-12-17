@@ -22,8 +22,7 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.core.settings;
 
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
 
 public interface ProjectSettingsPanelFactory
 {

@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.log.adapter;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnchoringMode.TOKENS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.OverlapMode.STACKING_ONLY;
 import static org.apache.uima.cas.CAS.TYPE_NAME_ANNOTATION;
 import static org.apache.uima.cas.CAS.TYPE_NAME_STRING;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.model.AnchoringMode.TOKENS;
+import static org.eclipse.inception.model.OverlapMode.STACKING_ONLY;
 import static org.eclipse.inception.support.json.JSONUtil.toPrettyJsonString;
 
 import java.time.Instant;
@@ -34,13 +34,13 @@ import org.apache.uima.resource.metadata.impl.TypeSystemDescription_impl;
 import org.eclipse.inception.log.adapter.FeatureValueUpdatedEventAdapter;
 import org.eclipse.inception.log.exporter.ExportedLoggedEvent;
 import org.eclipse.inception.log.model.LoggedEventEntity;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.WebAnnoConst;
 import org.junit.jupiter.api.Test;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.annotation.events.FeatureValueUpdatedEvent;
 
 public class FeatureValueUpdatedEventAdapterTest

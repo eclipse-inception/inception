@@ -25,10 +25,9 @@ import static org.eclipse.inception.security.config.InceptionSecurityWebUIApiAut
 import java.security.Principal;
 import java.util.Optional;
 
+import org.eclipse.inception.model.SourceDocument;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.ResponseEntity;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 public interface XHtmlXmlDocumentViewController
 {

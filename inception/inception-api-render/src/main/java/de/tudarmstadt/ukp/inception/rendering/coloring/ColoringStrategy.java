@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.rendering.coloring;
 
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VObject;
+import org.eclipse.inception.rendering.vmodel.VObject;
 
 public interface ColoringStrategy
 {

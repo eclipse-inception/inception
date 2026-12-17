@@ -30,10 +30,10 @@ import java.util.Map.Entry;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.FeatureStructure;
 import org.apache.uima.cas.Type;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.MultiValueMode;
+import org.eclipse.inception.rendering.vmodel.VObject;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.MultiValueMode;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VObject;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 
 /**

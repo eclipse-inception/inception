@@ -22,8 +22,9 @@ package de.tudarmstadt.ukp.inception.search.scheduling.tasks;
 
 import java.util.Objects;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
+import org.eclipse.inception.model.AnnotationDocument;
+import org.eclipse.inception.model.SourceDocument;
+
 import de.tudarmstadt.ukp.inception.scheduling.MatchableTask;
 import de.tudarmstadt.ukp.inception.scheduling.Progress;
 import de.tudarmstadt.ukp.inception.scheduling.Task;

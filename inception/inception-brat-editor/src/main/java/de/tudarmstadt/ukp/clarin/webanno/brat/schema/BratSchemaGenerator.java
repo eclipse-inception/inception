@@ -23,9 +23,10 @@ package de.tudarmstadt.ukp.clarin.webanno.brat.schema;
 import java.util.List;
 import java.util.Set;
 
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.model.Project;
+
 import de.tudarmstadt.ukp.clarin.webanno.brat.schema.model.EntityType;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 public interface BratSchemaGenerator
 {

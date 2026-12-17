@@ -20,12 +20,11 @@
  */
 package de.tudarmstadt.ukp.inception.documents.api;
 
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.security.AccessCheckingBean;
 import org.eclipse.inception.security.model.User;
 import org.springframework.security.access.AccessDeniedException;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 public interface DocumentAccess
     extends AccessCheckingBean

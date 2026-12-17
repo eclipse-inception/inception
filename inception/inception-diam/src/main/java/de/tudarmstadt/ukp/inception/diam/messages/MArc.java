@@ -20,11 +20,11 @@
  */
 package de.tudarmstadt.ukp.inception.diam.messages;
 
+import org.eclipse.inception.rendering.vmodel.VArc;
+import org.eclipse.inception.rendering.vmodel.VID;
+
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VArc;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 
 public class MArc
     extends MAnnotation

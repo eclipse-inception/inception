@@ -25,8 +25,7 @@ import java.io.IOException;
 import java.io.InputStream;
 
 import org.apache.wicket.util.resource.IResourceStream;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
+import org.eclipse.inception.model.SourceDocument;
 
 public interface DocumentStorageService
 {

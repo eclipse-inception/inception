@@ -20,8 +20,8 @@
  */
 package org.eclipse.inception.log.adapter;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.IGNORE;
+import static org.eclipse.inception.model.AnnotationDocumentState.FINISHED;
+import static org.eclipse.inception.model.AnnotationDocumentState.IGNORE;
 
 import java.io.IOException;
 import java.util.Objects;

@@ -20,11 +20,11 @@
  */
 package de.tudarmstadt.ukp.inception.documents.api;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.ProjectState.ANNOTATION_FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.ProjectState.ANNOTATION_IN_PROGRESS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.ProjectState.CURATION_FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.ProjectState.CURATION_IN_PROGRESS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.ProjectState.NEW;
+import static org.eclipse.inception.model.ProjectState.ANNOTATION_FINISHED;
+import static org.eclipse.inception.model.ProjectState.ANNOTATION_IN_PROGRESS;
+import static org.eclipse.inception.model.ProjectState.CURATION_FINISHED;
+import static org.eclipse.inception.model.ProjectState.CURATION_IN_PROGRESS;
+import static org.eclipse.inception.model.ProjectState.NEW;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.Random;

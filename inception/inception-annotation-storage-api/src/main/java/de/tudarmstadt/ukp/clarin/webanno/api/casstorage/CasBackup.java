@@ -22,8 +22,8 @@ package de.tudarmstadt.ukp.clarin.webanno.api.casstorage;
 
 import java.time.Instant;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.DocumentRef;
+import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.model.DocumentRef;
 
 /**
  * A copy of a CAS that the CAS storage keeps besides the current version - a backup from the

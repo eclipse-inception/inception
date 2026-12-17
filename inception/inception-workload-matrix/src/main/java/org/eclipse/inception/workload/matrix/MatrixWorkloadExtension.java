@@ -20,12 +20,11 @@
  */
 package org.eclipse.inception.workload.matrix;
 
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.ProjectState;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.workload.extension.WorkloadManagerExtension;
 import org.eclipse.inception.workload.matrix.trait.MatrixWorkloadTraits;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectState;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 public interface MatrixWorkloadExtension
     extends WorkloadManagerExtension<MatrixWorkloadTraits>

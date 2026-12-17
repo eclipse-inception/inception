@@ -23,8 +23,8 @@ package de.tudarmstadt.ukp.inception.documents.api.export;
 import java.util.List;
 import java.util.Optional;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationLayer;
 
 public interface CrossDocumentExporterRegistry
 {

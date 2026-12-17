@@ -33,6 +33,7 @@ import static org.springframework.http.HttpStatus.UNAUTHORIZED;
 import java.nio.file.Path;
 
 import org.apache.commons.lang3.RandomStringUtils;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.deployment.DeploymentModeServiceImpl;
@@ -58,7 +59,6 @@ import org.springframework.test.context.DynamicPropertySource;
 
 import com.giffing.wicket.spring.boot.starter.WicketAutoConfiguration;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.search.config.SearchServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.ui.core.dashboard.config.DashboardAutoConfiguration;

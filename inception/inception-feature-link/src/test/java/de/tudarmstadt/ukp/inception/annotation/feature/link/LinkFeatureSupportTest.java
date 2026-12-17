@@ -33,6 +33,11 @@ import java.util.ArrayList;
 
 import org.apache.uima.cas.Type;
 import org.apache.uima.jcas.JCas;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.LinkMode;
+import org.eclipse.inception.model.MultiValueMode;
+import org.eclipse.inception.model.Tag;
+import org.eclipse.inception.model.TagSet;
 import org.eclipse.inception.support.uima.ICasUtil;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -40,11 +45,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.LinkMode;
-import de.tudarmstadt.ukp.clarin.webanno.model.MultiValueMode;
-import de.tudarmstadt.ukp.clarin.webanno.model.Tag;
-import de.tudarmstadt.ukp.clarin.webanno.model.TagSet;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.feature.LinkWithRoleModel;
 

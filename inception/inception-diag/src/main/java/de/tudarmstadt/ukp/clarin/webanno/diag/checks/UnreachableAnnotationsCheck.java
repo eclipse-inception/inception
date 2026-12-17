@@ -34,10 +34,9 @@ import java.util.Map;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.impl.CASImpl;
 import org.apache.uima.resource.ResourceInitializationException;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.eclipse.inception.support.uima.WebAnnoCasUtil;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 public class UnreachableAnnotationsCheck
     implements Check

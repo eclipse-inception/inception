@@ -22,9 +22,8 @@ package org.eclipse.inception.workload.dynamic.workflow.types;
 
 import java.util.List;
 
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.workload.dynamic.workflow.WorkflowExtension;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 /**
  * Default workflow extension type

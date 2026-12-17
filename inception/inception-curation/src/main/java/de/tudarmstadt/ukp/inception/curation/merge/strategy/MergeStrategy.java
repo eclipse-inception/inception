@@ -22,10 +22,11 @@ package de.tudarmstadt.ukp.inception.curation.merge.strategy;
 
 import java.util.List;
 
+import org.eclipse.inception.model.AnnotationLayer;
+
 import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Configuration;
 import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.ConfigurationSet;
 import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.DiffResult;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 
 public interface MergeStrategy
 {

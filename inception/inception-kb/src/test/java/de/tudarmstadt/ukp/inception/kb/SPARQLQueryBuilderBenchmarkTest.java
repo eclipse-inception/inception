@@ -759,7 +759,7 @@ public class SPARQLQueryBuilderBenchmarkTest
     @EnableAutoConfiguration
     @EntityScan(basePackages = { //
             "de.tudarmstadt.ukp.inception.kb.model", //
-            "de.tudarmstadt.ukp.clarin.webanno.model" })
+            "org.eclipse.inception.model" })
     public static class SpringConfig
     {
         // No content

@@ -24,9 +24,9 @@ import java.util.List;
 
 import org.apache.uima.UIMAException;
 import org.apache.uima.cas.FeatureStructure;
+import org.eclipse.inception.model.AnnotationFeature;
 
 import de.tudarmstadt.ukp.clarin.webanno.constraints.model.ParsedConstraints;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 
 /***
  * Interface for getting values from rules.

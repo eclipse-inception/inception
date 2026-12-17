@@ -20,16 +20,15 @@
  */
 package de.tudarmstadt.ukp.inception.annotation.layer.behaviors;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.ValidationMode.DEFAULT_VALIDATION_MODE;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.model.ValidationMode.DEFAULT_VALIDATION_MODE;
 
 import org.apache.wicket.markup.html.form.DropDownChoice;
 import org.apache.wicket.markup.html.form.EnumChoiceRenderer;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.model.ValidationMode;
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.model.ValidationMode;
 
 public class ValidationModeSelect
     extends DropDownChoice<ValidationMode>

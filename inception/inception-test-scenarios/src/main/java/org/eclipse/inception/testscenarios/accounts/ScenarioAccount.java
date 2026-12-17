@@ -22,7 +22,7 @@ package org.eclipse.inception.testscenarios.accounts;
 
 import java.util.List;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel;
+import org.eclipse.inception.model.PermissionLevel;
 
 /**
  * The fixed set of user accounts the test scenarios may use besides the user who creates the

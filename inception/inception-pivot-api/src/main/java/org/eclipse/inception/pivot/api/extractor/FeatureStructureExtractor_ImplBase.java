@@ -26,8 +26,7 @@ import java.io.Serializable;
 import java.util.Optional;
 
 import org.apache.uima.cas.FeatureStructure;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
+import org.eclipse.inception.model.AnnotationLayer;
 
 public abstract class FeatureStructureExtractor_ImplBase<T extends FeatureStructure, R extends Serializable>
     implements Extractor<ContextualizedFS<T>, R>

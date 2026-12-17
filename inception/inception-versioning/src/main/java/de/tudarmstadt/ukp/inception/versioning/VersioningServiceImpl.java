@@ -20,12 +20,12 @@
  */
 package de.tudarmstadt.ukp.inception.versioning;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet.CURATION_SET;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet.INITIAL_SET;
 import static de.tudarmstadt.ukp.inception.project.api.ProjectService.DOCUMENT_FOLDER;
 import static de.tudarmstadt.ukp.inception.project.api.ProjectService.PROJECT_FOLDER;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.apache.commons.lang3.StringUtils.isBlank;
+import static org.eclipse.inception.model.AnnotationSet.CURATION_SET;
+import static org.eclipse.inception.model.AnnotationSet.INITIAL_SET;
 
 import java.io.File;
 import java.io.IOException;
@@ -37,6 +37,10 @@ import java.util.Optional;
 
 import org.apache.uima.cas.SerialFormat;
 import org.apache.uima.util.CasIOUtils;
+import org.eclipse.inception.export.model.ExportedAnnotationLayer;
+import org.eclipse.inception.export.model.ExportedAnnotationLayerReference;
+import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.support.uima.WebAnnoCasUtil;
@@ -52,10 +56,6 @@ import org.springframework.util.FileSystemUtils;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasStorageService;
 import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.session.CasStorageSession;
-import de.tudarmstadt.ukp.clarin.webanno.export.model.ExportedAnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.export.model.ExportedAnnotationLayerReference;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.curation.service.CurationDocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;

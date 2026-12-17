@@ -20,7 +20,7 @@
  */
 package org.eclipse.inception.workload.matrix.service;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
 
 public interface MatrixWorkloadService
 {

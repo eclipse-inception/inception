@@ -20,13 +20,13 @@
  */
 package org.eclipse.inception.workload.ui;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.ANNOTATION_FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.NEW;
 import static java.time.ZoneOffset.UTC;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.model.SourceDocumentState.ANNOTATION_FINISHED;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_FINISHED;
+import static org.eclipse.inception.model.SourceDocumentState.NEW;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -35,11 +35,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 import org.eclipse.inception.log.api.EventRepository.DocumentStateSnapshot;
+import org.eclipse.inception.model.SourceDocumentState;
 import org.eclipse.inception.workload.ui.TotalConservingDocumentStateProjector;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
 
 public class TotalConservingDocumentStateProjectorTest
 {

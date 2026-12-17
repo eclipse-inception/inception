@@ -25,10 +25,10 @@ import static de.tudarmstadt.ukp.inception.kb.RepositoryType.LOCAL;
 import java.util.List;
 import java.util.concurrent.Callable;
 
+import org.eclipse.inception.model.Project;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import picocli.CommandLine.Command;

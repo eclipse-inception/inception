@@ -22,11 +22,11 @@ package de.tudarmstadt.ukp.inception.recommendation.exporter;
 
 import java.util.Set;
 
+import org.eclipse.inception.model.AnnotationDocumentState;
+
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
 
 @JsonPropertyOrder(alphabetic = true)
 @JsonIgnoreProperties(ignoreUnknown = true)

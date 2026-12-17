@@ -20,11 +20,11 @@
  */
 package de.tudarmstadt.ukp.inception.diam.model.compactv2;
 
+import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.support.json.BeanAsArraySerializer;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 import tools.jackson.databind.annotation.JsonSerialize;
 
 /**

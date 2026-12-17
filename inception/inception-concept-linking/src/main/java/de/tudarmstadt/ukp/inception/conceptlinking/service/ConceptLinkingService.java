@@ -23,8 +23,8 @@ package de.tudarmstadt.ukp.inception.conceptlinking.service;
 import java.util.List;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.model.Project;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.kb.ConceptFeatureValueType;
 import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
 import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;

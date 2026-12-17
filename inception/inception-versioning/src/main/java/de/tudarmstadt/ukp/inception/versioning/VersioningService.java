@@ -25,9 +25,8 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 import java.util.Optional;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.jgit.api.errors.GitAPIException;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 public interface VersioningService
 {

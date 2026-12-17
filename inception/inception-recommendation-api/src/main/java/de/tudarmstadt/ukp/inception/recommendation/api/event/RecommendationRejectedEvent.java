@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.api.event;
 
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.SourceDocument;
 import org.springframework.context.ApplicationEvent;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion;
 
 public class RecommendationRejectedEvent

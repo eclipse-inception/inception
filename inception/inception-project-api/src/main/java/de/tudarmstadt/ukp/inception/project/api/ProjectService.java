@@ -34,19 +34,19 @@ import java.util.Optional;
 import java.util.Set;
 
 import org.apache.commons.lang3.Validate;
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.model.PermissionLevel;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.ProjectPermission;
+import org.eclipse.inception.model.ProjectState;
+import org.eclipse.inception.model.ProjectUserPermissions;
+import org.eclipse.inception.model.Tag;
+import org.eclipse.inception.model.TagSet;
 import org.eclipse.inception.security.Realm;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.logging.MDCContext;
 import org.slf4j.MDC;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectPermission;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectState;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectUserPermissions;
-import de.tudarmstadt.ukp.clarin.webanno.model.Tag;
-import de.tudarmstadt.ukp.clarin.webanno.model.TagSet;
 import de.tudarmstadt.ukp.inception.project.api.event.ProjectStateChangedEvent;
 
 public interface ProjectService

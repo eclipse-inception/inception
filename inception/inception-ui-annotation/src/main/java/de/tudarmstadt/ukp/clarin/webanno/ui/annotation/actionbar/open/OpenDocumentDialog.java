@@ -28,11 +28,11 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.danekja.java.util.function.serializable.SerializableBiFunction;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.model.AnnotationDocument;
+import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.model.User;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.open.OpenDocumentDialogPanel.DocumentSelectedCallback;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditor;
 

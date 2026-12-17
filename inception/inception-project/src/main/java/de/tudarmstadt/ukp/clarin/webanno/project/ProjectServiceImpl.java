@@ -20,11 +20,6 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.project;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
-import static de.tudarmstadt.ukp.clarin.webanno.model.Project.MAX_PROJECT_SLUG_LENGTH;
-import static de.tudarmstadt.ukp.clarin.webanno.model.Project.MIN_PROJECT_SLUG_LENGTH;
-import static de.tudarmstadt.ukp.clarin.webanno.model.Project.isValidProjectSlug;
-import static de.tudarmstadt.ukp.clarin.webanno.model.Project.isValidProjectSlugInitialCharacter;
 import static de.tudarmstadt.ukp.inception.project.api.ProjectService.withProjectLogger;
 import static java.lang.Math.min;
 import static java.lang.String.join;
@@ -38,6 +33,11 @@ import static org.apache.commons.io.IOUtils.copyLarge;
 import static org.apache.commons.lang3.StringUtils.substringAfter;
 import static org.apache.commons.lang3.Strings.CS;
 import static org.apache.commons.lang3.time.DurationFormatUtils.formatDurationWords;
+import static org.eclipse.inception.model.PermissionLevel.MANAGER;
+import static org.eclipse.inception.model.Project.MAX_PROJECT_SLUG_LENGTH;
+import static org.eclipse.inception.model.Project.MIN_PROJECT_SLUG_LENGTH;
+import static org.eclipse.inception.model.Project.isValidProjectSlug;
+import static org.eclipse.inception.model.Project.isValidProjectSlugInitialCharacter;
 import static org.eclipse.inception.security.UserDao.NO_PASSWORD;
 import static org.eclipse.inception.security.model.Role.ROLE_USER;
 
@@ -75,6 +75,14 @@ import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.ClassUtils;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.Validate;
+import org.eclipse.inception.model.AnnotationDocumentState;
+import org.eclipse.inception.model.PermissionLevel;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.ProjectPermission;
+import org.eclipse.inception.model.ProjectPermission_;
+import org.eclipse.inception.model.ProjectState;
+import org.eclipse.inception.model.ProjectUserPermissions;
+import org.eclipse.inception.model.Project_;
 import org.eclipse.inception.security.Realm;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
@@ -88,14 +96,6 @@ import org.springframework.context.event.EventListener;
 import org.springframework.core.annotation.AnnotationAwareOrderComparator;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
-import de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectPermission;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectPermission_;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectState;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectUserPermissions;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project_;
 import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.project.api.FeatureInitializer;

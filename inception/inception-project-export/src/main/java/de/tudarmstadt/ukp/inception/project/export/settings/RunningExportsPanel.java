@@ -31,10 +31,10 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.request.Url;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.WicketSecurityUtils;
 import org.eclipse.inception.support.svelte.SvelteBehavior;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import jakarta.servlet.ServletContext;
 
 public class RunningExportsPanel

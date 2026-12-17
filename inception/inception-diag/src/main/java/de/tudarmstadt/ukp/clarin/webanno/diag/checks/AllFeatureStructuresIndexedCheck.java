@@ -28,9 +28,8 @@ import java.util.Map.Entry;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.FeatureStructure;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.logging.LogMessage;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 public class AllFeatureStructuresIndexedCheck
     implements Check

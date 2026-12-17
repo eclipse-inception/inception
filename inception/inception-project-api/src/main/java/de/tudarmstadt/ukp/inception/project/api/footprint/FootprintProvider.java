@@ -22,9 +22,8 @@ package de.tudarmstadt.ukp.inception.project.api.footprint;
 
 import java.util.List;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.extensionpoint.Extension;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 public interface FootprintProvider
     extends Extension<Project>

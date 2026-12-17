@@ -24,8 +24,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectState;
+import org.eclipse.inception.model.PermissionLevel;
+import org.eclipse.inception.model.ProjectState;
 
 public class ProjectListFilterState
     implements Serializable

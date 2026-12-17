@@ -20,16 +20,15 @@
  */
 package org.eclipse.inception.workload.dynamic.trait;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.IGNORE;
+import static org.eclipse.inception.model.AnnotationDocumentState.IGNORE;
 
 import java.io.Serializable;
 import java.time.Duration;
 
+import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.workload.dynamic.workflow.types.DefaultWorkflowExtension;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
 
 /**
  * Trait class for dynamic workload

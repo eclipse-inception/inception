@@ -21,11 +21,11 @@
 package de.tudarmstadt.ukp.inception.annotation.events;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.model.AnnotationDocumentState;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.wicket.event.HybridApplicationUIEvent;
 import org.springframework.context.ApplicationEvent;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditorManager;
 
 public class DocumentOpenedEvent

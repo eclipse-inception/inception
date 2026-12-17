@@ -26,8 +26,7 @@ import javax.annotation.Nullable;
 
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
+import org.eclipse.inception.rendering.vmodel.VID;
 
 public class Unit
     implements Serializable

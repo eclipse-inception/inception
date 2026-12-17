@@ -29,6 +29,9 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import java.io.File;
 
 import org.eclipse.inception.log.config.EventLoggingAutoConfiguration;
+import org.eclipse.inception.model.AnnotationDocument;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.security.config.SecurityAutoConfiguration;
 import org.eclipse.inception.support.spring.ApplicationContextProvider;
 import org.junit.jupiter.api.AfterEach;
@@ -48,9 +51,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import de.tudarmstadt.ukp.clarin.webanno.constraints.config.ConstraintsServiceAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.diag.config.CasDoctorAutoConfiguration;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.text.TextFormatSupport;
 import de.tudarmstadt.ukp.inception.annotation.storage.config.CasStorageServiceAutoConfiguration;
@@ -97,7 +97,7 @@ import de.tudarmstadt.ukp.inception.search.index.IndexRebuildRequiredException;
         "org.eclipse.inception.security.model", //
         "de.tudarmstadt.ukp.inception.preferences.model", //
         "de.tudarmstadt.ukp.inception.kb.model", //
-        "de.tudarmstadt.ukp.clarin.webanno.model" })
+        "org.eclipse.inception.model" })
 public class MtasUpgradeTest
 {
     static final String REF_DIR = "src/test/resources/MtasUpgradeTest";

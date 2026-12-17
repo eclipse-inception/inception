@@ -21,9 +21,8 @@
 package de.tudarmstadt.ukp.inception.annotation.layer.span.api;
 
 import org.apache.uima.cas.CAS;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnchoringMode;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
+import org.eclipse.inception.model.AnchoringMode;
+import org.eclipse.inception.model.SourceDocument;
 
 public class CreateSpanAnnotationRequest
     extends SpanAnnotationRequest_ImplBase<CreateSpanAnnotationRequest>

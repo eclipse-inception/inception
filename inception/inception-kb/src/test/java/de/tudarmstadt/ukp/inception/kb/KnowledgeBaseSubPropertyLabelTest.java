@@ -32,6 +32,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.rdf4j.model.impl.SimpleValueFactory;
 import org.eclipse.rdf4j.model.vocabulary.OWL;
 import org.eclipse.rdf4j.model.vocabulary.RDF;
@@ -52,7 +53,6 @@ import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryPropertiesImpl;
 import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBaseProperties;
@@ -279,7 +279,7 @@ public class KnowledgeBaseSubPropertyLabelTest
     @SpringBootConfiguration
     @EnableAutoConfiguration
     @EntityScan(basePackages = { "de.tudarmstadt.ukp.inception.kb.model",
-            "de.tudarmstadt.ukp.clarin.webanno.model" })
+            "org.eclipse.inception.model" })
     public static class SpringConfig
     {
         // No content

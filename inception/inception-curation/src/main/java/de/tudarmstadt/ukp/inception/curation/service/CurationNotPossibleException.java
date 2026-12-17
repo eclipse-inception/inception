@@ -20,7 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.curation.service;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
+import org.eclipse.inception.model.SourceDocument;
+
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 
 /**

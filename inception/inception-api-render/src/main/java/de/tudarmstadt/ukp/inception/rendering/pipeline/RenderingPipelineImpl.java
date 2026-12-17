@@ -25,12 +25,12 @@ import static org.eclipse.inception.support.wicket.WicketUtil.serverTiming;
 
 import java.lang.invoke.MethodHandles;
 
+import org.eclipse.inception.rendering.vmodel.VDocument;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.inception.rendering.config.RenderingAutoConfig;
 import de.tudarmstadt.ukp.inception.rendering.request.RenderRequest;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VDocument;
 
 /**
  * <p>

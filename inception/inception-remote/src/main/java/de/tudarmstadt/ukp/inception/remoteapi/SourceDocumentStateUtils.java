@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.remoteapi;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
+import org.eclipse.inception.model.SourceDocumentState;
 
 public class SourceDocumentStateUtils
 {

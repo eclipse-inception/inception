@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.api.event;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
+import org.eclipse.inception.model.SourceDocument;
 
 public interface TransientAnnotationStateChangedEvent
 {

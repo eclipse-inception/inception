@@ -31,6 +31,8 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.ProjectState;
 import org.eclipse.inception.workload.extension.WorkloadManagerExtension;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.junit.jupiter.api.AfterEach;
@@ -43,8 +45,6 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectState;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.sharing.model.ProjectInvite;
 
@@ -102,7 +102,7 @@ public class InviteServiceImplTest
     @SpringBootConfiguration
     @EnableAutoConfiguration
     @EntityScan(basePackages = { "de.tudarmstadt.ukp.inception.sharing.model",
-            "de.tudarmstadt.ukp.clarin.webanno.model" })
+            "org.eclipse.inception.model" })
     public static class SpringConfig
     {
         // No content

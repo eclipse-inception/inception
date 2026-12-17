@@ -29,8 +29,7 @@ import org.apache.wicket.markup.html.form.EnumChoiceRenderer;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.util.value.AttributeMap;
 import org.apache.wicket.util.value.IValueMap;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
+import org.eclipse.inception.model.AnnotationDocumentState;
 
 public class AnnotationDocumentStatesChoice
     extends CheckBoxMultipleChoice<AnnotationDocumentState>

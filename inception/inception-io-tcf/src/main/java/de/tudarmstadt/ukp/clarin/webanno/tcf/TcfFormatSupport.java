@@ -30,9 +30,9 @@ import org.apache.uima.resource.ResourceInitializationException;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
 import org.dkpro.core.io.tcf.TcfReader;
 import org.dkpro.core.io.tcf.TcfWriter;
+import org.eclipse.inception.model.Project;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.format.UimaReaderWriterFormatSupport_ImplBase;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.tcf.config.TcfFormatsAutoConfiguration;
 
 /**

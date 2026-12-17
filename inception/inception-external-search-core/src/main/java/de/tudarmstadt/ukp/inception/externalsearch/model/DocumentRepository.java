@@ -23,10 +23,10 @@ package de.tudarmstadt.ukp.inception.externalsearch.model;
 import java.io.Serializable;
 import java.util.Objects;
 
+import org.eclipse.inception.model.Project;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

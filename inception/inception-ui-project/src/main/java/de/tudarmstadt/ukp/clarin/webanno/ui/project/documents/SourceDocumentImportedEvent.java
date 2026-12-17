@@ -25,9 +25,8 @@ import static java.util.Arrays.asList;
 import java.util.List;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.model.SourceDocument;
 import org.wicketstuff.event.annotation.AbstractAjaxAwareEvent;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 /**
  * Fired when a user clicks to delete a document.

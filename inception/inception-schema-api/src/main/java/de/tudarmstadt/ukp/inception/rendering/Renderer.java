@@ -20,13 +20,13 @@
  */
 package de.tudarmstadt.ukp.inception.rendering;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.MultiValueMode.NONE;
-import static de.tudarmstadt.ukp.inception.rendering.vmodel.VCommentType.ERROR;
 import static java.lang.String.join;
 import static java.util.Collections.emptyMap;
 import static java.util.Collections.emptySet;
 import static org.apache.commons.lang3.StringUtils.defaultString;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
+import static org.eclipse.inception.model.MultiValueMode.NONE;
+import static org.eclipse.inception.rendering.vmodel.VCommentType.ERROR;
 import static org.eclipse.inception.support.uima.ICasUtil.selectFsByAddr;
 
 import java.util.ArrayList;
@@ -41,16 +41,16 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.FeatureStructure;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.jcas.tcas.Annotation;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.rendering.vmodel.VComment;
+import org.eclipse.inception.rendering.vmodel.VDocument;
+import org.eclipse.inception.rendering.vmodel.VID;
+import org.eclipse.inception.rendering.vmodel.VLazyDetail;
+import org.eclipse.inception.rendering.vmodel.VLazyDetailGroup;
+import org.eclipse.inception.rendering.vmodel.VObject;
 
 import de.tudarmstadt.ukp.clarin.webanno.constraints.evaluator.ConstraintsEvaluator;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 import de.tudarmstadt.ukp.inception.rendering.request.RenderRequest;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VComment;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VDocument;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VLazyDetail;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VLazyDetailGroup;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VObject;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 

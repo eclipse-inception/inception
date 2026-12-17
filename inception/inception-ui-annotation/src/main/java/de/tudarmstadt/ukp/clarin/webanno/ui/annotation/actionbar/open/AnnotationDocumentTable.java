@@ -20,9 +20,6 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.open;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.FINISHED;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.IN_PROGRESS;
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.NEW;
 import static de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.open.AnnotationDocumentTableSortKeys.CREATED;
 import static de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.open.AnnotationDocumentTableSortKeys.NAME;
 import static de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.open.AnnotationDocumentTableSortKeys.SENTENCES;
@@ -31,6 +28,9 @@ import static de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.open.Ann
 import static de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.open.AnnotationDocumentTableSortKeys.UPDATED;
 import static java.time.Duration.ofMillis;
 import static org.apache.wicket.event.Broadcast.BUBBLE;
+import static org.eclipse.inception.model.AnnotationDocumentState.FINISHED;
+import static org.eclipse.inception.model.AnnotationDocumentState.IN_PROGRESS;
+import static org.eclipse.inception.model.AnnotationDocumentState.NEW;
 import static org.eclipse.inception.support.lambda.HtmlElementEvents.INPUT_EVENT;
 import static org.eclipse.inception.support.lambda.HtmlElementEvents.KEYDOWN_EVENT;
 import static org.eclipse.inception.support.lambda.KeyCodes.ENTER;
@@ -57,15 +57,15 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.model.ResourceModel;
 import org.danekja.java.util.function.serializable.SerializableFunction;
+import org.eclipse.inception.model.AnnotationDocument;
+import org.eclipse.inception.model.AnnotationDocumentState;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.eclipse.inception.support.wicket.EmptyStateToolbar;
 import org.eclipse.inception.support.wicket.SymbolLambdaColumn;
 import org.eclipse.inception.support.wicket.WicketUtil;
 import org.wicketstuff.event.annotation.OnEvent;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.annotation.filters.AnnotationDocumentFilterStateChanged;
 import de.tudarmstadt.ukp.inception.annotation.filters.AnnotationDocumentStateFilterPanel;
 import de.tudarmstadt.ukp.inception.search.DocumentStatistics;

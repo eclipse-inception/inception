@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.project.users;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.ANNOTATOR;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.CURATOR;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
+import static org.eclipse.inception.model.PermissionLevel.CURATOR;
+import static org.eclipse.inception.model.PermissionLevel.MANAGER;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhenModelIsNotNull;
 
@@ -47,6 +47,9 @@ import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.ValidationError;
 import org.eclipse.inception.bootstrap.BootstrapCheckBoxMultipleChoice;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.model.PermissionLevel;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.ProjectUserPermissions;
 import org.eclipse.inception.security.Realm;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
@@ -54,9 +57,6 @@ import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.lambda.LambdaModelAdapter;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectUserPermissions;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class ProjectUserDetailPanel

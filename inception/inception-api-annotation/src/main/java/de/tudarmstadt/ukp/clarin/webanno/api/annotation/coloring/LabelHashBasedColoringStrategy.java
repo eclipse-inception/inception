@@ -22,9 +22,10 @@ package de.tudarmstadt.ukp.clarin.webanno.api.annotation.coloring;
 
 import static de.tudarmstadt.ukp.clarin.webanno.api.annotation.coloring.Palette.PALETTE_NORMAL_FILTERED;
 
+import org.eclipse.inception.rendering.vmodel.VObject;
+
 import de.tudarmstadt.ukp.inception.rendering.coloring.ColoringRules;
 import de.tudarmstadt.ukp.inception.rendering.coloring.ColoringStrategy;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VObject;
 
 public class LabelHashBasedColoringStrategy
     implements ColoringStrategy

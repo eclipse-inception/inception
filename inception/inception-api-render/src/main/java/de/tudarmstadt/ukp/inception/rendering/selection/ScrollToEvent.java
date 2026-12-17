@@ -25,10 +25,10 @@ import static java.util.Arrays.asList;
 import java.util.List;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.rendering.vmodel.VRange;
 
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorViewState;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.EditorBoundEvent;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VRange;
 
 public class ScrollToEvent
     implements EditorBoundEvent

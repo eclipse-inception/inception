@@ -25,7 +25,8 @@ import static java.util.Collections.emptyList;
 
 import java.util.List;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
+
 import de.tudarmstadt.ukp.inception.project.api.footprint.Footprint;
 import de.tudarmstadt.ukp.inception.project.api.footprint.FootprintProvider;
 import de.tudarmstadt.ukp.inception.search.index.mtas.MtasDocumentIndexFactory;

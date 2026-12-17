@@ -23,6 +23,8 @@ package org.eclipse.inception.workload.task.exporter;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
+import org.eclipse.inception.export.model.ExportedProject;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.workload.config.WorkloadManagementAutoConfiguration;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.slf4j.Logger;
@@ -33,8 +35,6 @@ import de.tudarmstadt.ukp.clarin.webanno.api.export.FullProjectExportRequest;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskMonitor;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExporter;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectImportRequest;
-import de.tudarmstadt.ukp.clarin.webanno.export.model.ExportedProject;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 /**
  * <p>

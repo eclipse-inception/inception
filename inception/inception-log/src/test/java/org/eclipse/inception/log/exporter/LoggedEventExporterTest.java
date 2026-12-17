@@ -39,10 +39,13 @@ import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
 import org.apache.commons.lang3.function.FailableConsumer;
+import org.eclipse.inception.export.model.ExportedProject;
 import org.eclipse.inception.log.EventRepositoryImpl;
 import org.eclipse.inception.log.api.model.LoggedEvent;
 import org.eclipse.inception.log.exporter.LoggedEventExporter;
 import org.eclipse.inception.log.model.LoggedEventEntity;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -56,9 +59,6 @@ import org.mockito.stubbing.Answer;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.FullProjectExportRequest;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskMonitor;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectImportRequest;
-import de.tudarmstadt.ukp.clarin.webanno.export.model.ExportedProject;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 @ExtendWith(MockitoExtension.class)

@@ -30,9 +30,9 @@ import java.io.File;
 import java.io.FileOutputStream;
 
 import org.apache.uima.fit.factory.JCasFactory;
+import org.eclipse.inception.model.SourceDocument;
 import org.junit.jupiter.api.Test;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
 

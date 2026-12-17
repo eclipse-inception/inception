@@ -23,10 +23,9 @@ package de.tudarmstadt.ukp.clarin.webanno.diag.checks;
 import java.util.List;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.extensionpoint.Extension;
 import org.eclipse.inception.support.logging.LogMessage;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 public interface Check
     extends Extension<Void>

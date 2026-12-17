@@ -24,9 +24,8 @@ import java.util.Optional;
 
 import org.apache.commons.lang3.Validate;
 import org.apache.uima.cas.CAS;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnchoringMode;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
+import org.eclipse.inception.model.AnchoringMode;
+import org.eclipse.inception.model.SourceDocument;
 
 public abstract class SpanAnnotationRequest_ImplBase<T extends SpanAnnotationRequest_ImplBase<T>>
 {

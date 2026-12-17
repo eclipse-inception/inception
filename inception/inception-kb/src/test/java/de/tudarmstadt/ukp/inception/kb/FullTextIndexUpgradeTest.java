@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.lucene.util.Version;
+import org.eclipse.inception.model.Project;
 import org.eclipse.rdf4j.model.vocabulary.RDF;
 import org.eclipse.rdf4j.model.vocabulary.RDFS;
 import org.junit.jupiter.api.AfterEach;
@@ -44,7 +45,6 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryPropertiesImpl;
 import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBaseProperties;
 import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBasePropertiesImpl;
@@ -62,7 +62,7 @@ import jakarta.persistence.PersistenceContext;
 @EnableAutoConfiguration
 @EntityScan(basePackages = { //
         "de.tudarmstadt.ukp.inception.kb.model", //
-        "de.tudarmstadt.ukp.clarin.webanno.model" })
+        "org.eclipse.inception.model" })
 public class FullTextIndexUpgradeTest
 {
     static final String REF_DIR = "src/test/resources/KnowledgeBaseUpgradeTest";

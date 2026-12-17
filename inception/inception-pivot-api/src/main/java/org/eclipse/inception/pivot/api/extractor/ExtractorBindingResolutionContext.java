@@ -20,8 +20,8 @@
  */
 package org.eclipse.inception.pivot.api.extractor;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationLayer;
 
 /**
  * Provides the lookups an {@link ExtractorSupport} needs to rebuild its binding from a serialised

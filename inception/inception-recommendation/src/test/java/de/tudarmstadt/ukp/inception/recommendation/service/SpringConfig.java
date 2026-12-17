@@ -27,7 +27,7 @@ import org.springframework.boot.persistence.autoconfigure.EntityScan;
 @SpringBootConfiguration
 @EntityScan(basePackages = { "de.tudarmstadt.ukp.inception.recommendation.api.model",
         "org.eclipse.inception.security.model",
-        "de.tudarmstadt.ukp.clarin.webanno.model" })
+        "org.eclipse.inception.model" })
 @EnableAutoConfiguration
 public class SpringConfig
 {

@@ -33,10 +33,9 @@ import java.util.List;
 import java.util.concurrent.ConcurrentLinkedDeque;
 import java.util.function.Consumer;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.logging.LogMessage;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 public class TaskMonitor
     implements Monitor

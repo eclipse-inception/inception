@@ -21,9 +21,8 @@
 package de.tudarmstadt.ukp.clarin.webanno.api.casstorage;
 
 import org.apache.uima.cas.CAS;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
+import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.model.SourceDocument;
 
 @FunctionalInterface
 public interface CasStorageServiceAction

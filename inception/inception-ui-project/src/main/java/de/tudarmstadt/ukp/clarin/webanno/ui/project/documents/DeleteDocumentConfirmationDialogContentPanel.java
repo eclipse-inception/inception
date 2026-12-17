@@ -29,8 +29,7 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.model.StringResourceModel;
 import org.eclipse.inception.bootstrap.dialog.ChallengeResponseDialogContentPanel_ImplBase;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
+import org.eclipse.inception.model.SourceDocument;
 
 public class DeleteDocumentConfirmationDialogContentPanel
     extends ChallengeResponseDialogContentPanel_ImplBase

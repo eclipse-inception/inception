@@ -28,10 +28,10 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.collection.CollectionReaderDescription;
 import org.apache.uima.resource.ResourceInitializationException;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.format.UimaReaderWriterFormatSupport_ImplBase;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.io.xml.dkprocore.XmlDocumentReader;
 import de.tudarmstadt.ukp.inception.io.xml.dkprocore.XmlDocumentWriter;
 import de.tudarmstadt.ukp.inception.io.xml.dkprocore.XmlNodeUtils;

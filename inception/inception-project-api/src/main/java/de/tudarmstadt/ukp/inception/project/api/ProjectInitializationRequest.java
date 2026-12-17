@@ -22,7 +22,7 @@ package de.tudarmstadt.ukp.inception.project.api;
 
 import java.util.Objects;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
 
 public class ProjectInitializationRequest
 {

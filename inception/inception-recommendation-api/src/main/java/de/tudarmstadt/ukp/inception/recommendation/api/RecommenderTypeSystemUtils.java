@@ -40,11 +40,10 @@ import org.apache.uima.resource.ResourceInitializationException;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
 import org.apache.uima.util.CasCopier;
 import org.apache.uima.util.TypeSystemUtil;
+import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.support.WebAnnoConst;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 
 public class RecommenderTypeSystemUtils
 {

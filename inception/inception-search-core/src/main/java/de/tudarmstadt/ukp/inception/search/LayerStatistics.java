@@ -28,8 +28,7 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationFeature;
 
 public class LayerStatistics
     implements Serializable

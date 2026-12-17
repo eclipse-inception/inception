@@ -23,7 +23,7 @@ package de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.internal;
 import java.io.Serializable;
 import java.util.Objects;
 
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
+import org.eclipse.inception.rendering.vmodel.VID;
 
 public class AID
     implements Serializable

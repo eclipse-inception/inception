@@ -25,26 +25,26 @@ import static org.assertj.core.api.Assertions.contentOf;
 
 import java.util.Map;
 
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.rendering.vmodel.VAnnotationMarker;
+import org.eclipse.inception.rendering.vmodel.VArc;
+import org.eclipse.inception.rendering.vmodel.VComment;
+import org.eclipse.inception.rendering.vmodel.VCommentType;
+import org.eclipse.inception.rendering.vmodel.VDocument;
+import org.eclipse.inception.rendering.vmodel.VID;
+import org.eclipse.inception.rendering.vmodel.VMarker;
+import org.eclipse.inception.rendering.vmodel.VRange;
+import org.eclipse.inception.rendering.vmodel.VSpan;
+import org.eclipse.inception.rendering.vmodel.VTextMarker;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationLayerSupport;
 import de.tudarmstadt.ukp.inception.annotation.layer.span.api.SpanLayerSupport;
 import de.tudarmstadt.ukp.inception.rendering.request.RenderRequest;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VAnnotationMarker;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VArc;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VComment;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VCommentType;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VDocument;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VMarker;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VRange;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VSpan;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VTextMarker;
 import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
 
 @ExtendWith(MockitoExtension.class)

@@ -28,9 +28,9 @@ import org.apache.commons.lang3.Validate;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.model.AnnotationSet;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasAccessMode;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
 
 public class SessionManagedCas
 {

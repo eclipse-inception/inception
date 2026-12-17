@@ -24,11 +24,11 @@ import java.io.IOException;
 import java.util.List;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.rendering.vmodel.VID;
 
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 
 public interface AnnotationEditorExtensionRegistry
 {

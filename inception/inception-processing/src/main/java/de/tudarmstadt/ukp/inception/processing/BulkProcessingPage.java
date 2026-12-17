@@ -20,9 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.processing;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
 import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.NS_PROJECT;
 import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.PAGE_PARAM_PROJECT;
+import static org.eclipse.inception.model.PermissionLevel.MANAGER;
 
 import java.lang.invoke.MethodHandles;
 import java.util.List;

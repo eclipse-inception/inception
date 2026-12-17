@@ -31,10 +31,10 @@ import java.util.Set;
 import java.util.function.Function;
 
 import org.apache.commons.math3.stat.descriptive.SummaryStatistics;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.SourceDocument;
 
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.DefaultAgreementTraits;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 public class PerDocumentAgreementResult
     extends AgreementResult_ImplBase

@@ -23,8 +23,7 @@ package de.tudarmstadt.ukp.inception.ui.core.dashboard.projectlist;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.model.IModel;
 import org.eclipse.inception.bootstrap.dialog.ConfirmationDialogContentPanel_ImplBase;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
 
 public class LeaveProjectConfirmationDialogPanel
     extends ConfirmationDialogContentPanel_ImplBase

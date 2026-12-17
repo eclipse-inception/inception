@@ -20,11 +20,11 @@
  */
 package de.tudarmstadt.ukp.inception.annotation.events;
 
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.wicket.event.HybridApplicationUIEvent;
 import org.springframework.context.ApplicationEvent;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationPageBase;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
 
 /**

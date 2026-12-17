@@ -21,7 +21,6 @@
 package de.tudarmstadt.ukp.clarin.webanno.brat.render;
 
 import static de.tudarmstadt.ukp.clarin.webanno.brat.schema.BratSchemaGeneratorImpl.getBratTypeName;
-import static de.tudarmstadt.ukp.clarin.webanno.model.ScriptDirection.RTL;
 import static java.lang.Character.isWhitespace;
 import static java.lang.Character.toTitleCase;
 import static java.util.Arrays.asList;
@@ -33,6 +32,7 @@ import static org.apache.uima.cas.text.AnnotationPredicates.overlappingAtBegin;
 import static org.apache.uima.cas.text.AnnotationPredicates.overlappingAtEnd;
 import static org.apache.uima.fit.util.CasUtil.getType;
 import static org.apache.uima.fit.util.CasUtil.select;
+import static org.eclipse.inception.model.ScriptDirection.RTL;
 import static org.eclipse.inception.support.text.TrimUtils.trim;
 import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 
@@ -46,6 +46,11 @@ import java.util.Map;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.rendering.vmodel.VAnnotationMarker;
+import org.eclipse.inception.rendering.vmodel.VDocument;
+import org.eclipse.inception.rendering.vmodel.VID;
+import org.eclipse.inception.rendering.vmodel.VSentenceMarker;
+import org.eclipse.inception.rendering.vmodel.VTextMarker;
 import org.eclipse.inception.support.text.TextUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -66,11 +71,6 @@ import de.tudarmstadt.ukp.clarin.webanno.brat.render.model.TextMarker;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
 import de.tudarmstadt.ukp.inception.rendering.request.RenderRequest;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VAnnotationMarker;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VDocument;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VSentenceMarker;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VTextMarker;
 
 /**
  * Render documents using brat. This class converts a UIMA annotation representation into the object

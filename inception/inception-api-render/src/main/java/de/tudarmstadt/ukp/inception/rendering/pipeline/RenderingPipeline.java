@@ -20,8 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.rendering.pipeline;
 
+import org.eclipse.inception.rendering.vmodel.VDocument;
+
 import de.tudarmstadt.ukp.inception.rendering.request.RenderRequest;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VDocument;
 
 public interface RenderingPipeline
 {

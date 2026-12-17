@@ -24,6 +24,7 @@ import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.pivot.api.model.PivotReport;
 import org.eclipse.inception.pivot.api.report.AggregatorDef;
 import org.eclipse.inception.pivot.api.report.ExtractorDef;
@@ -40,8 +41,6 @@ import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.persistence.PersistenceException;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 @Transactional
 @DataJpaTest( //
@@ -207,7 +206,7 @@ class ReportServiceImplIntegrationTest
     @EntityScan(basePackages = { //
             "org.eclipse.inception.pivot.api.model", //
             "org.eclipse.inception.security.model", //
-            "de.tudarmstadt.ukp.clarin.webanno.model" })
+            "org.eclipse.inception.model" })
     @EnableAutoConfiguration
     public static class SpringConfig
     {

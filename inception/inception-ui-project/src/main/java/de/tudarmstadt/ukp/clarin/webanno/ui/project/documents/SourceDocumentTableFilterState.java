@@ -24,7 +24,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
+import org.eclipse.inception.model.SourceDocumentState;
 
 public class SourceDocumentTableFilterState
     implements Serializable

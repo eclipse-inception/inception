@@ -34,9 +34,8 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.Feature;
 import org.apache.uima.cas.FeatureStructure;
 import org.apache.uima.cas.Type;
+import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.support.uima.ICasUtil;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 
 public class FeatureUtil
 {

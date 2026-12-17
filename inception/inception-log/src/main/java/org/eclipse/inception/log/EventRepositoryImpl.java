@@ -51,13 +51,13 @@ import org.eclipse.inception.log.config.EventLoggingAutoConfiguration;
 import org.eclipse.inception.log.model.LoggedEventEntity;
 import org.eclipse.inception.log.model.LoggedEventEntity_;
 import org.eclipse.inception.log.model.SessionDetails;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocumentState;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.Tuple;

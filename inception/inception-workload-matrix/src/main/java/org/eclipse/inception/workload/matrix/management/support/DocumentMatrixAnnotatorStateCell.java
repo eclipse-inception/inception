@@ -20,9 +20,9 @@
  */
 package org.eclipse.inception.workload.matrix.management.support;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.NEW;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 import static org.apache.wicket.event.Broadcast.BUBBLE;
+import static org.eclipse.inception.model.AnnotationDocumentState.NEW;
 import static org.eclipse.inception.support.lambda.HtmlElementEvents.CLICK_EVENT;
 import static org.eclipse.inception.support.lambda.HtmlElementEvents.CONTEXTMENU_EVENT;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
@@ -36,6 +36,8 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.model.AnnotationDocument;
+import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.support.lambda.LambdaAjaxEventBehavior;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.wicket.SymbolLabel;
@@ -45,8 +47,6 @@ import org.eclipse.inception.workload.matrix.management.event.AnnotatorColumnCel
 import org.eclipse.inception.workload.matrix.management.event.AnnotatorColumnCellShowAnnotatorCommentEvent;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.behavior.CssClassNameAppender;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
 
 public class DocumentMatrixAnnotatorStateCell
     extends Panel

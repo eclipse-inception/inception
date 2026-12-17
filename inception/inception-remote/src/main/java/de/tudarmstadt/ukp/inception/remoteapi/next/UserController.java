@@ -20,9 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.remoteapi.next;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.MANAGER;
 import static de.tudarmstadt.ukp.clarin.webanno.webapp.remoteapi.aero.model.RMessageLevel.ERROR;
 import static java.util.stream.Collectors.toList;
+import static org.eclipse.inception.model.PermissionLevel.MANAGER;
 import static org.springframework.http.HttpStatus.CONFLICT;
 import static org.springframework.http.HttpStatus.CREATED;
 import static org.springframework.http.HttpStatus.NOT_FOUND;

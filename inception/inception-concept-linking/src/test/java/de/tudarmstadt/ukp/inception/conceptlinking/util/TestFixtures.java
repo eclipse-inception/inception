@@ -22,12 +22,12 @@ package de.tudarmstadt.ukp.inception.conceptlinking.util;
 
 import java.util.ArrayList;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.rdf4j.model.vocabulary.OWL;
 import org.eclipse.rdf4j.model.vocabulary.RDF;
 import org.eclipse.rdf4j.model.vocabulary.RDFS;
 import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.kb.IriConstants;
 import de.tudarmstadt.ukp.inception.kb.RepositoryType;
 import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;

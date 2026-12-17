@@ -23,8 +23,7 @@ package org.eclipse.inception.pivot.api.extractor;
 import java.io.Serializable;
 
 import org.apache.uima.cas.text.AnnotationFS;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
+import org.eclipse.inception.model.AnnotationLayer;
 
 public abstract class AnnotationExtractor_ImplBase<T extends AnnotationFS, R extends Serializable>
     extends FeatureStructureExtractor_ImplBase<T, R>

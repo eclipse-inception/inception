@@ -22,10 +22,10 @@ package org.eclipse.inception.log.adapter;
 
 import java.io.IOException;
 
+import org.eclipse.inception.model.SourceDocumentState;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.springframework.stereotype.Component;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
 import de.tudarmstadt.ukp.inception.documents.event.AfterDocumentCreatedEvent;
 
 @Component

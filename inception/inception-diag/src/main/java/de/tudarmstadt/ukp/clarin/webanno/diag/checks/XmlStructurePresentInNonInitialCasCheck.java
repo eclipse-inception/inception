@@ -26,9 +26,8 @@ import java.util.List;
 
 import org.apache.uima.cas.CAS;
 import org.dkpro.core.api.xml.type.XmlDocument;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.logging.LogMessage;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 public class XmlStructurePresentInNonInitialCasCheck
     implements Check

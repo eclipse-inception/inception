@@ -22,9 +22,10 @@ package de.tudarmstadt.ukp.inception.annotation.menu;
 
 import java.io.Serializable;
 
+import org.eclipse.inception.rendering.vmodel.VID;
+
 import de.tudarmstadt.ukp.inception.editor.ContextMenuLookup;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 
 /**
  * Identifies the annotation ({@link #vid}) that a context menu was opened on, together with the

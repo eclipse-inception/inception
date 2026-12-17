@@ -25,13 +25,12 @@ import java.util.Optional;
 import org.apache.wicket.markup.html.panel.EmptyPanel;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.ProjectState;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.extensionpoint.Extension;
 import org.eclipse.inception.workload.model.WorkloadManager;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectState;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 /**
  * Extensions for the workload manager. Also has a readTraits and writeTraits property for the DB

@@ -26,9 +26,9 @@ import static org.eclipse.inception.security.config.InceptionSecurityWebUIApiAut
 
 import java.util.Properties;
 
+import org.eclipse.inception.model.Project;
 import org.springframework.util.PropertyPlaceholderHelper;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.scheduling.controller.model.MTaskStateUpdate;
 
 public interface SchedulerWebsocketController

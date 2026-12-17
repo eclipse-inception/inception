@@ -22,10 +22,9 @@ package de.tudarmstadt.ukp.inception.search.event;
 
 import java.util.Optional;
 
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
 import org.springframework.context.ApplicationEvent;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 public class SearchQueryEvent
     extends ApplicationEvent

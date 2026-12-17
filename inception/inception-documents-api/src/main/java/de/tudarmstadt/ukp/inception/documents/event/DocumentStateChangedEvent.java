@@ -20,10 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.documents.event;
 
+import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.model.SourceDocumentState;
 import org.springframework.context.ApplicationEvent;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
 
 public class DocumentStateChangedEvent
     extends ApplicationEvent

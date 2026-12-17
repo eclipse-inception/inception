@@ -27,6 +27,7 @@ import java.io.IOException;
 import java.util.Objects;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaMenuItem;
 import org.wicketstuff.jquery.ui.widget.menu.IMenuItem;
@@ -35,7 +36,6 @@ import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.detail.ShowAnnotationRead
 import de.tudarmstadt.ukp.inception.annotation.menu.ContextMenuItemContext;
 import de.tudarmstadt.ukp.inception.annotation.menu.ContextMenuItemExtension;
 import de.tudarmstadt.ukp.inception.curation.api.CurationVID;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 
 public class ShowSuggestionDetailsContextMenuItem
     implements ContextMenuItemExtension

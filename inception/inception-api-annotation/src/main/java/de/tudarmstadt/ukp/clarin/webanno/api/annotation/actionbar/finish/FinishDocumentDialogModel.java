@@ -20,11 +20,11 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.finish;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.FINISHED;
+import static org.eclipse.inception.model.AnnotationDocumentState.FINISHED;
 
 import java.io.Serializable;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
+import org.eclipse.inception.model.AnnotationDocumentState;
 
 public class FinishDocumentDialogModel
     implements Serializable

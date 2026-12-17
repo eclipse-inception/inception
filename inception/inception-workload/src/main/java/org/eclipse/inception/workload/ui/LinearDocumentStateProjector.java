@@ -34,10 +34,9 @@ import java.util.Map;
 import java.util.Objects;
 
 import org.eclipse.inception.log.api.EventRepository.DocumentStateSnapshot;
+import org.eclipse.inception.model.SourceDocumentState;
 import org.eclipse.inception.workload.ui.RegressionUtils.Point;
 import org.eclipse.inception.workload.ui.RegressionUtils.RegressionResult;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
 
 public class LinearDocumentStateProjector
 {

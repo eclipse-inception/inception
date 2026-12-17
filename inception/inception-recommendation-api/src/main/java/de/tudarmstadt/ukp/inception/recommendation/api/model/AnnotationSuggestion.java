@@ -29,13 +29,13 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 import org.apache.uima.cas.text.AnnotationPredicates;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.support.uima.Range;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.ExtractionContext;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 
 public abstract class AnnotationSuggestion
     implements Serializable

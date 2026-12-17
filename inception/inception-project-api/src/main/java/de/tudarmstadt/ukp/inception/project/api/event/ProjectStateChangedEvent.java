@@ -20,10 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.project.api.event;
 
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.ProjectState;
 import org.springframework.context.ApplicationEvent;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectState;
 
 public class ProjectStateChangedEvent
     extends ApplicationEvent

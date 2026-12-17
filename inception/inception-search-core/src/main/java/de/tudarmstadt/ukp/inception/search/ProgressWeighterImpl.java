@@ -24,12 +24,12 @@ import java.io.IOException;
 import java.util.Map;
 
 import org.apache.uima.jcas.cas.TOP;
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.workload.api.ProgressMetric;
 import org.eclipse.inception.workload.api.ProgressWeighter;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
 

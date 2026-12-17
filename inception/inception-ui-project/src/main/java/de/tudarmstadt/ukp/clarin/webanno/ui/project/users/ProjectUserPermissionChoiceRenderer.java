@@ -23,9 +23,8 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.project.users;
 import java.util.HashSet;
 
 import org.apache.wicket.markup.html.form.ChoiceRenderer;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectUserPermissions;
-import de.tudarmstadt.ukp.clarin.webanno.model.ProjectUserPermissions.RenderOptions;
+import org.eclipse.inception.model.ProjectUserPermissions;
+import org.eclipse.inception.model.ProjectUserPermissions.RenderOptions;
 
 public class ProjectUserPermissionChoiceRenderer
     extends ChoiceRenderer<ProjectUserPermissions>

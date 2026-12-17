@@ -23,9 +23,9 @@ package de.tudarmstadt.ukp.inception.preferences;
 import java.util.List;
 import java.util.Optional;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.model.User;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.preferences.model.DefaultProjectPreference;
 import de.tudarmstadt.ukp.inception.preferences.model.UserProjectPreference;
 

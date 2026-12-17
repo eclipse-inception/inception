@@ -31,11 +31,11 @@ import org.apache.wicket.Page;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.core.request.handler.IPageRequestHandler;
 import org.apache.wicket.request.cycle.RequestCycle;
+import org.eclipse.inception.rendering.vmodel.VRange;
 
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorViewState;
 import de.tudarmstadt.ukp.inception.rendering.selection.FocusPosition;
 import de.tudarmstadt.ukp.inception.rendering.selection.ScrollToEvent;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VRange;
 
 public abstract class PagingStrategy_ImplBase
     implements PagingStrategy

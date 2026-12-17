@@ -27,12 +27,11 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.extensionpoint.ExtensionPoint_ImplBase;
 import org.eclipse.inception.workload.dynamic.workflow.types.WorkflowType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 public class WorkflowExtensionPointImpl
     extends ExtensionPoint_ImplBase<Project, WorkflowExtension>

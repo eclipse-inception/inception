@@ -26,10 +26,10 @@ import static org.eclipse.inception.support.uima.WebAnnoCasUtil.selectOverlappin
 import java.util.Arrays;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.model.AnchoringMode;
 import org.springframework.core.annotation.Order;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.annotation.exception.IllegalPlacementException;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnchoringMode;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
 import de.tudarmstadt.ukp.inception.annotation.layer.behavior.config.LayerBehaviorAutoConfiguration;

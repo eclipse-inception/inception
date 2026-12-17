@@ -24,13 +24,13 @@ import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.Optional;
 
+import org.eclipse.inception.model.AnnotationFeature;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.github.benmanes.caffeine.cache.LoadingCache;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 import de.tudarmstadt.ukp.inception.feature.lookup.config.LookupServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.feature.lookup.config.LookupServiceProperties;
 

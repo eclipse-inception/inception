@@ -22,9 +22,8 @@ package de.tudarmstadt.ukp.inception.project.export;
 
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.extensionpoint.Extension;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 public interface ProjectExportExtension
     extends Extension<Project>

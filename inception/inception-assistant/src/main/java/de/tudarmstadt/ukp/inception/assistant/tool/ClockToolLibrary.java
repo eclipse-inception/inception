@@ -27,7 +27,8 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Map;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
+
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.Tool;
 import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolLibrary;
 

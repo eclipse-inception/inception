@@ -20,10 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.imls.llm;
 
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.security.model.User;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 public class AnnotationEditorContext
 {

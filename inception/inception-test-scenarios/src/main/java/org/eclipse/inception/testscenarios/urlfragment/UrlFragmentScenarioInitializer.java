@@ -20,9 +20,9 @@
  */
 package org.eclipse.inception.testscenarios.urlfragment;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState.IGNORE;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.ANNOTATOR;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.model.AnnotationDocumentState.IGNORE;
+import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
 import static org.eclipse.inception.testscenarios.ScenarioDocuments.importDocument;
 import static org.eclipse.inception.testscenarios.accounts.ScenarioAccount.ANNOTATOR_1;
 import static org.eclipse.inception.testscenarios.accounts.ScenarioAccount.ANNOTATOR_2;
@@ -32,14 +32,14 @@ import java.util.List;
 import java.util.Optional;
 
 import org.apache.uima.cas.FeatureStructure;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.testscenarios.accounts.ScenarioAccountService;
 import org.eclipse.inception.testscenarios.config.InceptionTestScenariosAutoConfiguration;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.clarin.webanno.project.initializers.NamedEntityLayerInitializer;
 import de.tudarmstadt.ukp.clarin.webanno.project.initializers.QuickProjectInitializer;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;

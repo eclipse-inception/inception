@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.remoteapi;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationDocumentState;
+import org.eclipse.inception.model.AnnotationDocumentState;
 
 public class AnnotationDocumentStateUtils
 {

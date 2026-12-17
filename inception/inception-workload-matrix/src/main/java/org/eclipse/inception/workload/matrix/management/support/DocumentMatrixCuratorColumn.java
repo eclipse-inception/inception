@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.workload.matrix.management.support;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet.CURATION_SET;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.CURATION_DOCUMENT_STATES;
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.NEW;
 import static org.apache.wicket.ajax.AjaxEventBehavior.onEvent;
 import static org.apache.wicket.event.Broadcast.BUBBLE;
+import static org.eclipse.inception.model.AnnotationSet.CURATION_SET;
+import static org.eclipse.inception.model.SourceDocumentState.CURATION_DOCUMENT_STATES;
+import static org.eclipse.inception.model.SourceDocumentState.NEW;
 import static org.eclipse.inception.support.lambda.HtmlElementEvents.CLICK_EVENT;
 import static org.eclipse.inception.support.lambda.HtmlElementEvents.CONTEXTMENU_EVENT;
 import static org.eclipse.inception.workload.matrix.management.MatrixWorkloadManagementPage.CSS_CLASS_STATE_TOGGLE;
@@ -42,6 +42,8 @@ import org.apache.wicket.extensions.markup.html.repeater.data.table.LambdaColumn
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
+import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.lambda.LambdaAjaxEventBehavior;
 import org.eclipse.inception.support.wicket.resource.Strings;
 import org.eclipse.inception.workload.matrix.management.MatrixWorkloadManagementPage;
@@ -49,8 +51,6 @@ import org.eclipse.inception.workload.matrix.management.event.CuratorColumnCellC
 import org.eclipse.inception.workload.matrix.management.event.CuratorColumnCellOpenContextMenuEvent;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.behavior.CssClassNameAppender;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 public class DocumentMatrixCuratorColumn
     extends LambdaColumn<DocumentMatrixRow, DocumentMatrixSortKey>

@@ -26,6 +26,9 @@ import static java.util.EnumSet.of;
 import java.util.Optional;
 import java.util.Set;
 
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationLayer;
+
 import de.tudarmstadt.ukp.clarin.webanno.agreement.diagnostics.AgreementConcern;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.diagnostics.AgreementConcerns;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.diagnostics.AgreementDiagnostic;
@@ -34,8 +37,6 @@ import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.AgreementMeasureCapa
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.DefaultAgreementTraits;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.coding.AbstractCodingAgreementMeasureSupport;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.coding.FullCodingAgreementResult;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.inception.curation.api.DiffAdapterRegistry;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 

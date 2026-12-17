@@ -26,10 +26,10 @@ import static org.eclipse.inception.support.WebAnnoConst.INITIAL_CAS_PSEUDO_USER
 import java.util.List;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.logging.LogMessage;
 
 import de.tudarmstadt.ukp.clarin.webanno.diag.repairs.Repair.Safe;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 @Safe(false)
 public class RemoveXmlStructureFromNonInitialCasRepair

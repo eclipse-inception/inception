@@ -22,7 +22,8 @@ package de.tudarmstadt.ukp.inception.annotation.layer.document.curation;
 
 import java.util.Set;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
+import org.eclipse.inception.model.AnnotationLayer;
+
 import de.tudarmstadt.ukp.inception.annotation.layer.document.api.DocumentMetadataLayerSupport;
 import de.tudarmstadt.ukp.inception.curation.api.DiffSupport;
 

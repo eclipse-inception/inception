@@ -23,10 +23,10 @@ package de.tudarmstadt.ukp.inception.annotation.layer.relation.pivot;
 import java.util.Optional;
 
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.pivot.api.extractor.AnnotationExtractor_ImplBase;
 import org.eclipse.inception.pivot.api.extractor.ContextualizedFS;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureUtil;
 
 public class RelationEndpointRangeExtractor

@@ -30,6 +30,7 @@ import java.io.File;
 import java.net.InetSocketAddress;
 import java.util.concurrent.atomic.AtomicReference;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.config.InstanceMetadataPropertiesImpl;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -46,7 +47,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.sun.net.httpserver.HttpServer;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryPropertiesImpl;
 import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBasePropertiesImpl;
 import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
@@ -148,7 +148,7 @@ public class KnowledgeBaseServiceUserAgentTest
     @EnableAutoConfiguration
     @EntityScan(basePackages = { //
             "de.tudarmstadt.ukp.inception.kb.model", //
-            "de.tudarmstadt.ukp.clarin.webanno.model" })
+            "org.eclipse.inception.model" })
     public static class SpringConfig
     {
         @Bean

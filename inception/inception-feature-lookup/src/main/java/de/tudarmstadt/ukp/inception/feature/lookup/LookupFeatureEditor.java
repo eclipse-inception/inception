@@ -51,6 +51,7 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.util.convert.IConverter;
 import org.apache.wicket.util.string.StringValue;
 import org.danekja.java.util.function.serializable.SerializableFunction;
+import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.support.kendo.KendoChoiceDescriptionScriptReference;
 import org.eclipse.inception.support.kendo.KendoStyleUtils;
 import org.slf4j.Logger;
@@ -62,7 +63,6 @@ import org.wicketstuff.jquery.core.renderer.TextRenderer;
 import org.wicketstuff.jquery.core.template.IJQueryTemplate;
 import org.wicketstuff.kendo.ui.form.autocomplete.AutoCompleteTextField;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationActionHandler;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.FeatureState;

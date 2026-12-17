@@ -28,6 +28,8 @@ import static org.mockito.Mockito.when;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
+import org.eclipse.inception.export.model.ExportedProject;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.eclipse.inception.workload.model.WorkloadManager;
 import org.eclipse.inception.workload.task.exporter.WorkloadManagerExporter;
@@ -41,8 +43,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.FullProjectExportRequest;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskMonitor;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectImportRequest;
-import de.tudarmstadt.ukp.clarin.webanno.export.model.ExportedProject;
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 @ExtendWith(MockitoExtension.class)
 public class WorkloadManagerExporterTest

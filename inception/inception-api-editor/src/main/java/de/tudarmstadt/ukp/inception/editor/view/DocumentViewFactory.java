@@ -22,9 +22,8 @@ package de.tudarmstadt.ukp.inception.editor.view;
 
 import org.apache.wicket.Component;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.extensionpoint.Extension;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 public interface DocumentViewFactory
     extends Extension<SourceDocument>

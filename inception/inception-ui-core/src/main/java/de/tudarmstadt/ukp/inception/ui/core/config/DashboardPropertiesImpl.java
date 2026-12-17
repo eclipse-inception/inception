@@ -20,16 +20,15 @@
  */
 package de.tudarmstadt.ukp.inception.ui.core.config;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.ANNOTATOR;
-import static de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel.CURATOR;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
+import static org.eclipse.inception.model.PermissionLevel.CURATOR;
 
 import java.util.HashSet;
 import java.util.Set;
 
+import org.eclipse.inception.model.PermissionLevel;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.PermissionLevel;
 
 @ConfigurationProperties("ui.dashboard")
 public class DashboardPropertiesImpl

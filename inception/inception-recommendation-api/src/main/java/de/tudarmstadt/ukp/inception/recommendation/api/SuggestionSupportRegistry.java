@@ -22,9 +22,8 @@ package de.tudarmstadt.ukp.inception.recommendation.api;
 
 import java.util.Optional;
 
+import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.support.extensionpoint.ContextLookupExtensionPoint;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 
 public interface SuggestionSupportRegistry
     extends ContextLookupExtensionPoint<SuggestionSupportQuery, SuggestionSupport>

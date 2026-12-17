@@ -26,9 +26,8 @@ import org.apache.wicket.markup.html.form.DropDownChoice;
 import org.apache.wicket.markup.html.form.EnumChoiceRenderer;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.clarin.webanno.model.OverlapMode;
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.model.OverlapMode;
 
 public class OverlapModeSelect
     extends DropDownChoice<OverlapMode>

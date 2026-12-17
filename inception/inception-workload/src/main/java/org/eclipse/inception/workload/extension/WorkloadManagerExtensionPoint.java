@@ -22,11 +22,10 @@ package org.eclipse.inception.workload.extension;
 
 import java.util.List;
 
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
 import org.eclipse.inception.workload.config.WorkloadManagementAutoConfiguration;
 import org.eclipse.inception.workload.model.WorkloadManager;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 
 /**
  * <p>

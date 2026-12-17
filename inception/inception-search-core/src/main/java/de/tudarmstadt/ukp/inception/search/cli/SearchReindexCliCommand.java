@@ -25,10 +25,10 @@ import static java.util.Arrays.asList;
 import java.util.List;
 import java.util.concurrent.Callable;
 
+import org.eclipse.inception.model.Project;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.scheduling.LoggingTaskMonitor;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;

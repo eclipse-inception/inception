@@ -20,7 +20,7 @@
  */
 package org.eclipse.inception.workload.matrix.management.support;
 
-import static de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState.NEW;
+import static org.eclipse.inception.model.SourceDocumentState.NEW;
 import static org.eclipse.inception.workload.matrix.management.support.DocumentMatrixSortKey.DOCUMENT_STATE;
 
 import org.apache.wicket.AttributeModifier;
@@ -30,10 +30,9 @@ import org.apache.wicket.extensions.markup.html.repeater.data.table.LambdaColumn
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
+import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.model.SourceDocumentState;
 import org.eclipse.inception.support.wicket.SymbolLabel;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
 
 public class DocumentMatrixStateColumn
     extends LambdaColumn<DocumentMatrixRow, DocumentMatrixSortKey>

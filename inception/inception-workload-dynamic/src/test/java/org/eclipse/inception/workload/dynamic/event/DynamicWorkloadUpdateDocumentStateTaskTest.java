@@ -22,11 +22,10 @@ package org.eclipse.inception.workload.dynamic.event;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.workload.dynamic.event.DynamicWorkloadUpdateDocumentStateTask;
 import org.junit.jupiter.api.Test;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 
 class DynamicWorkloadUpdateDocumentStateTaskTest
 {

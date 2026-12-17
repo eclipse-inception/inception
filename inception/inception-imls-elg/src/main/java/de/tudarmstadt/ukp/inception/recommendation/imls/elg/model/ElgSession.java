@@ -27,9 +27,9 @@ import java.util.Date;
 import java.util.Objects;
 
 import org.apache.commons.lang3.NotImplementedException;
+import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.client.auth.oauth.OAuthSession;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

@@ -22,9 +22,8 @@ package de.tudarmstadt.ukp.inception.search;
 
 import org.apache.commons.collections4.MultiValuedMap;
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.model.AnnotationFeature;
 import org.springframework.beans.factory.BeanNameAware;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
 
 public interface FeatureIndexingSupport
     extends BeanNameAware

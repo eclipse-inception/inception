@@ -26,6 +26,7 @@ import java.io.IOException;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.request.Request;
+import org.eclipse.inception.rendering.vmodel.VDocument;
 import org.eclipse.inception.security.UserDao;
 import org.springframework.core.annotation.Order;
 
@@ -37,7 +38,6 @@ import de.tudarmstadt.ukp.inception.diam.model.compact.CompactSerializerImpl;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
 import de.tudarmstadt.ukp.inception.rendering.pipeline.RenderingPipeline;
 import de.tudarmstadt.ukp.inception.rendering.request.RenderRequest;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VDocument;
 import de.tudarmstadt.ukp.inception.rendering.vmodel.serialization.VDocumentSerializer;
 import de.tudarmstadt.ukp.inception.rendering.vmodel.serialization.VDocumentSerializerExtensionPoint;
 

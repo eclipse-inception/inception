@@ -22,8 +22,7 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.core.settings;
 
 import org.apache.wicket.markup.html.panel.GenericPanel;
 import org.apache.wicket.model.IModel;
-
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
+import org.eclipse.inception.model.Project;
 
 public abstract class ProjectSettingsPanelBase
     extends GenericPanel<Project>

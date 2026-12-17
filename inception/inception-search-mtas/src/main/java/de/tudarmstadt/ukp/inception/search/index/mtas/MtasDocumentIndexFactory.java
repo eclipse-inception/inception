@@ -27,8 +27,8 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 
 import org.apache.commons.io.FileUtils;
+import org.eclipse.inception.model.Project;
 
-import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;

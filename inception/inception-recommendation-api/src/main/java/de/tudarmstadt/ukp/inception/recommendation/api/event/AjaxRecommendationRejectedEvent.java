@@ -21,9 +21,9 @@
 package de.tudarmstadt.ukp.inception.recommendation.api.event;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.rendering.vmodel.VID;
 
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.VID;
 
 public class AjaxRecommendationRejectedEvent
 {
