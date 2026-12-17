@@ -6,6 +6,3 @@ contact_links:
   - name: "✉️ Mailing list (Google Group)"
     url: https://groups.google.com/d/forum/inception-users
     about: Community support, release announcements.
-  - name: "💬 Chat (Matrix/Gitter)"
-    url: https://gitter.im/inception-project/Lobby
-    about: Public chat channel.
