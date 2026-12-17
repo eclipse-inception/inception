@@ -18,7 +18,7 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.clarin.webanno.support.standalone;
+package org.eclipse.inception.support.standalone;
 
 import static de.tudarmstadt.ukp.inception.support.db.LiquibaseLockManager.PROP_FORCE_RELEASE_LOCK;
 import static javax.swing.JOptionPane.ERROR_MESSAGE;

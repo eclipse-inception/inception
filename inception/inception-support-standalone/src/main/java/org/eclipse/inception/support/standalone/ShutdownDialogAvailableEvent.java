@@ -18,7 +18,7 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.clarin.webanno.support.standalone;
+package org.eclipse.inception.support.standalone;
 
 import org.springframework.context.ApplicationEvent;
 

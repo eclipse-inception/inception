@@ -34,6 +34,8 @@ import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.LogManager;
 
+import org.eclipse.inception.support.standalone.LoadingSplashScreen;
+import org.eclipse.inception.support.standalone.LoadingSplashScreen.SplashWindow;
 import org.slf4j.bridge.SLF4JBridgeHandler;
 import org.springframework.boot.Banner;
 import org.springframework.boot.autoconfigure.AutoConfigurationPackage;
@@ -45,8 +47,6 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 
-import de.tudarmstadt.ukp.clarin.webanno.support.standalone.LoadingSplashScreen;
-import de.tudarmstadt.ukp.clarin.webanno.support.standalone.LoadingSplashScreen.SplashWindow;
 import de.tudarmstadt.ukp.inception.app.config.InceptionApplicationContextInitializer;
 import de.tudarmstadt.ukp.inception.app.config.InceptionBanner;
 import de.tudarmstadt.ukp.inception.support.db.EmbeddedDatabaseBackupHandler;

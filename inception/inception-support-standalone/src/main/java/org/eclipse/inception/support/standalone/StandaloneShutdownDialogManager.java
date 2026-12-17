@@ -18,11 +18,8 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.clarin.webanno.support.standalone;
+package org.eclipse.inception.support.standalone;
 
-import static de.tudarmstadt.ukp.clarin.webanno.support.standalone.StandaloneUserInterface.ACTION_OPEN_BROWSER;
-import static de.tudarmstadt.ukp.clarin.webanno.support.standalone.StandaloneUserInterface.ACTION_SHUTDOWN;
-import static de.tudarmstadt.ukp.clarin.webanno.support.standalone.StandaloneUserInterface.bringToFront;
 import static de.tudarmstadt.ukp.inception.support.logging.BaseLoggers.BOOT_LOG;
 import static java.awt.BorderLayout.CENTER;
 import static java.awt.Component.CENTER_ALIGNMENT;
@@ -34,6 +31,9 @@ import static javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE;
 import static javax.swing.WindowConstants.HIDE_ON_CLOSE;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.commons.lang3.StringUtils.prependIfMissing;
+import static org.eclipse.inception.support.standalone.StandaloneUserInterface.ACTION_OPEN_BROWSER;
+import static org.eclipse.inception.support.standalone.StandaloneUserInterface.ACTION_SHUTDOWN;
+import static org.eclipse.inception.support.standalone.StandaloneUserInterface.bringToFront;
 
 import java.awt.AWTException;
 import java.awt.BorderLayout;

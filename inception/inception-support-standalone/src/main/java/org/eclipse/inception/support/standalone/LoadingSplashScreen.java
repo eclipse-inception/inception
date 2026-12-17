@@ -18,7 +18,7 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.clarin.webanno.support.standalone;
+package org.eclipse.inception.support.standalone;
 
 import static de.tudarmstadt.ukp.inception.support.about.ApplicationInformation.LOGO;
 import static java.awt.BorderLayout.CENTER;
