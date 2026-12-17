@@ -21,10 +21,10 @@
 package de.tudarmstadt.ukp.inception.annotation.layer.span.pivot;
 
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.pivot.api.extractor.AnnotationExtractor_ImplBase;
+import org.eclipse.inception.pivot.api.extractor.ContextualizedFS;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
-import de.tudarmstadt.ukp.inception.pivot.api.extractor.AnnotationExtractor_ImplBase;
-import de.tudarmstadt.ukp.inception.pivot.api.extractor.ContextualizedFS;
 
 public class SpanCoveredTextExtractor
     extends AnnotationExtractor_ImplBase<AnnotationFS, String>

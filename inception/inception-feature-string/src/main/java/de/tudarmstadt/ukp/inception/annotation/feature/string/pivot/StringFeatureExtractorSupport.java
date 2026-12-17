@@ -23,12 +23,12 @@ package de.tudarmstadt.ukp.inception.annotation.feature.string.pivot;
 import static de.tudarmstadt.ukp.clarin.webanno.model.MultiValueMode.NONE;
 import static org.apache.uima.cas.CAS.TYPE_NAME_STRING;
 
-import de.tudarmstadt.ukp.inception.pivot.api.extractor.Extractor;
-import de.tudarmstadt.ukp.inception.pivot.api.extractor.ExtractorBinding;
-import de.tudarmstadt.ukp.inception.pivot.api.extractor.ExtractorBindingResolutionContext;
-import de.tudarmstadt.ukp.inception.pivot.api.extractor.ExtractorSupport;
-import de.tudarmstadt.ukp.inception.pivot.api.extractor.FeatureBinding;
-import de.tudarmstadt.ukp.inception.pivot.api.report.ExtractorDef;
+import org.eclipse.inception.pivot.api.extractor.Extractor;
+import org.eclipse.inception.pivot.api.extractor.ExtractorBinding;
+import org.eclipse.inception.pivot.api.extractor.ExtractorBindingResolutionContext;
+import org.eclipse.inception.pivot.api.extractor.ExtractorSupport;
+import org.eclipse.inception.pivot.api.extractor.FeatureBinding;
+import org.eclipse.inception.pivot.api.report.ExtractorDef;
 
 public class StringFeatureExtractorSupport
     implements ExtractorSupport

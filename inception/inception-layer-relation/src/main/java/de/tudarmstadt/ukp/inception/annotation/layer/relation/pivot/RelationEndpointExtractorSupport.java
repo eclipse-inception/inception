@@ -22,13 +22,14 @@ package de.tudarmstadt.ukp.inception.annotation.layer.relation.pivot;
 
 import java.util.function.Function;
 
+import org.eclipse.inception.pivot.api.extractor.Extractor;
+import org.eclipse.inception.pivot.api.extractor.ExtractorBinding;
+import org.eclipse.inception.pivot.api.extractor.ExtractorSupport;
+import org.eclipse.inception.pivot.api.extractor.LayerBinding;
+
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationAdapter;
 import de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationLayerSupport;
-import de.tudarmstadt.ukp.inception.pivot.api.extractor.Extractor;
-import de.tudarmstadt.ukp.inception.pivot.api.extractor.ExtractorBinding;
-import de.tudarmstadt.ukp.inception.pivot.api.extractor.ExtractorSupport;
-import de.tudarmstadt.ukp.inception.pivot.api.extractor.LayerBinding;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import jakarta.persistence.NoResultException;
 

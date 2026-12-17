@@ -24,10 +24,10 @@ import static de.tudarmstadt.ukp.inception.schema.api.feature.FeatureUtil.getFea
 import static org.apache.commons.lang3.StringUtils.trimToNull;
 
 import org.apache.uima.cas.FeatureStructure;
+import org.eclipse.inception.pivot.api.extractor.ContextualizedFS;
+import org.eclipse.inception.pivot.api.extractor.FeatureStructureExtractor_ImplBase;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationFeature;
-import de.tudarmstadt.ukp.inception.pivot.api.extractor.ContextualizedFS;
-import de.tudarmstadt.ukp.inception.pivot.api.extractor.FeatureStructureExtractor_ImplBase;
 
 public class StringFeatureExtractor
     extends FeatureStructureExtractor_ImplBase<FeatureStructure, String>

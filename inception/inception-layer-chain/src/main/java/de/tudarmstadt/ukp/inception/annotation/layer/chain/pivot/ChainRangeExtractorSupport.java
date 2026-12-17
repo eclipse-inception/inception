@@ -20,16 +20,16 @@
  */
 package de.tudarmstadt.ukp.inception.annotation.layer.chain.pivot;
 
-import static de.tudarmstadt.ukp.inception.pivot.api.extractor.AnnotationExtractor.RANGE;
+import static org.eclipse.inception.pivot.api.extractor.AnnotationExtractor.RANGE;
 
 import org.apache.uima.jcas.tcas.Annotation;
+import org.eclipse.inception.pivot.api.extractor.ContextualizedFS;
+import org.eclipse.inception.pivot.api.extractor.Extractor;
+import org.eclipse.inception.pivot.api.extractor.ExtractorBinding;
+import org.eclipse.inception.pivot.api.extractor.ExtractorSupport;
+import org.eclipse.inception.pivot.api.extractor.LayerBinding;
 
 import de.tudarmstadt.ukp.inception.annotation.layer.chain.api.ChainLayerSupport;
-import de.tudarmstadt.ukp.inception.pivot.api.extractor.ContextualizedFS;
-import de.tudarmstadt.ukp.inception.pivot.api.extractor.Extractor;
-import de.tudarmstadt.ukp.inception.pivot.api.extractor.ExtractorBinding;
-import de.tudarmstadt.ukp.inception.pivot.api.extractor.ExtractorSupport;
-import de.tudarmstadt.ukp.inception.pivot.api.extractor.LayerBinding;
 
 public class ChainRangeExtractorSupport
     implements ExtractorSupport
