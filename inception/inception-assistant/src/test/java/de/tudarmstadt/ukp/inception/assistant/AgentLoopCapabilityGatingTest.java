@@ -20,17 +20,24 @@
  */
 package de.tudarmstadt.ukp.inception.assistant;
 
-import static de.tudarmstadt.ukp.inception.recommendation.imls.llm.ChatMessage.Role.ASSISTANT;
-import static de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ModelCapability.CHAT;
-import static de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ModelCapability.STREAMING;
 import static java.util.Collections.emptyList;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.recommendation.imls.llm.ChatMessage.Role.ASSISTANT;
+import static org.eclipse.inception.recommendation.imls.llm.client.ModelCapability.CHAT;
+import static org.eclipse.inception.recommendation.imls.llm.client.ModelCapability.STREAMING;
 
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
 
+import org.eclipse.inception.recommendation.imls.llm.ChatMessage;
+import org.eclipse.inception.recommendation.imls.llm.client.ChatChunk;
+import org.eclipse.inception.recommendation.imls.llm.client.ChatOptions;
+import org.eclipse.inception.recommendation.imls.llm.client.ChatResult;
+import org.eclipse.inception.recommendation.imls.llm.client.LlmChatClient;
+import org.eclipse.inception.recommendation.imls.llm.client.LlmEndpoint;
+import org.eclipse.inception.recommendation.imls.llm.client.ModelCapability;
 import org.eclipse.inception.security.model.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -43,13 +50,6 @@ import de.tudarmstadt.ukp.inception.assistant.config.AssistantDocumentIndexPrope
 import de.tudarmstadt.ukp.inception.assistant.config.AssistantPropertiesImpl;
 import de.tudarmstadt.ukp.inception.assistant.model.MTextMessage;
 import de.tudarmstadt.ukp.inception.assistant.tool.ClockToolLibrary;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ChatMessage;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ChatChunk;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ChatOptions;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ChatResult;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.LlmChatClient;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.LlmEndpoint;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ModelCapability;
 
 /**
  * Offline unit tests for {@link AgentLoop}'s graceful degradation based on the adapter's declared

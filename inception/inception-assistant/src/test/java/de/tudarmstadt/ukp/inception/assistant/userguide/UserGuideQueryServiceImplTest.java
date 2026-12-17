@@ -20,14 +20,17 @@
  */
 package de.tudarmstadt.ukp.inception.assistant.userguide;
 
-import static de.tudarmstadt.ukp.inception.recommendation.imls.llm.ollama.OllamaRecommenderTraits.DEFAULT_OLLAMA_URL;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assumptions.assumeThat;
+import static org.eclipse.inception.recommendation.imls.llm.ollama.OllamaRecommenderTraits.DEFAULT_OLLAMA_URL;
 
 import java.lang.invoke.MethodHandles;
 import java.nio.file.Path;
 import java.util.List;
 
+import org.eclipse.inception.recommendation.imls.llm.client.LlmChatClientExtensionPointImpl;
+import org.eclipse.inception.recommendation.imls.llm.ollama.client.OllamaClientImpl;
+import org.eclipse.inception.recommendation.imls.llm.ollama.client.OllamaLlmChatClient;
 import org.eclipse.inception.support.test.http.HttpTestUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -44,9 +47,6 @@ import de.tudarmstadt.ukp.inception.assistant.config.AssistantDocumentIndexPrope
 import de.tudarmstadt.ukp.inception.assistant.config.AssistantDocumentIndexPropertiesImpl;
 import de.tudarmstadt.ukp.inception.assistant.config.AssistantPropertiesImpl;
 import de.tudarmstadt.ukp.inception.assistant.embedding.EmbeddingServiceImpl;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.LlmChatClientExtensionPointImpl;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ollama.client.OllamaClientImpl;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ollama.client.OllamaLlmChatClient;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 @ExtendWith(MockitoExtension.class)

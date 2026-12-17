@@ -20,24 +20,24 @@
  */
 package de.tudarmstadt.ukp.inception.assistant.tool;
 
-import static de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolStatusResponse.error;
-import static de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolStatusResponse.success;
+import static org.eclipse.inception.recommendation.imls.llm.ToolStatusResponse.error;
+import static org.eclipse.inception.recommendation.imls.llm.ToolStatusResponse.success;
 
 import java.io.IOException;
 
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.recommendation.imls.llm.AnnotationEditorContext;
+import org.eclipse.inception.recommendation.imls.llm.Tool;
+import org.eclipse.inception.recommendation.imls.llm.ToolLibrary;
+import org.eclipse.inception.recommendation.imls.llm.ToolParam;
+import org.eclipse.inception.recommendation.imls.llm.ToolStatusResponse;
+import org.eclipse.inception.recommendation.imls.llm.support.prompt.PromptingMode;
+import org.eclipse.inception.recommendation.imls.llm.support.response.ExtractionMode;
+import org.eclipse.inception.recommendation.imls.llm.support.traits.LlmRecommenderTraits;
 import org.eclipse.inception.security.UserDao;
 
 import de.tudarmstadt.ukp.inception.documents.api.DocumentAccess;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.AnnotationEditorContext;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.Tool;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolLibrary;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolParam;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolStatusResponse;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.prompt.PromptingMode;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.response.ExtractionMode;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.traits.LlmRecommenderTraits;
 import de.tudarmstadt.ukp.inception.recommendation.tasks.PredictionTask;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 

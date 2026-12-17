@@ -34,15 +34,15 @@ import java.util.Map;
 import org.eclipse.inception.api.casstorage.session.CasStorageSession;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.recommendation.imls.llm.AnnotationEditorContext;
+import org.eclipse.inception.recommendation.imls.llm.Tool;
+import org.eclipse.inception.recommendation.imls.llm.ToolLibrary;
+import org.eclipse.inception.recommendation.imls.llm.ToolParam;
 import org.eclipse.inception.security.UserDao;
 
 import de.tudarmstadt.ukp.inception.assistant.model.MCallResponse;
 import de.tudarmstadt.ukp.inception.assistant.model.MCallResponse.Builder;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.AnnotationEditorContext;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.Tool;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolLibrary;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolParam;
 
 public class DocumentsToolLibrary
     implements ToolLibrary

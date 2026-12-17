@@ -47,6 +47,10 @@ import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.recommendation.imls.llm.AnnotationEditorContext;
+import org.eclipse.inception.recommendation.imls.llm.Tool;
+import org.eclipse.inception.recommendation.imls.llm.ToolLibrary;
+import org.eclipse.inception.recommendation.imls.llm.ToolParam;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.uima.Range;
 
@@ -63,10 +67,6 @@ import de.tudarmstadt.ukp.inception.recommendation.api.model.Offset;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Predictions;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.SpanSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.AnnotationEditorContext;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.Tool;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolLibrary;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolParam;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class AnnotationToolLibrary

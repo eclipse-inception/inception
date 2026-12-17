@@ -22,6 +22,9 @@ package de.tudarmstadt.ukp.inception.assistant.config;
 
 import java.util.List;
 
+import org.eclipse.inception.recommendation.imls.llm.ToolLibraryExtensionPoint;
+import org.eclipse.inception.recommendation.imls.llm.client.LlmChatClientExtensionPoint;
+import org.eclipse.inception.recommendation.imls.llm.ollama.client.OllamaClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
@@ -53,9 +56,6 @@ import de.tudarmstadt.ukp.inception.assistant.userguide.UserGuideQueryServiceImp
 import de.tudarmstadt.ukp.inception.assistant.userguide.UserGuideRetriever;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolLibraryExtensionPoint;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.LlmChatClientExtensionPoint;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ollama.client.OllamaClient;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 @ConditionalOnWebApplication

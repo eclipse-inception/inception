@@ -21,15 +21,17 @@
 package de.tudarmstadt.ukp.inception.assistant;
 
 import static de.tudarmstadt.ukp.inception.assistant.model.MChatRoles.ASSISTANT;
-import static de.tudarmstadt.ukp.inception.recommendation.imls.llm.ollama.OllamaRecommenderTraits.DEFAULT_OLLAMA_URL;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assumptions.assumeThat;
+import static org.eclipse.inception.recommendation.imls.llm.ollama.OllamaRecommenderTraits.DEFAULT_OLLAMA_URL;
 
 import java.lang.invoke.MethodHandles;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import org.eclipse.inception.recommendation.imls.llm.ollama.client.OllamaClientImpl;
+import org.eclipse.inception.recommendation.imls.llm.ollama.client.OllamaLlmChatClient;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.test.http.HttpTestUtils;
 import org.junit.jupiter.api.BeforeAll;
@@ -46,8 +48,6 @@ import de.tudarmstadt.ukp.inception.assistant.config.AssistantDocumentIndexPrope
 import de.tudarmstadt.ukp.inception.assistant.config.AssistantPropertiesImpl;
 import de.tudarmstadt.ukp.inception.assistant.model.MTextMessage;
 import de.tudarmstadt.ukp.inception.assistant.tool.ClockToolLibrary;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ollama.client.OllamaClientImpl;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ollama.client.OllamaLlmChatClient;
 
 class AgentLoopTest
 {

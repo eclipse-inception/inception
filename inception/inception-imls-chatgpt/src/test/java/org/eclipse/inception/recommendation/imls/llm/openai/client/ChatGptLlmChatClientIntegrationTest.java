@@ -1,0 +1,163 @@
+/*
+ * Copyright (c) Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package org.eclipse.inception.recommendation.imls.llm.openai.client;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assumptions.assumeThat;
+import static org.eclipse.inception.recommendation.imls.llm.ChatMessage.Role.USER;
+
+import java.lang.invoke.MethodHandles;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.eclipse.inception.recommendation.imls.llm.ChatMessage;
+import org.eclipse.inception.recommendation.imls.llm.Tool;
+import org.eclipse.inception.recommendation.imls.llm.ToolParam;
+import org.eclipse.inception.recommendation.imls.llm.client.ChatChunk;
+import org.eclipse.inception.recommendation.imls.llm.client.ChatOptions;
+import org.eclipse.inception.recommendation.imls.llm.client.FinishReason;
+import org.eclipse.inception.recommendation.imls.llm.client.LlmEndpoint;
+import org.eclipse.inception.recommendation.imls.llm.client.ToolDescriptor;
+import org.eclipse.inception.recommendation.imls.llm.openai.client.ChatGptClientImpl;
+import org.eclipse.inception.recommendation.imls.llm.openai.client.ChatGptLlmChatClient;
+import org.eclipse.inception.recommendation.imls.llm.support.response.ResponseFormat;
+import org.eclipse.inception.security.client.auth.apikey.ApiKeyAuthenticationTraits;
+import org.eclipse.inception.support.json.JSONUtil;
+import org.eclipse.inception.support.test.http.HttpTestUtils;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * Exercises {@link ChatGptLlmChatClient} against Ollama's OpenAI-compatible endpoint. The
+ * {@code /v1} path segment is appended by the client, so the endpoint URL points at the Ollama
+ * root. Requires a local Ollama with {@code nemotron-3-nano:4b} pulled; skipped otherwise.
+ */
+class ChatGptLlmChatClientIntegrationTest
+{
+    private static final Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+
+    private static final String OLLAMA_URL = "http://localhost:11434";
+    private static final String MODEL = "nemotron-3-nano:4b";
+
+    private final ChatGptLlmChatClient sut = new ChatGptLlmChatClient(new ChatGptClientImpl());
+
+    @BeforeAll
+    static void checkIfOllamaIsRunning()
+    {
+        assumeThat(HttpTestUtils.checkURL(OLLAMA_URL)).isTrue();
+    }
+
+    private static LlmEndpoint endpoint(String aModel)
+    {
+        var auth = new ApiKeyAuthenticationTraits();
+        auth.setApiKey("not-used-by-ollama");
+        return new LlmEndpoint(ChatGptLlmChatClient.ID, OLLAMA_URL, aModel, auth);
+    }
+
+    @Test
+    void testChat() throws Exception
+    {
+        var messages = List.of(new ChatMessage(USER, "Tell me a joke in one sentence."));
+
+        var result = sut.chat(endpoint(MODEL), messages, ChatOptions.defaults());
+
+        LOG.info("Response: [{}]", result.message().content());
+        assertThat(result.message().content()).isNotBlank();
+        assertThat(result.message().role()).isEqualTo(ChatMessage.Role.ASSISTANT);
+    }
+
+    @Test
+    void testChatWithJsonResponseFormat() throws Exception
+    {
+        var messages = List.of(new ChatMessage(USER,
+                "Return a JSON object with the keys `a` set to 1 and `b` set to 2."));
+        var options = new ChatOptions(ResponseFormat.JSON, null, List.of(), null);
+
+        var result = sut.chat(endpoint(MODEL), messages, options);
+
+        LOG.info("Response: [{}]", result.message().content());
+        // Provider promised JSON object response; verify it parses.
+        assertThat(JSONUtil.getObjectMapper().readTree(result.message().content())).isNotNull();
+    }
+
+    @Test
+    void testChatStream() throws Exception
+    {
+        var messages = List.of(new ChatMessage(USER, "Count from 1 to 5."));
+        var chunks = new ArrayList<ChatChunk>();
+
+        var result = sut.chatStream(endpoint(MODEL), messages, ChatOptions.defaults(), chunks::add);
+
+        LOG.info("Got {} chunks, final: [{}]", chunks.size(), result.message().content());
+        assertThat(chunks).isNotEmpty();
+        assertThat(result.message().content()).isNotBlank();
+    }
+
+    @Test
+    void testListModels() throws Exception
+    {
+        var models = sut.listModels(endpoint(null));
+
+        LOG.info("Models: {}", models);
+        assertThat(models).extracting("id").contains(MODEL);
+    }
+
+    static class WeatherService
+    {
+        @Tool(value = "get_current_weather", description = "Get the current weather for a given location.")
+        @SuppressWarnings("unused")
+        String getCurrentWeather(@ToolParam(value = "location", //
+                description = "The city to get the weather for.") String aLocation)
+        {
+            return "sunny";
+        }
+    }
+
+    @Test
+    void testChatWithTool() throws Exception
+    {
+        var weatherTool = ToolDescriptor.fromMethod(
+                WeatherService.class.getDeclaredMethod("getCurrentWeather", String.class));
+
+        var messages = List
+                .of(new ChatMessage(USER, "What is the current weather in Berlin? Use the tool."));
+        var options = new ChatOptions(null, null, List.of(weatherTool), null);
+
+        var result = sut.chat(endpoint(MODEL), messages, options);
+
+        LOG.info("Finish reason: {}, tool calls: {}", result.finishReason(), result.toolCalls());
+
+        assertThat(result.toolCalls()).as("tool calls").isNotEmpty();
+        assertThat(result.finishReason()).isEqualTo(FinishReason.TOOL_CALLS);
+
+        var call = result.toolCalls().get(0);
+        assertThat(call.name()).isEqualTo("get_current_weather");
+        assertThat(call.arguments()).as("arguments JsonNode").isNotNull();
+        assertThat(call.arguments().isObject()).as("arguments is an object node").isTrue();
+
+        var location = call.arguments().get("location");
+        assertThat(location).as("location argument node").isNotNull();
+        assertThat(location.isTextual()).as("location node is TextNode").isTrue();
+        assertThat(location.asText()).containsIgnoringCase("berlin");
+    }
+}

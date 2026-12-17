@@ -45,6 +45,12 @@ import java.util.UUID;
 import org.apache.commons.lang3.Validate;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.recommendation.imls.llm.ToolLibraryExtensionPoint;
+import org.eclipse.inception.recommendation.imls.llm.client.LlmChatClient;
+import org.eclipse.inception.recommendation.imls.llm.client.LlmChatClientExtensionPoint;
+import org.eclipse.inception.recommendation.imls.llm.client.LlmEndpoint;
+import org.eclipse.inception.recommendation.imls.llm.client.ModelCapability;
+import org.eclipse.inception.recommendation.imls.llm.client.ModelDetails;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.io.WatchedResourceFile;
 import org.eclipse.inception.support.json.JSONUtil;
@@ -76,12 +82,6 @@ import de.tudarmstadt.ukp.inception.preferences.ClientSidePreferenceMapValue;
 import de.tudarmstadt.ukp.inception.preferences.ClientSideUserPreferencesProvider;
 import de.tudarmstadt.ukp.inception.project.api.event.AfterProjectRemovedEvent;
 import de.tudarmstadt.ukp.inception.project.api.event.BeforeProjectRemovedEvent;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolLibraryExtensionPoint;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.LlmChatClient;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.LlmChatClientExtensionPoint;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.LlmEndpoint;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ModelCapability;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ModelDetails;
 
 public class AssistantServiceImpl
     implements AssistantService, ClientSideUserPreferencesProvider

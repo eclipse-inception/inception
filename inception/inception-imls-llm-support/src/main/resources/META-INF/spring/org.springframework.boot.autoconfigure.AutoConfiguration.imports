@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.recommendation.imls.llm.config.LlmChatClientAutoConfiguration
+org.eclipse.inception.recommendation.imls.llm.config.LlmChatClientAutoConfiguration

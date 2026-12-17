@@ -20,6 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.project.initializers.sentencelabeling.config;
 
+import org.eclipse.inception.recommendation.imls.opennlp.doccat.OpenNlpDoccatRecommenderFactory;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -30,7 +31,6 @@ import de.tudarmstadt.ukp.inception.project.initializers.sentencelabeling.Senten
 import de.tudarmstadt.ukp.inception.project.initializers.sentencelabeling.SentenceLabelingProjectInitializer;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 import de.tudarmstadt.ukp.inception.recommendation.config.RecommenderServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.recommendation.imls.opennlp.doccat.OpenNlpDoccatRecommenderFactory;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @AutoConfigureAfter({ //

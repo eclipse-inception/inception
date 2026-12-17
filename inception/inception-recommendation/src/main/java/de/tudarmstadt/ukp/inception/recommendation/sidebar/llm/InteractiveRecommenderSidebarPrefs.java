@@ -20,12 +20,13 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.sidebar.llm;
 
+import org.eclipse.inception.recommendation.imls.llm.support.prompt.PromptingMode;
+import org.eclipse.inception.recommendation.imls.llm.support.response.ExtractionMode;
+
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import de.tudarmstadt.ukp.inception.preferences.PreferenceKey;
 import de.tudarmstadt.ukp.inception.preferences.PreferenceValue;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.prompt.PromptingMode;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.support.response.ExtractionMode;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class InteractiveRecommenderSidebarPrefs

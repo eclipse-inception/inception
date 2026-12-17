@@ -29,14 +29,14 @@ import java.lang.reflect.Method;
 
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.recommendation.imls.llm.AnnotationEditorContext;
+import org.eclipse.inception.recommendation.imls.llm.Tool;
+import org.eclipse.inception.recommendation.imls.llm.ToolParam;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.inception.assistant.CommandDispatcher;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.AnnotationEditorContext;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.Tool;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolParam;
 
 class AssistantToolInvokerTest
 {

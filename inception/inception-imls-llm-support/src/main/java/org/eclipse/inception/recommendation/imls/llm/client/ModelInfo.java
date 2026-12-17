@@ -1,0 +1,47 @@
+/*
+ * Copyright (c) Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package org.eclipse.inception.recommendation.imls.llm.client;
+
+/**
+ * A model offered by a provider endpoint. Used by traits editors to populate model dropdowns.
+ *
+ * @param id
+ *            identifier accepted by the provider (e.g. {@code gpt-4o-mini}, {@code llama3.1:8b})
+ * @param displayName
+ *            human-readable label; falls back to {@code id} when {@code null}, so callers can
+ *            always render {@link #displayName()} without checking for {@code null}
+ */
+public record ModelInfo( //
+        String id, //
+        String displayName)
+{
+    public ModelInfo
+    {
+        if (displayName == null) {
+            displayName = id;
+        }
+    }
+
+    public ModelInfo(String aId)
+    {
+        this(aId, null);
+    }
+}

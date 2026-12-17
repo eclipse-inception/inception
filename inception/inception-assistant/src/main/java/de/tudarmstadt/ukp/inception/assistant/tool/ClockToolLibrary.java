@@ -28,9 +28,8 @@ import java.time.LocalDateTime;
 import java.util.Map;
 
 import org.eclipse.inception.model.Project;
-
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.Tool;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolLibrary;
+import org.eclipse.inception.recommendation.imls.llm.Tool;
+import org.eclipse.inception.recommendation.imls.llm.ToolLibrary;
 
 public class ClockToolLibrary
     implements ToolLibrary

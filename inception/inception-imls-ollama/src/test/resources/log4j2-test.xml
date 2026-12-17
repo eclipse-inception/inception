@@ -7,7 +7,7 @@
   </Appenders>
 
   <Loggers>
-    <Logger name="de.tudarmstadt.ukp.inception.recommendation.imls.llm.ollama" level="TRACE"/>
+    <Logger name="org.eclipse.inception.recommendation.imls.llm.ollama" level="TRACE"/>
 
     <Root level="ERROR">
       <AppenderRef ref="ConsoleAppender" />

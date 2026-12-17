@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.recommendation.imls.llm.chatgpt.config.ChatGptRecommenderAutoConfiguration
+org.eclipse.inception.recommendation.imls.llm.openai.config.ChatGptRecommenderAutoConfiguration

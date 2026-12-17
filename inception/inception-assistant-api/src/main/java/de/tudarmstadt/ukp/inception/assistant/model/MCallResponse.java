@@ -26,12 +26,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import org.eclipse.inception.recommendation.imls.llm.ToolUtils;
 import org.eclipse.inception.support.json.JSONUtil;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonTypeName;
-
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolUtils;
 
 @JsonTypeName(MCallResponse.TYPE_CALL_RESPONSE)
 public record MCallResponse<T>(UUID id, String role, String actor, boolean internal,

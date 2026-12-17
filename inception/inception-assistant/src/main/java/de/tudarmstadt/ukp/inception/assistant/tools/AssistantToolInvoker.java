@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.assistant.tools;
 
-import static de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolUtils.getParameterName;
-import static de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolUtils.isParameter;
+import static org.eclipse.inception.recommendation.imls.llm.ToolUtils.getParameterName;
+import static org.eclipse.inception.recommendation.imls.llm.ToolUtils.isParameter;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -29,12 +29,12 @@ import java.util.ArrayList;
 
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.recommendation.imls.llm.AnnotationEditorContext;
+import org.eclipse.inception.recommendation.imls.llm.client.ToolDescriptor;
+import org.eclipse.inception.recommendation.imls.llm.client.ToolInvoker;
 import org.eclipse.inception.support.json.JSONUtil;
 
 import de.tudarmstadt.ukp.inception.assistant.CommandDispatcher;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.AnnotationEditorContext;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ToolInvoker;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.ToolDescriptor;
 import tools.jackson.databind.JsonNode;
 
 /**

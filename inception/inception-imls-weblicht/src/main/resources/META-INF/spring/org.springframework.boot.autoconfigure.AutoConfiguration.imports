@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.recommendation.imls.weblicht.config.WeblichtRecommenderAutoConfiguration
+org.eclipse.inception.recommendation.imls.weblicht.config.WeblichtRecommenderAutoConfiguration

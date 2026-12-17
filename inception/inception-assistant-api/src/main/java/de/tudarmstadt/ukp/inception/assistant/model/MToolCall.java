@@ -27,14 +27,14 @@ import java.util.Map;
 
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.recommendation.imls.llm.AnnotationEditorContext;
+import org.eclipse.inception.recommendation.imls.llm.ToolUtils;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.json.JSONUtil;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import de.tudarmstadt.ukp.inception.assistant.CommandDispatcher;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.AnnotationEditorContext;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolUtils;
 
 public record MToolCall(String id, String actor, @JsonIgnore Object instance,
         @JsonIgnore Method method, @JsonIgnore boolean stop, String name,

@@ -28,13 +28,13 @@ import java.io.IOException;
 import java.util.List;
 
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.recommendation.imls.stringmatch.span.StringMatchingRecommenderFactory;
 
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
 import de.tudarmstadt.ukp.inception.project.initializers.phi.config.InceptionPhiProjectInitializersAutoConfiguration;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.imls.stringmatch.span.StringMatchingRecommenderFactory;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 /**

@@ -32,6 +32,9 @@ import java.util.Optional;
 import java.util.function.Function;
 
 import org.apache.commons.lang3.tuple.Pair;
+import org.eclipse.inception.recommendation.imls.llm.client.LlmChatClient;
+import org.eclipse.inception.recommendation.imls.llm.client.LlmChatClientExtensionPoint;
+import org.eclipse.inception.recommendation.imls.llm.client.LlmEndpoint;
 import org.eclipse.inception.security.client.auth.AuthenticationTraits;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -39,9 +42,6 @@ import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.context.event.EventListener;
 
 import de.tudarmstadt.ukp.inception.assistant.config.AssistantProperties;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.LlmChatClient;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.LlmChatClientExtensionPoint;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.client.LlmEndpoint;
 import de.tudarmstadt.ukp.inception.assistant.LlmAuth;
 
 public class EmbeddingServiceImpl

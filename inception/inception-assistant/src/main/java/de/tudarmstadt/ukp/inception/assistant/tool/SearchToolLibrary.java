@@ -33,6 +33,10 @@ import java.util.List;
 import java.util.Map;
 
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.recommendation.imls.llm.AnnotationEditorContext;
+import org.eclipse.inception.recommendation.imls.llm.Tool;
+import org.eclipse.inception.recommendation.imls.llm.ToolLibrary;
+import org.eclipse.inception.recommendation.imls.llm.ToolParam;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -43,10 +47,6 @@ import de.tudarmstadt.ukp.inception.assistant.documents.SearchResult;
 import de.tudarmstadt.ukp.inception.assistant.model.MCallResponse;
 import de.tudarmstadt.ukp.inception.assistant.model.MCallResponse.Builder;
 import de.tudarmstadt.ukp.inception.assistant.model.MReference;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.AnnotationEditorContext;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.Tool;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolLibrary;
-import de.tudarmstadt.ukp.inception.recommendation.imls.llm.ToolParam;
 
 public class SearchToolLibrary
     implements ToolLibrary

@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.recommendation.imls.hf.config.HfRecommenderAutoConfiguration
+org.eclipse.inception.recommendation.imls.hf.config.HfRecommenderAutoConfiguration
