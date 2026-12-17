@@ -22,7 +22,7 @@ import { readdirSync, writeFileSync, existsSync, mkdirSync } from 'fs'
 import { join, extname, resolve, parse } from 'path'
 import { compile } from 'sass';
 
-const target = '../../../target/js/de/tudarmstadt/ukp/inception/io/xml/css/'
+const target = '../../../target/js/org/eclipse/inception/io/xml/css/'
 
 if (!existsSync(target)){
   mkdirSync(target, { recursive: true })

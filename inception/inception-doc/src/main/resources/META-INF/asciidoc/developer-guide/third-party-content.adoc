@@ -118,7 +118,7 @@ These entries feed the dependency list on the application's about page, the `NOT
   "licenseDeclared": "MIT",
   "description": "Methods copied from jsoup because they are private there.",
   "hasFiles": [
-    "de/tudarmstadt/ukp/inception/io/html/dkprocore/internal/JSoupUtil.java"
+    "org/eclipse/inception/io/html/dkprocore/internal/JSoupUtil.java"
   ],
   "externalRefs": [
     {

@@ -7,7 +7,7 @@
   </Appenders>
 
   <Loggers>
-    <Logger name="de.tudarmstadt.ukp.inception.io" level="DEBUG"/>
+    <Logger name="org.eclipse.inception.io" level="DEBUG"/>
     <Logger name="org.dkpro.core.api.resources.ResourceObjectProviderBase" level="INFO"/>
 
     <Root level="WARN">

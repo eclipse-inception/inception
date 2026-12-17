@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.io.tei.config.TeiFormatsAutoConfiguration
+org.eclipse.inception.io.tei.config.TeiFormatsAutoConfiguration

@@ -47,8 +47,7 @@ import org.eclipse.inception.externalsearch.ExternalSearchProvider;
 import org.eclipse.inception.externalsearch.ExternalSearchResult;
 import org.eclipse.inception.externalsearch.model.DocumentRepository;
 import org.eclipse.inception.externalsearch.solr.traits.SolrSearchProviderTraits;
-
-import de.tudarmstadt.ukp.clarin.webanno.text.TextFormatSupport;
+import org.eclipse.inception.text.TextFormatSupport;
 
 public class SolrSearchProvider
     implements ExternalSearchProvider<SolrSearchProviderTraits>

@@ -46,6 +46,8 @@ import org.eclipse.inception.annotation.storage.config.CasStorageCacheProperties
 import org.eclipse.inception.annotation.storage.config.CasStoragePropertiesImpl;
 import org.eclipse.inception.annotation.storage.driver.filesystem.FileSystemCasStorageDriver;
 import org.eclipse.inception.export.model.ExportedProject;
+import org.eclipse.inception.io.xmi.XmiFormatSupport;
+import org.eclipse.inception.io.xmi.config.UimaFormatsPropertiesImpl.XmiFormatProperties;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.Project;
@@ -71,8 +73,6 @@ import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryPropertiesImpl;
 import de.tudarmstadt.ukp.inception.export.DocumentImportExportServiceImpl;
 import de.tudarmstadt.ukp.inception.export.config.DocumentImportExportServicePropertiesImpl;
-import de.tudarmstadt.ukp.inception.io.xmi.XmiFormatSupport;
-import de.tudarmstadt.ukp.inception.io.xmi.config.UimaFormatsPropertiesImpl.XmiFormatProperties;
 
 @ExtendWith(MockitoExtension.class)
 public class AnnotationDocumentsExporterTest

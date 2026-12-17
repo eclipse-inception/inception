@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.clarin.webanno.tcf.config.TcfFormatsAutoConfiguration
+org.eclipse.inception.tcf.config.TcfFormatsAutoConfiguration

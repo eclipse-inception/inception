@@ -22,7 +22,7 @@ package de.tudarmstadt.ukp.inception.pdfeditor2.visual;
 
 import java.io.IOException;
 
-import de.tudarmstadt.ukp.inception.io.pdf.visual.model.VModel;
+import org.eclipse.inception.io.pdf.visual.model.VModel;
 
 public interface VModelSerializer
 {

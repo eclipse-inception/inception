@@ -50,12 +50,12 @@ import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.logging.LogLevel;
+import org.eclipse.inception.text.TextFormatSupport;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
 import de.tudarmstadt.ukp.clarin.webanno.diag.CasDoctorException;
-import de.tudarmstadt.ukp.clarin.webanno.text.TextFormatSupport;
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.settings.ProjectSettingsPanelBase;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 

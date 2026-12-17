@@ -51,6 +51,8 @@ import org.eclipse.inception.schema.config.AnnotationSchemaServiceAutoConfigurat
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.config.SecurityAutoConfiguration;
 import org.eclipse.inception.security.model.User;
+import org.eclipse.inception.text.TextFormatSupport;
+import org.eclipse.inception.text.config.TextFormatsAutoConfiguration;
 import org.eclipse.inception.workload.config.WorkloadManagementAutoConfiguration;
 import org.eclipse.inception.workload.dynamic.DynamicWorkloadExtension;
 import org.eclipse.inception.workload.dynamic.config.DynamicWorkloadManagerAutoConfiguration;
@@ -85,8 +87,6 @@ import org.springframework.test.context.DynamicPropertySource;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
 import de.tudarmstadt.ukp.clarin.webanno.constraints.config.ConstraintsServiceAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
-import de.tudarmstadt.ukp.clarin.webanno.text.TextFormatSupport;
-import de.tudarmstadt.ukp.clarin.webanno.text.config.TextFormatsAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.config.DocumentServiceAutoConfiguration;

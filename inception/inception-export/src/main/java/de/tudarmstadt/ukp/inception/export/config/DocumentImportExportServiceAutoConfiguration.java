@@ -24,6 +24,7 @@ import java.util.List;
 
 import org.eclipse.inception.api.casstorage.CasStorageService;
 import org.eclipse.inception.api.format.FormatSupport;
+import org.eclipse.inception.io.xmi.XmiFormatSupport;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -37,7 +38,6 @@ import de.tudarmstadt.ukp.inception.export.DocumentImportExportServiceImpl;
 import de.tudarmstadt.ukp.inception.export.exporters.ProjectLogExporter;
 import de.tudarmstadt.ukp.inception.export.exporters.ProjectMetaInfExporter;
 import de.tudarmstadt.ukp.inception.export.exporters.ProjectSettingsExporter;
-import de.tudarmstadt.ukp.inception.io.xmi.XmiFormatSupport;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 @Configuration

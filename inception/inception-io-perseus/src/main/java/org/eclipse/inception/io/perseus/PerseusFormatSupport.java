@@ -1,0 +1,110 @@
+/*
+ * Copyright (c) Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package org.eclipse.inception.io.perseus;
+
+import static org.apache.uima.fit.factory.CollectionReaderFactory.createReaderDescription;
+import static org.eclipse.inception.support.xml.XmlParserUtils.newSaxParser;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+
+import javax.xml.parsers.ParserConfigurationException;
+
+import org.apache.uima.cas.CAS;
+import org.apache.uima.collection.CollectionException;
+import org.apache.uima.collection.CollectionReaderDescription;
+import org.apache.uima.resource.ResourceInitializationException;
+import org.apache.uima.resource.metadata.TypeSystemDescription;
+import org.dkpro.core.api.resources.CompressionUtils;
+import org.dkpro.core.io.perseus.PerseusReader;
+import org.eclipse.inception.api.format.UimaReaderWriterFormatSupport_ImplBase;
+import org.eclipse.inception.io.perseus.config.PerseusFormatAutoConfiguration;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
+import org.xml.sax.SAXException;
+import org.xml.sax.helpers.DefaultHandler;
+
+/**
+ * <p>
+ * This class is exposed as a Spring Component via
+ * {@link PerseusFormatAutoConfiguration#perseusFormatSupport()}.
+ * </p>
+ */
+public class PerseusFormatSupport
+    extends UimaReaderWriterFormatSupport_ImplBase
+{
+    public static final String ID = "perseus_2.1";
+    public static final String NAME = "Perseus treebank XML (2.1)";
+
+    @Override
+    public String getId()
+    {
+        return ID;
+    }
+
+    @Override
+    public String getName()
+    {
+        return NAME;
+    }
+
+    @Override
+    public boolean isReadable()
+    {
+        return true;
+    }
+
+    @Override
+    public boolean isWritable()
+    {
+        return false;
+    }
+
+    @Override
+    public CollectionReaderDescription getReaderDescription(Project aProject,
+            TypeSystemDescription aTSD)
+        throws ResourceInitializationException
+    {
+        return createReaderDescription(PerseusReader.class, aTSD);
+    }
+
+    @Override
+    public void read(SourceDocument aDocument, CAS aCas, File aFile)
+        throws ResourceInitializationException, IOException, CollectionException
+    {
+        validateXml(aFile);
+
+        super.read(aDocument, aCas, aFile);
+    }
+
+    static void validateXml(File aFile) throws IOException
+    {
+        try (var is = CompressionUtils.getInputStream(aFile.getName(),
+                Files.newInputStream(aFile.toPath()))) {
+            newSaxParser().parse(is, new DefaultHandler());
+        }
+        catch (ParserConfigurationException | SAXException e) {
+            throw new IOException("Unable to parse [" + aFile.getName()
+                    + "] - note that DOCTYPE declarations are not supported", e);
+        }
+    }
+}

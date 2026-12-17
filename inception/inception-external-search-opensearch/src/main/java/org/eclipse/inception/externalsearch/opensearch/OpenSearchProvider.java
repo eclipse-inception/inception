@@ -55,6 +55,7 @@ import org.eclipse.inception.externalsearch.ExternalSearchResult;
 import org.eclipse.inception.externalsearch.model.DocumentRepository;
 import org.eclipse.inception.externalsearch.opensearch.traits.OpenSearchProviderTraits;
 import org.eclipse.inception.security.client.auth.basic.BasicAuthenticationTraits;
+import org.eclipse.inception.text.TextFormatSupport;
 import org.opensearch.action.get.GetRequest;
 import org.opensearch.action.search.SearchRequest;
 import org.opensearch.action.search.SearchResponse;
@@ -71,8 +72,6 @@ import org.opensearch.search.builder.SearchSourceBuilder;
 import org.opensearch.search.fetch.subphase.highlight.HighlightBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.clarin.webanno.text.TextFormatSupport;
 
 public class OpenSearchProvider
     implements ExternalSearchProvider<OpenSearchProviderTraits>

@@ -1,0 +1,75 @@
+/*
+ * Copyright (c) Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package org.eclipse.inception.io.pdf;
+
+import static org.apache.uima.fit.factory.AnalysisEngineFactory.createEngineDescription;
+import static org.eclipse.inception.io.pdf.VisualPdfWriter.CAS_JSON_0_4;
+
+import org.apache.uima.analysis_engine.AnalysisEngineDescription;
+import org.apache.uima.cas.CAS;
+import org.apache.uima.resource.ResourceInitializationException;
+import org.apache.uima.resource.metadata.TypeSystemDescription;
+import org.eclipse.inception.api.format.UimaReaderWriterFormatSupport_ImplBase;
+import org.eclipse.inception.io.pdf.config.PdfFormatAutoConfiguration;
+import org.eclipse.inception.model.Project;
+
+/**
+ * Support for PDF file format.
+ * <p>
+ * This class is exposed as a Spring Component via
+ * {@link PdfFormatAutoConfiguration#pdfJsonCasFormatSupport}.
+ * </p>
+ */
+public class PdfJsonCasFormatSupport
+    extends UimaReaderWriterFormatSupport_ImplBase
+{
+    public static final String ID = "pdf2JsonCas";
+    public static final String NAME = "PDF (with embedded JSON CAS)";
+
+    @Override
+    public String getId()
+    {
+        return ID;
+    }
+
+    @Override
+    public String getName()
+    {
+        return NAME;
+    }
+
+    @Override
+    public boolean isWritable()
+    {
+        return true;
+    }
+
+    @Override
+    public AnalysisEngineDescription getWriterDescription(Project aProject,
+            TypeSystemDescription aTSD, CAS aCAS)
+        throws ResourceInitializationException
+    {
+        return createEngineDescription( //
+                VisualPdfWriter.class, aTSD, //
+                VisualPdfWriter.PARAM_EMBEDDED_CAS_FORMAT, CAS_JSON_0_4, //
+                VisualPdfWriter.PARAM_PROJECT_ID, aProject.getId());
+    }
+}

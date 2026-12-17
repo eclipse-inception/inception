@@ -2,7 +2,7 @@ NOTE: See META-INF/DEPENDENCIES-EMBEDDED.spdx.json
 
 == jsoup
 
-File: src/main/java/de/tudarmstadt/ukp/inception/io/html/dkprocore/internal/JSoupUtil.java
+File: src/main/java/org/eclipse/inception/io/html/dkprocore/internal/JSoupUtil.java
 
 The methods in this class were copied from jsoup, which is licensed under the MIT License.
 They are private in jsoup and can therefore not be called directly.

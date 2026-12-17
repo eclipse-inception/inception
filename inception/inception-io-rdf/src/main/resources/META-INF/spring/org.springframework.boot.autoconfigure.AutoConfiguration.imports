@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.io.rdf.config.RdfFormatAutoConfiguration
+org.eclipse.inception.io.rdf.config.RdfFormatAutoConfiguration

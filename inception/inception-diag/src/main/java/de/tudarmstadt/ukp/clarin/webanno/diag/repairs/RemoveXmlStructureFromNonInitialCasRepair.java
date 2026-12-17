@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.diag.repairs;
 
-import static de.tudarmstadt.ukp.inception.io.xml.dkprocore.XmlNodeUtils.removeXmlDocumentStructure;
+import static org.eclipse.inception.io.xml.dkprocore.XmlNodeUtils.removeXmlDocumentStructure;
 import static org.eclipse.inception.support.WebAnnoConst.INITIAL_CAS_PSEUDO_USER;
 
 import java.util.List;

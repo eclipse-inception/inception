@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.io.brat.config.BratAutoConfiguration
+org.eclipse.inception.io.brat.config.BratAutoConfiguration

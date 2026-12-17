@@ -20,9 +20,9 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.diag.repairs;
 
-import static de.tudarmstadt.ukp.inception.io.xml.dkprocore.XmlNodeUtils.removeXmlDocumentStructure;
-import static de.tudarmstadt.ukp.inception.io.xml.dkprocore.XmlNodeUtils.transferXmlDocumentStructure;
 import static org.apache.commons.lang3.exception.ExceptionUtils.getRootCauseMessage;
+import static org.eclipse.inception.io.xml.dkprocore.XmlNodeUtils.removeXmlDocumentStructure;
+import static org.eclipse.inception.io.xml.dkprocore.XmlNodeUtils.transferXmlDocumentStructure;
 import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 
 import java.io.IOException;

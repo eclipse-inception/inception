@@ -22,9 +22,8 @@ package de.tudarmstadt.ukp.inception.pdfeditor2.visual;
 
 import java.io.IOException;
 
+import org.eclipse.inception.io.pdf.visual.model.VModel;
 import org.eclipse.inception.support.json.JSONUtil;
-
-import de.tudarmstadt.ukp.inception.io.pdf.visual.model.VModel;
 
 public class VModelJsonSerializer
     implements VModelSerializer

@@ -10,7 +10,7 @@
       "licenseDeclared": "Apache-2.0",
       "description": "Code for calculating glyph positions, adapted from the PDFBox examples. The exact origin of each method is documented by a permalink in the source file.",
       "hasFiles": [
-        "de/tudarmstadt/ukp/inception/io/pdf/pdfbox/GlyphPositionUtils.java"
+        "org/eclipse/inception/io/pdf/pdfbox/GlyphPositionUtils.java"
       ],
       "externalRefs": [
         {

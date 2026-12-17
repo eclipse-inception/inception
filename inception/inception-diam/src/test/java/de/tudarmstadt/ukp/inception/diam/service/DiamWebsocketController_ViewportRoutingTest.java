@@ -72,6 +72,7 @@ import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.logging.Logging;
 import org.eclipse.inception.support.spring.ApplicationContextProvider;
 import org.eclipse.inception.support.test.websocket.WebSocketStompTestClient;
+import org.eclipse.inception.text.config.TextFormatsAutoConfiguration;
 import org.eclipse.inception.workload.config.WorkloadManagementAutoConfiguration;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -111,7 +112,6 @@ import org.springframework.web.socket.messaging.SessionUnsubscribeEvent;
 
 import de.tudarmstadt.ukp.clarin.webanno.diag.config.CasDoctorAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
-import de.tudarmstadt.ukp.clarin.webanno.text.config.TextFormatsAutoConfiguration;
 import de.tudarmstadt.ukp.inception.diam.messages.MViewportInit;
 import de.tudarmstadt.ukp.inception.diam.messages.MViewportUpdate;
 import de.tudarmstadt.ukp.inception.diam.model.websocket.ViewportDefinition;

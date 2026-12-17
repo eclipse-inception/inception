@@ -29,8 +29,8 @@ import java.io.InputStream;
 import org.apache.uima.UIMAException;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.text.TextFormatSupport;
 
-import de.tudarmstadt.ukp.clarin.webanno.text.TextFormatSupport;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 /**

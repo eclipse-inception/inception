@@ -53,6 +53,7 @@ import org.eclipse.inception.editor.AnnotationEditorFactory;
 import org.eclipse.inception.editor.AnnotationEditorRegistry;
 import org.eclipse.inception.editor.ContextMenuLookup;
 import org.eclipse.inception.editor.view.DocumentViewExtensionPoint;
+import org.eclipse.inception.io.xml.css.StylesheetRegistry;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
@@ -81,7 +82,6 @@ import de.tudarmstadt.ukp.inception.externaleditor.command.QueuedEditorCommandsM
 import de.tudarmstadt.ukp.inception.externaleditor.command.ScrollToCommand;
 import de.tudarmstadt.ukp.inception.externaleditor.model.AnnotationEditorProperties;
 import de.tudarmstadt.ukp.inception.externaleditor.resources.ExternalEditorJavascriptResourceReference;
-import de.tudarmstadt.ukp.inception.io.xml.css.StylesheetRegistry;
 import de.tudarmstadt.ukp.inception.preferences.ClientSideUserPreferencesProvider;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import jakarta.servlet.ServletContext;
