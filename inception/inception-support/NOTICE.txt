@@ -2,7 +2,7 @@ NOTE: See META-INF/DEPENDENCIES-EMBEDDED.spdx.json
 
 == AjaxDownloadBehavior
 
-File: src/main/java/de/tudarmstadt/ukp/inception/support/wicket/AjaxDownloadBehavior.java
+File: src/main/java/org/eclipse/inception/support/wicket/AjaxDownloadBehavior.java
 
 Source:  https://cwiki.apache.org/confluence/display/WICKET/AJAX+update+and+file+download+in+one+blow
 License: according to source, same as Wicket, so assuming Apache License 2.0
@@ -10,7 +10,7 @@ License: according to source, same as Wicket, so assuming Apache License 2.0
 
 == wicket-jquery-focus-patch.js
 
-File: src/main/java/de/tudarmstadt/ukp/inception/support/kendo/wicket-jquery-focus-patch.js
+File: src/main/java/org/eclipse/inception/support/kendo/wicket-jquery-focus-patch.js
 
 The file wicket-jquery-focus-patch.js is a stripped-down version of Apache Wicket's
 wicket-ajax-jquery.js which is licensed under the Apache License 2.0.
@@ -18,7 +18,7 @@ wicket-ajax-jquery.js which is licensed under the Apache License 2.0.
 
 == Wicketstuff jQuery UI ContextMenu template
 
-File: src/main/java/de/tudarmstadt/ukp/inception/support/wicket/ContextMenu.html
+File: src/main/java/org/eclipse/inception/support/wicket/ContextMenu.html
 
 Modified copy of the ContextMenu.html template of Wicketstuff jQuery UI, which is licensed under
 the Apache License 2.0.
@@ -29,7 +29,7 @@ Version:         10.11.0
 
 == Trie.java
 
-File: src/main/java/de/tudarmstadt/ukp/inception/support/text/Trie.java
+File: src/main/java/org/eclipse/inception/support/text/Trie.java
 
 Copyright 2009 Richard Eckart de Castilho
 Copyright 2012 Ubiquitous Knowledge Processing (UKP) Lab, Technische Universität Darmstadt

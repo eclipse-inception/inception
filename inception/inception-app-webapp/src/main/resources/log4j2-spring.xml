@@ -98,7 +98,7 @@
     <SpringProfile name="cli">
       <Logger name="inception.cli" level="INFO"/>
       <Logger name="inception.boot" level="WARN"/>
-      <Logger name="de.tudarmstadt.ukp.inception.support.spring.DatabaseInfoService" level="WARN"/>
+      <Logger name="org.eclipse.inception.support.spring.DatabaseInfoService" level="WARN"/>
       <Logger name="de.tudarmstadt.ukp.inception.app.config.InceptionApplicationContextInitializer" level="WARN"/>
       <!-- Silence routine framework noise that surfaces on every CLI invocation -->
       <Logger name="liquibase" level="ERROR"/>
