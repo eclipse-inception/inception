@@ -22,13 +22,13 @@ package de.tudarmstadt.ukp.inception.annotation.layer.chain.log;
 
 import java.io.IOException;
 
+import org.eclipse.inception.log.adapter.EventLoggingAdapter;
+import org.eclipse.inception.log.model.AnnotationDetails;
+import org.eclipse.inception.log.model.ChainLinkDetails;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.springframework.stereotype.Component;
 
 import de.tudarmstadt.ukp.inception.annotation.layer.chain.api.event.ChainLinkEvent;
-import de.tudarmstadt.ukp.inception.log.adapter.EventLoggingAdapter;
-import de.tudarmstadt.ukp.inception.log.model.AnnotationDetails;
-import de.tudarmstadt.ukp.inception.log.model.ChainLinkDetails;
 
 @Component
 public class ChainLinkEventAdapter

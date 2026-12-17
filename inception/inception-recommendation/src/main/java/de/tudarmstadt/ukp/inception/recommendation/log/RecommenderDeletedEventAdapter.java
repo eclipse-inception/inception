@@ -20,7 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.log;
 
-import de.tudarmstadt.ukp.inception.log.adapter.EventLoggingAdapter;
+import org.eclipse.inception.log.adapter.EventLoggingAdapter;
+
 import de.tudarmstadt.ukp.inception.recommendation.config.RecommenderServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.recommendation.event.RecommenderDeletedEvent;
 

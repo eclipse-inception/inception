@@ -40,6 +40,7 @@ import java.util.zip.ZipFile;
 
 import javax.sql.DataSource;
 
+import org.eclipse.inception.log.EventLoggingListener;
 import org.eclipse.inception.support.logging.Logging;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -70,7 +71,6 @@ import de.tudarmstadt.ukp.inception.app.config.InceptionApplicationContextInitia
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.documents.cli.RebuildStateUpdatedFieldsCliCommand;
-import de.tudarmstadt.ukp.inception.log.EventLoggingListener;
 import de.tudarmstadt.ukp.inception.log.api.EventRepository;
 import de.tudarmstadt.ukp.inception.log.api.model.LoggedEvent;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;

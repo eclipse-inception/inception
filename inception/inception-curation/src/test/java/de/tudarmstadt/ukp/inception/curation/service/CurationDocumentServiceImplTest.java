@@ -47,6 +47,7 @@ import static org.mockito.Mockito.when;
 import java.nio.file.Path;
 
 import org.apache.uima.util.CasCreationUtils;
+import org.eclipse.inception.log.config.EventLoggingAutoConfiguration;
 import org.eclipse.inception.security.config.SecurityAutoConfiguration;
 import org.eclipse.inception.security.model.User;
 import org.junit.jupiter.api.BeforeEach;
@@ -83,7 +84,6 @@ import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.config.DocumentServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.event.DocumentStateChangedEvent;
-import de.tudarmstadt.ukp.inception.log.config.EventLoggingAutoConfiguration;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.config.AnnotationSchemaServiceAutoConfiguration;
 
