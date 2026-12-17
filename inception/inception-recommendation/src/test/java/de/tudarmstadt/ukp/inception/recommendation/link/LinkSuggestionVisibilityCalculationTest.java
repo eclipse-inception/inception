@@ -37,6 +37,8 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.fit.factory.CasFactory;
 import org.apache.uima.fit.factory.TypeSystemDescriptionFactory;
 import org.apache.uima.resource.metadata.impl.TypeSystemDescription_impl;
+import org.eclipse.inception.annotation.feature.link.LinkFeatureSupport;
+import org.eclipse.inception.annotation.feature.link.recommender.LinkSuggestionSupport;
 import org.eclipse.inception.annotation.layer.behaviors.LayerBehaviorRegistry;
 import org.eclipse.inception.annotation.layer.span.SpanLayerSupportImpl;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
@@ -52,8 +54,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
-import de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureSupport;
-import de.tudarmstadt.ukp.inception.annotation.feature.link.recommender.LinkSuggestionSupport;
 import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.LinkPosition;

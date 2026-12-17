@@ -20,8 +20,6 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.api.annotation.util;
 
-import static de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureSupport.FEATURE_NAME_ROLE;
-import static de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureSupport.FEATURE_NAME_TARGET;
 import static java.util.Arrays.asList;
 import static java.util.Optional.empty;
 import static org.apache.commons.lang3.StringUtils.removeEnd;
@@ -32,6 +30,8 @@ import static org.apache.uima.cas.CAS.TYPE_NAME_DOCUMENT_ANNOTATION;
 import static org.apache.uima.cas.CAS.TYPE_NAME_STRING_ARRAY;
 import static org.apache.uima.cas.CAS.TYPE_NAME_TOP;
 import static org.apache.uima.fit.util.FSUtil.isMultiValuedFeature;
+import static org.eclipse.inception.annotation.feature.link.LinkFeatureSupport.FEATURE_NAME_ROLE;
+import static org.eclipse.inception.annotation.feature.link.LinkFeatureSupport.FEATURE_NAME_TARGET;
 import static org.eclipse.inception.annotation.layer.chain.api.ChainLayerSupport.FEATURE_NAME_FIRST;
 import static org.eclipse.inception.annotation.layer.chain.api.ChainLayerSupport.FEATURE_NAME_NEXT;
 import static org.eclipse.inception.annotation.layer.chain.api.ChainLayerSupport.TYPE_SUFFIX_CHAIN;

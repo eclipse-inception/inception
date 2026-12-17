@@ -37,6 +37,8 @@ import org.apache.uima.resource.metadata.FeatureDescription;
 import org.apache.uima.resource.metadata.TypeDescription;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
 import org.apache.uima.resource.metadata.impl.TypeSystemDescription_impl;
+import org.eclipse.inception.annotation.feature.multistring.MultiValueStringFeatureSupport;
+import org.eclipse.inception.annotation.feature.string.StringFeatureSupport;
 import org.eclipse.inception.annotation.layer.document.api.DocumentMetadataLayerAdapter;
 import org.eclipse.inception.annotation.layer.document.api.DocumentMetadataLayerTraits;
 import org.eclipse.inception.annotation.layer.document.recommender.MetadataSuggestionSupport;
@@ -52,8 +54,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
 
-import de.tudarmstadt.ukp.inception.annotation.feature.multistring.MultiValueStringFeatureSupport;
-import de.tudarmstadt.ukp.inception.annotation.feature.string.StringFeatureSupport;
 import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion;

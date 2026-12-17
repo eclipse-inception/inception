@@ -70,6 +70,7 @@ import org.apache.wicket.model.StringResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.annotation.events.AnnotationEvent;
 import org.eclipse.inception.annotation.events.BulkAnnotationEvent;
+import org.eclipse.inception.annotation.feature.link.LinkFeatureDeletedEvent;
 import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
 import org.eclipse.inception.annotation.layer.span.api.SpanAdapter;
 import org.eclipse.inception.api.annotation.config.KeyBindingsProperties;
@@ -104,7 +105,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.wicketstuff.event.annotation.OnEvent;
 
-import de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureDeletedEvent;
 import de.tudarmstadt.ukp.inception.diam.editing.AnnotationEditingService;
 import de.tudarmstadt.ukp.inception.diam.editing.PartialDeleteException;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
