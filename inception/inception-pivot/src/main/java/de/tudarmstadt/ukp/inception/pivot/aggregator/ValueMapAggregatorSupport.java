@@ -36,6 +36,18 @@ import de.tudarmstadt.ukp.inception.pivot.table.CompoundKey;
 public class ValueMapAggregatorSupport
     implements AggregatorSupport
 {
+    /**
+     * The id is persisted in pivot report definitions (in the database and in project exports) and
+     * can therefore not be changed, not even when the class is renamed or moved to another package.
+     */
+    public static final String ID = "de.tudarmstadt.ukp.inception.pivot.aggregator.ValueMapAggregatorSupport";
+
+    @Override
+    public String getId()
+    {
+        return ID;
+    }
+
     @SuppressWarnings("rawtypes")
     @Override
     public boolean accepts(List<Extractor> aContext)

@@ -16,7 +16,7 @@
 <!--     <Logger name="de.tudarmstadt.ukp.clarin.webanno.security.ExtensiblePermissionEvaluator" level="TRACE"/> -->
 <!--     <Logger name="org.springframework.security" level="TRACE" /> -->
 <!--     <Logger name="org.springframework.security.authorization" level="TRACE" /> -->
-<!--     <Logger name="de.tudarmstadt.ukp.inception.support.test.websocket" level="TRACE" /> -->
+<!--     <Logger name="org.eclipse.inception.support.test.websocket" level="TRACE" /> -->
 <!--     <Logger name="de.tudarmstadt.ukp.inception.assistant" level="TRACE"/> -->
 
     <Root level="WARN">

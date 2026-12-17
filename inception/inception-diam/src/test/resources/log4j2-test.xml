@@ -7,7 +7,7 @@
   </Appenders>
 
   <Loggers>
-<!--     <Logger name="de.tudarmstadt.ukp.inception.support.test.websocket" level="TRACE" /> -->
+<!--     <Logger name="org.eclipse.inception.support.test.websocket" level="TRACE" /> -->
 <!--     <Logger name="de.tudarmstadt.ukp.inception.diam" level="TRACE"/> -->
 <!--     <Logger name="org.springframework.messaging" level="TRACE"/>  -->
 <!--     <Logger name="org.springframework.web.socket" level="TRACE"/> -->

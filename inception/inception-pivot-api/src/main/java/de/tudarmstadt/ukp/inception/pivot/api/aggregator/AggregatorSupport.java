@@ -29,11 +29,13 @@ import de.tudarmstadt.ukp.inception.support.extensionpoint.Extension;
 public interface AggregatorSupport
     extends Extension<List<Extractor>>
 {
+    /**
+     * The id is persisted in pivot report definitions (in the database and in project exports).
+     * Implementations must return a fixed string that never changes, not a value derived from the
+     * class name, which would change when the class is renamed or moved to another package.
+     */
     @Override
-    default String getId()
-    {
-        return getClass().getName();
-    }
+    String getId();
 
     Aggregator<?, ?> createAggregator();
 
