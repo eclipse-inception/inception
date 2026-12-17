@@ -38,6 +38,7 @@ import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.eclipse.inception.security.Realm;
 import org.eclipse.inception.security.UserDao;
+import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.context.event.EventListener;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -48,7 +49,6 @@ import de.tudarmstadt.ukp.inception.project.api.event.BeforeProjectRemovedEvent;
 import de.tudarmstadt.ukp.inception.sharing.config.InviteServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.sharing.config.InviteServiceProperties;
 import de.tudarmstadt.ukp.inception.sharing.model.ProjectInvite;
-import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 

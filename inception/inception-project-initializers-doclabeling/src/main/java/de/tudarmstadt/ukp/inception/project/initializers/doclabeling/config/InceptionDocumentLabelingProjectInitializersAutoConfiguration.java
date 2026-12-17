@@ -20,6 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.project.initializers.doclabeling.config;
 
+import org.eclipse.inception.workload.matrix.MatrixWorkloadExtension;
+import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.context.annotation.Bean;
@@ -33,8 +35,6 @@ import de.tudarmstadt.ukp.inception.project.initializers.doclabeling.BasicDocume
 import de.tudarmstadt.ukp.inception.project.initializers.doclabeling.BasicDocumentLabelTagSetInitializer;
 import de.tudarmstadt.ukp.inception.project.initializers.doclabeling.BasicDocumentLabelingProjectInitializer;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.workload.matrix.MatrixWorkloadExtension;
-import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;
 
 @AutoConfigureAfter({ DocumentMetadataLayerSupportAutoConfiguration.class })
 @Configuration

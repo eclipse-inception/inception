@@ -34,6 +34,7 @@ import org.apache.wicket.Page;
 import org.apache.wicket.RestartResponseException;
 import org.apache.wicket.Session;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
+import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationSet;
@@ -46,7 +47,6 @@ import de.tudarmstadt.ukp.inception.curation.service.CurationMergeMode;
 import de.tudarmstadt.ukp.inception.curation.service.DocumentNotCuratableException;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
-import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;
 
 public interface CuratableDocumentPage
 {

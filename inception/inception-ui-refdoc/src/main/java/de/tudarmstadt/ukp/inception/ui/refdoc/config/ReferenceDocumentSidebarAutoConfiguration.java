@@ -20,6 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.ui.refdoc.config;
 
+import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Bean;
@@ -27,7 +28,6 @@ import org.springframework.context.annotation.Configuration;
 
 import de.tudarmstadt.ukp.inception.ui.refdoc.ReferenceDocumentNavigatorActionBarExtension;
 import de.tudarmstadt.ukp.inception.ui.refdoc.ReferenceDocumentSidebarFactory;
-import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;
 
 @ConditionalOnWebApplication
 @Configuration

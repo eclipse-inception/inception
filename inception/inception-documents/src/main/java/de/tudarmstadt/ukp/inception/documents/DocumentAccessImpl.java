@@ -38,6 +38,7 @@ import java.util.function.Supplier;
 import org.apache.commons.lang3.StringUtils;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
+import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
@@ -53,7 +54,6 @@ import de.tudarmstadt.ukp.inception.documents.api.DocumentAccess;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.config.DocumentServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;
 import jakarta.persistence.NoResultException;
 
 /**

@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.workload.project.config.WorkloadUiAutoConfiguration
+org.eclipse.inception.workload.project.config.WorkloadUiAutoConfiguration

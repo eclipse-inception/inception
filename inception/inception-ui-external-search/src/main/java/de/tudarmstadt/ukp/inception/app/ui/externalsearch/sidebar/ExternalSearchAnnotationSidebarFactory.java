@@ -22,6 +22,7 @@ package de.tudarmstadt.ukp.inception.app.ui.externalsearch.sidebar;
 
 import org.apache.wicket.Component;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.core.annotation.Order;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.image.Icon;
@@ -33,7 +34,6 @@ import de.tudarmstadt.ukp.inception.app.ui.externalsearch.config.ExternalSearchU
 import de.tudarmstadt.ukp.inception.externalsearch.ExternalSearchService;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorViewState;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.SidebarContext;
-import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;
 
 /**
  * Sidebar to access the external search on the annotation page.

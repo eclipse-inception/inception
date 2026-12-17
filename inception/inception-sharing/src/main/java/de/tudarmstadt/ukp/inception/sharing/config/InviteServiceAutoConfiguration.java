@@ -23,6 +23,7 @@ package de.tudarmstadt.ukp.inception.sharing.config;
 import static org.eclipse.inception.security.UserDao.SPEL_IS_ADMIN_ACCOUNT_RECOVERY_MODE;
 
 import org.eclipse.inception.security.UserDao;
+import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -34,7 +35,6 @@ import de.tudarmstadt.ukp.inception.sharing.InviteServiceImpl;
 import de.tudarmstadt.ukp.inception.sharing.project.InviteProjectSettingsPanelFactory;
 import de.tudarmstadt.ukp.inception.sharing.project.ProjectSharingMenuItem;
 import de.tudarmstadt.ukp.inception.sharing.project.exporters.ProjectInviteExporter;
-import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 

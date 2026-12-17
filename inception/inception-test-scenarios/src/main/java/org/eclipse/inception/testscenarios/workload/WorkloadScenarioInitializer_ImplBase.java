@@ -41,6 +41,7 @@ import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.testscenarios.accounts.ScenarioAccountService;
 import org.eclipse.inception.testscenarios.curation.CurationScenarioInitializer_ImplBase;
 import org.eclipse.inception.testscenarios.recommender.RecommenderScenarioInitializer;
+import org.eclipse.inception.workload.model.WorkloadManagementService;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
@@ -50,7 +51,6 @@ import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;
 
 /**
  * A project under a given workload manager, with one annotator part-way through the first of two

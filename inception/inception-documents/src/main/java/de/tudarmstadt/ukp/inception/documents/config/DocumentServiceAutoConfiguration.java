@@ -24,6 +24,7 @@ import java.util.List;
 
 import org.eclipse.inception.log.api.EventRepository;
 import org.eclipse.inception.security.UserDao;
+import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
@@ -47,7 +48,6 @@ import de.tudarmstadt.ukp.inception.documents.cli.StateUpdatedFieldsMigration;
 import de.tudarmstadt.ukp.inception.documents.exporters.CrossDocumentExporterRegistryImpl;
 import de.tudarmstadt.ukp.inception.documents.exporters.SourceDocumentExporter;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 

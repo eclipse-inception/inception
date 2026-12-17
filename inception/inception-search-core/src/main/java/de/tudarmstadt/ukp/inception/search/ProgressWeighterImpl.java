@@ -25,13 +25,13 @@ import java.util.Map;
 
 import org.apache.uima.jcas.cas.TOP;
 import org.eclipse.inception.security.model.User;
+import org.eclipse.inception.workload.api.ProgressMetric;
+import org.eclipse.inception.workload.api.ProgressWeighter;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.AnnotationLayer;
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.workload.api.ProgressMetric;
-import de.tudarmstadt.ukp.inception.workload.api.ProgressWeighter;
 
 /**
  * Bridges the workload progress chart to the search index. Currently supports

@@ -7,7 +7,7 @@
   </Appenders>
 
   <Loggers>
-    <Logger name="de.tudarmstadt.ukp.inception.workload.matrix" level="WARN" /> 
+    <Logger name="org.eclipse.inception.workload.matrix" level="WARN" /> 
   
     <Root level="WARN">
       <AppenderRef ref="ConsoleAppender" />

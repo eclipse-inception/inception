@@ -41,6 +41,7 @@ import org.eclipse.inception.testscenarios.urlfragment.UrlFragmentScenarioInitia
 import org.eclipse.inception.testscenarios.userguide.UserGuideScenarioInitializer;
 import org.eclipse.inception.testscenarios.workload.DynamicWorkloadScenarioInitializer;
 import org.eclipse.inception.testscenarios.workload.MatrixWorkloadScenarioInitializer;
+import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
@@ -53,7 +54,6 @@ import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.project.initializers.doclabeling.BasicDocumentLabelLayerInitializer;
 import de.tudarmstadt.ukp.inception.project.initializers.doclabeling.config.InceptionDocumentLabelingProjectInitializersAutoConfiguration;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
-import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;
 
 /**
  * Project initializers that exist purely to set up reproducible test scenarios.

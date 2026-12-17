@@ -20,6 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.app.ui.externalsearch.config;
 
+import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
@@ -35,7 +36,6 @@ import de.tudarmstadt.ukp.inception.app.ui.externalsearch.utils.DocumentImporter
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.externalsearch.ExternalSearchService;
 import de.tudarmstadt.ukp.inception.externalsearch.config.ExternalSearchAutoConfiguration;
-import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;
 
 /**
  * Provides all UI-level Spring beans for the external search functionality.

@@ -20,6 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.documents;
 
+import org.eclipse.inception.workload.task.UpdateProjectStateTask;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
@@ -28,7 +29,6 @@ import de.tudarmstadt.ukp.inception.documents.event.AfterDocumentCreatedEvent;
 import de.tudarmstadt.ukp.inception.documents.event.BeforeDocumentRemovedEvent;
 import de.tudarmstadt.ukp.inception.documents.event.DocumentStateChangedEvent;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
-import de.tudarmstadt.ukp.inception.workload.task.UpdateProjectStateTask;
 
 /**
  * Watches the document state in of projects using matrix workload.

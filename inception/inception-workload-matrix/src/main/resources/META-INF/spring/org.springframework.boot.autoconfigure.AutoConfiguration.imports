@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.workload.matrix.config.MatrixWorkloadManagerAutoConfiguration
+org.eclipse.inception.workload.matrix.config.MatrixWorkloadManagerAutoConfiguration

@@ -88,6 +88,7 @@ import org.eclipse.inception.support.spring.ApplicationEventPublisherHolder;
 import org.eclipse.inception.support.uima.ICasUtil;
 import org.eclipse.inception.support.uima.Range;
 import org.eclipse.inception.support.wicket.AjaxDownloadLink;
+import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.AccessDeniedException;
@@ -128,7 +129,6 @@ import de.tudarmstadt.ukp.inception.search.SearchResult;
 import de.tudarmstadt.ukp.inception.search.SearchService;
 import de.tudarmstadt.ukp.inception.search.config.SearchProperties;
 import de.tudarmstadt.ukp.inception.search.event.SearchQueryEvent;
-import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;
 
 public class SearchAnnotationSidebar
     extends AnnotationSidebar_ImplBase

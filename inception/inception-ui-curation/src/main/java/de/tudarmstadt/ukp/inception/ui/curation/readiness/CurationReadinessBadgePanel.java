@@ -32,11 +32,11 @@ import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.workload.extension.CurationReadinessWarning;
+import org.eclipse.inception.workload.extension.WorkloadManagerExtension;
+import org.eclipse.inception.workload.model.WorkloadManagementService;
 
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
-import de.tudarmstadt.ukp.inception.workload.extension.CurationReadinessWarning;
-import de.tudarmstadt.ukp.inception.workload.extension.WorkloadManagerExtension;
-import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;
 
 /**
  * A compact badge warning the curator that the workload manager would not consider the current
