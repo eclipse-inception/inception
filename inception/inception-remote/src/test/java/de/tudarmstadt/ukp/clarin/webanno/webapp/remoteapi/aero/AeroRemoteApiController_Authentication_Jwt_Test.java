@@ -87,6 +87,7 @@ import io.jsonwebtoken.Jwts;
                 SearchServiceAutoConfiguration.class, //
                 WicketAutoConfiguration.class })
 @EntityScan({ //
+        "org.eclipse.inception", //
         "de.tudarmstadt.ukp.inception", //
         "de.tudarmstadt.ukp.clarin.webanno" })
 @TestMethodOrder(MethodOrderer.MethodName.class)

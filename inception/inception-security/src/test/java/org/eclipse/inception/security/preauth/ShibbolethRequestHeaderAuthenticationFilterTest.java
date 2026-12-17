@@ -67,7 +67,7 @@ import org.springframework.transaction.annotation.Transactional;
         SecurityAutoConfiguration.class, //
         InceptionSecurityAutoConfiguration.class })
 @EntityScan(basePackages = { //
-        "de.tudarmstadt.ukp.clarin.webanno.security.model" })
+        "org.eclipse.inception.security.model" })
 class ShibbolethRequestHeaderAuthenticationFilterTest
 {
     private static final String USERNAME = "ThatGuy";

@@ -76,6 +76,7 @@ import de.tudarmstadt.ukp.inception.search.config.SearchServiceAutoConfiguration
         exclude = { //
                 SearchServiceAutoConfiguration.class })
 @EntityScan({ //
+        "org.eclipse.inception", //
         "de.tudarmstadt.ukp.inception", //
         "de.tudarmstadt.ukp.clarin.webanno" })
 @DirtiesContext(classMode = ClassMode.BEFORE_EACH_TEST_METHOD)

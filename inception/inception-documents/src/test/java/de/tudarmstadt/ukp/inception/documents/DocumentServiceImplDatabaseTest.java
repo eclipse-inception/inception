@@ -80,7 +80,7 @@ import jakarta.persistence.EntityManager;
         properties = { "spring.main.banner-mode=off" })
 @EntityScan({ //
         "de.tudarmstadt.ukp.clarin.webanno.model", //
-        "de.tudarmstadt.ukp.clarin.webanno.security.model" })
+        "org.eclipse.inception.security.model" })
 class DocumentServiceImplDatabaseTest
 {
     private @Autowired TestEntityManager testEntityManager;

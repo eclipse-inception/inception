@@ -205,7 +205,7 @@ class ReportServiceImplIntegrationTest
     @SpringBootConfiguration
     @EntityScan(basePackages = { //
             "de.tudarmstadt.ukp.inception.pivot.api.model", //
-            "de.tudarmstadt.ukp.clarin.webanno.security.model", //
+            "org.eclipse.inception.security.model", //
             "de.tudarmstadt.ukp.clarin.webanno.model" })
     @EnableAutoConfiguration
     public static class SpringConfig

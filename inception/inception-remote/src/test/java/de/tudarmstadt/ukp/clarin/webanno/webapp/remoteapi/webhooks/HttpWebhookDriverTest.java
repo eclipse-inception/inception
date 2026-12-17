@@ -98,6 +98,7 @@ import de.tudarmstadt.ukp.clarin.webanno.webapp.remoteapi.webhooks.json.ProjectS
                 RemoteApiAutoConfiguration.class, //
                 TestService.class })
 @EntityScan({ //
+        "org.eclipse.inception", //
         "de.tudarmstadt.ukp.inception", //
         "de.tudarmstadt.ukp.clarin.webanno" })
 @Disabled("Should not call badssl.com during automated testing")

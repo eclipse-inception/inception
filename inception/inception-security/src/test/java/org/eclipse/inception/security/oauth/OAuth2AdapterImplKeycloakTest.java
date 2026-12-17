@@ -87,7 +87,7 @@ import dasniko.testcontainers.keycloak.KeycloakContainer;
         SecurityAutoConfiguration.class, //
         InceptionSecurityAutoConfiguration.class })
 @EntityScan(basePackages = { //
-        "de.tudarmstadt.ukp.clarin.webanno.security.model" })
+        "org.eclipse.inception.security.model" })
 class OAuth2AdapterImplKeycloakTest
 {
     private static final String REALM = "inception-security-test";

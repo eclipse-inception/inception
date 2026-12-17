@@ -156,7 +156,7 @@ import jakarta.persistence.EntityManager;
 @EntityScan({ //
         "de.tudarmstadt.ukp.inception.preferences.model", //
         "de.tudarmstadt.ukp.clarin.webanno.model", //
-        "de.tudarmstadt.ukp.clarin.webanno.security.model", //
+        "org.eclipse.inception.security.model", //
         "de.tudarmstadt.ukp.inception.log.model" })
 public class DiamWebsocketController_ViewportRoutingTest
 {

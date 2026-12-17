@@ -116,7 +116,7 @@ import jakarta.persistence.EntityManager;
         DocumentServiceAutoConfiguration.class })
 @EntityScan({ //
         "de.tudarmstadt.ukp.clarin.webanno.model", //
-        "de.tudarmstadt.ukp.clarin.webanno.security.model" })
+        "org.eclipse.inception.security.model" })
 class AssistantServiceImplTest
 {
     private static final Logger LOG = getLogger(lookup().lookupClass());

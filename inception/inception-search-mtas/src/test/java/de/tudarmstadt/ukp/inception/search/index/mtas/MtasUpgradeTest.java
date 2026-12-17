@@ -94,7 +94,7 @@ import de.tudarmstadt.ukp.inception.search.index.IndexRebuildRequiredException;
                 SecurityAutoConfiguration.class, //
                 SearchServiceAutoConfiguration.class })
 @EntityScan({ //
-        "de.tudarmstadt.ukp.clarin.webanno.security.model", //
+        "org.eclipse.inception.security.model", //
         "de.tudarmstadt.ukp.inception.preferences.model", //
         "de.tudarmstadt.ukp.inception.kb.model", //
         "de.tudarmstadt.ukp.clarin.webanno.model" })

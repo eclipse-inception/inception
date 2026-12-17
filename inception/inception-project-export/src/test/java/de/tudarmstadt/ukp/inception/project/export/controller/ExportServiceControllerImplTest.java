@@ -103,7 +103,7 @@ import jakarta.persistence.EntityManager;
         DocumentImportExportServiceAutoConfiguration.class })
 @EntityScan({ //
         "de.tudarmstadt.ukp.clarin.webanno.model", //
-        "de.tudarmstadt.ukp.clarin.webanno.security.model", //
+        "org.eclipse.inception.security.model", //
         "de.tudarmstadt.ukp.inception.log.model" })
 class ExportServiceControllerImplTest
 {

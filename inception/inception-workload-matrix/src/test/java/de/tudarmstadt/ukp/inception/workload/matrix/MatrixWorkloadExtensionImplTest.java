@@ -82,6 +82,7 @@ import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;
                 "spring.main.banner-mode=off", //
                 "workload.matrix.enabled=true" })
 @EntityScan({ //
+        "org.eclipse.inception", //
         "de.tudarmstadt.ukp.inception", //
         "de.tudarmstadt.ukp.clarin.webanno" })
 @Import({ //

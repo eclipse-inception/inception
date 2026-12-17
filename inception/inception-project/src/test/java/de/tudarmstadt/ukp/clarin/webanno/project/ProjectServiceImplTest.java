@@ -68,7 +68,7 @@ import de.tudarmstadt.ukp.inception.project.api.ProjectService;
         SecurityAutoConfiguration.class })
 @EntityScan(basePackages = { "de.tudarmstadt.ukp.clarin.webanno.project",
         "de.tudarmstadt.ukp.clarin.webanno.model",
-        "de.tudarmstadt.ukp.clarin.webanno.security.model" })
+        "org.eclipse.inception.security.model" })
 public class ProjectServiceImplTest
 {
     @TempDir

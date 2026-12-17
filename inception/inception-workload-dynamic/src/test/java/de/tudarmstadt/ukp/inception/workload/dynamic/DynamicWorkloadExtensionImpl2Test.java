@@ -100,6 +100,7 @@ import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;
                 "workload.dynamic.enabled=true" })
 @AutoConfigureTestDatabase(replace = Replace.AUTO_CONFIGURED)
 @EntityScan({ //
+        "org.eclipse.inception", //
         "de.tudarmstadt.ukp.inception", //
         "de.tudarmstadt.ukp.clarin.webanno" })
 @Import({ //

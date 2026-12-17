@@ -73,7 +73,7 @@ import de.tudarmstadt.ukp.inception.schema.exporters.AnnotationDocumentExporter;
                 "spring.main.banner-mode=off", //
                 "workload.matrix.enabled=true" })
 @EntityScan({ //
-        "de.tudarmstadt.ukp.clarin.webanno.security.model", //
+        "org.eclipse.inception.security.model", //
         "de.tudarmstadt.ukp.clarin.webanno.model" })
 @Import({ //
         EventLoggingAutoConfiguration.class, //

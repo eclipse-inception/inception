@@ -76,7 +76,7 @@ import net.minidev.json.JSONArray;
         SecurityAutoConfiguration.class, //
         InceptionSecurityAutoConfiguration.class })
 @EntityScan(basePackages = { //
-        "de.tudarmstadt.ukp.clarin.webanno.security.model" })
+        "org.eclipse.inception.security.model" })
 class OAuth2AdapterImplTest
 {
     private static final String USERNAME = "ThatGuy";

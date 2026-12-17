@@ -77,6 +77,7 @@ import jakarta.persistence.EntityManager;
         properties = { //
                 "spring.main.banner-mode=off" })
 @EntityScan({ //
+        "org.eclipse.inception", //
         "de.tudarmstadt.ukp.inception", //
         "de.tudarmstadt.ukp.clarin.webanno" })
 @Import({ //

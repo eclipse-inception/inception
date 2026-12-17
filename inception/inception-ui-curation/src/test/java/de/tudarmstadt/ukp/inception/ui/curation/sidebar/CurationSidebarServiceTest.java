@@ -64,7 +64,7 @@ import de.tudarmstadt.ukp.inception.project.api.ProjectService;
         "de.tudarmstadt.ukp.inception.curation", //
         "de.tudarmstadt.ukp.inception.preferences.model", //
         "de.tudarmstadt.ukp.clarin.webanno.model", //
-        "de.tudarmstadt.ukp.clarin.webanno.security.model" })
+        "org.eclipse.inception.security.model" })
 public class CurationSidebarServiceTest
 {
     private static final String KEVIN = "kevin";

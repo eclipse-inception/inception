@@ -125,7 +125,7 @@ import de.tudarmstadt.ukp.inception.schema.config.AnnotationSchemaServiceAutoCon
 @Transactional(propagation = Propagation.NEVER)
 @EntityScan({ //
         "de.tudarmstadt.ukp.clarin.webanno.model", //
-        "de.tudarmstadt.ukp.clarin.webanno.security.model", //
+        "org.eclipse.inception.security.model", //
         "de.tudarmstadt.ukp.inception.preferences.model", //
         "de.tudarmstadt.ukp.inception.curation.model" })
 @Import({ //

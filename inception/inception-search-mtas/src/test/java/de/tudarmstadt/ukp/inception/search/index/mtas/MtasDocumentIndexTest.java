@@ -126,7 +126,7 @@ import de.tudarmstadt.ukp.inception.search.model.Index;
         "de.tudarmstadt.ukp.clarin.webanno.model", //
         "de.tudarmstadt.ukp.inception.search.model", //
         "de.tudarmstadt.ukp.inception.kb.model", //
-        "de.tudarmstadt.ukp.clarin.webanno.security.model", //
+        "org.eclipse.inception.security.model", //
         "de.tudarmstadt.ukp.inception.preferences.model" })
 @TestMethodOrder(MethodOrderer.MethodName.class)
 @DataJpaTest( //

@@ -100,6 +100,7 @@ import de.tudarmstadt.ukp.inception.project.api.event.ProjectStateChangedEvent;
                 RemoteApiAutoConfiguration.class, //
                 TestService.class })
 @EntityScan({ //
+        "org.eclipse.inception", //
         "de.tudarmstadt.ukp.inception", //
         "de.tudarmstadt.ukp.clarin.webanno" })
 @AutoConfigureTestRestTemplate

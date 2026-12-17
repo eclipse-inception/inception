@@ -61,7 +61,7 @@ import org.springframework.test.annotation.DirtiesContext.ClassMode;
 @ImportAutoConfiguration( //
         classes = { SecurityAutoConfiguration.class })
 @EntityScan({ //
-        "de.tudarmstadt.ukp.clarin.webanno.security.model" })
+        "org.eclipse.inception.security.model" })
 @DirtiesContext(classMode = ClassMode.BEFORE_EACH_TEST_METHOD)
 class UserDaoImplTest
 {

@@ -93,7 +93,7 @@ import de.tudarmstadt.ukp.inception.schema.config.AnnotationSchemaServiceAutoCon
                 "spring.main.banner-mode=off" })
 @EntityScan({ //
         "de.tudarmstadt.ukp.clarin.webanno.model", //
-        "de.tudarmstadt.ukp.clarin.webanno.security.model" })
+        "org.eclipse.inception.security.model" })
 @Import({ //
         EventLoggingAutoConfiguration.class, //
         ConstraintsServiceAutoConfiguration.class, //

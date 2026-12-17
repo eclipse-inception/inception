@@ -20,6 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception;
 
+import static de.tudarmstadt.ukp.inception.INCEpTION.ECLIPSE_BASE_PACKAGE;
 import static de.tudarmstadt.ukp.inception.INCEpTION.INCEPTION_BASE_PACKAGE;
 import static de.tudarmstadt.ukp.inception.INCEpTION.WEBANNO_BASE_PACKAGE;
 import static org.apache.uima.cas.impl.CASImpl.ALWAYS_HOLD_ONTO_FSS;
@@ -57,15 +58,17 @@ import de.tudarmstadt.ukp.inception.app.config.InceptionBanner;
  */
 // @formatter:off
 @SpringBootApplication(
-        scanBasePackages = { INCEPTION_BASE_PACKAGE, WEBANNO_BASE_PACKAGE })
-@AutoConfigurationPackage(basePackages = { INCEPTION_BASE_PACKAGE, WEBANNO_BASE_PACKAGE })
-@EntityScan(basePackages = { INCEPTION_BASE_PACKAGE, WEBANNO_BASE_PACKAGE })
+        scanBasePackages = { ECLIPSE_BASE_PACKAGE, INCEPTION_BASE_PACKAGE, WEBANNO_BASE_PACKAGE })
+@AutoConfigurationPackage(
+        basePackages = { ECLIPSE_BASE_PACKAGE, INCEPTION_BASE_PACKAGE, WEBANNO_BASE_PACKAGE })
+@EntityScan(basePackages = { ECLIPSE_BASE_PACKAGE, INCEPTION_BASE_PACKAGE, WEBANNO_BASE_PACKAGE })
 @EnableAsync
 @EnableMethodSecurity(prePostEnabled = true)
 //@formatter:on
 public class INCEpTION
     extends SpringBootServletInitializer
 {
+    static final String ECLIPSE_BASE_PACKAGE = "org.eclipse.inception";
     static final String INCEPTION_BASE_PACKAGE = "de.tudarmstadt.ukp.inception";
     static final String WEBANNO_BASE_PACKAGE = "de.tudarmstadt.ukp.clarin.webanno";
 

@@ -13,7 +13,7 @@
 <!--     If there are exceptions during authorization, increase the StompSubProtocolHandler log level! -->
 <!--     <Logger name="org.springframework.web.socket.messaging" level="TRACE"/> -->
 <!--     <Logger name="org.springframework.security.messaging" level="TRACE"/> -->
-<!--     <Logger name="de.tudarmstadt.ukp.clarin.webanno.security.ExtensiblePermissionEvaluator" level="TRACE"/> -->
+<!--     <Logger name="org.eclipse.inception.security.ExtensiblePermissionEvaluator" level="TRACE"/> -->
 <!--     <Logger name="org.springframework.security" level="TRACE" /> -->
 <!--     <Logger name="org.springframework.security.authorization" level="TRACE" /> -->
 <!--     <Logger name="org.eclipse.inception.support.test.websocket" level="TRACE" /> -->
