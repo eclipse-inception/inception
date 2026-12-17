@@ -22,6 +22,7 @@ package de.tudarmstadt.ukp.inception.documents.config;
 
 import java.util.List;
 
+import org.eclipse.inception.log.api.EventRepository;
 import org.eclipse.inception.security.UserDao;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,7 +46,6 @@ import de.tudarmstadt.ukp.inception.documents.api.export.CrossDocumentExporterRe
 import de.tudarmstadt.ukp.inception.documents.cli.StateUpdatedFieldsMigration;
 import de.tudarmstadt.ukp.inception.documents.exporters.CrossDocumentExporterRegistryImpl;
 import de.tudarmstadt.ukp.inception.documents.exporters.SourceDocumentExporter;
-import de.tudarmstadt.ukp.inception.log.api.EventRepository;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.workload.model.WorkloadManagementService;
 import jakarta.persistence.EntityManager;

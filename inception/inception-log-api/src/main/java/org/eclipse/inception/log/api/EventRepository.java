@@ -18,7 +18,7 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.inception.log.api;
+package org.eclipse.inception.log.api;
 
 import java.time.Instant;
 import java.util.Collection;
@@ -26,12 +26,12 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.lang3.function.FailableConsumer;
+import org.eclipse.inception.log.api.model.LoggedEvent;
+import org.eclipse.inception.log.api.model.SummarizedLoggedEvent;
+import org.eclipse.inception.log.api.model.UserSessionStats;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
-import de.tudarmstadt.ukp.inception.log.api.model.LoggedEvent;
-import de.tudarmstadt.ukp.inception.log.api.model.SummarizedLoggedEvent;
-import de.tudarmstadt.ukp.inception.log.api.model.UserSessionStats;
 
 public interface EventRepository
 {

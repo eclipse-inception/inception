@@ -22,7 +22,8 @@ package org.eclipse.inception.log.model;
 
 import java.time.Instant;
 
-import de.tudarmstadt.ukp.inception.log.api.model.LoggedEvent;
+import org.eclipse.inception.log.api.model.LoggedEvent;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

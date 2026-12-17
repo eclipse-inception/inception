@@ -32,11 +32,11 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import org.eclipse.inception.log.api.EventRepository.DocumentStateSnapshot;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
-import de.tudarmstadt.ukp.inception.log.api.EventRepository.DocumentStateSnapshot;
 
 public class DocumentStateLinearTrendProjectorTest
 {

@@ -18,10 +18,25 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.inception.log.api.model;
+package org.eclipse.inception.log.api.model;
 
-import java.time.Duration;
+import java.time.Instant;
 
-public record UserSessionStats(String username, Duration duration) {
+public interface LoggedEvent
+{
+    Instant getCreated();
 
+    long getProject();
+
+    String getAnnotator();
+
+    String getUser();
+
+    String getEvent();
+
+    String getDetails();
+
+    long getDocument();
+
+    long getId();
 }

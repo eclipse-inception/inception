@@ -27,6 +27,7 @@ import org.eclipse.inception.log.EventRepositoryImpl;
 import org.eclipse.inception.log.adapter.EventLoggingAdapter;
 import org.eclipse.inception.log.adapter.EventLoggingAdapterRegistry;
 import org.eclipse.inception.log.adapter.EventLoggingAdapterRegistryImpl;
+import org.eclipse.inception.log.api.EventRepository;
 import org.eclipse.inception.log.exporter.LoggedEventExporter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -37,7 +38,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.log.api.EventRepository;
 import jakarta.persistence.EntityManager;
 
 /**

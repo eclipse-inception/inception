@@ -45,6 +45,8 @@ import java.util.Map;
 
 import org.apache.uima.util.CasCreationUtils;
 import org.eclipse.inception.log.EventRepositoryImpl;
+import org.eclipse.inception.log.api.model.StateChangeDetails;
+import org.eclipse.inception.log.api.model.SummarizedLoggedEvent;
 import org.eclipse.inception.log.model.LoggedEventEntity;
 import org.eclipse.inception.security.config.SecurityAutoConfiguration;
 import org.eclipse.inception.security.model.User;
@@ -69,8 +71,6 @@ import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfig
 import de.tudarmstadt.ukp.inception.annotation.storage.config.CasStorageServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.config.DocumentServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.log.api.model.StateChangeDetails;
-import de.tudarmstadt.ukp.inception.log.api.model.SummarizedLoggedEvent;
 import jakarta.persistence.EntityManager;
 
 @EnableAutoConfiguration

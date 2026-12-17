@@ -18,25 +18,42 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.inception.log.api.model;
+package org.eclipse.inception.log.api.model;
 
 import java.time.Instant;
 
-public interface LoggedEvent
+public class SummarizedLoggedEvent
 {
-    Instant getCreated();
+    private final long document;
+    private final String event;
+    private final Instant date;
+    private final long count;
 
-    long getProject();
+    public SummarizedLoggedEvent(String aEvent, long aDocument, Instant aDate, long aCount)
+    {
+        document = aDocument;
+        event = aEvent;
+        date = aDate;
+        count = aCount;
+    }
 
-    String getAnnotator();
+    public Instant getDate()
+    {
+        return date;
+    }
 
-    String getUser();
+    public long getCount()
+    {
+        return count;
+    }
 
-    String getEvent();
+    public String getEvent()
+    {
+        return event;
+    }
 
-    String getDetails();
-
-    long getDocument();
-
-    long getId();
+    public long getDocument()
+    {
+        return document;
+    }
 }

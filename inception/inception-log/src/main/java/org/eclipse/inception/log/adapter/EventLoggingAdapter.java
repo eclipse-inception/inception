@@ -22,11 +22,10 @@ package org.eclipse.inception.log.adapter;
 
 import java.util.Date;
 
+import org.eclipse.inception.log.api.model.LoggedEvent;
 import org.eclipse.inception.log.model.LoggedEventEntity;
 import org.springframework.context.ApplicationEvent;
 import org.springframework.security.core.context.SecurityContextHolder;
-
-import de.tudarmstadt.ukp.inception.log.api.model.LoggedEvent;
 
 public interface EventLoggingAdapter<T>
 {

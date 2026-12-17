@@ -48,6 +48,9 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
 
 import org.apache.commons.lang3.StringUtils;
+import org.eclipse.inception.log.api.EventRepository;
+import org.eclipse.inception.log.api.model.LoggedEvent;
+import org.eclipse.inception.log.api.model.SummarizedLoggedEvent;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -74,9 +77,6 @@ import de.tudarmstadt.ukp.inception.annotation.layer.span.api.event.SpanCreatedE
 import de.tudarmstadt.ukp.inception.annotation.layer.span.api.event.SpanDeletedEvent;
 import de.tudarmstadt.ukp.inception.curation.service.CurationDocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.log.api.EventRepository;
-import de.tudarmstadt.ukp.inception.log.api.model.LoggedEvent;
-import de.tudarmstadt.ukp.inception.log.api.model.SummarizedLoggedEvent;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.ui.core.dashboard.activity.panel.ActivityOverview;
 import de.tudarmstadt.ukp.inception.ui.core.dashboard.activity.panel.ActivityOverviewItem;

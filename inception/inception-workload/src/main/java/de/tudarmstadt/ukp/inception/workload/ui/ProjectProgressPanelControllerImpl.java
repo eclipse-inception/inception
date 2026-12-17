@@ -41,6 +41,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import org.eclipse.inception.log.api.EventRepository;
+import org.eclipse.inception.log.api.EventRepository.DocumentStateSnapshot;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
@@ -53,8 +55,6 @@ import org.springframework.web.bind.annotation.RestController;
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.log.api.EventRepository;
-import de.tudarmstadt.ukp.inception.log.api.EventRepository.DocumentStateSnapshot;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.workload.api.ProgressMetric;
 import de.tudarmstadt.ukp.inception.workload.api.ProgressWeighter;

@@ -58,6 +58,8 @@ import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.ValidationError;
+import org.eclipse.inception.log.api.EventRepository;
+import org.eclipse.inception.log.api.model.UserSessionStats;
 import org.eclipse.inception.security.Realm;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.Role;
@@ -72,9 +74,6 @@ import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
-
-import de.tudarmstadt.ukp.inception.log.api.EventRepository;
-import de.tudarmstadt.ukp.inception.log.api.model.UserSessionStats;
 
 public class UserDetailPanel
     extends Panel

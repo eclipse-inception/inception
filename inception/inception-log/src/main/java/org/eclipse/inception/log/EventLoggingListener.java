@@ -35,6 +35,7 @@ import java.util.regex.Pattern;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.eclipse.inception.log.adapter.EventLoggingAdapterRegistry;
+import org.eclipse.inception.log.api.model.LoggedEvent;
 import org.eclipse.inception.log.config.EventLoggingAutoConfiguration;
 import org.eclipse.inception.log.config.EventLoggingProperties;
 import org.eclipse.inception.support.spring.StartupProgressInfoEvent;
@@ -44,8 +45,6 @@ import org.springframework.beans.factory.DisposableBean;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEvent;
 import org.springframework.context.event.EventListener;
-
-import de.tudarmstadt.ukp.inception.log.api.model.LoggedEvent;
 
 /**
  * <p>

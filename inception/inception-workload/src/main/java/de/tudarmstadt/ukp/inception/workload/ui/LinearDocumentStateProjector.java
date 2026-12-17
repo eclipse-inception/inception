@@ -33,8 +33,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import org.eclipse.inception.log.api.EventRepository.DocumentStateSnapshot;
+
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
-import de.tudarmstadt.ukp.inception.log.api.EventRepository.DocumentStateSnapshot;
 import de.tudarmstadt.ukp.inception.workload.ui.RegressionUtils.Point;
 import de.tudarmstadt.ukp.inception.workload.ui.RegressionUtils.RegressionResult;
 

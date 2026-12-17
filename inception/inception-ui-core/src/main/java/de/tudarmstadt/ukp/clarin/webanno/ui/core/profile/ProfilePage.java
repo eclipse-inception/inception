@@ -45,6 +45,8 @@ import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.ValidationError;
+import org.eclipse.inception.log.api.EventRepository;
+import org.eclipse.inception.log.api.model.UserSessionStats;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
@@ -56,8 +58,6 @@ import org.springframework.security.core.AuthenticationException;
 import org.wicketstuff.annotation.mount.MountPath;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ApplicationPageBase;
-import de.tudarmstadt.ukp.inception.log.api.EventRepository;
-import de.tudarmstadt.ukp.inception.log.api.model.UserSessionStats;
 
 /**
  * Self-service profile page for regular (non-admin) users. Lets a user edit their own display name,

@@ -34,10 +34,10 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.eclipse.inception.log.api.EventRepository.DocumentStateSnapshot;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocumentState;
-import de.tudarmstadt.ukp.inception.log.api.EventRepository.DocumentStateSnapshot;
 
 public class ProjectProgressPanelControllerImplTest
 {

@@ -22,10 +22,11 @@ package de.tudarmstadt.ukp.inception.ui.core.dashboard.activity;
 
 import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 
+import org.eclipse.inception.log.api.model.LoggedEvent;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
-import de.tudarmstadt.ukp.inception.log.api.model.LoggedEvent;
 
 class Activity
 {

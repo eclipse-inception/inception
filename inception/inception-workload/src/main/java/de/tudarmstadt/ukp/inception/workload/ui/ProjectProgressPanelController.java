@@ -27,7 +27,8 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
-import de.tudarmstadt.ukp.inception.log.api.EventRepository.DocumentStateSnapshot;
+import org.eclipse.inception.log.api.EventRepository.DocumentStateSnapshot;
+
 import de.tudarmstadt.ukp.inception.workload.api.ProgressMetric;
 
 public interface ProjectProgressPanelController

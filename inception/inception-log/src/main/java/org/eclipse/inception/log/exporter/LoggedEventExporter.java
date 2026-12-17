@@ -35,6 +35,7 @@ import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
 import org.eclipse.inception.log.EventRepositoryImpl;
+import org.eclipse.inception.log.api.model.LoggedEvent;
 import org.eclipse.inception.log.config.EventLoggingAutoConfiguration;
 import org.eclipse.inception.log.model.LoggedEventEntity;
 import org.slf4j.Logger;
@@ -50,7 +51,6 @@ import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.exporters.SourceDocumentExporter;
-import de.tudarmstadt.ukp.inception.log.api.model.LoggedEvent;
 import tools.jackson.core.util.MinimalPrettyPrinter;
 import tools.jackson.databind.MappingIterator;
 import tools.jackson.databind.json.JsonMapper;

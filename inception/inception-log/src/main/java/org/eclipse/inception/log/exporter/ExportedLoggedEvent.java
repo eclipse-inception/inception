@@ -22,6 +22,7 @@ package org.eclipse.inception.log.exporter;
 
 import java.util.Date;
 
+import org.eclipse.inception.log.api.model.LoggedEvent;
 import org.eclipse.inception.support.json.RawJsonDeserializer;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -30,7 +31,6 @@ import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonRawValue;
 
-import de.tudarmstadt.ukp.inception.log.api.model.LoggedEvent;
 import tools.jackson.databind.annotation.JsonDeserialize;
 
 @JsonIgnoreProperties(ignoreUnknown = true)

@@ -40,6 +40,7 @@ import java.util.zip.ZipOutputStream;
 
 import org.apache.commons.lang3.function.FailableConsumer;
 import org.eclipse.inception.log.EventRepositoryImpl;
+import org.eclipse.inception.log.api.model.LoggedEvent;
 import org.eclipse.inception.log.exporter.LoggedEventExporter;
 import org.eclipse.inception.log.model.LoggedEventEntity;
 import org.junit.jupiter.api.BeforeEach;
@@ -59,7 +60,6 @@ import de.tudarmstadt.ukp.clarin.webanno.export.model.ExportedProject;
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
 import de.tudarmstadt.ukp.clarin.webanno.model.SourceDocument;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.log.api.model.LoggedEvent;
 
 @ExtendWith(MockitoExtension.class)
 public class LoggedEventExporterTest
