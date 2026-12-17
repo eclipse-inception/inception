@@ -34,7 +34,7 @@ public class AnnotationWrapper
 {
     private static final String COVERED_TEXT = "$coveredText";
 
-    private static final Set<String> FEATURE_BLACKLIST = Set.of(CAS.FEATURE_BASE_NAME_SOFA);
+    private static final Set<String> FEATURE_DENYLIST = Set.of(CAS.FEATURE_BASE_NAME_SOFA);
 
     private final Annotation annotation;
 
@@ -65,7 +65,7 @@ public class AnnotationWrapper
     {
         var features = annotation.getType().getFeatures().stream() //
                 .map(Feature::getShortName) //
-                .filter(name -> !FEATURE_BLACKLIST.contains(name));
+                .filter(name -> !FEATURE_DENYLIST.contains(name));
 
         var specials = Stream.of(COVERED_TEXT);
 
