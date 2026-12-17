@@ -30,10 +30,10 @@ import org.apache.wicket.markup.html.form.DropDownChoice;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.api.format.FormatSupport;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.FullProjectExportRequest;
-import de.tudarmstadt.ukp.clarin.webanno.api.format.FormatSupport;
 
 public class FormatDropdownChoice
     extends DropDownChoice<String>

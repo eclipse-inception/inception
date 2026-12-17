@@ -27,11 +27,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import org.eclipse.inception.annotation.events.AnnotationEvent;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.uima.Range;
 
-import de.tudarmstadt.ukp.inception.annotation.events.AnnotationEvent;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import de.tudarmstadt.ukp.inception.recommendation.api.recommender.TrainingInstance;
 

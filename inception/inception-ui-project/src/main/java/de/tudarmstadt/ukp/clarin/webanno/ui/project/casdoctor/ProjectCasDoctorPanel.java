@@ -39,6 +39,7 @@ import org.apache.wicket.markup.html.list.ListView;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.api.casstorage.CasStorageService;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
@@ -46,7 +47,6 @@ import org.eclipse.inception.support.logging.LogMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasStorageService;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
 import de.tudarmstadt.ukp.clarin.webanno.diag.ChecksRegistry;
 import de.tudarmstadt.ukp.clarin.webanno.diag.RepairsRegistry;

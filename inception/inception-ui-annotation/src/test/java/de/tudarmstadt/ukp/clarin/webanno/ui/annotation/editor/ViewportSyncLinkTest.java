@@ -35,13 +35,12 @@ import java.util.Optional;
 
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
+import org.eclipse.inception.rendering.editorstate.DocumentEditor;
+import org.eclipse.inception.rendering.paging.NoPagingStrategy;
+import org.eclipse.inception.rendering.paging.PagingStrategy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditor;
-import de.tudarmstadt.ukp.inception.rendering.paging.NoPagingStrategy;
-import de.tudarmstadt.ukp.inception.rendering.paging.PagingStrategy;
 
 class ViewportSyncLinkTest
 {

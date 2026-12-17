@@ -29,14 +29,14 @@ import static org.mockito.Mockito.when;
 
 import java.util.Optional;
 
+import org.eclipse.inception.editor.AnnotationEditorFactory;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
+import org.eclipse.inception.rendering.editorstate.DocumentEditor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.editor.PausableSwitch;
-import de.tudarmstadt.ukp.inception.editor.AnnotationEditorFactory;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditor;
 
 class DiffModeSwitchTest
 {

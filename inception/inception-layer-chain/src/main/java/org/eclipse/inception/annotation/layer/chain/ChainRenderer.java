@@ -43,7 +43,9 @@ import org.apache.uima.jcas.tcas.Annotation;
 import org.eclipse.inception.annotation.layer.chain.api.ChainAdapter;
 import org.eclipse.inception.annotation.layer.chain.api.ChainLayerTraits;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerBehavior;
+import org.eclipse.inception.api.annotation.rendering.Renderer_ImplBase;
 import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.rendering.request.RenderRequest;
 import org.eclipse.inception.rendering.vmodel.VArc;
 import org.eclipse.inception.rendering.vmodel.VDocument;
 import org.eclipse.inception.rendering.vmodel.VID;
@@ -52,8 +54,6 @@ import org.eclipse.inception.rendering.vmodel.VRange;
 import org.eclipse.inception.rendering.vmodel.VSpan;
 import org.springframework.core.annotation.AnnotationAwareOrderComparator;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.rendering.Renderer_ImplBase;
-import de.tudarmstadt.ukp.inception.rendering.request.RenderRequest;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupportRegistry;
 

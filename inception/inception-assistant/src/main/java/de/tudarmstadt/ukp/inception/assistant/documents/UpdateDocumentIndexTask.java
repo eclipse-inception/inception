@@ -20,8 +20,6 @@
  */
 package de.tudarmstadt.ukp.inception.assistant.documents;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
 import static de.tudarmstadt.ukp.inception.assistant.documents.DocumentQueryService.FIELD_SOURCE_DOC_COMPLETE;
 import static de.tudarmstadt.ukp.inception.assistant.documents.DocumentQueryService.FIELD_SOURCE_DOC_ID;
 import static de.tudarmstadt.ukp.inception.assistant.documents.DocumentQueryServiceImpl.makeDocument;
@@ -32,6 +30,8 @@ import static java.lang.Math.floorDiv;
 import static java.time.Duration.ofSeconds;
 import static org.apache.commons.collections4.ListUtils.partition;
 import static org.apache.commons.lang3.StringUtils.abbreviateMiddle;
+import static org.eclipse.inception.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
+import static org.eclipse.inception.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
@@ -46,6 +46,7 @@ import org.apache.lucene.document.StoredField;
 import org.apache.lucene.index.DirectoryReader;
 import org.apache.lucene.search.IndexSearcher;
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.api.casstorage.session.CasStorageSession;
 import org.eclipse.inception.model.SourceDocument;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -53,7 +54,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import com.knuddels.jtokkit.api.EncodingRegistry;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.session.CasStorageSession;
 import de.tudarmstadt.ukp.inception.assistant.config.AssistantProperties;
 import de.tudarmstadt.ukp.inception.assistant.embedding.EmbeddingService;
 import de.tudarmstadt.ukp.inception.assistant.index.LuceneIndexPool;

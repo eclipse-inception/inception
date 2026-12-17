@@ -20,13 +20,6 @@
  */
 package de.tudarmstadt.ukp.inception.documents;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasAccessMode.EXCLUSIVE_WRITE_ACCESS;
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasAccessMode.UNMANAGED_ACCESS;
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasUpgradeMode.NO_CAS_UPGRADE;
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.session.CasStorageSession.openNested;
-import static de.tudarmstadt.ukp.inception.annotation.storage.CasMetadataUtils.getInternalTypeSystem;
 import static java.lang.Thread.sleep;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static java.util.concurrent.TimeUnit.SECONDS;
@@ -38,6 +31,13 @@ import static org.apache.uima.fit.factory.TypeSystemDescriptionFactory.createTyp
 import static org.apache.uima.util.CasCreationUtils.mergeTypeSystems;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.eclipse.inception.annotation.storage.CasMetadataUtils.getInternalTypeSystem;
+import static org.eclipse.inception.api.casstorage.CasAccessMode.EXCLUSIVE_WRITE_ACCESS;
+import static org.eclipse.inception.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
+import static org.eclipse.inception.api.casstorage.CasAccessMode.UNMANAGED_ACCESS;
+import static org.eclipse.inception.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
+import static org.eclipse.inception.api.casstorage.CasUpgradeMode.NO_CAS_UPGRADE;
+import static org.eclipse.inception.api.casstorage.session.CasStorageSession.openNested;
 import static org.eclipse.inception.model.AnnotationSet.CURATION_SET;
 import static org.eclipse.inception.model.AnnotationSet.INITIAL_SET;
 import static org.junit.jupiter.api.parallel.ExecutionMode.CONCURRENT;
@@ -59,6 +59,13 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
+import org.eclipse.inception.annotation.storage.CasStorageServiceImpl;
+import org.eclipse.inception.annotation.storage.config.CasStorageBackupProperties;
+import org.eclipse.inception.annotation.storage.config.CasStorageCachePropertiesImpl;
+import org.eclipse.inception.annotation.storage.config.CasStoragePropertiesImpl;
+import org.eclipse.inception.annotation.storage.driver.filesystem.FileSystemCasStorageDriver;
+import org.eclipse.inception.api.casstorage.CasStorageService;
+import org.eclipse.inception.api.casstorage.session.CasStorageSession;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
@@ -79,14 +86,7 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.context.ApplicationEventPublisher;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasStorageService;
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.session.CasStorageSession;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
-import de.tudarmstadt.ukp.inception.annotation.storage.CasStorageServiceImpl;
-import de.tudarmstadt.ukp.inception.annotation.storage.config.CasStorageBackupProperties;
-import de.tudarmstadt.ukp.inception.annotation.storage.config.CasStorageCachePropertiesImpl;
-import de.tudarmstadt.ukp.inception.annotation.storage.config.CasStoragePropertiesImpl;
-import de.tudarmstadt.ukp.inception.annotation.storage.driver.filesystem.FileSystemCasStorageDriver;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentStorageService;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;

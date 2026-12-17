@@ -21,16 +21,16 @@
 package de.tudarmstadt.ukp.clarin.webanno.brat.annotation;
 
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.api.annotation.paging.SentenceOrientedPagingStrategy;
+import org.eclipse.inception.api.casstorage.CasProvider;
+import org.eclipse.inception.editor.AnnotationEditorBase;
+import org.eclipse.inception.editor.AnnotationEditorFactoryImplBase;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
+import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.paging.SentenceOrientedPagingStrategy;
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasProvider;
 import de.tudarmstadt.ukp.clarin.webanno.brat.config.BratAnnotationEditorAutoConfiguration;
-import de.tudarmstadt.ukp.inception.editor.AnnotationEditorBase;
-import de.tudarmstadt.ukp.inception.editor.AnnotationEditorFactoryImplBase;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationActionHandler;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditorManager;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 /**

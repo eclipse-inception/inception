@@ -20,9 +20,8 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar;
 
+import org.eclipse.inception.api.annotation.page.AnnotationPageBase;
 import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
-
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationPageBase;
 
 public interface SidebarFooterItemRegistry
     extends ExtensionPoint<AnnotationPageBase, SidebarFooterItemFactory>

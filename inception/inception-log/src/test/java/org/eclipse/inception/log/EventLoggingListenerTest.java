@@ -24,14 +24,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.Set;
 
+import org.eclipse.inception.annotation.events.BeforeDocumentOpenedEvent;
+import org.eclipse.inception.annotation.events.PreparingToOpenDocumentEvent;
 import org.eclipse.inception.log.EventLoggingListener;
 import org.eclipse.inception.log.config.EventLoggingPropertiesImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.availability.AvailabilityChangeEvent;
 
-import de.tudarmstadt.ukp.inception.annotation.events.BeforeDocumentOpenedEvent;
-import de.tudarmstadt.ukp.inception.annotation.events.PreparingToOpenDocumentEvent;
 import de.tudarmstadt.ukp.inception.documents.event.AfterCasWrittenEvent;
 
 class EventLoggingListenerTest

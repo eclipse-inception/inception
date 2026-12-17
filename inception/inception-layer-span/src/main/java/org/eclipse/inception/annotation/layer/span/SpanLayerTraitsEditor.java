@@ -28,18 +28,18 @@ import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.annotation.layer.LayerTraitsEditor_ImplBase;
+import org.eclipse.inception.annotation.layer.behaviors.AnchoringModeSelect;
+import org.eclipse.inception.annotation.layer.behaviors.OverlapModeSelect;
+import org.eclipse.inception.annotation.layer.behaviors.ValidationModeSelect;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerTraits;
+import org.eclipse.inception.api.annotation.coloring.ColoringRulesConfigurationPanel;
 import org.eclipse.inception.model.AnnotationLayer;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.coloring.ColoringRulesConfigurationPanel;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.SurfaceForm;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.annotation.layer.LayerTraitsEditor_ImplBase;
-import de.tudarmstadt.ukp.inception.annotation.layer.behaviors.AnchoringModeSelect;
-import de.tudarmstadt.ukp.inception.annotation.layer.behaviors.OverlapModeSelect;
-import de.tudarmstadt.ukp.inception.annotation.layer.behaviors.ValidationModeSelect;
 import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
 
 public class SpanLayerTraitsEditor

@@ -25,10 +25,9 @@ import static org.apache.uima.fit.factory.CollectionReaderFactory.createReaderDe
 import org.apache.uima.collection.CollectionReaderDescription;
 import org.apache.uima.resource.ResourceInitializationException;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
+import org.eclipse.inception.api.format.UimaReaderWriterFormatSupport_ImplBase;
 import org.eclipse.inception.externalsearch.pubannotation.config.PubAnnotationDocumentRepositoryAutoConfiguration;
 import org.eclipse.inception.model.Project;
-
-import de.tudarmstadt.ukp.clarin.webanno.api.format.UimaReaderWriterFormatSupport_ImplBase;
 
 /**
  * Support for PubAnnotation JSON format.

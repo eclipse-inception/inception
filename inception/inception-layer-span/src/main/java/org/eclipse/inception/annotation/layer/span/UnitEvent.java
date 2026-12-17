@@ -21,10 +21,9 @@
 package org.eclipse.inception.annotation.layer.span;
 
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.annotation.events.AnnotationEvent;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.SourceDocument;
-
-import de.tudarmstadt.ukp.inception.annotation.events.AnnotationEvent;
 
 public abstract class UnitEvent
     extends AnnotationEvent

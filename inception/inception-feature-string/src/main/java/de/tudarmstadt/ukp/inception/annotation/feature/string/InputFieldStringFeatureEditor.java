@@ -27,12 +27,12 @@ import org.apache.wicket.markup.html.form.AbstractTextComponent;
 import org.apache.wicket.markup.html.link.ExternalLink;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.validation.validator.UrlValidator;
+import org.eclipse.inception.api.annotation.keybindings.KeyBindingsPanel;
+import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
+import org.eclipse.inception.rendering.editorstate.FeatureState;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.wicketstuff.kendo.ui.form.TextField;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.keybindings.KeyBindingsPanel;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationActionHandler;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.FeatureState;
 import de.tudarmstadt.ukp.inception.schema.api.feature.SuggestionStatePanel;
 
 public class InputFieldStringFeatureEditor

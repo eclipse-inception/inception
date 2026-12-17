@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.detail;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.annotation.config.KeyBindingsUtil.formatShortcut;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.api.annotation.config.KeyBindingsUtil.formatShortcut;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.enabledWhen;
 import static wicket.contrib.input.events.EventType.click;
 
@@ -39,6 +39,8 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.api.annotation.config.KeyBindingsProperties;
+import org.eclipse.inception.api.annotation.config.KeyCombo;
 import org.eclipse.inception.model.AnchoringMode;
 import org.eclipse.inception.support.lambda.AjaxPayloadCallback;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
@@ -46,9 +48,6 @@ import org.eclipse.inception.support.wicket.SymbolLabel;
 import org.eclipse.inception.support.wicket.WicketExceptionUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.config.KeyBindingsProperties;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.config.KeyCombo;
 
 public class AnchoringModePanel
     extends GenericPanel<AnchoringMode>

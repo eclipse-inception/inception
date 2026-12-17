@@ -33,6 +33,8 @@ import org.apache.uima.fit.util.FSUtil;
 import org.apache.uima.jcas.cas.AnnotationBase;
 import org.apache.uima.resource.metadata.impl.TypeSystemDescription_impl;
 import org.apache.uima.util.CasCreationUtils;
+import org.eclipse.inception.annotation.feature.link.LinkFeatureDiffMode;
+import org.eclipse.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
 import org.eclipse.inception.annotation.layer.document.api.DocumentPosition;
 import org.eclipse.inception.annotation.layer.document.curation.DocumentMetadataDiffAdapter;
 import org.junit.jupiter.api.Test;
@@ -40,8 +42,6 @@ import org.junit.jupiter.api.Test;
 import de.tudarmstadt.ukp.clarin.webanno.api.type.CASMetadata;
 import de.tudarmstadt.ukp.dkpro.core.api.metadata.type.DocumentMetaData;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureDiffMode;
-import de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
 
 class DocumentMetadataDiffAdapterTest
 {

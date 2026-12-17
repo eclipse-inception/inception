@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.tasks;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
 import static java.lang.System.currentTimeMillis;
 import static java.text.MessageFormat.format;
+import static org.eclipse.inception.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
+import static org.eclipse.inception.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
@@ -35,6 +35,7 @@ import org.apache.commons.lang3.Validate;
 import org.apache.commons.lang3.concurrent.ConcurrentException;
 import org.apache.commons.lang3.concurrent.LazyInitializer;
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.api.casstorage.session.CasStorageSession;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
@@ -47,7 +48,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.session.CasStorageSession;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.EvaluationResult;

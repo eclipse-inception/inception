@@ -44,6 +44,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import org.apache.uima.util.CasCreationUtils;
+import org.eclipse.inception.annotation.storage.config.CasStorageServiceAutoConfiguration;
 import org.eclipse.inception.log.EventRepositoryImpl;
 import org.eclipse.inception.log.api.model.StateChangeDetails;
 import org.eclipse.inception.log.api.model.SummarizedLoggedEvent;
@@ -68,7 +69,6 @@ import org.springframework.context.annotation.Import;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
 import de.tudarmstadt.ukp.clarin.webanno.constraints.config.ConstraintsServiceAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.annotation.storage.config.CasStorageServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.config.DocumentServiceAutoConfiguration;
 import jakarta.persistence.EntityManager;

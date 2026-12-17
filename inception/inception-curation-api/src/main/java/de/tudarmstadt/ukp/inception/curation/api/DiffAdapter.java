@@ -26,9 +26,8 @@ import java.util.Set;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.jcas.cas.AnnotationBase;
-
-import de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureDiffMode;
-import de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
+import org.eclipse.inception.annotation.feature.link.LinkFeatureDiffMode;
+import org.eclipse.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
 
 public interface DiffAdapter
 {

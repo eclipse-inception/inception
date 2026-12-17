@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.documents.api.export;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
+import static org.eclipse.inception.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
+import static org.eclipse.inception.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
 import static org.eclipse.inception.model.SourceDocumentState.CURATION_DOCUMENT_STATES;
 import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 

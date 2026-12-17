@@ -24,11 +24,11 @@ import static de.tudarmstadt.ukp.clarin.webanno.brat.preferences.BratAnnotationE
 import static java.util.Locale.ROOT;
 
 import org.apache.wicket.markup.html.panel.Panel;
+import org.eclipse.inception.api.annotation.actionbar.ActionBarContext;
+import org.eclipse.inception.api.annotation.actionbar.ActionBarExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.ActionBarContext;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.ActionBarExtension;
 import de.tudarmstadt.ukp.clarin.webanno.brat.config.BratAnnotationEditorAutoConfiguration;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 

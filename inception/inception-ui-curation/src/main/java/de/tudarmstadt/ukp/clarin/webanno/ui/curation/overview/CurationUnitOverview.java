@@ -26,8 +26,7 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
 import org.apache.wicket.model.IModel;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 
 public class CurationUnitOverview
     extends WebMarkupContainer

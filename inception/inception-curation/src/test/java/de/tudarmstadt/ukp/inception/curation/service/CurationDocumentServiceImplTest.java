@@ -20,13 +20,13 @@
  */
 package de.tudarmstadt.ukp.inception.curation.service;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasAccessMode.EXCLUSIVE_WRITE_ACCESS;
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.session.CasStorageSession.openNested;
-import static de.tudarmstadt.ukp.inception.annotation.storage.CasMetadataUtils.getInternalTypeSystem;
 import static java.util.Arrays.asList;
 import static org.apache.uima.fit.factory.TypeSystemDescriptionFactory.createTypeSystemDescription;
 import static org.apache.uima.util.CasCreationUtils.mergeTypeSystems;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.annotation.storage.CasMetadataUtils.getInternalTypeSystem;
+import static org.eclipse.inception.api.casstorage.CasAccessMode.EXCLUSIVE_WRITE_ACCESS;
+import static org.eclipse.inception.api.casstorage.session.CasStorageSession.openNested;
 import static org.eclipse.inception.model.AnnotationDocumentState.FINISHED;
 import static org.eclipse.inception.model.AnnotationDocumentState.IGNORE;
 import static org.eclipse.inception.model.AnnotationSet.CURATION_SET;
@@ -47,6 +47,8 @@ import static org.mockito.Mockito.when;
 import java.nio.file.Path;
 
 import org.apache.uima.util.CasCreationUtils;
+import org.eclipse.inception.annotation.storage.config.CasStorageServiceAutoConfiguration;
+import org.eclipse.inception.api.casstorage.CasStorageService;
 import org.eclipse.inception.log.config.EventLoggingAutoConfiguration;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationDocumentState;
@@ -74,11 +76,9 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.event.ApplicationEvents;
 import org.springframework.test.context.event.RecordApplicationEvents;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasStorageService;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
 import de.tudarmstadt.ukp.clarin.webanno.constraints.config.ConstraintsServiceAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.annotation.storage.config.CasStorageServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.curation.config.CurationDocumentServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryAutoConfiguration;

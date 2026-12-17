@@ -26,10 +26,10 @@ import java.util.Optional;
 import org.apache.commons.lang3.Validate;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.rendering.editorstate.DocumentEditor;
+import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.AnnotationPageBase2;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditor;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditorManager;
 
 public record SidebarContext(AnnotationPageBase2 page, DocumentEditorManager manager)
     implements Serializable

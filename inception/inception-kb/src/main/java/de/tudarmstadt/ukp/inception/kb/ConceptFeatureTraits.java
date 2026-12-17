@@ -23,10 +23,11 @@ package de.tudarmstadt.ukp.inception.kb;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.eclipse.inception.api.annotation.keybindings.KeyBinding;
+import org.eclipse.inception.api.annotation.keybindings.KeyBindingTrait;
+
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.keybindings.KeyBinding;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.keybindings.KeyBindingTrait;
 import de.tudarmstadt.ukp.inception.schema.api.feature.RecommendableFeatureTrait;
 
 /**

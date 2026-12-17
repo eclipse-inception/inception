@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.annotation;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationPageBase.PAGE_PARAM_DATA_OWNER;
 import static java.lang.String.format;
+import static org.eclipse.inception.api.annotation.page.AnnotationPageBase.PAGE_PARAM_DATA_OWNER;
 import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
 import static org.eclipse.inception.model.PermissionLevel.CURATOR;
 

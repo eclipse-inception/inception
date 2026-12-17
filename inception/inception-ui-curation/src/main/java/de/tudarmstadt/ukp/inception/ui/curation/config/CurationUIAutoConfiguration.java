@@ -20,12 +20,13 @@
  */
 package de.tudarmstadt.ukp.inception.ui.curation.config;
 
+import org.eclipse.inception.api.annotation.rendering.PreRenderer;
+import org.eclipse.inception.rendering.coloring.ColoringService;
 import org.eclipse.inception.security.UserDao;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.rendering.PreRenderer;
 import de.tudarmstadt.ukp.clarin.webanno.ui.curation.actionbar.CurationDocumentNavigatorActionBarExtension;
 import de.tudarmstadt.ukp.clarin.webanno.ui.curation.actionbar.CurationUndoActionBarExtension;
 import de.tudarmstadt.ukp.clarin.webanno.ui.curation.actionbar.CurationWorkflowActionBarExtension;
@@ -33,7 +34,6 @@ import de.tudarmstadt.ukp.clarin.webanno.ui.curation.component.render.CurationRe
 import de.tudarmstadt.ukp.clarin.webanno.ui.curation.component.render.CurationRendererImpl;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.rendering.coloring.ColoringService;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
 import de.tudarmstadt.ukp.inception.ui.curation.editor.SplitCurationEditorFactory;

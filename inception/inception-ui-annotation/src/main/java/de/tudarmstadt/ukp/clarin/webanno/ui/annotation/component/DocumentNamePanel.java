@@ -34,10 +34,9 @@ import org.eclipse.inception.export.model.ExportedProject;
 import org.eclipse.inception.export.model.ExportedSourceDocument;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
 
 /**
  * A {@link Panel} which contains a {@link Label} to display document name as concatenations of

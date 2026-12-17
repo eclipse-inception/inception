@@ -32,10 +32,13 @@ import org.apache.uima.fit.factory.CasFactory;
 import org.apache.uima.jcas.tcas.Annotation;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
+import org.eclipse.inception.editor.state.AnnotatorStateImpl;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
+import org.eclipse.inception.rendering.editorstate.DiamContext;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -46,9 +49,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import de.tudarmstadt.ukp.inception.curation.api.CurationVID;
 import de.tudarmstadt.ukp.inception.diam.editor.actions.ScrollToHandler;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.editor.state.AnnotatorStateImpl;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationActionHandler;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @ExtendWith(MockitoExtension.class)

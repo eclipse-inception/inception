@@ -29,15 +29,15 @@ import org.eclipse.inception.annotation.layer.span.api.CreateSpanAnnotationReque
 import org.eclipse.inception.annotation.layer.span.api.DeleteSpanAnnotationRequest;
 import org.eclipse.inception.annotation.layer.span.api.MoveSpanAnnotationRequest;
 import org.eclipse.inception.annotation.layer.span.api.SpanAdapter;
+import org.eclipse.inception.api.annotation.exception.IllegalPlacementException;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.support.text.TrimUtils;
 import org.eclipse.inception.support.uima.ICasUtil;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.exception.IllegalPlacementException;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 
 public class SegmentationUnitAdapter
 {

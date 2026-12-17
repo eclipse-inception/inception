@@ -21,12 +21,11 @@
 package org.eclipse.inception.workload.matrix.annotation;
 
 import org.apache.wicket.markup.html.panel.Panel;
+import org.eclipse.inception.api.annotation.actionbar.ActionBarContext;
+import org.eclipse.inception.api.annotation.actionbar.ActionBarExtension;
 import org.eclipse.inception.workload.extension.WorkloadManagerExtension;
 import org.eclipse.inception.workload.matrix.config.MatrixWorkloadManagerAutoConfiguration;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.ActionBarContext;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.ActionBarExtension;
 
 /**
  * <p>

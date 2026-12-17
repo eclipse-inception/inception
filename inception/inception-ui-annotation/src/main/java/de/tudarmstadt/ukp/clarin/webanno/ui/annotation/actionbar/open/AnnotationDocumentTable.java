@@ -57,6 +57,8 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.model.ResourceModel;
 import org.danekja.java.util.function.serializable.SerializableFunction;
+import org.eclipse.inception.annotation.filters.AnnotationDocumentFilterStateChanged;
+import org.eclipse.inception.annotation.filters.AnnotationDocumentStateFilterPanel;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.SourceDocument;
@@ -66,8 +68,6 @@ import org.eclipse.inception.support.wicket.SymbolLambdaColumn;
 import org.eclipse.inception.support.wicket.WicketUtil;
 import org.wicketstuff.event.annotation.OnEvent;
 
-import de.tudarmstadt.ukp.inception.annotation.filters.AnnotationDocumentFilterStateChanged;
-import de.tudarmstadt.ukp.inception.annotation.filters.AnnotationDocumentStateFilterPanel;
 import de.tudarmstadt.ukp.inception.search.DocumentStatistics;
 
 public class AnnotationDocumentTable

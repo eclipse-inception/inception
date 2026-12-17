@@ -23,9 +23,8 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar;
 import org.apache.wicket.Component;
 import org.apache.wicket.model.IModel;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.rendering.editorstate.AnnotatorViewState;
 import org.eclipse.inception.support.extensionpoint.Extension;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorViewState;
 
 public interface AnnotationSidebarFactory
     extends Extension<SidebarContext>

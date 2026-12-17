@@ -35,6 +35,7 @@ import java.util.ArrayList;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.fit.factory.JCasFactory;
+import org.eclipse.inception.annotation.layer.behaviors.LayerBehaviorRegistry;
 import org.eclipse.inception.annotation.layer.relation.RelationLayerSupportImpl;
 import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
 import org.eclipse.inception.annotation.layer.relation.recommender.RelationSuggestionSupport;
@@ -53,7 +54,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
 import de.tudarmstadt.ukp.dkpro.core.api.syntax.type.dependency.Dependency;
-import de.tudarmstadt.ukp.inception.annotation.layer.behaviors.LayerBehaviorRegistry;
 import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecord;

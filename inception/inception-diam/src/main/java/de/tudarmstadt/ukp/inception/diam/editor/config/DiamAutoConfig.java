@@ -33,6 +33,10 @@ import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.T
 import java.lang.invoke.MethodHandles;
 import java.util.List;
 
+import org.eclipse.inception.annotation.menu.ContextMenuItemRegistry;
+import org.eclipse.inception.editor.AnnotationEditorExtensionRegistry;
+import org.eclipse.inception.rendering.pipeline.RenderingPipeline;
+import org.eclipse.inception.rendering.vmodel.serialization.VDocumentSerializerExtensionPoint;
 import org.eclipse.inception.security.UserDao;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -41,7 +45,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 
-import de.tudarmstadt.ukp.inception.annotation.menu.ContextMenuItemRegistry;
 import de.tudarmstadt.ukp.inception.diam.editing.AnnotationEditingService;
 import de.tudarmstadt.ukp.inception.diam.editing.AnnotationEditingServiceImpl;
 import de.tudarmstadt.ukp.inception.diam.editor.actions.CreateRelationAnnotationHandler;
@@ -69,11 +72,8 @@ import de.tudarmstadt.ukp.inception.diam.editor.lazydetails.LazyDetailsLookupSer
 import de.tudarmstadt.ukp.inception.diam.model.compact.CompactSerializer;
 import de.tudarmstadt.ukp.inception.diam.model.compact.CompactSerializerImpl;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.editor.AnnotationEditorExtensionRegistry;
 import de.tudarmstadt.ukp.inception.preferences.ClientSiderUserPreferencesProviderRegistry;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.rendering.pipeline.RenderingPipeline;
-import de.tudarmstadt.ukp.inception.rendering.vmodel.serialization.VDocumentSerializerExtensionPoint;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;

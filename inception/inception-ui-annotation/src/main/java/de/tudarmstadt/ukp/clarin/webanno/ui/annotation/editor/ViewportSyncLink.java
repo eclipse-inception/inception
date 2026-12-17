@@ -20,9 +20,9 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.editor;
 
-import static de.tudarmstadt.ukp.inception.rendering.selection.FocusPosition.TOP;
 import static java.lang.String.format;
 import static java.util.stream.Collectors.joining;
+import static org.eclipse.inception.rendering.selection.FocusPosition.TOP;
 
 import java.io.IOException;
 import java.io.Serializable;
@@ -32,14 +32,13 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 import org.danekja.java.util.function.serializable.SerializableSupplier;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
+import org.eclipse.inception.rendering.editorstate.DiamContext;
+import org.eclipse.inception.rendering.editorstate.DocumentEditor;
+import org.eclipse.inception.rendering.paging.NoPagingStrategy;
+import org.eclipse.inception.rendering.selection.AnnotatorViewportChangedEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditor;
-import de.tudarmstadt.ukp.inception.rendering.paging.NoPagingStrategy;
-import de.tudarmstadt.ukp.inception.rendering.selection.AnnotatorViewportChangedEvent;
 
 /**
  * Scroll synchronization between two document editors.

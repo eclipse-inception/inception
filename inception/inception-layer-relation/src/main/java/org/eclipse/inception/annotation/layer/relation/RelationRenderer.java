@@ -48,7 +48,9 @@ import org.apache.uima.jcas.tcas.Annotation;
 import org.eclipse.inception.annotation.layer.relation.api.RelationAdapter;
 import org.eclipse.inception.annotation.layer.relation.api.RelationLayerTraits;
 import org.eclipse.inception.annotation.layer.relation.behavior.RelationLayerBehavior;
+import org.eclipse.inception.api.annotation.rendering.Renderer_ImplBase;
 import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.rendering.request.RenderRequest;
 import org.eclipse.inception.rendering.vmodel.VArc;
 import org.eclipse.inception.rendering.vmodel.VComment;
 import org.eclipse.inception.rendering.vmodel.VCommentType;
@@ -63,8 +65,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.AnnotationAwareOrderComparator;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.rendering.Renderer_ImplBase;
-import de.tudarmstadt.ukp.inception.rendering.request.RenderRequest;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;
 import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupportRegistry;
 

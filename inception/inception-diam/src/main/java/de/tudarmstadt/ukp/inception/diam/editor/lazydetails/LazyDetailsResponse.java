@@ -23,7 +23,7 @@ package de.tudarmstadt.ukp.inception.diam.editor.lazydetails;
 import java.util.ArrayList;
 import java.util.List;
 
-import de.tudarmstadt.ukp.inception.diam.model.ajax.AjaxResponse;
+import org.eclipse.inception.diam.model.ajax.AjaxResponse;
 
 public class LazyDetailsResponse
     extends AjaxResponse

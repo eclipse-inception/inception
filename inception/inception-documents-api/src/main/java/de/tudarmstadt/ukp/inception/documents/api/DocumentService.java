@@ -36,6 +36,9 @@ import org.apache.uima.UIMAException;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
 import org.apache.wicket.validation.ValidationError;
+import org.eclipse.inception.api.casstorage.CasAccessMode;
+import org.eclipse.inception.api.casstorage.CasUpgradeMode;
+import org.eclipse.inception.api.casstorage.ConcurentCasModificationException;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.AnnotationDocumentStateChangeFlag;
@@ -47,9 +50,6 @@ import org.eclipse.inception.model.SourceDocumentState;
 import org.eclipse.inception.model.SourceDocumentStateTransition;
 import org.eclipse.inception.security.model.User;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasAccessMode;
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasUpgradeMode;
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.ConcurentCasModificationException;
 import jakarta.persistence.NoResultException;
 
 public interface DocumentService

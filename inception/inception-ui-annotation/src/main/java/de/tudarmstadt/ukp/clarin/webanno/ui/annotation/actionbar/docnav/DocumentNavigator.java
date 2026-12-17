@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.docnav;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationNavigationUserPrefs.KEY_ANNOTATION_NAVIGATION_USER_PREFS;
 import static java.util.Collections.emptyList;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
+import static org.eclipse.inception.api.annotation.page.AnnotationNavigationUserPrefs.KEY_ANNOTATION_NAVIGATION_USER_PREFS;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.util.ArrayList;
@@ -35,25 +35,25 @@ import org.apache.wicket.feedback.IFeedback;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.api.annotation.actionbar.ActionBarContext;
+import org.eclipse.inception.api.annotation.actionbar.DocumentNavigationHandler;
+import org.eclipse.inception.api.annotation.actionbar.export.ExportDocumentDialog;
+import org.eclipse.inception.api.annotation.config.KeyBindingsProperties;
+import org.eclipse.inception.api.annotation.config.KeyBindingsUtil;
+import org.eclipse.inception.api.annotation.page.AnnotationPageBase;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
+import org.eclipse.inception.rendering.editorstate.DocumentEditor;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.ActionBarContext;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.DocumentNavigationHandler;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.export.ExportDocumentDialog;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.config.KeyBindingsProperties;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.config.KeyBindingsUtil;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationPageBase;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.open.OpenDocumentDialog;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentAccess;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditor;
 import jakarta.persistence.NoResultException;
 
 public class DocumentNavigator

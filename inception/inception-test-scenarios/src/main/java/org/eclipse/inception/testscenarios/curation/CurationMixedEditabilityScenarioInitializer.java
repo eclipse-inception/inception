@@ -20,9 +20,9 @@
  */
 package org.eclipse.inception.testscenarios.curation;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasAccessMode.EXCLUSIVE_WRITE_ACCESS;
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasUpgradeMode.NO_CAS_UPGRADE;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.api.casstorage.CasAccessMode.EXCLUSIVE_WRITE_ACCESS;
+import static org.eclipse.inception.api.casstorage.CasUpgradeMode.NO_CAS_UPGRADE;
 import static org.eclipse.inception.model.AnnotationSet.CURATION_SET;
 import static org.eclipse.inception.model.SourceDocumentState.CURATION_FINISHED;
 

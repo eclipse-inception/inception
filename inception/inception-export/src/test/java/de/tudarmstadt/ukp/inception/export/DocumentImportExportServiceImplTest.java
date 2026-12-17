@@ -20,8 +20,6 @@
  */
 package de.tudarmstadt.ukp.inception.export;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasAccessMode.EXCLUSIVE_WRITE_ACCESS;
-import static de.tudarmstadt.ukp.inception.annotation.storage.CasMetadataUtils.getInternalTypeSystem;
 import static de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService.FEATURE_BASE_NAME_LAYER;
 import static de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService.FEATURE_BASE_NAME_NAME;
 import static de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService.FEATURE_BASE_NAME_UI_NAME;
@@ -38,6 +36,8 @@ import static org.apache.uima.fit.util.JCasUtil.select;
 import static org.apache.uima.util.CasCreationUtils.mergeTypeSystems;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
+import static org.eclipse.inception.annotation.storage.CasMetadataUtils.getInternalTypeSystem;
+import static org.eclipse.inception.api.casstorage.CasAccessMode.EXCLUSIVE_WRITE_ACCESS;
 import static org.eclipse.inception.model.AnchoringMode.TOKENS;
 import static org.eclipse.inception.model.OverlapMode.NO_OVERLAP;
 import static org.mockito.ArgumentMatchers.any;
@@ -58,6 +58,12 @@ import org.apache.uima.jcas.JCas;
 import org.apache.uima.jcas.cas.TOP;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
+import org.eclipse.inception.annotation.storage.CasStorageServiceImpl;
+import org.eclipse.inception.annotation.storage.config.CasStorageBackupProperties;
+import org.eclipse.inception.annotation.storage.config.CasStorageCachePropertiesImpl;
+import org.eclipse.inception.annotation.storage.config.CasStoragePropertiesImpl;
+import org.eclipse.inception.annotation.storage.driver.filesystem.FileSystemCasStorageDriver;
+import org.eclipse.inception.api.casstorage.session.CasStorageSession;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
@@ -75,16 +81,10 @@ import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.slf4j.MDC;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.session.CasStorageSession;
 import de.tudarmstadt.ukp.clarin.webanno.api.type.CASMetadata;
 import de.tudarmstadt.ukp.clarin.webanno.diag.ChecksRegistry;
 import de.tudarmstadt.ukp.clarin.webanno.diag.RepairsRegistry;
 import de.tudarmstadt.ukp.dkpro.core.api.metadata.type.DocumentMetaData;
-import de.tudarmstadt.ukp.inception.annotation.storage.CasStorageServiceImpl;
-import de.tudarmstadt.ukp.inception.annotation.storage.config.CasStorageBackupProperties;
-import de.tudarmstadt.ukp.inception.annotation.storage.config.CasStorageCachePropertiesImpl;
-import de.tudarmstadt.ukp.inception.annotation.storage.config.CasStoragePropertiesImpl;
-import de.tudarmstadt.ukp.inception.annotation.storage.driver.filesystem.FileSystemCasStorageDriver;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryPropertiesImpl;
 import de.tudarmstadt.ukp.inception.export.config.DocumentImportExportServicePropertiesImpl;
 import de.tudarmstadt.ukp.inception.io.xmi.XmiFormatSupport;

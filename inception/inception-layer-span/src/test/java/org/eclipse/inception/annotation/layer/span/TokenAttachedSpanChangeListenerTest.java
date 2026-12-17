@@ -30,6 +30,8 @@ import java.util.Objects;
 
 import org.apache.uima.fit.factory.JCasFactory;
 import org.apache.uima.jcas.JCas;
+import org.eclipse.inception.annotation.layer.LayerFactory;
+import org.eclipse.inception.annotation.layer.behaviors.LayerBehaviorRegistryImpl;
 import org.eclipse.inception.annotation.layer.span.SpanLayerSupportImpl;
 import org.eclipse.inception.annotation.layer.span.TokenAttachedSpanChangeListener;
 import org.eclipse.inception.annotation.layer.span.api.SpanMovedEvent;
@@ -49,8 +51,6 @@ import de.tudarmstadt.ukp.dkpro.core.api.lexmorph.type.pos.POS;
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.annotation.layer.LayerFactory;
-import de.tudarmstadt.ukp.inception.annotation.layer.behaviors.LayerBehaviorRegistryImpl;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistryImpl;
 import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupportRegistryImpl;

@@ -25,10 +25,10 @@ import static org.eclipse.inception.annotation.layer.relation.api.RelationRender
 
 import java.io.Serializable;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import org.eclipse.inception.api.annotation.coloring.ColoringRulesTrait;
+import org.eclipse.inception.rendering.coloring.ColoringRules;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.coloring.ColoringRulesTrait;
-import de.tudarmstadt.ukp.inception.rendering.coloring.ColoringRules;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class RelationLayerTraits

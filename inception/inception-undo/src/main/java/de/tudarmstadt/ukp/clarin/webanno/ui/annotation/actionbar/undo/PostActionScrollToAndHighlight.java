@@ -29,12 +29,11 @@ import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.rendering.editorstate.DiamContext;
 import org.eclipse.inception.support.uima.Range;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
 
 public class PostActionScrollToAndHighlight
     implements PostAction

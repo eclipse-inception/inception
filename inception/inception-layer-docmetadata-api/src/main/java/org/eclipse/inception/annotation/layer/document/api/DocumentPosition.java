@@ -22,9 +22,9 @@ package org.eclipse.inception.annotation.layer.document.api;
 
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.jcas.cas.AnnotationBase;
+import org.eclipse.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
+import org.eclipse.inception.api.type.CasMetadataSupport;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.type.CasMetadataSupport;
-import de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
 import de.tudarmstadt.ukp.inception.curation.api.Position_ImplBase;
 
 /**

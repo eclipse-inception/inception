@@ -26,16 +26,16 @@ import java.lang.invoke.MethodHandles;
 
 import org.apache.uima.cas.impl.LowLevelException;
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.api.casstorage.CasProvider;
+import org.eclipse.inception.diam.model.ajax.AjaxResponse;
+import org.eclipse.inception.diam.model.ajax.DefaultAjaxResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasProvider;
 import de.tudarmstadt.ukp.inception.diam.editor.DiamRequest;
 import de.tudarmstadt.ukp.inception.diam.editor.config.DiamAutoConfig;
 import de.tudarmstadt.ukp.inception.diam.editor.lazydetails.LazyDetailsLookupService;
-import de.tudarmstadt.ukp.inception.diam.model.ajax.AjaxResponse;
-import de.tudarmstadt.ukp.inception.diam.model.ajax.DefaultAjaxResponse;
 
 /**
  * <p>

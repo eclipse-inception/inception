@@ -58,6 +58,7 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.util.resource.IResourceStream;
 import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
+import org.eclipse.inception.api.casstorage.CasStorageService;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.support.help.DocLink;
@@ -69,7 +70,6 @@ import org.eclipse.inception.support.wicket.AjaxDownloadLink;
 import org.eclipse.inception.support.wicket.InputStreamResourceStream;
 import org.eclipse.inception.support.wicket.WicketExceptionUtil;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasStorageService;
 import de.tudarmstadt.ukp.clarin.webanno.ui.project.layers.ProjectLayersPanel.FeatureSelectionForm;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;

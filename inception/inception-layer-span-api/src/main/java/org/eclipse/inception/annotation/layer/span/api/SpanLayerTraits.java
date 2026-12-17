@@ -22,8 +22,8 @@ package org.eclipse.inception.annotation.layer.span.api;
 
 import java.io.Serializable;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.coloring.ColoringRulesTrait;
-import de.tudarmstadt.ukp.inception.rendering.coloring.ColoringRules;
+import org.eclipse.inception.api.annotation.coloring.ColoringRulesTrait;
+import org.eclipse.inception.rendering.coloring.ColoringRules;
 
 public class SpanLayerTraits
     implements Serializable, ColoringRulesTrait

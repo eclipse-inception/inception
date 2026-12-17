@@ -22,8 +22,9 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo;
 
 import java.io.Serializable;
 
+import org.eclipse.inception.annotation.events.AnnotationEvent;
+
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.actions.UndoableAnnotationAction;
-import de.tudarmstadt.ukp.inception.annotation.events.AnnotationEvent;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 @FunctionalInterface

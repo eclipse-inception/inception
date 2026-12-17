@@ -20,14 +20,13 @@
  */
 package de.tudarmstadt.ukp.inception.ui.curation.editor;
 
-import static de.tudarmstadt.ukp.inception.editor.AnnotationEditorFactory.NOT_SUITABLE;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.editor.AnnotationEditorFactory.NOT_SUITABLE;
 
+import org.eclipse.inception.api.annotation.paging.LineOrientedPagingStrategy;
+import org.eclipse.inception.editor.state.AnnotatorStateImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.paging.LineOrientedPagingStrategy;
-import de.tudarmstadt.ukp.inception.editor.state.AnnotatorStateImpl;
 
 class SplitCurationEditorFactoryTest
 {

@@ -36,6 +36,25 @@ If you run the platform-independent JAR, make sure that a Java 25 runtime is ins
 The Docker image and the macOS and Windows distributions ship with a suitable Java runtime.
 If you build your own Docker image on top of {product-name}, make sure that its base image provides Java 25.
 
+=== Java packages renamed
+
+The Java packages of {product-name} have moved from `de.tudarmstadt.ukp.inception` and `de.tudarmstadt.ukp.clarin.webanno` to `org.eclipse.inception`.
+The rest of each package name stays the same, e.g. `de.tudarmstadt.ukp.inception.security` is now `org.eclipse.inception.security`.
+
+Your data needs no migration.
+The database, the annotations and project exports from earlier versions keep working, and the names of the annotation types (e.g. `de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity` or `webanno.custom.MyLayer`) do not change.
+
+You need to update your configuration if it refers to {product-name} classes or packages by name:
+
+* *Log levels*: If your `settings.properties` file or the command line sets log levels for {product-name} packages, e.g. `logging.level.de.tudarmstadt.ukp.inception.security=TRACE`, change them to the new package names, e.g. `logging.level.org.eclipse.inception.security=TRACE`.
+  The same applies to a custom logging configuration file (see <<sect_logging>>).
+  Log levels set for the old package names no longer have any effect.
+* *Monitoring*: All JMX object names of {product-name} start with the package names and change accordingly, e.g. `de.tudarmstadt.ukp.inception.recommendation.metrics` becomes `org.eclipse.inception.recommendation.metrics`.
+  If you collect metrics or other values over JMX, e.g. with the Prometheus JMX exporter (see <<sect_monitoring>>), update the object names and patterns in its configuration.
+
+External plugins and recommenders that are compiled against the Java API of {product-name} need to be adapted to the new package names and rebuilt.
+External recommenders that talk to {product-name} over HTTP are not affected.
+
 === Credentials in SPARQL URLs no longer supported
 
 Remote knowledge bases can no longer pass credentials as part of the SPARQL URL (`https://USERNAME:PASSWORD@host/sparql`).

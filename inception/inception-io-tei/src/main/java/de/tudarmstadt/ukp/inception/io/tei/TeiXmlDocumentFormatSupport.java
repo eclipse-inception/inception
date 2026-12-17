@@ -33,13 +33,13 @@ import org.apache.uima.collection.CollectionReaderDescription;
 import org.apache.uima.resource.ResourceInitializationException;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
 import org.apache.wicket.request.resource.ResourceReference;
+import org.eclipse.inception.api.format.UimaReaderWriterFormatSupport_ImplBase;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.io.WatchedResourceFile;
 import org.eclipse.inception.support.xml.sanitizer.PolicyCollection;
 import org.eclipse.inception.support.xml.sanitizer.PolicyCollectionIOUtils;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.format.UimaReaderWriterFormatSupport_ImplBase;
 import de.tudarmstadt.ukp.inception.io.xml.dkprocore.XmlNodeUtils;
 
 public class TeiXmlDocumentFormatSupport

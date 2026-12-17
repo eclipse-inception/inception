@@ -26,10 +26,10 @@ import java.util.Optional;
 
 import org.danekja.java.util.function.serializable.SerializableFunction;
 import org.danekja.java.util.function.serializable.SerializableSupplier;
+import org.eclipse.inception.editor.AnnotationEditorFactory;
+import org.eclipse.inception.rendering.editorstate.DocumentEditor;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.editor.PausableSwitch;
-import de.tudarmstadt.ukp.inception.editor.AnnotationEditorFactory;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditor;
 
 /**
  * Whether the user wants two document editors compared, and whether they can be.

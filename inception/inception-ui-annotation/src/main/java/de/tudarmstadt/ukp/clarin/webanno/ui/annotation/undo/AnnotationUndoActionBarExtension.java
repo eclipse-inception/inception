@@ -21,10 +21,10 @@
 package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.undo;
 
 import org.apache.wicket.markup.html.panel.Panel;
+import org.eclipse.inception.api.annotation.actionbar.ActionBarContext;
+import org.eclipse.inception.api.annotation.actionbar.ActionBarExtension;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.ActionBarContext;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.ActionBarExtension;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.AnnotationPage;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.UndoPanel;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.config.AnnotationUIAutoConfiguration;

@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.diam.model.compact;
 
-import de.tudarmstadt.ukp.inception.rendering.vmodel.serialization.VDocumentSerializer;
+import org.eclipse.inception.rendering.vmodel.serialization.VDocumentSerializer;
 
 public interface CompactSerializer
     extends VDocumentSerializer<CompactAnnotatedText>

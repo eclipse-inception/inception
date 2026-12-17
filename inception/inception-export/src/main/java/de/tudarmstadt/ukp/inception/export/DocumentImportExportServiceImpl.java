@@ -20,9 +20,6 @@
  */
 package de.tudarmstadt.ukp.inception.export;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasAccessMode.EXCLUSIVE_WRITE_ACCESS;
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasAccessMode.UNMANAGED_ACCESS;
-import static de.tudarmstadt.ukp.clarin.webanno.api.format.FormatSupport.addOrUpdateDocumentMetadata;
 import static de.tudarmstadt.ukp.inception.project.api.ProjectService.withProjectLogger;
 import static java.nio.file.Files.createTempDirectory;
 import static java.util.Arrays.asList;
@@ -32,6 +29,9 @@ import static org.apache.commons.io.FileUtils.forceDelete;
 import static org.apache.uima.fit.factory.TypeSystemDescriptionFactory.createTypeSystemDescription;
 import static org.apache.uima.fit.util.CasUtil.getType;
 import static org.apache.uima.util.CasCreationUtils.mergeTypeSystems;
+import static org.eclipse.inception.api.casstorage.CasAccessMode.EXCLUSIVE_WRITE_ACCESS;
+import static org.eclipse.inception.api.casstorage.CasAccessMode.UNMANAGED_ACCESS;
+import static org.eclipse.inception.api.format.FormatSupport.addOrUpdateDocumentMetadata;
 import static org.eclipse.inception.support.WebAnnoConst.INITIAL_CAS_PSEUDO_USER;
 import static org.eclipse.inception.support.uima.WebAnnoCasUtil.exists;
 import static org.eclipse.inception.support.uima.WebAnnoCasUtil.getRealCas;
@@ -51,6 +51,9 @@ import org.apache.uima.UIMAException;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.resource.ResourceInitializationException;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
+import org.eclipse.inception.api.casstorage.CasStorageService;
+import org.eclipse.inception.api.casstorage.session.CasStorageSession;
+import org.eclipse.inception.api.format.FormatSupport;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Mode;
@@ -69,10 +72,7 @@ import org.springframework.context.event.EventListener;
 import org.springframework.core.annotation.AnnotationAwareOrderComparator;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasStorageService;
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.session.CasStorageSession;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
-import de.tudarmstadt.ukp.clarin.webanno.api.format.FormatSupport;
 import de.tudarmstadt.ukp.clarin.webanno.diag.CasDoctorImpl;
 import de.tudarmstadt.ukp.clarin.webanno.diag.ChecksRegistry;
 import de.tudarmstadt.ukp.clarin.webanno.diag.RepairsRegistry;

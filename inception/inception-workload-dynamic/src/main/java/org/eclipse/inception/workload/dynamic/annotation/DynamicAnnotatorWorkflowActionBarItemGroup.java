@@ -39,8 +39,17 @@ import org.apache.wicket.model.LambdaModel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.api.annotation.actionbar.ActionBarContext;
+import org.eclipse.inception.api.annotation.actionbar.DocumentStateHandler;
+import org.eclipse.inception.api.annotation.actionbar.finish.FinishDocumentDialogContent;
+import org.eclipse.inception.api.annotation.actionbar.finish.FinishDocumentDialogModel;
+import org.eclipse.inception.api.annotation.exception.ValidationException;
+import org.eclipse.inception.api.annotation.page.AnnotationPageBase;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
+import org.eclipse.inception.rendering.editorstate.DocumentEditor;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.workload.dynamic.DynamicWorkloadExtension;
 import org.eclipse.inception.workload.dynamic.trait.DynamicWorkloadTraits;
@@ -50,17 +59,8 @@ import org.eclipse.inception.workload.ui.ResetAnnotationDocumentConfirmationDial
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.behavior.CssClassNameModifier;
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7IconType;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.ActionBarContext;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.DocumentStateHandler;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.finish.FinishDocumentDialogContent;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.finish.FinishDocumentDialogModel;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.exception.ValidationException;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationPageBase;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditor;
 
 /**
  * This is only enabled for annotators of a project with the dynamic workload enabled. An annotator

@@ -22,9 +22,8 @@ package de.tudarmstadt.ukp.clarin.webanno.brat.actionbar.script;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.markup.html.panel.Panel;
+import org.eclipse.inception.rendering.editorstate.DiamContext;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
 
 public class ScriptDirectionActionBarItem
     extends Panel

@@ -38,6 +38,8 @@ import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.jcas.tcas.Annotation;
 import org.eclipse.inception.annotation.layer.relation.api.CreateRelationAnnotationRequest;
 import org.eclipse.inception.annotation.layer.relation.api.RelationAdapter;
+import org.eclipse.inception.api.annotation.exception.MultipleSentenceCoveredException;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.vmodel.VArc;
 import org.eclipse.inception.rendering.vmodel.VComment;
 import org.eclipse.inception.rendering.vmodel.VDocument;
@@ -46,9 +48,7 @@ import org.eclipse.inception.support.logging.LogMessage;
 import org.eclipse.inception.support.uima.ICasUtil;
 import org.eclipse.inception.support.uima.WebAnnoCasUtil;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.exception.MultipleSentenceCoveredException;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 
 /**

@@ -69,6 +69,8 @@ import org.dkpro.core.api.pdf.type.PdfPage;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.rendering.pipeline.RenderingPipeline;
+import org.eclipse.inception.rendering.request.RenderRequest;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.spring.ApplicationContextProvider;
@@ -81,8 +83,6 @@ import de.tudarmstadt.ukp.inception.documents.api.DocumentStorageService;
 import de.tudarmstadt.ukp.inception.io.pdf.visual.model.VModel;
 import de.tudarmstadt.ukp.inception.io.pdf.visual.model.VPage;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.rendering.pipeline.RenderingPipeline;
-import de.tudarmstadt.ukp.inception.rendering.request.RenderRequest;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class VisualPdfWriter

@@ -29,12 +29,12 @@ import java.io.IOException;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.eclipse.inception.annotation.layer.chain.api.ChainLayerSupport;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
+import org.eclipse.inception.annotation.menu.ContextMenuItemContext;
+import org.eclipse.inception.annotation.menu.ContextMenuItemExtension;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.support.lambda.LambdaMenuItem;
 import org.wicketstuff.jquery.ui.widget.menu.IMenuItem;
 
-import de.tudarmstadt.ukp.inception.annotation.menu.ContextMenuItemContext;
-import de.tudarmstadt.ukp.inception.annotation.menu.ContextMenuItemExtension;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 public class LinkToContextMenuItem

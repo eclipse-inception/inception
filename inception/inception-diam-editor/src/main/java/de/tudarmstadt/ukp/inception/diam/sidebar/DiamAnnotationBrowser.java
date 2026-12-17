@@ -34,17 +34,17 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.request.Url;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.editor.AnnotationEditorExtensionRegistry;
+import org.eclipse.inception.rendering.editorstate.DiamContext;
+import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.svelte.SvelteBehavior;
 import org.eclipse.inception.support.wicket.ContextMenu;
 
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditorManager;
 import de.tudarmstadt.ukp.inception.diam.editor.DiamAjaxBehavior;
 import de.tudarmstadt.ukp.inception.diam.editor.DiamJavaScriptReference;
 import de.tudarmstadt.ukp.inception.diam.model.compactv2.CompactSerializerV2Impl;
 import de.tudarmstadt.ukp.inception.diam.model.websocket.ViewportDefinition;
-import de.tudarmstadt.ukp.inception.editor.AnnotationEditorExtensionRegistry;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import jakarta.servlet.ServletContext;
 

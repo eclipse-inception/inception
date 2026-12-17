@@ -23,6 +23,7 @@ package de.tudarmstadt.ukp.inception.guidelines.sidebar;
 import org.apache.wicket.Component;
 import org.apache.wicket.model.IModel;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.rendering.editorstate.AnnotatorViewState;
 import org.springframework.core.annotation.Order;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.image.Icon;
@@ -31,7 +32,6 @@ import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebar
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.SidebarContext;
 import de.tudarmstadt.ukp.inception.guidelines.GuidelinesService;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorViewState;
 
 @Order(4600)
 public class GuidelinesSidebarFactory

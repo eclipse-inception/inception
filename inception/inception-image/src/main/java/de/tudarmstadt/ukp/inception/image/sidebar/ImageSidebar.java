@@ -43,6 +43,9 @@ import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.rendering.request.RenderRequestedEvent;
+import org.eclipse.inception.rendering.selection.ActiveEditorChangedEvent;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.spring.ApplicationEventPublisherHolder;
@@ -54,11 +57,8 @@ import org.wicketstuff.event.annotation.OnEvent;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.image.feature.ImageFeatureSupport;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
-import de.tudarmstadt.ukp.inception.rendering.request.RenderRequestedEvent;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.SidebarContext;
-import de.tudarmstadt.ukp.inception.rendering.selection.ActiveEditorChangedEvent;
 
 public class ImageSidebar
     extends AnnotationSidebar_ImplBase

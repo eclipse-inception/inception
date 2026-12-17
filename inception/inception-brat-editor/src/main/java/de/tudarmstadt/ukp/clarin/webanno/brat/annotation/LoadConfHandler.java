@@ -24,13 +24,13 @@ import java.io.Serializable;
 
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.diam.model.ajax.AjaxResponse;
+import org.eclipse.inception.diam.model.ajax.DefaultAjaxResponse;
 
 import de.tudarmstadt.ukp.clarin.webanno.brat.config.BratAnnotationEditorProperties;
 import de.tudarmstadt.ukp.clarin.webanno.brat.message.LoadConfResponse;
 import de.tudarmstadt.ukp.inception.diam.editor.DiamRequest;
 import de.tudarmstadt.ukp.inception.diam.editor.actions.EditorAjaxRequestHandlerBase;
-import de.tudarmstadt.ukp.inception.diam.model.ajax.AjaxResponse;
-import de.tudarmstadt.ukp.inception.diam.model.ajax.DefaultAjaxResponse;
 
 class LoadConfHandler
     extends EditorAjaxRequestHandlerBase

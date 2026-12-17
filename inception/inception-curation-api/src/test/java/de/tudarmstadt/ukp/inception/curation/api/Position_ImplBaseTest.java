@@ -20,12 +20,11 @@
  */
 package de.tudarmstadt.ukp.inception.curation.api;
 
-import static de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureMultiplicityMode.ONE_TARGET_MULTIPLE_ROLES;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.annotation.feature.link.LinkFeatureMultiplicityMode.ONE_TARGET_MULTIPLE_ROLES;
 
+import org.eclipse.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
 import org.junit.jupiter.api.Test;
-
-import de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
 
 class Position_ImplBaseTest
 {

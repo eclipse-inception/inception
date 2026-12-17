@@ -31,10 +31,10 @@ import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.rendering.editorstate.DiamContext;
 import org.eclipse.inception.support.spring.ApplicationContextProvider;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.AnnotationPageBase2;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
 
 public class SidebarPanel
     extends Panel

@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.ui.refdoc;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationNavigationUserPrefs.KEY_ANNOTATION_NAVIGATION_USER_PREFS;
+import static org.eclipse.inception.api.annotation.page.AnnotationNavigationUserPrefs.KEY_ANNOTATION_NAVIGATION_USER_PREFS;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;

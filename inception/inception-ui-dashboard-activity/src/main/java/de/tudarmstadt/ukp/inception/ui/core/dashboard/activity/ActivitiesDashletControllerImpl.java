@@ -48,6 +48,7 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
 
 import org.apache.commons.lang3.StringUtils;
+import org.eclipse.inception.annotation.events.FeatureValueUpdatedEvent;
 import org.eclipse.inception.annotation.layer.chain.api.event.ChainLinkCreatedEvent;
 import org.eclipse.inception.annotation.layer.chain.api.event.ChainLinkDeletedEvent;
 import org.eclipse.inception.annotation.layer.chain.api.event.ChainSpanCreatedEvent;
@@ -74,7 +75,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.AnnotationPageMenuItem;
-import de.tudarmstadt.ukp.inception.annotation.events.FeatureValueUpdatedEvent;
 import de.tudarmstadt.ukp.inception.curation.service.CurationDocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;

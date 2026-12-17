@@ -21,8 +21,7 @@
 package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.event;
 
 import org.eclipse.inception.model.AnnotationLayer;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnchoringModePrefs;
+import org.eclipse.inception.rendering.editorstate.AnchoringModePrefs;
 
 public class DefaultLayerChangedEvent
 {

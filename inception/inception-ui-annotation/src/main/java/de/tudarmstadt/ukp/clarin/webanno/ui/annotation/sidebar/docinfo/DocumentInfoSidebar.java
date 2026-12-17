@@ -22,11 +22,11 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.docinfo;
 
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.model.PropertyModel;
+import org.eclipse.inception.rendering.selection.ActiveEditorChangedEvent;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.SidebarContext;
 import org.wicketstuff.event.annotation.OnEvent;
-import de.tudarmstadt.ukp.inception.rendering.selection.ActiveEditorChangedEvent;
 
 public class DocumentInfoSidebar
     extends AnnotationSidebar_ImplBase

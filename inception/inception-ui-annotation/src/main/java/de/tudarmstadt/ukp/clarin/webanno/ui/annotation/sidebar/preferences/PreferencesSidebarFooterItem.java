@@ -24,9 +24,9 @@ import static org.eclipse.inception.model.Mode.ANNOTATION;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.markup.html.panel.Panel;
+import org.eclipse.inception.api.annotation.preferences.AnnotationPreferencesDialog;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.preferences.AnnotationPreferencesDialog;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.AnnotationPageBase2;
 
 public class PreferencesSidebarFooterItem

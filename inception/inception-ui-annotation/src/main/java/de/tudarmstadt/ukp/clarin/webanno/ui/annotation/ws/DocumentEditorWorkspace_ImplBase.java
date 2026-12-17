@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.ws;
 
-import static de.tudarmstadt.ukp.inception.rendering.selection.FocusPosition.TOP;
 import static java.util.Collections.emptyList;
+import static org.eclipse.inception.rendering.selection.FocusPosition.TOP;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
@@ -34,6 +34,10 @@ import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.feedback.IFeedback;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.util.string.StringValue;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.rendering.editorstate.AnnotatorViewState;
+import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
+import org.eclipse.inception.rendering.editorstate.EditorBoundEvent;
 import org.eclipse.inception.support.uima.Range;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -41,10 +45,6 @@ import org.slf4j.LoggerFactory;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.editor.DocumentEditorPanel;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.url.EditorUrlParameterStrategy;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.url.UrlFragmentTarget;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorViewState;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditorManager;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.EditorBoundEvent;
 
 public abstract class DocumentEditorWorkspace_ImplBase
     extends Panel

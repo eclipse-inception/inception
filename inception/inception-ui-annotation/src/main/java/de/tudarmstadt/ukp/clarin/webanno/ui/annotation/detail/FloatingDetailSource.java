@@ -23,9 +23,9 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.detail;
 import java.io.Serializable;
 import java.util.List;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasProvider;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationActionHandler;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
+import org.eclipse.inception.api.casstorage.CasProvider;
+import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 
 /**
  * An annotation that the {@link AnnotationDetailEditorPanel} shows read-only while it is not

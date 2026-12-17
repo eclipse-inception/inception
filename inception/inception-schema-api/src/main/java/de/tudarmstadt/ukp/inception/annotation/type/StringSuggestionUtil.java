@@ -28,8 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.uima.cas.AnnotationBaseFS;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.SuggestionState;
+import org.eclipse.inception.rendering.editorstate.SuggestionState;
 
 public final class StringSuggestionUtil
 {

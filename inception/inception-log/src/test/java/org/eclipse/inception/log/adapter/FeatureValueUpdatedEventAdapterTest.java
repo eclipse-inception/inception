@@ -31,6 +31,7 @@ import java.time.Instant;
 
 import org.apache.uima.fit.factory.CasFactory;
 import org.apache.uima.resource.metadata.impl.TypeSystemDescription_impl;
+import org.eclipse.inception.annotation.events.FeatureValueUpdatedEvent;
 import org.eclipse.inception.log.adapter.FeatureValueUpdatedEventAdapter;
 import org.eclipse.inception.log.exporter.ExportedLoggedEvent;
 import org.eclipse.inception.log.model.LoggedEventEntity;
@@ -40,8 +41,6 @@ import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.WebAnnoConst;
 import org.junit.jupiter.api.Test;
-
-import de.tudarmstadt.ukp.inception.annotation.events.FeatureValueUpdatedEvent;
 
 public class FeatureValueUpdatedEventAdapterTest
 {

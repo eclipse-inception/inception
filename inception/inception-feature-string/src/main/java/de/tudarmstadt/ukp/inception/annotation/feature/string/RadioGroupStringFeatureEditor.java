@@ -45,16 +45,16 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.IModelComparator;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.model.PropertyModel;
+import org.eclipse.inception.api.annotation.keybindings.KeyBinding;
+import org.eclipse.inception.api.annotation.keybindings.KeyBindingsPanel;
+import org.eclipse.inception.api.annotation.keybindings.KeybindingLabel;
 import org.eclipse.inception.model.ReorderableTag;
+import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
+import org.eclipse.inception.rendering.editorstate.FeatureState;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.wicket.DescriptionTooltipBehavior;
 import org.eclipse.inception.support.wicket.DescriptionTooltipBehavior.Mode;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.keybindings.KeyBinding;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.keybindings.KeyBindingsPanel;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.keybindings.KeybindingLabel;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationActionHandler;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.FeatureState;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureEditorValueChangedEvent;
 import de.tudarmstadt.ukp.inception.schema.api.feature.SuggestionStatePanel;
 

@@ -20,14 +20,14 @@
  */
 package de.tudarmstadt.ukp.inception.assistant.contextmenu;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
 import static de.tudarmstadt.ukp.inception.assistant.model.MChatRoles.SYSTEM;
 import static de.tudarmstadt.ukp.inception.assistant.model.MChatRoles.USER;
 import static de.tudarmstadt.ukp.inception.scheduling.MatchResult.NO_MATCH;
 import static de.tudarmstadt.ukp.inception.scheduling.MatchResult.QUEUE_THIS;
 import static java.lang.String.join;
 import static java.util.Objects.requireNonNull;
+import static org.eclipse.inception.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
+import static org.eclipse.inception.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
 import static org.eclipse.inception.support.json.JSONUtil.toPrettyJsonString;
 import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 
@@ -37,12 +37,12 @@ import java.util.UUID;
 
 import org.apache.commons.lang3.Validate;
 import org.apache.uima.jcas.tcas.Annotation;
+import org.eclipse.inception.api.casstorage.session.CasStorageSession;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.session.CasStorageSession;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.inception.assistant.AssistantService;
 import de.tudarmstadt.ukp.inception.assistant.model.MTextMessage;

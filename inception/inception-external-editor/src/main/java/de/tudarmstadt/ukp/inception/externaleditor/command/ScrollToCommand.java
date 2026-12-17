@@ -26,6 +26,7 @@ import static java.util.Arrays.asList;
 import java.io.IOException;
 import java.util.List;
 
+import org.eclipse.inception.rendering.selection.FocusPosition;
 import org.eclipse.inception.rendering.vmodel.VRange;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.springframework.core.annotation.Order;
@@ -34,7 +35,6 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import de.tudarmstadt.ukp.inception.diam.model.compactv2.CompactRange;
-import de.tudarmstadt.ukp.inception.rendering.selection.FocusPosition;
 
 @Order(1000)
 @JsonInclude(JsonInclude.Include.NON_NULL)

@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.ui.core.dashboard.settings.annotation;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationEditorManagerPrefs.KEY_ANNOTATION_EDITOR_MANAGER_PREFS;
+import static org.eclipse.inception.api.annotation.page.AnnotationEditorManagerPrefs.KEY_ANNOTATION_EDITOR_MANAGER_PREFS;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.util.List;
@@ -37,12 +37,12 @@ import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.api.annotation.page.AnnotationEditorManagerPrefs;
+import org.eclipse.inception.editor.AnnotationEditorFactory;
+import org.eclipse.inception.editor.AnnotationEditorRegistry;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.lambda.LambdaForm;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationEditorManagerPrefs;
-import de.tudarmstadt.ukp.inception.editor.AnnotationEditorFactory;
-import de.tudarmstadt.ukp.inception.editor.AnnotationEditorRegistry;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 public class AnnotationEditorManagerPrefsPanel

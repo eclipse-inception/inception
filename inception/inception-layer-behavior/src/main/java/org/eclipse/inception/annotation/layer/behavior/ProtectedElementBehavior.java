@@ -20,10 +20,10 @@
  */
 package org.eclipse.inception.annotation.layer.behavior;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
-import static de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
 import static de.tudarmstadt.ukp.inception.io.xml.dkprocore.XmlNodeUtils.containsXmlDocumentStructure;
 import static de.tudarmstadt.ukp.inception.io.xml.dkprocore.XmlNodeUtils.matchesAny;
+import static org.eclipse.inception.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
+import static org.eclipse.inception.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
 import static org.eclipse.inception.support.uima.WebAnnoCasUtil.selectOverlapping;
 
 import java.io.IOException;
@@ -39,18 +39,18 @@ import org.eclipse.inception.annotation.layer.span.api.CreateSpanAnnotationReque
 import org.eclipse.inception.annotation.layer.span.api.MoveSpanAnnotationRequest;
 import org.eclipse.inception.annotation.layer.span.api.SpanAnnotationRequest_ImplBase;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerBehavior;
+import org.eclipse.inception.api.annotation.exception.IllegalPlacementException;
+import org.eclipse.inception.api.casstorage.session.CasStorageSession;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.exception.IllegalPlacementException;
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.session.CasStorageSession;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.io.xml.dkprocore.XmlNodeUtils;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupport;
 

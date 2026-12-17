@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.inception.project.export.task.curated;
 
+import org.eclipse.inception.api.format.FormatSupport;
 import org.eclipse.inception.model.Project;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportRequest_ImplBase;
-import de.tudarmstadt.ukp.clarin.webanno.api.format.FormatSupport;
 
 public class CuratedDocumentsProjectExportRequest
     extends ProjectExportRequest_ImplBase

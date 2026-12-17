@@ -22,6 +22,7 @@ package de.tudarmstadt.ukp.inception.documents.config;
 
 import java.util.List;
 
+import org.eclipse.inception.api.casstorage.CasStorageService;
 import org.eclipse.inception.log.api.EventRepository;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
@@ -32,7 +33,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasStorageService;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
 import de.tudarmstadt.ukp.inception.documents.DocumentAccessImpl;
 import de.tudarmstadt.ukp.inception.documents.DocumentFootprintProvider;

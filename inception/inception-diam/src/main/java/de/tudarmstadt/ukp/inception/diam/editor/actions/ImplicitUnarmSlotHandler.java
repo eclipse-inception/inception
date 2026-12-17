@@ -21,11 +21,11 @@
 package de.tudarmstadt.ukp.inception.diam.editor.actions;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.diam.model.ajax.AjaxResponse;
 import org.springframework.core.annotation.Order;
 
 import de.tudarmstadt.ukp.inception.diam.editor.DiamRequest;
 import de.tudarmstadt.ukp.inception.diam.editor.config.DiamAutoConfig;
-import de.tudarmstadt.ukp.inception.diam.model.ajax.AjaxResponse;
 
 /**
  * Any handlers with a later priority that this one should be called only after a potentially armed

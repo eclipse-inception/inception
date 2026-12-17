@@ -22,7 +22,8 @@ package org.eclipse.inception.annotation.layer.relation.api;
 
 import java.util.Objects;
 
-import de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
+import org.eclipse.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
+
 import de.tudarmstadt.ukp.inception.curation.api.Position;
 import de.tudarmstadt.ukp.inception.curation.api.Position_ImplBase;
 

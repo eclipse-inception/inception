@@ -29,16 +29,16 @@ import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.feedback.IFeedback;
 import org.apache.wicket.request.Request;
 import org.apache.wicket.request.cycle.RequestCycle;
+import org.eclipse.inception.api.annotation.page.AnnotationPageBase;
+import org.eclipse.inception.diam.model.ajax.DefaultAjaxResponse;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.rendering.editorstate.DiamContext;
+import org.eclipse.inception.rendering.selection.Selection;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationPageBase;
 import de.tudarmstadt.ukp.inception.diam.editor.DiamRequest;
-import de.tudarmstadt.ukp.inception.diam.model.ajax.DefaultAjaxResponse;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
-import de.tudarmstadt.ukp.inception.rendering.selection.Selection;
 
 public abstract class EditorAjaxRequestHandlerBase
     implements EditorAjaxRequestHandler

@@ -33,6 +33,8 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.LambdaModel;
 import org.apache.wicket.model.StringResourceModel;
+import org.eclipse.inception.rendering.selection.EditorContentReplacedEvent;
+import org.eclipse.inception.rendering.selection.EditorSetChangedEvent;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.image.Icon;
@@ -41,8 +43,6 @@ import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7I
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.AnnotationPageBase2;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.editor.DocumentEditorPanel;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.ws.split.SplitEditorWorkspace;
-import de.tudarmstadt.ukp.inception.rendering.selection.EditorContentReplacedEvent;
-import de.tudarmstadt.ukp.inception.rendering.selection.EditorSetChangedEvent;
 
 /**
  * Splits the page into a second editor pane, and - at a cap of exactly two - unsplits it again.

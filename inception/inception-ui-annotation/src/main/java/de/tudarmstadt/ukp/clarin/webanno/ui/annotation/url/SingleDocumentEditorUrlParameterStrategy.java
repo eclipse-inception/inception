@@ -20,10 +20,10 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.url;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationPageBase.PAGE_PARAM_DATA_OWNER;
-import static de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationPageBase.PAGE_PARAM_DOCUMENT;
-import static de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationPageBase.PAGE_PARAM_FOCUS;
 import static java.util.Collections.emptyMap;
+import static org.eclipse.inception.api.annotation.page.AnnotationPageBase.PAGE_PARAM_DATA_OWNER;
+import static org.eclipse.inception.api.annotation.page.AnnotationPageBase.PAGE_PARAM_DOCUMENT;
+import static org.eclipse.inception.api.annotation.page.AnnotationPageBase.PAGE_PARAM_FOCUS;
 import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 
 import java.util.ArrayList;
@@ -36,8 +36,7 @@ import java.util.function.Function;
 
 import org.apache.wicket.util.string.StringValue;
 import org.danekja.java.util.function.serializable.SerializableSupplier;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 
 /**
  * The {@code #!d=<doc>&f=<focus>&u=<owner>} scheme, extended to several editors: {@code d},

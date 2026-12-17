@@ -30,8 +30,7 @@ import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.FormComponent;
 import org.apache.wicket.markup.html.panel.GenericPanel;
 import org.apache.wicket.model.IModel;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.FeatureState;
+import org.eclipse.inception.rendering.editorstate.FeatureState;
 
 /**
  * Base class for feature editors. This component sends {@link FeatureEditorValueChangedEvent}

@@ -25,6 +25,8 @@ import static org.eclipse.inception.model.PermissionLevel.MANAGER;
 import static org.eclipse.inception.workload.dynamic.DynamicWorkloadExtension.DYNAMIC_WORKLOAD_MANAGER_EXTENSION_ID;
 
 import org.apache.wicket.markup.html.panel.Panel;
+import org.eclipse.inception.api.annotation.actionbar.ActionBarContext;
+import org.eclipse.inception.api.annotation.actionbar.ActionBarExtension;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.workload.dynamic.config.DynamicWorkloadManagerAutoConfiguration;
 import org.eclipse.inception.workload.extension.WorkloadManagerExtension;
@@ -32,8 +34,6 @@ import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.ActionBarContext;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.ActionBarExtension;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**

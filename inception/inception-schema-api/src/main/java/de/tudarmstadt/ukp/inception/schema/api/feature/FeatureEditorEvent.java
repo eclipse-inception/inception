@@ -21,8 +21,7 @@
 package de.tudarmstadt.ukp.inception.schema.api.feature;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.FeatureState;
+import org.eclipse.inception.rendering.editorstate.FeatureState;
 
 public abstract class FeatureEditorEvent
 {

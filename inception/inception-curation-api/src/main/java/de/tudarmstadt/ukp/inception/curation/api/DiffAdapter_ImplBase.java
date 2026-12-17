@@ -29,8 +29,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureDiffMode;
-import de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
+import org.eclipse.inception.annotation.feature.link.LinkFeatureDiffMode;
+import org.eclipse.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
 
 public abstract class DiffAdapter_ImplBase
     implements DiffAdapter

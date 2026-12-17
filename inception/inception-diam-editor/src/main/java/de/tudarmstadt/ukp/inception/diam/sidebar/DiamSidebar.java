@@ -20,13 +20,13 @@
  */
 package de.tudarmstadt.ukp.inception.diam.sidebar;
 
+import org.eclipse.inception.rendering.selection.ActiveEditorChangedEvent;
+import org.eclipse.inception.rendering.selection.EditorContentReplacedEvent;
 import org.eclipse.inception.support.wicket.ContextMenu;
 import org.wicketstuff.event.annotation.OnEvent;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.SidebarContext;
-import de.tudarmstadt.ukp.inception.rendering.selection.ActiveEditorChangedEvent;
-import de.tudarmstadt.ukp.inception.rendering.selection.EditorContentReplacedEvent;
 
 public class DiamSidebar
     extends AnnotationSidebar_ImplBase

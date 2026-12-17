@@ -24,9 +24,9 @@ import static de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAw
 
 import org.apache.wicket.markup.html.panel.GenericPanel;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.rendering.editorstate.AnnotatorViewState;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.image.Icon;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorViewState;
 
 public class CurationSidebarIcon
     extends GenericPanel<AnnotatorViewState>

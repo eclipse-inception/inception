@@ -21,8 +21,7 @@
 package de.tudarmstadt.ukp.inception.schema.api.adapter;
 
 import org.eclipse.inception.model.AnnotationFeature;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
 
 public interface FeatureValueUpdateContext
     extends AutoCloseable

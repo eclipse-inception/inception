@@ -43,6 +43,7 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.util.resource.StringResourceStream;
 import org.dkpro.core.api.pdf.type.PdfPage;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.support.wicket.WicketExceptionUtil;
 import org.slf4j.Logger;
@@ -55,7 +56,6 @@ import de.tudarmstadt.ukp.inception.io.pdf.visual.VisualPDFTextStripper;
 import de.tudarmstadt.ukp.inception.io.pdf.visual.model.VModel;
 import de.tudarmstadt.ukp.inception.pdfeditor2.PdfAnnotationEditor;
 import de.tudarmstadt.ukp.inception.pdfeditor2.view.pdfjs.PdfJsViewerPage;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 
 public class PdfDocumentIFrameView
     extends WebMarkupContainer

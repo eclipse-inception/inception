@@ -23,12 +23,12 @@ package de.tudarmstadt.ukp.inception.assistant.sidebar;
 import org.apache.wicket.Component;
 import org.apache.wicket.model.IModel;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.rendering.editorstate.AnnotatorViewState;
 import org.springframework.core.annotation.Order;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebarFactory_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.SidebarContext;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorViewState;
 
 /**
  * Exposed as a Spring bean by the assistant UI auto-configuration.

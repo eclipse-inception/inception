@@ -24,6 +24,13 @@ import java.io.IOException;
 import java.util.Optional;
 
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.api.casstorage.CasProvider;
+import org.eclipse.inception.editor.AnnotationEditorBase;
+import org.eclipse.inception.editor.AnnotationEditorFactoryImplBase;
+import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
+import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
+import org.eclipse.inception.rendering.paging.NoPagingStrategy;
 import org.eclipse.inception.support.io.WatchedResourceFile;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.support.xml.sanitizer.PolicyCollection;
@@ -31,18 +38,11 @@ import org.eclipse.inception.support.xml.sanitizer.PolicyCollectionIOUtils;
 
 import com.networknt.schema.Schema;
 
-import de.tudarmstadt.ukp.inception.rendering.paging.NoPagingStrategy;
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasProvider;
-import de.tudarmstadt.ukp.inception.editor.AnnotationEditorBase;
-import de.tudarmstadt.ukp.inception.editor.AnnotationEditorFactoryImplBase;
 import de.tudarmstadt.ukp.inception.externaleditor.config.ExternalEditorPluginDescripion;
 import de.tudarmstadt.ukp.inception.preferences.ClientSidePreferenceKey;
 import de.tudarmstadt.ukp.inception.preferences.ClientSidePreferenceMapValue;
 import de.tudarmstadt.ukp.inception.preferences.ClientSideUserPreferencesProvider;
 import de.tudarmstadt.ukp.inception.preferences.PreferenceValue;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationActionHandler;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditorManager;
 
 public class ExternalAnnotationEditorFactory
     extends AnnotationEditorFactoryImplBase

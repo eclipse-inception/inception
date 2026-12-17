@@ -20,6 +20,7 @@
  */
 package org.eclipse.inception.annotation.layer.chain.config;
 
+import org.eclipse.inception.annotation.layer.behaviors.LayerBehaviorRegistry;
 import org.eclipse.inception.annotation.layer.chain.ChainLayerSupportImpl;
 import org.eclipse.inception.annotation.layer.chain.api.ChainLayerSupport;
 import org.eclipse.inception.annotation.layer.chain.export.ChainLayerToCsvExporter;
@@ -32,7 +33,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
-import de.tudarmstadt.ukp.inception.annotation.layer.behaviors.LayerBehaviorRegistry;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistry;

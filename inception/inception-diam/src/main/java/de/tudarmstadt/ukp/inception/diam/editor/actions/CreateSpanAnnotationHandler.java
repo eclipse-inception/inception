@@ -32,6 +32,10 @@ import org.apache.wicket.request.IRequestParameters;
 import org.eclipse.inception.annotation.layer.chain.api.ChainAdapter;
 import org.eclipse.inception.annotation.layer.span.api.CreateSpanAnnotationRequest;
 import org.eclipse.inception.annotation.layer.span.api.SpanAdapter;
+import org.eclipse.inception.diam.model.ajax.DefaultAjaxResponse;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
+import org.eclipse.inception.rendering.selection.Selection;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.support.uima.Range;
@@ -39,11 +43,7 @@ import org.springframework.core.annotation.Order;
 
 import de.tudarmstadt.ukp.inception.diam.editor.DiamRequest;
 import de.tudarmstadt.ukp.inception.diam.editor.config.DiamAutoConfig;
-import de.tudarmstadt.ukp.inception.diam.model.ajax.DefaultAjaxResponse;
 import de.tudarmstadt.ukp.inception.diam.model.compact.CompactRangeList;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
-import de.tudarmstadt.ukp.inception.rendering.selection.Selection;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 
 /**

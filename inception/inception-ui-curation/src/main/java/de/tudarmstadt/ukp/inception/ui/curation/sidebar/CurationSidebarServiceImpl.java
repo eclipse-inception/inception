@@ -23,10 +23,10 @@ package de.tudarmstadt.ukp.inception.ui.curation.sidebar;
 import static org.eclipse.inception.model.SourceDocumentState.CURATION_FINISHED;
 import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.springframework.transaction.annotation.Transactional;
 
 import de.tudarmstadt.ukp.inception.curation.api.CurationSessionService;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
 import de.tudarmstadt.ukp.inception.ui.curation.sidebar.config.CurationSidebarAutoConfiguration;
 
 /**

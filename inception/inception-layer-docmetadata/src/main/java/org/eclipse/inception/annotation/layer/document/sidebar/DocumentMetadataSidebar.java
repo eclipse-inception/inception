@@ -23,6 +23,7 @@ package org.eclipse.inception.annotation.layer.document.sidebar;
 import java.util.Map;
 
 import org.apache.wicket.model.Model;
+import org.eclipse.inception.rendering.selection.ActiveEditorChangedEvent;
 import org.eclipse.inception.support.svelte.SvelteBehavior;
 import org.wicketstuff.event.annotation.OnEvent;
 
@@ -30,7 +31,6 @@ import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.AnnotationSidebar
 import de.tudarmstadt.ukp.inception.diam.editor.DiamAjaxBehavior;
 import de.tudarmstadt.ukp.inception.recommendation.api.event.PredictionsSwitchedEvent;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.SidebarContext;
-import de.tudarmstadt.ukp.inception.rendering.selection.ActiveEditorChangedEvent;
 
 public class DocumentMetadataSidebar
     extends AnnotationSidebar_ImplBase

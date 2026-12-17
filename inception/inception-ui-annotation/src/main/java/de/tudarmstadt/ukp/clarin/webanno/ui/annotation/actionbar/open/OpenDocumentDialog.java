@@ -31,10 +31,10 @@ import org.eclipse.inception.bootstrap.BootstrapModalDialog;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.rendering.editorstate.DocumentEditor;
 import org.eclipse.inception.security.model.User;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.open.OpenDocumentDialogPanel.DocumentSelectedCallback;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditor;
 
 public class OpenDocumentDialog
     extends BootstrapModalDialog

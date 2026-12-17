@@ -49,6 +49,7 @@ import java.util.Map;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.fit.factory.JCasFactory;
 import org.dkpro.statistics.agreement.IAnnotationStudy;
+import org.eclipse.inception.annotation.layer.behaviors.LayerBehaviorRegistryImpl;
 import org.eclipse.inception.annotation.layer.chain.ChainLayerSupportImpl;
 import org.eclipse.inception.annotation.layer.relation.RelationLayerSupportImpl;
 import org.eclipse.inception.annotation.layer.relation.curation.RelationDiffSupport;
@@ -75,7 +76,6 @@ import de.tudarmstadt.ukp.inception.annotation.feature.bool.BooleanFeatureSuppor
 import de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureSupport;
 import de.tudarmstadt.ukp.inception.annotation.feature.number.NumberFeatureSupport;
 import de.tudarmstadt.ukp.inception.annotation.feature.string.StringFeatureSupport;
-import de.tudarmstadt.ukp.inception.annotation.layer.behaviors.LayerBehaviorRegistryImpl;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.feature.FeatureSupportRegistryImpl;
 import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupportRegistryImpl;

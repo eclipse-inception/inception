@@ -26,19 +26,19 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.api.annotation.rendering.ColorRenderer;
+import org.eclipse.inception.api.annotation.rendering.LabelRenderer;
+import org.eclipse.inception.api.annotation.rendering.PreRenderer;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.rendering.coloring.ColoringService;
+import org.eclipse.inception.rendering.coloring.ColoringStrategy;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
+import org.eclipse.inception.rendering.request.RenderRequest;
 import org.eclipse.inception.rendering.vmodel.VDocument;
 import org.eclipse.inception.security.UserDao;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.rendering.ColorRenderer;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.rendering.LabelRenderer;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.rendering.PreRenderer;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.rendering.coloring.ColoringService;
-import de.tudarmstadt.ukp.inception.rendering.coloring.ColoringStrategy;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
-import de.tudarmstadt.ukp.inception.rendering.request.RenderRequest;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.config.AnnotationSchemaProperties;
 

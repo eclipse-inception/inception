@@ -21,10 +21,9 @@
 package org.eclipse.inception.annotation.layer.document.api.event;
 
 import org.apache.uima.cas.AnnotationBaseFS;
+import org.eclipse.inception.annotation.events.AnnotationCreatedEvent;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.SourceDocument;
-
-import de.tudarmstadt.ukp.inception.annotation.events.AnnotationCreatedEvent;
 
 public class DocumentMetadataCreatedEvent
     extends DocumentMetadataEvent

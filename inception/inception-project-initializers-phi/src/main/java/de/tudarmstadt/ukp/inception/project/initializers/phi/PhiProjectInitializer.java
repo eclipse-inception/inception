@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.project.initializers.phi;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationEditorManagerPrefs.KEY_ANNOTATION_EDITOR_MANAGER_PREFS;
+import static org.eclipse.inception.api.annotation.page.AnnotationEditorManagerPrefs.KEY_ANNOTATION_EDITOR_MANAGER_PREFS;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;

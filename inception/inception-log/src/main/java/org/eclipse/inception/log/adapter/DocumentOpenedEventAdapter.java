@@ -20,9 +20,8 @@
  */
 package org.eclipse.inception.log.adapter;
 
+import org.eclipse.inception.annotation.events.DocumentOpenedEvent;
 import org.springframework.stereotype.Component;
-
-import de.tudarmstadt.ukp.inception.annotation.events.DocumentOpenedEvent;
 
 @Component
 public class DocumentOpenedEventAdapter

@@ -21,11 +21,10 @@
 package org.eclipse.inception.annotation.layer.span.api;
 
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.annotation.events.AnnotationCreatedEvent;
 import org.eclipse.inception.annotation.layer.span.api.event.SpanEvent;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.SourceDocument;
-
-import de.tudarmstadt.ukp.inception.annotation.events.AnnotationCreatedEvent;
 
 public class SpanMovedEvent
     extends SpanEvent

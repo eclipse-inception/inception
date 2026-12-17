@@ -23,13 +23,13 @@ package org.eclipse.inception.annotation.layer.document;
 import java.util.Map;
 
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.annotation.layer.behaviors.LayerBehavior;
 import org.eclipse.inception.annotation.layer.document.api.DocumentMetadataLayerSupport;
 import org.eclipse.inception.annotation.layer.document.undo.CreateDocumentMetadataAnnotationAction;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.vmodel.VDocument;
 import org.eclipse.inception.rendering.vmodel.VSpan;
 
-import de.tudarmstadt.ukp.inception.annotation.layer.behaviors.LayerBehavior;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupport;
 

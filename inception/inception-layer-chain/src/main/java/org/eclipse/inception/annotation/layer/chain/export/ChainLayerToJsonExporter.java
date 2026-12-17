@@ -32,6 +32,7 @@ import org.apache.commons.io.output.CloseShieldOutputStream;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.eclipse.inception.annotation.layer.chain.api.ChainAdapter;
 import org.eclipse.inception.annotation.layer.chain.api.ChainLayerSupport;
+import org.eclipse.inception.api.casstorage.session.CasStorageSession;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
@@ -39,7 +40,6 @@ import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
 import org.springframework.http.MediaType;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.session.CasStorageSession;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.export.CrossDocumentExporter_ImplBase;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;

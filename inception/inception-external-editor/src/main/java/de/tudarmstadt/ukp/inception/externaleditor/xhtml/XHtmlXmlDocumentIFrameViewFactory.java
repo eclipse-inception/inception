@@ -22,9 +22,9 @@ package de.tudarmstadt.ukp.inception.externaleditor.xhtml;
 
 import org.apache.wicket.Component;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.editor.view.DocumentViewFactory;
 import org.eclipse.inception.model.SourceDocument;
 
-import de.tudarmstadt.ukp.inception.editor.view.DocumentViewFactory;
 import de.tudarmstadt.ukp.inception.externaleditor.config.ExternalEditorAutoConfiguration;
 
 /**

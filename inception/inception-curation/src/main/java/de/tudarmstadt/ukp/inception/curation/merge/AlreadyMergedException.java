@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.curation.merge;
 
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
 
 /**
  * Indicates that a merge operation could not be performed because the annotation had already been

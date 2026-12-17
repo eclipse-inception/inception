@@ -43,16 +43,16 @@ import org.apache.uima.cas.text.AnnotationFS;
 import org.eclipse.inception.annotation.layer.relation.api.CreateRelationAnnotationRequest;
 import org.eclipse.inception.annotation.layer.relation.api.RelationAdapter;
 import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
+import org.eclipse.inception.api.annotation.exception.IllegalPlacementException;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.OverlapMode;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.vmodel.VArc;
 import org.eclipse.inception.rendering.vmodel.VComment;
 import org.eclipse.inception.rendering.vmodel.VDocument;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.support.logging.LogMessage;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.exception.IllegalPlacementException;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.AnnotationComparator;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 

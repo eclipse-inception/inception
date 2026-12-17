@@ -37,14 +37,13 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.resource.ResourceInitializationException;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
 import org.apache.wicket.request.resource.ResourceReference;
+import org.eclipse.inception.api.format.FormatSupport;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.Mode;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.xml.sanitizer.PolicyCollection;
-
-import de.tudarmstadt.ukp.clarin.webanno.api.format.FormatSupport;
 
 public interface DocumentImportExportService
 {

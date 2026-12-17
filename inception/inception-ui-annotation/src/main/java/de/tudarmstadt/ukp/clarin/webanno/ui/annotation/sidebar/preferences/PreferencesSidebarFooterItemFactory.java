@@ -20,13 +20,13 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.preferences;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationEditorManagerPrefs.KEY_ANNOTATION_EDITOR_MANAGER_PREFS;
+import static org.eclipse.inception.api.annotation.page.AnnotationEditorManagerPrefs.KEY_ANNOTATION_EDITOR_MANAGER_PREFS;
 
 import org.apache.wicket.markup.html.panel.Panel;
+import org.eclipse.inception.api.annotation.actionbar.ActionBarExtension;
+import org.eclipse.inception.api.annotation.page.AnnotationPageBase;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.actionbar.ActionBarExtension;
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationPageBase;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.AnnotationPageBase2;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.SidebarFooterItemFactory_ImplBase;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;

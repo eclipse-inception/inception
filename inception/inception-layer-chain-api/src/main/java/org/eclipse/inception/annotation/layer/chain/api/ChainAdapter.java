@@ -23,10 +23,10 @@ package org.eclipse.inception.annotation.layer.chain.api;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.eclipse.inception.annotation.layer.relation.api.CreateRelationAnnotationRequest;
 import org.eclipse.inception.annotation.layer.span.api.CreateSpanAnnotationRequest;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.rendering.selection.Selection;
 import org.eclipse.inception.support.WebAnnoConst;
 
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
-import de.tudarmstadt.ukp.inception.rendering.selection.Selection;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 
 /**

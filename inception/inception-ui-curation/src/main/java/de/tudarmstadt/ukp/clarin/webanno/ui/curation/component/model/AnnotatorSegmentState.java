@@ -23,10 +23,9 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.curation.component.model;
 import java.io.Serializable;
 
 import org.eclipse.inception.model.AnnotationDocument;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.vmodel.VDocument;
 import org.eclipse.inception.security.model.User;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
 
 /**
  * A Model comprises of document and collection brat responses together with the username that will

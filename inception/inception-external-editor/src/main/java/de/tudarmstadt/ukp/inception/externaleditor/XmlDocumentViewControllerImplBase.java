@@ -23,13 +23,13 @@ package de.tudarmstadt.ukp.inception.externaleditor;
 import java.io.IOException;
 import java.util.Optional;
 
+import org.eclipse.inception.editor.AnnotationEditorRegistry;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.xml.sanitizer.PolicyCollection;
 import org.eclipse.inception.support.xml.sanitizer.SanitizingContentHandler;
 import org.xml.sax.ContentHandler;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
-import de.tudarmstadt.ukp.inception.editor.AnnotationEditorRegistry;
 import de.tudarmstadt.ukp.inception.externaleditor.policy.DefaultHtmlDocumentPolicy;
 import de.tudarmstadt.ukp.inception.externaleditor.policy.SafetyNetDocumentPolicy;
 

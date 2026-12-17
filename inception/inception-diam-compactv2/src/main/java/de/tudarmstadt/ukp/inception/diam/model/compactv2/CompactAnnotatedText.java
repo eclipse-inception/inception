@@ -26,10 +26,10 @@ import static com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.eclipse.inception.diam.model.ajax.AjaxResponse;
+
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-
-import de.tudarmstadt.ukp.inception.diam.model.ajax.AjaxResponse;
 
 @JsonPropertyOrder({ "action", "layers", "text", "window", "relations", "spans" })
 public class CompactAnnotatedText

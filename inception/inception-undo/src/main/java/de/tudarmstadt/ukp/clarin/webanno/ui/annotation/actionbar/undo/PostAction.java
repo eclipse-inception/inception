@@ -24,8 +24,7 @@ import java.io.Serializable;
 
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
+import org.eclipse.inception.rendering.editorstate.DiamContext;
 
 public interface PostAction
     extends Serializable

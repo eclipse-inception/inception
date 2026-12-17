@@ -24,8 +24,7 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.jcas.cas.AnnotationBase;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.SourceDocument;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
 
 /**
  * Merges a single document-level annotation into a target CAS. This allows modules that cannot

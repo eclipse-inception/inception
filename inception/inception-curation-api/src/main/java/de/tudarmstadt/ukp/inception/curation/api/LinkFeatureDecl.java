@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.curation.api;
 
-import de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureDiffMode;
-import de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
+import org.eclipse.inception.annotation.feature.link.LinkFeatureDiffMode;
+import org.eclipse.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
 
 public class LinkFeatureDecl
 {

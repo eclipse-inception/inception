@@ -23,10 +23,11 @@ package de.tudarmstadt.ukp.clarin.webanno.brat.message;
 import java.util.HashSet;
 import java.util.Set;
 
+import org.eclipse.inception.diam.model.ajax.AjaxResponse;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import de.tudarmstadt.ukp.clarin.webanno.brat.schema.model.EntityType;
-import de.tudarmstadt.ukp.inception.diam.model.ajax.AjaxResponse;
 
 /**
  * Response for the {@code getCollectionInformation} command.

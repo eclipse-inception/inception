@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.ui.curation.sidebar;
 
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 
 public interface CurationSidebarService
 {

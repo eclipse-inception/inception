@@ -21,8 +21,7 @@
 package de.tudarmstadt.ukp.inception.curation.service;
 
 import org.eclipse.inception.model.SourceDocument;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
 
 /**
  * Thrown when the requested curation operation cannot be carried out on the given document.

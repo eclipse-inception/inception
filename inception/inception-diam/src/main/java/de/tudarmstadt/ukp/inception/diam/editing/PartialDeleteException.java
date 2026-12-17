@@ -26,9 +26,8 @@ import static java.util.Collections.unmodifiableList;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.support.logging.LogMessage;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 
 /**
  * Thrown when a delete failed <b>after</b> the CAS had already been modified - e.g. when attached

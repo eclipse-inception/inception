@@ -48,6 +48,7 @@ import org.eclipse.inception.annotation.layer.chain.api.ChainLayerSupport;
 import org.eclipse.inception.annotation.layer.span.api.CreateSpanAnnotationRequest;
 import org.eclipse.inception.annotation.layer.span.api.MoveSpanAnnotationRequest;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
+import org.eclipse.inception.api.annotation.exception.IllegalPlacementException;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.OverlapMode;
 import org.eclipse.inception.rendering.vmodel.VDocument;
@@ -60,7 +61,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.exception.IllegalPlacementException;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;

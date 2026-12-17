@@ -24,10 +24,9 @@ import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.security.model.User;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
 
 public class AjaxRecommendationAcceptedEvent
 {

@@ -29,6 +29,7 @@ import org.apache.wicket.markup.html.panel.GenericPanel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.rendering.editorstate.AnnotatorViewState;
 import org.eclipse.inception.security.UserDao;
 import org.wicketstuff.event.annotation.OnEvent;
 
@@ -38,7 +39,6 @@ import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7I
 import de.tudarmstadt.ukp.inception.active.learning.ActiveLearningService;
 import de.tudarmstadt.ukp.inception.active.learning.event.ActiveLearningSessionCompletedEvent;
 import de.tudarmstadt.ukp.inception.active.learning.event.ActiveLearningSessionStartedEvent;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorViewState;
 
 public class ActiveLearningSidebarIcon
     extends GenericPanel<AnnotatorViewState>

@@ -57,6 +57,8 @@ import org.eclipse.inception.externalsearch.event.ExternalSearchQueryEvent;
 import org.eclipse.inception.externalsearch.model.DocumentRepository;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.rendering.pipeline.RenderAnnotationsEvent;
+import org.eclipse.inception.rendering.request.RenderRequest;
 import org.eclipse.inception.rendering.vmodel.VDocument;
 import org.eclipse.inception.rendering.vmodel.VMarker;
 import org.eclipse.inception.rendering.vmodel.VRange;
@@ -79,8 +81,6 @@ import de.tudarmstadt.ukp.inception.app.ui.externalsearch.utils.DocumentImporter
 import de.tudarmstadt.ukp.inception.app.ui.externalsearch.utils.HighlightLabel;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.rendering.pipeline.RenderAnnotationsEvent;
-import de.tudarmstadt.ukp.inception.rendering.request.RenderRequest;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.sidebar.SidebarContext;
 

@@ -26,9 +26,9 @@ import static com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
+import org.eclipse.inception.diam.model.ajax.AjaxResponse;
 
-import de.tudarmstadt.ukp.inception.diam.model.ajax.AjaxResponse;
+import com.fasterxml.jackson.annotation.JsonInclude;
 
 public class CompactAnnotatedText
     extends AjaxResponse

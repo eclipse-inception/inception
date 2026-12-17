@@ -24,11 +24,10 @@ import java.lang.invoke.MethodHandles;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.markup.html.panel.Panel;
+import org.eclipse.inception.rendering.editorstate.DiamContext;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DiamContext;
 
 public class RecommenderActionBarPanel
     extends Panel

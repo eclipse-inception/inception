@@ -34,11 +34,11 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.ProjectPermission;
+import org.eclipse.inception.rendering.editorstate.FeatureState;
+import org.eclipse.inception.rendering.editorstate.SuggestionState;
 import org.eclipse.inception.security.UserDao;
 
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.FeatureState;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.SuggestionState;
 
 public class SuggestionStatePanel
     extends GenericPanel<FeatureState>

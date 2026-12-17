@@ -36,6 +36,10 @@ import org.apache.wicket.markup.html.panel.EmptyPanel;
 import org.danekja.java.util.function.serializable.SerializableFunction;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.rendering.editorstate.DocumentEditor;
+import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
+import org.eclipse.inception.rendering.selection.ActiveEditorChangedEvent;
 import org.eclipse.inception.rendering.vmodel.VRange;
 import org.eclipse.inception.support.lambda.LambdaBehavior;
 import org.eclipse.inception.support.uima.Range;
@@ -44,10 +48,6 @@ import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.editor.DocumentEditorPane
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.url.EditorUrlParameterStrategy;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.ws.DocumentEditorWorkspace_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.ws.EditorRequest;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditor;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditorManager;
-import de.tudarmstadt.ukp.inception.rendering.selection.ActiveEditorChangedEvent;
 
 /**
  * Hosts exactly one {@link DocumentEditorPanel} and manages its life-cycle.

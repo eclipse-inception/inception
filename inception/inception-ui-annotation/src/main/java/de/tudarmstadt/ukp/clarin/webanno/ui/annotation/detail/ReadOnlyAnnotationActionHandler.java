@@ -26,15 +26,14 @@ import java.util.List;
 
 import org.apache.uima.cas.CAS;
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.api.annotation.exception.NotEditableException;
+import org.eclipse.inception.api.casstorage.CasProvider;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.rendering.vmodel.VRange;
 import org.eclipse.inception.support.uima.Range;
-
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.exception.NotEditableException;
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasProvider;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationActionHandler;
 
 /**
  * Action handler for an annotation shown in the {@link AnnotationDetailEditorPanel} without being

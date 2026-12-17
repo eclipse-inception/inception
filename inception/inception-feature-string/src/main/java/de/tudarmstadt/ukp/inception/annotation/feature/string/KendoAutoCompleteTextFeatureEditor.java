@@ -28,14 +28,14 @@ import org.apache.wicket.markup.head.IHeaderResponse;
 import org.apache.wicket.markup.html.form.AbstractTextComponent;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.annotation.feature.misc.ReorderableTagAutoCompleteField;
+import org.eclipse.inception.api.annotation.keybindings.KeyBindingsPanel;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.ReorderableTag;
+import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
+import org.eclipse.inception.rendering.editorstate.FeatureState;
 import org.eclipse.inception.support.kendo.KendoChoiceDescriptionScriptReference;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.keybindings.KeyBindingsPanel;
-import de.tudarmstadt.ukp.inception.annotation.feature.misc.ReorderableTagAutoCompleteField;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationActionHandler;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.FeatureState;
 import de.tudarmstadt.ukp.inception.schema.api.feature.SuggestionStatePanel;
 
 /**

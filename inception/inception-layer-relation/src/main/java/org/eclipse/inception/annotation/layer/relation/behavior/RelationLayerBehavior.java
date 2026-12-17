@@ -28,15 +28,15 @@ import java.util.Map;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.annotation.layer.behaviors.LayerBehavior;
 import org.eclipse.inception.annotation.layer.relation.api.CreateRelationAnnotationRequest;
 import org.eclipse.inception.annotation.layer.relation.api.RelationAdapter;
 import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.vmodel.VArc;
 import org.eclipse.inception.rendering.vmodel.VDocument;
 import org.eclipse.inception.support.logging.LogMessage;
 
-import de.tudarmstadt.ukp.inception.annotation.layer.behaviors.LayerBehavior;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupport;
 

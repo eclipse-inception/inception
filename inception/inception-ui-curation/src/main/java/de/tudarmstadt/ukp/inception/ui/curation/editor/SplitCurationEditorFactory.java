@@ -21,14 +21,13 @@
 package de.tudarmstadt.ukp.inception.ui.curation.editor;
 
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.api.casstorage.CasProvider;
+import org.eclipse.inception.editor.AnnotationEditorBase;
+import org.eclipse.inception.editor.AnnotationEditorFactoryImplBase;
 import org.eclipse.inception.model.Project;
-
-import de.tudarmstadt.ukp.clarin.webanno.api.casstorage.CasProvider;
-import de.tudarmstadt.ukp.inception.editor.AnnotationEditorBase;
-import de.tudarmstadt.ukp.inception.editor.AnnotationEditorFactoryImplBase;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationActionHandler;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditorManager;
+import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
+import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
 
 /**
  * Produces the split-pane curation view. Only the split-curation page uses it - it pins this

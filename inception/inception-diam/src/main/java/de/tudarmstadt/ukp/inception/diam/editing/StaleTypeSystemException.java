@@ -21,8 +21,7 @@
 package de.tudarmstadt.ukp.inception.diam.editing;
 
 import org.eclipse.inception.model.AnnotationFeature;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
 
 /**
  * Thrown when a feature configured on a layer does not exist in the type system of the CAS being

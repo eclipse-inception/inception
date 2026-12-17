@@ -21,11 +21,10 @@
 package org.eclipse.inception.annotation.layer.chain.api.event;
 
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.annotation.events.AnnotationEvent;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.uima.Range;
-
-import de.tudarmstadt.ukp.inception.annotation.events.AnnotationEvent;
 
 public class ChainEvent
     extends AnnotationEvent

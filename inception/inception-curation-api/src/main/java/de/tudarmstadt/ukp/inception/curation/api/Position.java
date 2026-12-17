@@ -22,7 +22,7 @@ package de.tudarmstadt.ukp.inception.curation.api;
 
 import java.io.Serializable;
 
-import de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
+import org.eclipse.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
 
 /**
  * Represents a logical position in the text. All annotations considered to be at the same logical

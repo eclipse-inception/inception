@@ -42,9 +42,17 @@ import org.apache.wicket.markup.repeater.RepeatingView;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.danekja.java.util.function.serializable.SerializableFunction;
+import org.eclipse.inception.editor.AnnotationEditorRegistry;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.rendering.editorstate.DocumentEditor;
+import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
+import org.eclipse.inception.rendering.selection.ActiveEditorChangedEvent;
+import org.eclipse.inception.rendering.selection.AnnotatorViewportChangedEvent;
+import org.eclipse.inception.rendering.selection.EditorContentReplacedEvent;
+import org.eclipse.inception.rendering.selection.EditorSetChangedEvent;
 import org.eclipse.inception.rendering.vmodel.VRange;
 import org.eclipse.inception.support.uima.Range;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
@@ -60,14 +68,6 @@ import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.editor.ViewportSyncLink.O
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.url.EditorUrlParameterStrategy;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.ws.DocumentEditorWorkspace_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.ws.EditorRequest;
-import de.tudarmstadt.ukp.inception.editor.AnnotationEditorRegistry;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditor;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.DocumentEditorManager;
-import de.tudarmstadt.ukp.inception.rendering.selection.ActiveEditorChangedEvent;
-import de.tudarmstadt.ukp.inception.rendering.selection.AnnotatorViewportChangedEvent;
-import de.tudarmstadt.ukp.inception.rendering.selection.EditorContentReplacedEvent;
-import de.tudarmstadt.ukp.inception.rendering.selection.EditorSetChangedEvent;
 
 /**
  * Hosts up to {@code maxEditors} {@link DocumentEditorPanel}s side by side.

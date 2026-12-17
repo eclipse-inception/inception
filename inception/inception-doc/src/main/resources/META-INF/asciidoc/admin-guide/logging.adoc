@@ -36,7 +36,7 @@ use the following properties:
 [source,text]
 ----
 logging.level.org.springframework.security=TRACE
-logging.level.de.tudarmstadt.ukp.inception.security=TRACE
+logging.level.org.eclipse.inception.security=TRACE
 ----
 
 == Custom logging

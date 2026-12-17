@@ -23,13 +23,13 @@ package de.tudarmstadt.ukp.inception.diam.editor.actions;
 import java.io.Serializable;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.annotation.menu.ContextMenuItemContext;
+import org.eclipse.inception.annotation.menu.ContextMenuItemRegistry;
+import org.eclipse.inception.diam.model.ajax.AjaxResponse;
+import org.eclipse.inception.diam.model.ajax.DefaultAjaxResponse;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.inception.annotation.menu.ContextMenuItemContext;
-import de.tudarmstadt.ukp.inception.annotation.menu.ContextMenuItemRegistry;
 import de.tudarmstadt.ukp.inception.diam.editor.DiamRequest;
-import de.tudarmstadt.ukp.inception.diam.model.ajax.AjaxResponse;
-import de.tudarmstadt.ukp.inception.diam.model.ajax.DefaultAjaxResponse;
 
 @Order(EditorAjaxRequestHandler.PRIO_CONTEXT_MENU)
 public class ShowContextMenuHandler

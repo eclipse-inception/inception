@@ -32,13 +32,13 @@ import org.eclipse.inception.annotation.layer.span.api.CreateSpanAnnotationReque
 import org.eclipse.inception.annotation.layer.span.api.MoveSpanAnnotationRequest;
 import org.eclipse.inception.annotation.layer.span.api.SpanAnnotationRequest_ImplBase;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerBehavior;
+import org.eclipse.inception.api.annotation.exception.IllegalPlacementException;
 import org.eclipse.inception.model.AnchoringMode;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.annotation.exception.IllegalPlacementException;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
 import de.tudarmstadt.ukp.inception.schema.api.layer.LayerSupport;
 

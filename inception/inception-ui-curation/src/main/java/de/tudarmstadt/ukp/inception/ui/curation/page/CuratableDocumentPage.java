@@ -20,9 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.ui.curation.page;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.annotation.page.AnnotationPageBase.PAGE_PARAM_DOCUMENT;
 import static de.tudarmstadt.ukp.clarin.webanno.ui.core.page.ProjectPageBase.setProjectPageParameter;
 import static org.apache.commons.lang3.exception.ExceptionUtils.getRootCauseMessage;
+import static org.eclipse.inception.api.annotation.page.AnnotationPageBase.PAGE_PARAM_DOCUMENT;
 
 import java.io.IOException;
 import java.util.Collection;
@@ -37,6 +37,8 @@ import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.slf4j.LoggerFactory;
 
@@ -45,8 +47,6 @@ import de.tudarmstadt.ukp.inception.curation.service.CurationDocumentService;
 import de.tudarmstadt.ukp.inception.curation.service.CurationEditingService;
 import de.tudarmstadt.ukp.inception.curation.service.CurationMergeMode;
 import de.tudarmstadt.ukp.inception.curation.service.DocumentNotCuratableException;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
 
 public interface CuratableDocumentPage
 {

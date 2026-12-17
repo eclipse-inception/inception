@@ -30,9 +30,9 @@ import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.request.cycle.RequestCycle;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 
 import de.tudarmstadt.ukp.clarin.webanno.ui.curation.event.CurationUnitClickedEvent;
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
 
 public class CurationUnitOverviewLink
     extends AjaxLink<CurationUnit>

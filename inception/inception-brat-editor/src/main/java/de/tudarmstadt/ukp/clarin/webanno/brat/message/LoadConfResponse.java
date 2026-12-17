@@ -20,11 +20,12 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.brat.message;
 
+import org.eclipse.inception.diam.model.ajax.AjaxResponse;
+
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
 
 import de.tudarmstadt.ukp.clarin.webanno.brat.config.BratAnnotationEditorProperties;
-import de.tudarmstadt.ukp.inception.diam.model.ajax.AjaxResponse;
 
 /**
  * Response for the {@code loadConf} command.

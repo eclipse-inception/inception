@@ -20,6 +20,7 @@
  */
 package org.eclipse.inception.annotation.layer.span.config;
 
+import org.eclipse.inception.annotation.layer.behaviors.LayerBehaviorRegistry;
 import org.eclipse.inception.annotation.layer.span.SpanLayerSupportImpl;
 import org.eclipse.inception.annotation.layer.span.TokenAttachedSpanChangeListener;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
@@ -39,7 +40,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
-import de.tudarmstadt.ukp.inception.annotation.layer.behaviors.LayerBehaviorRegistry;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;

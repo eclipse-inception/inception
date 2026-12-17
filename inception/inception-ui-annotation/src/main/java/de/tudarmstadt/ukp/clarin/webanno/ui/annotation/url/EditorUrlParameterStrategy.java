@@ -26,8 +26,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import org.apache.wicket.util.string.StringValue;
-
-import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotatorState;
+import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 
 /**
  * Decides what the URL fragment says about the editors on a page.

@@ -20,9 +20,8 @@
  */
 package org.eclipse.inception.log.adapter;
 
+import org.eclipse.inception.annotation.events.BulkAnnotationEvent;
 import org.springframework.stereotype.Component;
-
-import de.tudarmstadt.ukp.inception.annotation.events.BulkAnnotationEvent;
 
 @Component
 public class BulkAnnotationEventAdapter

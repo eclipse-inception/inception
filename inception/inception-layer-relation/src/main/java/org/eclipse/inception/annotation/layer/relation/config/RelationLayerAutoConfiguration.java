@@ -20,6 +20,7 @@
  */
 package org.eclipse.inception.annotation.layer.relation.config;
 
+import org.eclipse.inception.annotation.layer.behaviors.LayerBehaviorRegistry;
 import org.eclipse.inception.annotation.layer.relation.RelationAttachmentBehavior;
 import org.eclipse.inception.annotation.layer.relation.RelationEndpointChangeListener;
 import org.eclipse.inception.annotation.layer.relation.RelationEndpointFeatureSupport;
@@ -41,7 +42,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
-import de.tudarmstadt.ukp.inception.annotation.layer.behaviors.LayerBehaviorRegistry;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
