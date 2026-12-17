@@ -40,11 +40,11 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.bootstrap.BootstrapModalDialog;
 import org.eclipse.rdf4j.model.Statement;
 import org.wicketstuff.jquery.core.Options;
 import org.wicketstuff.kendo.ui.widget.tooltip.TooltipBehavior;
 
-import de.tudarmstadt.ukp.inception.bootstrap.BootstrapModalDialog;
 import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
 import de.tudarmstadt.ukp.inception.kb.graph.KBConcept;
 import de.tudarmstadt.ukp.inception.kb.graph.KBObject;

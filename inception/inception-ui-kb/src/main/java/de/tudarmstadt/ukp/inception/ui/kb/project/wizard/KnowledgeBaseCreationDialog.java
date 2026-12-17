@@ -22,9 +22,9 @@ package de.tudarmstadt.ukp.inception.ui.kb.project.wizard;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.bootstrap.BootstrapModalDialog;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.Project;
-import de.tudarmstadt.ukp.inception.bootstrap.BootstrapModalDialog;
 
 public class KnowledgeBaseCreationDialog
     extends BootstrapModalDialog

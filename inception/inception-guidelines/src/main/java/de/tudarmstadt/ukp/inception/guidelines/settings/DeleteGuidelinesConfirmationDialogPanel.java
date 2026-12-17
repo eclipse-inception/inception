@@ -22,8 +22,7 @@ package de.tudarmstadt.ukp.inception.guidelines.settings;
 
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.model.IModel;
-
-import de.tudarmstadt.ukp.inception.bootstrap.dialog.ConfirmationDialogContentPanel_ImplBase;
+import org.eclipse.inception.bootstrap.dialog.ConfirmationDialogContentPanel_ImplBase;
 
 public class DeleteGuidelinesConfirmationDialogPanel
     extends ConfirmationDialogContentPanel_ImplBase

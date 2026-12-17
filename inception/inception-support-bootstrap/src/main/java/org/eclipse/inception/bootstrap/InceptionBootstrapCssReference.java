@@ -18,19 +18,32 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.inception.bootstrap;
+package org.eclipse.inception.bootstrap;
 
-import org.apache.wicket.extensions.wizard.AjaxWizardButtonBar;
-import org.apache.wicket.extensions.wizard.Wizard;
+import org.apache.wicket.request.resource.CssResourceReference;
 
-public class BootstrapWizardButtonBar
-    extends AjaxWizardButtonBar
+public class InceptionBootstrapCssReference
+    extends CssResourceReference
 {
+    private static final long serialVersionUID = 1L;
 
-    private static final long serialVersionUID = 7136194479524182883L;
+    private static final InceptionBootstrapCssReference INSTANCE = new InceptionBootstrapCssReference();
 
-    public BootstrapWizardButtonBar(String id, Wizard wizard)
+    /**
+     * Gets the instance of the resource reference
+     *
+     * @return the single instance of the resource reference
+     */
+    public static InceptionBootstrapCssReference get()
     {
-        super(id, wizard);
+        return INSTANCE;
+    }
+
+    /**
+     * Private constructor
+     */
+    private InceptionBootstrapCssReference()
+    {
+        super(InceptionBootstrapCssReference.class, "inception-bootstrap.css");
     }
 }

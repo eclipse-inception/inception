@@ -18,7 +18,9 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.inception.bootstrap;
+package org.eclipse.inception.bootstrap;
+
+import static org.eclipse.inception.bootstrap.BootstrapFileInputField.initConfig;
 
 import java.util.List;
 
@@ -31,26 +33,30 @@ import de.agilecoders.wicket.core.Bootstrap;
 import de.agilecoders.wicket.core.settings.IBootstrapSettings;
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.form.fileinput.FileInputConfig;
 
-public class BootstrapFileInputField
-    extends
-    de.agilecoders.wicket.extensions.markup.html.bootstrap.form.fileinput.BootstrapFileInputField
+/**
+ * @deprecated Use
+ *             {@link de.agilecoders.wicket.extensions.markup.html.bootstrap.form.fileinput.BootstrapFileInput}
+ *             instead.
+ */
+@Deprecated
+public class BootstrapFileInput
+    extends de.agilecoders.wicket.extensions.markup.html.bootstrap.form.fileinput.BootstrapFileInput
 {
     private static final long serialVersionUID = 7152684712265476472L;
 
-    public BootstrapFileInputField(String aId, IModel<List<FileUpload>> aModel,
-            FileInputConfig aConfig)
+    public BootstrapFileInput(String aId, IModel<List<FileUpload>> aModel, FileInputConfig aConfig)
     {
         super(aId, aModel, aConfig);
         initConfig(getConfig());
     }
 
-    public BootstrapFileInputField(String aId, IModel<List<FileUpload>> aModel)
+    public BootstrapFileInput(String aId, IModel<List<FileUpload>> aModel)
     {
         super(aId, aModel);
         initConfig(getConfig());
     }
 
-    public BootstrapFileInputField(String aId)
+    public BootstrapFileInput(String aId)
     {
         super(aId);
         initConfig(getConfig());
@@ -64,24 +70,5 @@ public class BootstrapFileInputField
         response.render(
                 JavaScriptReferenceHeaderItem.forReference(settings.getJsResourceReference()));
         super.renderHead(response);
-    }
-
-    public static void initConfig(FileInputConfig aConfig)
-    {
-        if (!aConfig.contains(FileInputConfig.BrowseIcon)) {
-            aConfig.browseIcon("<i class=\"fas fa-folder-open\"></i>");
-        }
-
-        if (!aConfig.contains(FileInputConfig.RemoveIcon)) {
-            aConfig.removeIcon("<i class=\"fas fa-trash\"></i>");
-        }
-
-        if (!aConfig.contains(FileInputConfig.UploadIcon)) {
-            aConfig.uploadIcon("<i class=\"fas fa-upload\"></i>");
-        }
-
-        if (!aConfig.contains(FileInputConfig.CancelIcon)) {
-            aConfig.cancelIcon("<i class=\"fas fa-ban\"></i>");
-        }
     }
 }

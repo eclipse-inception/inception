@@ -18,22 +18,31 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.inception.bootstrap;
+package org.eclipse.inception.bootstrap;
 
-import org.apache.wicket.extensions.ajax.markup.html.modal.ModalDialog;
-import org.apache.wicket.extensions.ajax.markup.html.modal.theme.DefaultTheme;
+import de.agilecoders.wicket.core.markup.html.bootstrap.image.IconType;
 
-/**
- * Variation of the Wicket {@link ModalDialog} which resolves a few CSS clashes with Bootstrap 4.
- */
-public class BootstrapModalDialog
-    extends ModalDialog
+public class NoIcon
+    extends IconType
 {
-    private static final long serialVersionUID = -7136680114981428314L;
+    private static final long serialVersionUID = 8880468355252050240L;
 
-    public BootstrapModalDialog(String aId)
+    public static final IconType NO_ICON = new NoIcon();
+
+    private NoIcon()
     {
-        super(aId);
-        add(new DefaultTheme());
+        super("-");
+    }
+
+    @Override
+    public String cssClassName()
+    {
+        return "";
+    }
+
+    @Override
+    public String getTagBody()
+    {
+        return "";
     }
 }

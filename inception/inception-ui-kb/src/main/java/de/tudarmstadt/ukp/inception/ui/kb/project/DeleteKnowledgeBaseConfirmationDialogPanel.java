@@ -22,8 +22,8 @@ package de.tudarmstadt.ukp.inception.ui.kb.project;
 
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.bootstrap.dialog.ConfirmationDialogContentPanel_ImplBase;
 
-import de.tudarmstadt.ukp.inception.bootstrap.dialog.ConfirmationDialogContentPanel_ImplBase;
 import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 
 public class DeleteKnowledgeBaseConfirmationDialogPanel

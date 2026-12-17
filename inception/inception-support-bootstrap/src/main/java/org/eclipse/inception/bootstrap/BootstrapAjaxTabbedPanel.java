@@ -18,7 +18,7 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.inception.bootstrap;
+package org.eclipse.inception.bootstrap;
 
 import java.util.List;
 

@@ -18,23 +18,23 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.inception.bootstrap;
+package org.eclipse.inception.bootstrap;
 
-import org.apache.wicket.request.resource.CssResourceReference;
+import org.apache.wicket.request.resource.JavaScriptResourceReference;
 
-public class InceptionBootstrapCssReference
-    extends CssResourceReference
+public class InceptionBootstrapResourceReference
+    extends JavaScriptResourceReference
 {
     private static final long serialVersionUID = 1L;
 
-    private static final InceptionBootstrapCssReference INSTANCE = new InceptionBootstrapCssReference();
+    private static final InceptionBootstrapResourceReference INSTANCE = new InceptionBootstrapResourceReference();
 
     /**
      * Gets the instance of the resource reference
      *
      * @return the single instance of the resource reference
      */
-    public static InceptionBootstrapCssReference get()
+    public static InceptionBootstrapResourceReference get()
     {
         return INSTANCE;
     }
@@ -42,8 +42,8 @@ public class InceptionBootstrapCssReference
     /**
      * Private constructor
      */
-    private InceptionBootstrapCssReference()
+    private InceptionBootstrapResourceReference()
     {
-        super(InceptionBootstrapCssReference.class, "inception-bootstrap.css");
+        super(InceptionBootstrapResourceReference.class, "bootstrap.bundle.js");
     }
 }

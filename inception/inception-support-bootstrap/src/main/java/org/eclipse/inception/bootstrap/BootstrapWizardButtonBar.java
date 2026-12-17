@@ -18,31 +18,19 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.inception.bootstrap;
+package org.eclipse.inception.bootstrap;
 
-import de.agilecoders.wicket.core.markup.html.bootstrap.image.IconType;
+import org.apache.wicket.extensions.wizard.AjaxWizardButtonBar;
+import org.apache.wicket.extensions.wizard.Wizard;
 
-public class NoIcon
-    extends IconType
+public class BootstrapWizardButtonBar
+    extends AjaxWizardButtonBar
 {
-    private static final long serialVersionUID = 8880468355252050240L;
 
-    public static final IconType NO_ICON = new NoIcon();
+    private static final long serialVersionUID = 7136194479524182883L;
 
-    private NoIcon()
+    public BootstrapWizardButtonBar(String id, Wizard wizard)
     {
-        super("-");
-    }
-
-    @Override
-    public String cssClassName()
-    {
-        return "";
-    }
-
-    @Override
-    public String getTagBody()
-    {
-        return "";
+        super(id, wizard);
     }
 }

@@ -22,9 +22,9 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.tagsets;
 
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.bootstrap.dialog.ConfirmationDialogContentPanel_ImplBase;
 
 import de.tudarmstadt.ukp.clarin.webanno.model.TagSet;
-import de.tudarmstadt.ukp.inception.bootstrap.dialog.ConfirmationDialogContentPanel_ImplBase;
 
 public class TagsetDeletionConfirmationDialogPanel
     extends ConfirmationDialogContentPanel_ImplBase

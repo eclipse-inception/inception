@@ -18,7 +18,7 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.inception.bootstrap.dialog;
+package org.eclipse.inception.bootstrap.dialog;
 
 import java.io.Serializable;
 import java.util.Objects;

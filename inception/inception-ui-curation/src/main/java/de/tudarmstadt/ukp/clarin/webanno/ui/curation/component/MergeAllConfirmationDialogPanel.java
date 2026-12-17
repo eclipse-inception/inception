@@ -23,8 +23,7 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.curation.component;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.StringResourceModel;
-
-import de.tudarmstadt.ukp.inception.bootstrap.dialog.ConfirmationDialogContentPanel_ImplBase;
+import org.eclipse.inception.bootstrap.dialog.ConfirmationDialogContentPanel_ImplBase;
 
 public class MergeAllConfirmationDialogPanel
     extends ConfirmationDialogContentPanel_ImplBase

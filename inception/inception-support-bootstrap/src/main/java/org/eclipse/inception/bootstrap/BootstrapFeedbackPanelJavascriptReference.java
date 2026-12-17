@@ -18,32 +18,49 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.inception.bootstrap;
+package org.eclipse.inception.bootstrap;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import org.apache.wicket.Application;
+import org.apache.wicket.markup.head.HeaderItem;
+import org.apache.wicket.markup.head.JavaScriptHeaderItem;
 import org.apache.wicket.request.resource.JavaScriptResourceReference;
 
-public class InceptionBootstrapResourceReference
+public class BootstrapFeedbackPanelJavascriptReference
     extends JavaScriptResourceReference
 {
     private static final long serialVersionUID = 1L;
 
-    private static final InceptionBootstrapResourceReference INSTANCE = new InceptionBootstrapResourceReference();
+    private static final BootstrapFeedbackPanelJavascriptReference INSTANCE = //
+            new BootstrapFeedbackPanelJavascriptReference();
 
     /**
      * Gets the instance of the resource reference
      *
      * @return the single instance of the resource reference
      */
-    public static InceptionBootstrapResourceReference get()
+    public static BootstrapFeedbackPanelJavascriptReference get()
     {
         return INSTANCE;
+    }
+
+    @Override
+    public List<HeaderItem> getDependencies()
+    {
+        List<HeaderItem> dependencies = new ArrayList<>(super.getDependencies());
+        dependencies.add(JavaScriptHeaderItem.forReference(
+                Application.get().getJavaScriptLibrarySettings().getJQueryReference()));
+
+        return dependencies;
     }
 
     /**
      * Private constructor
      */
-    private InceptionBootstrapResourceReference()
+    private BootstrapFeedbackPanelJavascriptReference()
     {
-        super(InceptionBootstrapResourceReference.class, "bootstrap.bundle.js");
+        super(BootstrapFeedbackPanelJavascriptReference.class, "BootstrapFeedbackPanel.js");
     }
 }

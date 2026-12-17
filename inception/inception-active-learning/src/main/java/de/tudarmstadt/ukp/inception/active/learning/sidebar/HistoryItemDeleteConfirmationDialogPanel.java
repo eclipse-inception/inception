@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.active.learning.sidebar;
 
-import de.tudarmstadt.ukp.inception.bootstrap.dialog.ConfirmationDialogContentPanel_ImplBase;
+import org.eclipse.inception.bootstrap.dialog.ConfirmationDialogContentPanel_ImplBase;
 
 public class HistoryItemDeleteConfirmationDialogPanel
     extends ConfirmationDialogContentPanel_ImplBase

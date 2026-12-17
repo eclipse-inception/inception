@@ -22,8 +22,7 @@ package de.tudarmstadt.ukp.inception.schema.api.feature;
 
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.model.ResourceModel;
-
-import de.tudarmstadt.ukp.inception.bootstrap.dialog.ChallengeResponseDialogContentPanel_ImplBase;
+import org.eclipse.inception.bootstrap.dialog.ChallengeResponseDialogContentPanel_ImplBase;
 
 public class DisableRetainSuggestionInfoConfirmationDialogContentPanel
     extends ChallengeResponseDialogContentPanel_ImplBase

@@ -23,9 +23,9 @@ package de.tudarmstadt.ukp.clarin.webanno.ui.project.users;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.ResourceModel;
+import org.eclipse.inception.bootstrap.dialog.ChallengeResponseDialogContentPanel_ImplBase;
 
 import de.tudarmstadt.ukp.clarin.webanno.security.model.User;
-import de.tudarmstadt.ukp.inception.bootstrap.dialog.ChallengeResponseDialogContentPanel_ImplBase;
 
 public class DeleteProjectBoundUserConfirmationDialogContentPanel
     extends ChallengeResponseDialogContentPanel_ImplBase
