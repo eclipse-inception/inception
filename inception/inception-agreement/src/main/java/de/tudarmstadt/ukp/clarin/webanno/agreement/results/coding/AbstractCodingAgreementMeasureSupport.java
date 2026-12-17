@@ -32,6 +32,9 @@ import org.apache.wicket.markup.html.panel.EmptyPanel;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
 import org.dkpro.statistics.agreement.coding.ICodingAnnotationStudy;
+import org.eclipse.inception.annotation.layer.document.api.DocumentMetadataLayerSupport;
+import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
+import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.MultiValueMode;
@@ -42,9 +45,6 @@ import de.tudarmstadt.ukp.clarin.webanno.agreement.PerDocumentAgreementResult;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.AgreementMeasureSupport_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.DefaultAgreementTraits;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.perdoc.PerDocumentAgreementTable;
-import de.tudarmstadt.ukp.inception.annotation.layer.document.api.DocumentMetadataLayerSupport;
-import de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationLayerSupport;
-import de.tudarmstadt.ukp.inception.annotation.layer.span.api.SpanLayerSupport;
 
 public abstract class AbstractCodingAgreementMeasureSupport<T extends DefaultAgreementTraits>
     extends AgreementMeasureSupport_ImplBase<T, FullCodingAgreementResult, ICodingAnnotationStudy>

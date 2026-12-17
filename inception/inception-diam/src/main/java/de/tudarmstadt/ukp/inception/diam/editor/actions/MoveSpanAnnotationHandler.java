@@ -26,13 +26,13 @@ import java.io.IOException;
 
 import org.apache.uima.cas.CAS;
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.annotation.layer.span.api.MoveSpanAnnotationRequest;
+import org.eclipse.inception.annotation.layer.span.api.SpanAdapter;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.support.uima.ICasUtil;
 import org.eclipse.inception.support.uima.Range;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.inception.annotation.layer.span.api.MoveSpanAnnotationRequest;
-import de.tudarmstadt.ukp.inception.annotation.layer.span.api.SpanAdapter;
 import de.tudarmstadt.ukp.inception.diam.editor.DiamRequest;
 import de.tudarmstadt.ukp.inception.diam.editor.config.DiamAutoConfig;
 import de.tudarmstadt.ukp.inception.diam.model.ajax.DefaultAjaxResponse;

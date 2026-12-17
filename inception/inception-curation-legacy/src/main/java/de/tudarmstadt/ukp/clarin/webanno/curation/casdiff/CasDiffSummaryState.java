@@ -24,8 +24,8 @@ import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 
 import java.util.HashSet;
 
-import de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationPosition;
-import de.tudarmstadt.ukp.inception.annotation.layer.span.api.SpanPosition;
+import org.eclipse.inception.annotation.layer.relation.api.RelationPosition;
+import org.eclipse.inception.annotation.layer.span.api.SpanPosition;
 
 /**
  * An enumeration to differentiate sentences in a document with different colors so as to easily

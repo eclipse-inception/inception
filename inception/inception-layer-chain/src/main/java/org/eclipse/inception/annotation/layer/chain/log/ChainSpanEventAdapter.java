@@ -1,0 +1,65 @@
+/*
+ * Copyright (c) Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package org.eclipse.inception.annotation.layer.chain.log;
+
+import java.io.IOException;
+
+import org.eclipse.inception.annotation.layer.chain.api.event.ChainSpanEvent;
+import org.eclipse.inception.log.adapter.EventLoggingAdapter;
+import org.eclipse.inception.log.model.AnnotationDetails;
+import org.eclipse.inception.support.json.JSONUtil;
+import org.springframework.stereotype.Component;
+
+@Component
+public class ChainSpanEventAdapter
+    implements EventLoggingAdapter<ChainSpanEvent>
+{
+    @Override
+    public boolean accepts(Class<?> aEvent)
+    {
+        return ChainSpanEvent.class.isAssignableFrom(aEvent);
+    }
+
+    @Override
+    public long getDocument(ChainSpanEvent aEvent)
+    {
+        return aEvent.getDocument().getId();
+    }
+
+    @Override
+    public long getProject(ChainSpanEvent aEvent)
+    {
+        return aEvent.getDocument().getProject().getId();
+    }
+
+    @Override
+    public String getAnnotator(ChainSpanEvent aEvent)
+    {
+        return aEvent.getDocumentOwner();
+    }
+
+    @Override
+    public String getDetails(ChainSpanEvent aEvent) throws IOException
+    {
+        var details = new AnnotationDetails(aEvent.getAnnotation());
+        return JSONUtil.toJsonString(details);
+    }
+}

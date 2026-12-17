@@ -20,12 +20,12 @@
  */
 package de.tudarmstadt.ukp.inception.io.brat.dkprocore;
 
-import static de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationLayerSupport.FEAT_REL_SOURCE;
-import static de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationLayerSupport.FEAT_REL_TARGET;
 import static java.util.Arrays.asList;
 import static org.apache.uima.fit.factory.CollectionReaderFactory.createReader;
 import static org.apache.uima.fit.factory.TypeSystemDescriptionFactory.createTypeSystemDescription;
 import static org.apache.uima.util.CasCreationUtils.mergeTypeSystems;
+import static org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport.FEAT_REL_SOURCE;
+import static org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport.FEAT_REL_TARGET;
 
 import org.apache.uima.UIMAFramework;
 import org.apache.uima.cas.CAS;

@@ -26,6 +26,7 @@ import static org.eclipse.inception.model.OverlapMode.NO_OVERLAP;
 
 import java.util.List;
 
+import org.eclipse.inception.annotation.layer.span.api.SpanPosition;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.OverlapMode;
 import org.junit.jupiter.api.Test;
@@ -33,7 +34,6 @@ import org.junit.jupiter.api.Test;
 import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Configuration;
 import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.ConfigurationSet;
 import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.internal.AID;
-import de.tudarmstadt.ukp.inception.annotation.layer.span.api.SpanPosition;
 
 class ThresholdBasedMergeStrategyTest
 {

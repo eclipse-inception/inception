@@ -22,12 +22,6 @@ package de.tudarmstadt.ukp.clarin.webanno.api.annotation.util;
 
 import static de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureSupport.FEATURE_NAME_ROLE;
 import static de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureSupport.FEATURE_NAME_TARGET;
-import static de.tudarmstadt.ukp.inception.annotation.layer.chain.api.ChainLayerSupport.FEATURE_NAME_FIRST;
-import static de.tudarmstadt.ukp.inception.annotation.layer.chain.api.ChainLayerSupport.FEATURE_NAME_NEXT;
-import static de.tudarmstadt.ukp.inception.annotation.layer.chain.api.ChainLayerSupport.TYPE_SUFFIX_CHAIN;
-import static de.tudarmstadt.ukp.inception.annotation.layer.chain.api.ChainLayerSupport.TYPE_SUFFIX_LINK;
-import static de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationLayerSupport.FEAT_REL_SOURCE;
-import static de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationLayerSupport.FEAT_REL_TARGET;
 import static java.util.Arrays.asList;
 import static java.util.Optional.empty;
 import static org.apache.commons.lang3.StringUtils.removeEnd;
@@ -38,6 +32,12 @@ import static org.apache.uima.cas.CAS.TYPE_NAME_DOCUMENT_ANNOTATION;
 import static org.apache.uima.cas.CAS.TYPE_NAME_STRING_ARRAY;
 import static org.apache.uima.cas.CAS.TYPE_NAME_TOP;
 import static org.apache.uima.fit.util.FSUtil.isMultiValuedFeature;
+import static org.eclipse.inception.annotation.layer.chain.api.ChainLayerSupport.FEATURE_NAME_FIRST;
+import static org.eclipse.inception.annotation.layer.chain.api.ChainLayerSupport.FEATURE_NAME_NEXT;
+import static org.eclipse.inception.annotation.layer.chain.api.ChainLayerSupport.TYPE_SUFFIX_CHAIN;
+import static org.eclipse.inception.annotation.layer.chain.api.ChainLayerSupport.TYPE_SUFFIX_LINK;
+import static org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport.FEAT_REL_SOURCE;
+import static org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport.FEAT_REL_TARGET;
 import static org.eclipse.inception.model.AnchoringMode.CHARACTERS;
 import static org.eclipse.inception.model.LinkMode.WITH_ROLE;
 import static org.eclipse.inception.model.MultiValueMode.ARRAY;
@@ -60,6 +60,9 @@ import org.apache.uima.resource.ResourceInitializationException;
 import org.apache.uima.resource.metadata.FeatureDescription;
 import org.apache.uima.resource.metadata.TypeDescription;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
+import org.eclipse.inception.annotation.layer.chain.api.ChainLayerSupport;
+import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
+import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.support.uima.WebAnnoCasUtil;
@@ -68,9 +71,6 @@ import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.annotation.layer.chain.api.ChainLayerSupport;
-import de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationLayerSupport;
-import de.tudarmstadt.ukp.inception.annotation.layer.span.api.SpanLayerSupport;
 
 public class TypeSystemAnalysis
 {

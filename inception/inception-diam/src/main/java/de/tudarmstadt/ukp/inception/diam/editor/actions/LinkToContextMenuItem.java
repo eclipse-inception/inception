@@ -27,11 +27,11 @@ import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr
 import java.io.IOException;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.annotation.layer.chain.api.ChainLayerSupport;
+import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
 import org.eclipse.inception.support.lambda.LambdaMenuItem;
 import org.wicketstuff.jquery.ui.widget.menu.IMenuItem;
 
-import de.tudarmstadt.ukp.inception.annotation.layer.chain.api.ChainLayerSupport;
-import de.tudarmstadt.ukp.inception.annotation.layer.span.api.SpanLayerSupport;
 import de.tudarmstadt.ukp.inception.annotation.menu.ContextMenuItemContext;
 import de.tudarmstadt.ukp.inception.annotation.menu.ContextMenuItemExtension;
 import de.tudarmstadt.ukp.inception.rendering.editorstate.AnnotationException;

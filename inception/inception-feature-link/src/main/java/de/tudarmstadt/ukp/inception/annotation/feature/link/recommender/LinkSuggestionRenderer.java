@@ -26,12 +26,12 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.Type;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.fit.util.CasUtil;
+import org.eclipse.inception.annotation.layer.relation.recommender.ArcSuggestionRenderer_ImplBase;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.rendering.vmodel.VArc;
 import org.eclipse.inception.rendering.vmodel.VID;
 
-import de.tudarmstadt.ukp.inception.annotation.layer.relation.recommender.ArcSuggestionRenderer_ImplBase;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.LinkSuggestion;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;

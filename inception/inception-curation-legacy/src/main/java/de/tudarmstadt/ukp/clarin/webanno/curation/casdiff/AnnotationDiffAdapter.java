@@ -30,8 +30,8 @@ import java.util.Set;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.jcas.cas.AnnotationBase;
 import org.apache.uima.jcas.tcas.Annotation;
+import org.eclipse.inception.annotation.layer.span.api.SpanPosition;
 
-import de.tudarmstadt.ukp.inception.annotation.layer.span.api.SpanPosition;
 import de.tudarmstadt.ukp.inception.curation.api.DiffAdapter_ImplBase;
 import de.tudarmstadt.ukp.inception.curation.api.Position;
 

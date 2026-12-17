@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.annotation.layer.document.config.DocumentMetadataLayerSupportAutoConfiguration
+org.eclipse.inception.annotation.layer.document.config.DocumentMetadataLayerSupportAutoConfiguration

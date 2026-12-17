@@ -20,10 +20,10 @@
  */
 package org.eclipse.inception.testscenarios.curation;
 
-import static de.tudarmstadt.ukp.inception.annotation.layer.document.api.DocumentMetadataLayerSupport.FEATURE_NAME_ORDER;
 import static de.tudarmstadt.ukp.inception.project.initializers.doclabeling.BasicDocumentLabelLayerInitializer.BASIC_DOCUMENT_LABEL_LABEL_FEATURE_NAME;
 import static de.tudarmstadt.ukp.inception.project.initializers.doclabeling.BasicDocumentLabelLayerInitializer.BASIC_DOCUMENT_LABEL_LAYER_NAME;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.annotation.layer.document.api.DocumentMetadataLayerSupport.FEATURE_NAME_ORDER;
 
 import java.util.List;
 

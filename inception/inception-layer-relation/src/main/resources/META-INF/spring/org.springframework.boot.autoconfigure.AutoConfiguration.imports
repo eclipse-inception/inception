@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.annotation.layer.relation.config.RelationLayerAutoConfiguration
+org.eclipse.inception.annotation.layer.relation.config.RelationLayerAutoConfiguration

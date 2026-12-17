@@ -21,8 +21,6 @@
 package de.tudarmstadt.ukp.inception.io.bioc.xml;
 
 import static de.tudarmstadt.ukp.clarin.webanno.tsv.internal.tsv3x.Tsv3XCasSchemaAnalyzer.isRelationLayer;
-import static de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationLayerSupport.FEAT_REL_SOURCE;
-import static de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationLayerSupport.FEAT_REL_TARGET;
 import static de.tudarmstadt.ukp.inception.io.bioc.BioCComponent.A_ID;
 import static de.tudarmstadt.ukp.inception.io.bioc.BioCComponent.A_KEY;
 import static de.tudarmstadt.ukp.inception.io.bioc.BioCComponent.A_LENGTH;
@@ -46,6 +44,8 @@ import static de.tudarmstadt.ukp.inception.io.xml.dkprocore.XmlNodeUtils.getMand
 import static java.lang.Integer.parseInt;
 import static java.util.Collections.emptyMap;
 import static java.util.stream.Collectors.toList;
+import static org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport.FEAT_REL_SOURCE;
+import static org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport.FEAT_REL_TARGET;
 
 import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;

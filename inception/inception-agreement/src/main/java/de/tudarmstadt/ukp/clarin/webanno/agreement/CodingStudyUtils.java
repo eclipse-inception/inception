@@ -46,6 +46,8 @@ import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.fit.util.CasUtil;
 import org.dkpro.statistics.agreement.coding.CodingAnnotationStudy;
 import org.dkpro.statistics.agreement.coding.ICodingAnnotationStudy;
+import org.eclipse.inception.annotation.layer.relation.api.RelationDiffAdapter;
+import org.eclipse.inception.annotation.layer.relation.api.RelationPosition;
 
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.AgreementMeasure;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.coding.FullCodingAgreementResult;
@@ -54,8 +56,6 @@ import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Configuration;
 import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.ConfigurationSet;
 import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Tag;
 import de.tudarmstadt.ukp.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
-import de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationDiffAdapter;
-import de.tudarmstadt.ukp.inception.annotation.layer.relation.api.RelationPosition;
 
 public class CodingStudyUtils
 {

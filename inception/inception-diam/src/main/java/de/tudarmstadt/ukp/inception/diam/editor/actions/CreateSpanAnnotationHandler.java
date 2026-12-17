@@ -29,14 +29,14 @@ import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.feedback.IFeedback;
 import org.apache.wicket.request.IRequestParameters;
+import org.eclipse.inception.annotation.layer.chain.api.ChainAdapter;
+import org.eclipse.inception.annotation.layer.span.api.CreateSpanAnnotationRequest;
+import org.eclipse.inception.annotation.layer.span.api.SpanAdapter;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.support.uima.Range;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.inception.annotation.layer.chain.api.ChainAdapter;
-import de.tudarmstadt.ukp.inception.annotation.layer.span.api.CreateSpanAnnotationRequest;
-import de.tudarmstadt.ukp.inception.annotation.layer.span.api.SpanAdapter;
 import de.tudarmstadt.ukp.inception.diam.editor.DiamRequest;
 import de.tudarmstadt.ukp.inception.diam.editor.config.DiamAutoConfig;
 import de.tudarmstadt.ukp.inception.diam.model.ajax.DefaultAjaxResponse;
