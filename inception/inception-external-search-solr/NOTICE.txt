@@ -1,0 +1,6 @@
+== ENP-China, Aix-Marseille University
+
+The Apache Solr external search support in this module was originally contributed in 2020 by the
+ENP-China project at Aix-Marseille University.
+
+  Copyright 2020 ENP-China, Aix-Marseille University

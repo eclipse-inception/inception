@@ -43,6 +43,22 @@
     <pluginManagement>
       <plugins>
         <plugin>
+          <groupId>com.diffplug.spotless</groupId>
+          <artifactId>spotless-maven-plugin</artifactId>
+          <configuration>
+            <formats>
+              <format>
+                <!-- Files that keep their own license header, see the root POM -->
+                <excludes combine.children="append">
+                  <!-- Copy of MTAS and parts of Apache Solr -->
+                  <exclude>src/*/java/mtas/**</exclude>
+                  <exclude>src/main/java/org/apache/**</exclude>
+                </excludes>
+              </format>
+            </formats>
+          </configuration>
+        </plugin>
+        <plugin>
           <groupId>org.apache.rat</groupId>
           <artifactId>apache-rat-plugin</artifactId>
           <executions>
