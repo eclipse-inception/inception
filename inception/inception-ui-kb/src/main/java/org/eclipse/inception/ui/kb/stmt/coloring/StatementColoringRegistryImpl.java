@@ -26,6 +26,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.commons.lang3.ClassUtils;
+import org.eclipse.inception.kb.model.KnowledgeBase;
 import org.eclipse.inception.support.logging.BaseLoggers;
 import org.eclipse.inception.ui.kb.config.KnowledgeBaseServiceUIAutoConfiguration;
 import org.slf4j.Logger;
@@ -35,8 +36,6 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.core.annotation.AnnotationAwareOrderComparator;
-
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 
 /**
  * <p>

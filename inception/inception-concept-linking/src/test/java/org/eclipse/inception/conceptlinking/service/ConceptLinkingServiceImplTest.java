@@ -20,9 +20,9 @@
  */
 package org.eclipse.inception.conceptlinking.service;
 
-import static de.tudarmstadt.ukp.inception.kb.ConceptFeatureValueType.ANY_OBJECT;
 import static java.util.Collections.emptyList;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.kb.ConceptFeatureValueType.ANY_OBJECT;
 
 import java.io.File;
 
@@ -30,6 +30,13 @@ import org.eclipse.inception.conceptlinking.config.EntityLinkingPropertiesImpl;
 import org.eclipse.inception.conceptlinking.service.ConceptLinkingServiceImpl;
 import org.eclipse.inception.conceptlinking.util.TestFixtures;
 import org.eclipse.inception.documents.api.RepositoryPropertiesImpl;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.KnowledgeBaseServiceImpl;
+import org.eclipse.inception.kb.config.KnowledgeBasePropertiesImpl;
+import org.eclipse.inception.kb.graph.KBConcept;
+import org.eclipse.inception.kb.graph.KBHandle;
+import org.eclipse.inception.kb.model.KnowledgeBase;
+import org.eclipse.inception.kb.reification.Reification;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -40,14 +47,6 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.transaction.annotation.Transactional;
-
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseServiceImpl;
-import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBasePropertiesImpl;
-import de.tudarmstadt.ukp.inception.kb.graph.KBConcept;
-import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
-import de.tudarmstadt.ukp.inception.kb.reification.Reification;
 
 @Transactional
 @DataJpaTest()
@@ -137,7 +136,7 @@ public class ConceptLinkingServiceImplTest
 
     @SpringBootConfiguration
     @EnableAutoConfiguration
-    @EntityScan(basePackages = { "de.tudarmstadt.ukp.inception.kb.model",
+    @EntityScan(basePackages = { "org.eclipse.inception.kb.model",
             "org.eclipse.inception.model" })
     public static class SpringConfig
     {

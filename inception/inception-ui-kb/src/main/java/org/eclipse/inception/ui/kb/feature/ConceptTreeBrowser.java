@@ -20,8 +20,8 @@
  */
 package org.eclipse.inception.ui.kb.feature;
 
-import static de.tudarmstadt.ukp.inception.kb.IriConstants.isFromImplicitNamespace;
 import static org.apache.wicket.event.Broadcast.BUBBLE;
+import static org.eclipse.inception.kb.IriConstants.isFromImplicitNamespace;
 
 import java.lang.invoke.MethodHandles;
 import java.util.HashSet;
@@ -39,17 +39,16 @@ import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.graph.KBHandle;
+import org.eclipse.inception.kb.graph.KBObject;
+import org.eclipse.inception.kb.model.KnowledgeBase;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormSubmittingBehavior;
 import org.eclipse.inception.ui.kb.ConceptTreeProvider;
 import org.eclipse.inception.ui.kb.ConceptTreeProviderOptions;
 import org.eclipse.inception.ui.kb.event.AjaxConceptSelectionEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
-import de.tudarmstadt.ukp.inception.kb.graph.KBObject;
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 
 public class ConceptTreeBrowser
     extends Panel

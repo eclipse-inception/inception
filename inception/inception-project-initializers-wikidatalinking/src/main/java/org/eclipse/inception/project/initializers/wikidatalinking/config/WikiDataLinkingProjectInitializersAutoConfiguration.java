@@ -28,6 +28,9 @@ import java.util.Map;
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.eclipse.inception.annotation.feature.string.StringFeatureSupport;
 import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.config.KnowledgeBaseServiceAutoConfiguration;
+import org.eclipse.inception.kb.yaml.KnowledgeBaseProfile;
 import org.eclipse.inception.project.initializers.neannotation.EntityAnnotationProjectInitializer;
 import org.eclipse.inception.project.initializers.neannotation.NamedEntitySampleDataTagSetInitializer;
 import org.eclipse.inception.project.initializers.neannotation.NamedEntitySequenceClassifierRecommenderInitializer;
@@ -50,10 +53,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBaseServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.kb.yaml.KnowledgeBaseProfile;
 
 @AutoConfigureAfter({ //
         KnowledgeBaseServiceAutoConfiguration.class, //

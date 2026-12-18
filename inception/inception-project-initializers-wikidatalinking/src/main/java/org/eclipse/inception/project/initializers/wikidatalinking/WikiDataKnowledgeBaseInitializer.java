@@ -26,13 +26,13 @@ import java.util.Optional;
 
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.request.resource.ResourceReference;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.model.KnowledgeBase;
+import org.eclipse.inception.kb.yaml.KnowledgeBaseProfile;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.project.initializers.KnowledgeBaseInitializer;
 import org.eclipse.inception.project.initializers.wikidatalinking.config.WikiDataLinkingProjectInitializersAutoConfiguration;
 
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
-import de.tudarmstadt.ukp.inception.kb.yaml.KnowledgeBaseProfile;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
 
 /**

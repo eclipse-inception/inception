@@ -30,6 +30,11 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.config.KnowledgeBaseProperties;
+import org.eclipse.inception.kb.graph.KBErrorHandle;
+import org.eclipse.inception.kb.graph.KBHandle;
+import org.eclipse.inception.kb.model.KnowledgeBase;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.ui.kb.config.KnowledgeBaseServiceUIAutoConfiguration;
 import org.slf4j.Logger;
@@ -38,12 +43,6 @@ import org.slf4j.LoggerFactory;
 import com.github.benmanes.caffeine.cache.CacheLoader;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.github.benmanes.caffeine.cache.LoadingCache;
-
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBaseProperties;
-import de.tudarmstadt.ukp.inception.kb.graph.KBErrorHandle;
-import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 
 /**
  * <p>

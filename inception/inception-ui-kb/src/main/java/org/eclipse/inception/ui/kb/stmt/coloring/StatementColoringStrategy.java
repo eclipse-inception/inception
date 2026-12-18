@@ -22,9 +22,8 @@ package org.eclipse.inception.ui.kb.stmt.coloring;
 
 import java.util.List;
 
+import org.eclipse.inception.kb.model.KnowledgeBase;
 import org.springframework.beans.factory.BeanNameAware;
-
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 
 public interface StatementColoringStrategy
     extends BeanNameAware

@@ -20,19 +20,19 @@
  */
 package org.eclipse.inception.ui.kb.search;
 
-import static de.tudarmstadt.ukp.inception.kb.IriConstants.hasImplicitNamespace;
+import static org.eclipse.inception.kb.IriConstants.hasImplicitNamespace;
 
 import org.apache.commons.collections4.MultiValuedMap;
 import org.apache.commons.collections4.multimap.HashSetValuedHashMap;
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.graph.KBHandle;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.schema.api.feature.FeatureSupport;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.ui.kb.config.KnowledgeBaseServiceUIAutoConfiguration;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
 import de.tudarmstadt.ukp.inception.search.FeatureIndexingSupport;
 
 /**

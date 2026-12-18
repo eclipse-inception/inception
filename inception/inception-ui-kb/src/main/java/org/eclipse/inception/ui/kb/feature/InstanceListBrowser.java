@@ -39,10 +39,9 @@ import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.graph.KBObject;
 import org.eclipse.inception.ui.kb.event.AjaxInstanceSelectionEvent;
-
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.graph.KBObject;
 
 public class InstanceListBrowser
     extends Panel

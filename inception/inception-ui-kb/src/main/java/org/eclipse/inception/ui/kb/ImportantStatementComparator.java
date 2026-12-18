@@ -23,12 +23,11 @@ package org.eclipse.inception.ui.kb;
 import java.util.Comparator;
 import java.util.function.Function;
 
+import org.eclipse.inception.kb.graph.KBHandle;
 import org.eclipse.inception.ui.kb.stmt.model.StatementGroupBean;
 
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.github.benmanes.caffeine.cache.LoadingCache;
-
-import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
 
 /**
  * Comparator which sorts specifiable "important" {@link KBHandle}s to the front. As a secondary

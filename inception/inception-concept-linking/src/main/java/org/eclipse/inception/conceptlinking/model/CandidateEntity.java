@@ -36,8 +36,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 import org.apache.commons.lang3.builder.ToStringBuilder;
-
-import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
+import org.eclipse.inception.kb.graph.KBHandle;
 
 /**
  * Stores information about entities retrieved from a knowledge base needed to rank candidates.

@@ -24,9 +24,8 @@ import org.apache.wicket.Component;
 import org.apache.wicket.markup.html.form.NumberTextField;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.kb.graph.KBStatement;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
-
-import de.tudarmstadt.ukp.inception.kb.graph.KBStatement;
 
 public class NumericLiteralValueEditor
     extends ValueEditor

@@ -46,6 +46,11 @@ import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.graph.KBObject;
+import org.eclipse.inception.kb.graph.KBProperty;
+import org.eclipse.inception.kb.graph.KBStatement;
+import org.eclipse.inception.kb.model.KnowledgeBase;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormSubmittingBehavior;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.lambda.LambdaBehavior;
@@ -60,11 +65,6 @@ import org.wicketstuff.event.annotation.OnEvent;
 import de.agilecoders.wicket.core.markup.html.bootstrap.button.Buttons;
 import de.agilecoders.wicket.core.markup.html.bootstrap.form.radio.BootstrapRadioGroup;
 import de.agilecoders.wicket.core.markup.html.bootstrap.form.radio.EnumRadioChoiceRenderer;
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.graph.KBObject;
-import de.tudarmstadt.ukp.inception.kb.graph.KBProperty;
-import de.tudarmstadt.ukp.inception.kb.graph.KBStatement;
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 
 public class StatementsPanel
     extends Panel

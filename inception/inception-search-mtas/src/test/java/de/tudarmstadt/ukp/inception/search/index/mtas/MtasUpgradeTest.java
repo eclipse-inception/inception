@@ -96,7 +96,7 @@ import de.tudarmstadt.ukp.inception.search.index.IndexRebuildRequiredException;
 @EntityScan({ //
         "org.eclipse.inception.security.model", //
         "de.tudarmstadt.ukp.inception.preferences.model", //
-        "de.tudarmstadt.ukp.inception.kb.model", //
+        "org.eclipse.inception.kb.model", //
         "org.eclipse.inception.model" })
 public class MtasUpgradeTest
 {

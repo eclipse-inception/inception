@@ -34,8 +34,7 @@ import org.apache.wicket.extensions.markup.html.repeater.data.table.filter.IFilt
 import org.apache.wicket.extensions.markup.html.repeater.util.SortableDataProvider;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
-
-import de.tudarmstadt.ukp.inception.kb.graph.KBObject;
+import org.eclipse.inception.kb.graph.KBObject;
 
 public class InstanceListDataProvider
     extends SortableDataProvider<KBObject, InstanceListSortKeys>

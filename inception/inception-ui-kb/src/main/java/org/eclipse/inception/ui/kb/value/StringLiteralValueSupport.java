@@ -26,6 +26,11 @@ import java.util.List;
 import java.util.Optional;
 
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.kb.XsdDatatypes;
+import org.eclipse.inception.kb.graph.KBObject;
+import org.eclipse.inception.kb.graph.KBProperty;
+import org.eclipse.inception.kb.graph.KBStatement;
+import org.eclipse.inception.kb.model.KnowledgeBase;
 import org.eclipse.inception.ui.kb.config.KnowledgeBaseServiceUIAutoConfiguration;
 import org.eclipse.inception.ui.kb.value.editor.StringLiteralValueEditor;
 import org.eclipse.inception.ui.kb.value.editor.StringLiteralValuePresenter;
@@ -33,12 +38,6 @@ import org.eclipse.inception.ui.kb.value.editor.ValueEditor;
 import org.eclipse.inception.ui.kb.value.editor.ValuePresenter;
 import org.eclipse.rdf4j.model.IRI;
 import org.eclipse.rdf4j.model.vocabulary.XSD;
-
-import de.tudarmstadt.ukp.inception.kb.XsdDatatypes;
-import de.tudarmstadt.ukp.inception.kb.graph.KBObject;
-import de.tudarmstadt.ukp.inception.kb.graph.KBProperty;
-import de.tudarmstadt.ukp.inception.kb.graph.KBStatement;
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 
 /**
  * <p>

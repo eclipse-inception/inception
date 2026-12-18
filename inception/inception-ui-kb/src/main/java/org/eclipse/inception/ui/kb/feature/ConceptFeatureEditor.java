@@ -52,6 +52,11 @@ import org.apache.wicket.validation.validator.UrlValidator;
 import org.danekja.java.util.function.serializable.SerializableFunction;
 import org.eclipse.inception.api.annotation.keybindings.KeyBindingsPanel;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.kb.ConceptFeatureTraits;
+import org.eclipse.inception.kb.ConceptFeatureValueType;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.graph.KBHandle;
+import org.eclipse.inception.kb.graph.KBObject;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
@@ -67,12 +72,6 @@ import org.eclipse.inception.ui.kb.event.AjaxConceptSelectionEvent;
 import org.eclipse.inception.ui.kb.event.AjaxInstanceSelectionEvent;
 import org.wicketstuff.event.annotation.OnEvent;
 import org.wicketstuff.jquery.core.JQueryBehavior;
-
-import de.tudarmstadt.ukp.inception.kb.ConceptFeatureTraits;
-import de.tudarmstadt.ukp.inception.kb.ConceptFeatureValueType;
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
-import de.tudarmstadt.ukp.inception.kb.graph.KBObject;
 
 /**
  * Component for editing knowledge-base-related features on annotations.

@@ -22,8 +22,7 @@ package org.eclipse.inception.ui.kb.value.editor;
 
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.model.IModel;
-
-import de.tudarmstadt.ukp.inception.kb.graph.KBStatement;
+import org.eclipse.inception.kb.graph.KBStatement;
 
 public class BooleanLiteralValuePresenter
     extends ValuePresenter

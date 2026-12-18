@@ -24,14 +24,13 @@ import java.util.List;
 import java.util.Optional;
 
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.kb.graph.KBObject;
+import org.eclipse.inception.kb.graph.KBProperty;
+import org.eclipse.inception.kb.graph.KBStatement;
+import org.eclipse.inception.kb.model.KnowledgeBase;
 import org.eclipse.inception.ui.kb.value.editor.ValueEditor;
 import org.eclipse.inception.ui.kb.value.editor.ValuePresenter;
 import org.springframework.beans.factory.BeanNameAware;
-
-import de.tudarmstadt.ukp.inception.kb.graph.KBObject;
-import de.tudarmstadt.ukp.inception.kb.graph.KBProperty;
-import de.tudarmstadt.ukp.inception.kb.graph.KBStatement;
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 
 /**
  * A {@link ValueTypeSupport} reports if it supports a given datatype (string, int, etc., identified

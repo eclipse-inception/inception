@@ -20,18 +20,17 @@
  */
 package org.eclipse.inception.ui.kb.project;
 
-import static de.tudarmstadt.ukp.inception.kb.RepositoryType.LOCAL;
+import static org.eclipse.inception.kb.RepositoryType.LOCAL;
 
 import java.util.Map;
 
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.kb.model.KnowledgeBase;
+import org.eclipse.inception.kb.yaml.KnowledgeBaseProfile;
 import org.eclipse.inception.ui.kb.project.local.LocalRepositorySettingsPanel;
 import org.eclipse.inception.ui.kb.project.remote.RemoteRepositorySettingsPanel;
-
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
-import de.tudarmstadt.ukp.inception.kb.yaml.KnowledgeBaseProfile;
 
 public class AccessSpecificSettingsPanel
     extends Panel

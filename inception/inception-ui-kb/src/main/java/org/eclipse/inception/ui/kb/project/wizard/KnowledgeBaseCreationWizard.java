@@ -20,10 +20,10 @@
  */
 package org.eclipse.inception.ui.kb.project.wizard;
 
-import static de.tudarmstadt.ukp.inception.kb.IriConstants.FTS_NONE;
-import static de.tudarmstadt.ukp.inception.kb.IriConstants.FTS_RDF4J_LUCENE;
 import static java.util.Comparator.comparing;
 import static java.util.stream.Collectors.toMap;
+import static org.eclipse.inception.kb.IriConstants.FTS_NONE;
+import static org.eclipse.inception.kb.IriConstants.FTS_RDF4J_LUCENE;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -50,6 +50,10 @@ import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.bootstrap.BootstrapWizard;
 import org.eclipse.inception.bootstrap.BootstrapWizardButtonBar;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.config.KnowledgeBaseProperties;
+import org.eclipse.inception.kb.model.KnowledgeBase;
+import org.eclipse.inception.kb.yaml.KnowledgeBaseProfile;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.ui.kb.project.AccessSettingsPanel;
@@ -61,11 +65,6 @@ import org.eclipse.inception.ui.kb.project.KnowledgeBaseWrapper;
 import org.eclipse.rdf4j.repository.config.RepositoryImplConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBaseProperties;
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
-import de.tudarmstadt.ukp.inception.kb.yaml.KnowledgeBaseProfile;
 
 /**
  * Wizard for registering a new knowledge base for a project.

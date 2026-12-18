@@ -23,11 +23,10 @@ package org.eclipse.inception.conceptlinking.service;
 import java.util.List;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.kb.ConceptFeatureValueType;
+import org.eclipse.inception.kb.graph.KBHandle;
+import org.eclipse.inception.kb.model.KnowledgeBase;
 import org.eclipse.inception.model.Project;
-
-import de.tudarmstadt.ukp.inception.kb.ConceptFeatureValueType;
-import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 
 public interface ConceptLinkingService
 {

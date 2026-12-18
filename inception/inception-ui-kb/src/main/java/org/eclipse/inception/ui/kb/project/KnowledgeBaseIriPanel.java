@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.ui.kb.project;
 
-import static de.tudarmstadt.ukp.inception.kb.RepositoryType.REMOTE;
-import static de.tudarmstadt.ukp.inception.kb.SchemaProfile.CUSTOMSCHEMA;
-import static de.tudarmstadt.ukp.inception.kb.SchemaProfile.WIKIDATASCHEMA;
 import static java.util.Arrays.asList;
 import static java.util.stream.Collectors.toList;
+import static org.eclipse.inception.kb.RepositoryType.REMOTE;
+import static org.eclipse.inception.kb.SchemaProfile.CUSTOMSCHEMA;
+import static org.eclipse.inception.kb.SchemaProfile.WIKIDATASCHEMA;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.enabledWhen;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 import static org.eclipse.inception.ui.kb.project.validators.Validators.IRI_VALIDATOR;
@@ -39,14 +39,13 @@ import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.kb.IriConstants;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.SchemaProfile;
+import org.eclipse.inception.kb.reification.Reification;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.eclipse.rdf4j.model.IRI;
 import org.wicketstuff.kendo.ui.form.combobox.ComboBox;
-
-import de.tudarmstadt.ukp.inception.kb.IriConstants;
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.SchemaProfile;
-import de.tudarmstadt.ukp.inception.kb.reification.Reification;
 
 public class KnowledgeBaseIriPanel
     extends Panel

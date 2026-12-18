@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.conceptlinking.service;
 
-import static de.tudarmstadt.ukp.inception.kb.RepositoryType.LOCAL;
 import static java.lang.System.currentTimeMillis;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
@@ -35,6 +34,7 @@ import static org.apache.uima.fit.util.CasUtil.getType;
 import static org.apache.uima.fit.util.CasUtil.select;
 import static org.eclipse.inception.conceptlinking.model.CandidateEntity.KEY_MENTION_CONTEXT;
 import static org.eclipse.inception.conceptlinking.model.CandidateEntity.KEY_QUERY_BEST_MATCH_TERM_NC;
+import static org.eclipse.inception.kb.RepositoryType.LOCAL;
 
 import java.io.File;
 import java.lang.invoke.MethodHandles;
@@ -60,6 +60,12 @@ import org.eclipse.inception.conceptlinking.model.CandidateEntity;
 import org.eclipse.inception.conceptlinking.ranking.BaselineRankingStrategy;
 import org.eclipse.inception.conceptlinking.util.FileUtils;
 import org.eclipse.inception.documents.api.RepositoryProperties;
+import org.eclipse.inception.kb.ConceptFeatureValueType;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.graph.KBHandle;
+import org.eclipse.inception.kb.model.KnowledgeBase;
+import org.eclipse.inception.kb.querybuilder.SPARQLQueryBuilder;
+import org.eclipse.inception.kb.querybuilder.SPARQLQueryPrimaryConditions;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.logging.BaseLoggers;
 import org.eclipse.inception.support.wicket.WicketUtil;
@@ -75,12 +81,6 @@ import org.springframework.core.annotation.AnnotationAwareOrderComparator;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.kb.ConceptFeatureValueType;
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
-import de.tudarmstadt.ukp.inception.kb.querybuilder.SPARQLQueryBuilder;
-import de.tudarmstadt.ukp.inception.kb.querybuilder.SPARQLQueryPrimaryConditions;
 
 /**
  * <p>

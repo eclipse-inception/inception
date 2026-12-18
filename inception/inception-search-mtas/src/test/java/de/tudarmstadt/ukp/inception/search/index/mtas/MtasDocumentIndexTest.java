@@ -63,6 +63,7 @@ import org.eclipse.inception.documents.config.DocumentServiceAutoConfiguration;
 import org.eclipse.inception.export.config.DocumentImportExportServiceAutoConfiguration;
 import org.eclipse.inception.io.xmi.XmiFormatSupport;
 import org.eclipse.inception.io.xmi.config.UimaFormatsPropertiesImpl.XmiFormatProperties;
+import org.eclipse.inception.kb.config.KnowledgeBaseServiceAutoConfiguration;
 import org.eclipse.inception.log.config.EventLoggingAutoConfiguration;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
@@ -109,7 +110,6 @@ import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfig
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBaseServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.preferences.config.PreferencesServiceAutoConfig;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.search.DocumentStatistics;
@@ -125,7 +125,7 @@ import de.tudarmstadt.ukp.inception.search.model.Index;
 @EntityScan({ //
         "org.eclipse.inception.model", //
         "de.tudarmstadt.ukp.inception.search.model", //
-        "de.tudarmstadt.ukp.inception.kb.model", //
+        "org.eclipse.inception.kb.model", //
         "org.eclipse.inception.security.model", //
         "de.tudarmstadt.ukp.inception.preferences.model" })
 @TestMethodOrder(MethodOrderer.MethodName.class)

@@ -22,9 +22,8 @@ package org.eclipse.inception.ui.kb.event;
 
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.kb.graph.KBQualifier;
 import org.wicketstuff.event.annotation.AbstractAjaxAwareEvent;
-
-import de.tudarmstadt.ukp.inception.kb.graph.KBQualifier;
 
 public class AjaxQualifierChangedEvent
     extends AbstractAjaxAwareEvent

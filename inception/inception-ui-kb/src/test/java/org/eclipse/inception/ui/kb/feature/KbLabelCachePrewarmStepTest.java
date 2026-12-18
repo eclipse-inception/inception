@@ -36,6 +36,9 @@ import java.util.Map;
 
 import org.apache.uima.fit.util.FSUtil;
 import org.apache.uima.jcas.JCas;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.config.KnowledgeBasePropertiesImpl;
+import org.eclipse.inception.kb.graph.KBHandle;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.LinkMode;
@@ -53,10 +56,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBasePropertiesImpl;
-import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
 
 @ExtendWith(MockitoExtension.class)
 public class KbLabelCachePrewarmStepTest

@@ -25,6 +25,7 @@ import java.util.List;
 import org.apache.commons.lang3.Validate;
 import org.apache.wicket.model.IModel;
 import org.danekja.java.util.function.serializable.SerializableFunction;
+import org.eclipse.inception.kb.graph.KBHandle;
 import org.eclipse.inception.support.kendo.KendoStyleUtils;
 import org.wicketstuff.jquery.core.JQueryBehavior;
 import org.wicketstuff.jquery.core.Options;
@@ -32,8 +33,6 @@ import org.wicketstuff.jquery.core.renderer.ITextRenderer;
 import org.wicketstuff.jquery.core.renderer.TextRenderer;
 import org.wicketstuff.jquery.core.template.IJQueryTemplate;
 import org.wicketstuff.kendo.ui.form.autocomplete.AutoCompleteTextField;
-
-import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
 
 /**
  * Auto-complete field for accessing a knowledge base.

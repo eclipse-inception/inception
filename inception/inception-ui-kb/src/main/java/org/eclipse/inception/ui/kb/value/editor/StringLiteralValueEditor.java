@@ -25,8 +25,7 @@ import org.apache.wicket.markup.html.form.TextArea;
 import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
-
-import de.tudarmstadt.ukp.inception.kb.graph.KBStatement;
+import org.eclipse.inception.kb.graph.KBStatement;
 
 public class StringLiteralValueEditor
     extends ValueEditor

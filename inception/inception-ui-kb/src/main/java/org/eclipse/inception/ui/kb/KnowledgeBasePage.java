@@ -34,6 +34,8 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.model.KnowledgeBase;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.ui.core.page.ProjectPageBase;
@@ -41,9 +43,6 @@ import org.eclipse.inception.ui.kb.sass.KnowledgeBasePageCssReference;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.wicketstuff.annotation.mount.MountPath;
-
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 
 /**
  * Knowledge Base Page. Current UI/UX issues:

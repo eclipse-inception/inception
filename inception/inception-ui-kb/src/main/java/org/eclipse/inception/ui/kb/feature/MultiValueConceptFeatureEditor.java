@@ -35,6 +35,11 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.kb.ConceptFeatureValueType;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.MultiValueConceptFeatureTraits;
+import org.eclipse.inception.kb.graph.KBHandle;
+import org.eclipse.inception.kb.graph.KBObject;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
@@ -52,12 +57,6 @@ import org.wicketstuff.jquery.core.JQueryBehavior;
 import org.wicketstuff.jquery.core.template.IJQueryTemplate;
 import org.wicketstuff.kendo.ui.form.multiselect.lazy.MultiSelect;
 import org.wicketstuff.kendo.ui.renderer.ChoiceRenderer;
-
-import de.tudarmstadt.ukp.inception.kb.ConceptFeatureValueType;
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.MultiValueConceptFeatureTraits;
-import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
-import de.tudarmstadt.ukp.inception.kb.graph.KBObject;
 
 public class MultiValueConceptFeatureEditor
     extends ConceptFeatureEditor_ImplBase

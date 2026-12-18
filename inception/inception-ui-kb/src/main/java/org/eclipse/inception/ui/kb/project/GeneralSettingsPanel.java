@@ -36,14 +36,13 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.IValidator;
 import org.apache.wicket.validation.ValidationError;
+import org.eclipse.inception.kb.IriConstants;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.config.KnowledgeBaseProperties;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.kendo.FreeTextMultiSelect;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.wicketstuff.kendo.ui.form.combobox.ComboBox;
-
-import de.tudarmstadt.ukp.inception.kb.IriConstants;
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBaseProperties;
 
 public class GeneralSettingsPanel
     extends Panel

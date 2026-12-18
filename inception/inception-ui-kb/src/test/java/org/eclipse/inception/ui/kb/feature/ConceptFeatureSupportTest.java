@@ -28,6 +28,9 @@ import static org.mockito.Mockito.when;
 
 import java.util.Optional;
 
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.config.KnowledgeBasePropertiesImpl;
+import org.eclipse.inception.kb.graph.KBHandle;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.ui.kb.feature.ConceptFeatureSupport;
@@ -37,10 +40,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBasePropertiesImpl;
-import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
 
 @ExtendWith(MockitoExtension.class)
 public class ConceptFeatureSupportTest

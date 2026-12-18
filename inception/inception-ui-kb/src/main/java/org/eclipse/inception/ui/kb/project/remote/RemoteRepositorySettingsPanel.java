@@ -38,6 +38,7 @@ import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
+import org.eclipse.inception.kb.yaml.KnowledgeBaseProfile;
 import org.eclipse.inception.security.client.auth.AuthenticationTraitsEditor;
 import org.eclipse.inception.security.client.auth.AuthenticationType;
 import org.eclipse.inception.security.client.auth.NoAuthenticationTraitsEditor;
@@ -49,8 +50,6 @@ import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehav
 import org.eclipse.inception.ui.kb.project.KnowledgeBaseWrapper;
 import org.eclipse.inception.ui.kb.project.RemoteRepositoryUrlChangedEvent;
 import org.eclipse.inception.ui.kb.project.validators.Validators;
-
-import de.tudarmstadt.ukp.inception.kb.yaml.KnowledgeBaseProfile;
 
 public class RemoteRepositorySettingsPanel
     extends Panel

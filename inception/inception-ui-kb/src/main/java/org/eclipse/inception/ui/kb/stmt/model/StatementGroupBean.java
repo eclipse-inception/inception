@@ -26,13 +26,12 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.UUID;
 
+import org.eclipse.inception.kb.graph.KBHandle;
+import org.eclipse.inception.kb.graph.KBProperty;
+import org.eclipse.inception.kb.graph.KBStatement;
+import org.eclipse.inception.kb.model.KnowledgeBase;
 import org.eclipse.inception.ui.kb.stmt.StatementDetailPreference;
 import org.eclipse.inception.ui.kb.stmt.StatementsPanel;
-
-import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
-import de.tudarmstadt.ukp.inception.kb.graph.KBProperty;
-import de.tudarmstadt.ukp.inception.kb.graph.KBStatement;
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 
 public class StatementGroupBean
     implements Serializable

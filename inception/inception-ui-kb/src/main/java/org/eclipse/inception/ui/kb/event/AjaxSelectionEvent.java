@@ -21,9 +21,8 @@
 package org.eclipse.inception.ui.kb.event;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.kb.graph.KBObject;
 import org.wicketstuff.event.annotation.AbstractAjaxAwareEvent;
-
-import de.tudarmstadt.ukp.inception.kb.graph.KBObject;
 
 public class AjaxSelectionEvent
     extends AbstractAjaxAwareEvent

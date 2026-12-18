@@ -27,9 +27,8 @@ import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.link.ExternalLink;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.CompoundPropertyModel;
+import org.eclipse.inception.kb.yaml.KnowledgeBaseInfo;
 import org.eclipse.inception.support.markdown.MarkdownLabel;
-
-import de.tudarmstadt.ukp.inception.kb.yaml.KnowledgeBaseInfo;
 
 public class KnowledgeBaseInfoPanel
     extends Panel

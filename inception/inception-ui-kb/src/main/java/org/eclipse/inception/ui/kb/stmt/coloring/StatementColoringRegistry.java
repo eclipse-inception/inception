@@ -22,7 +22,7 @@ package org.eclipse.inception.ui.kb.stmt.coloring;
 
 import java.util.List;
 
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
+import org.eclipse.inception.kb.model.KnowledgeBase;
 
 public interface StatementColoringRegistry
 {

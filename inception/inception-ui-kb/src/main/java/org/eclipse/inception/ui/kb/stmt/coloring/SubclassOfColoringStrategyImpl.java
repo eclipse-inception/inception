@@ -22,9 +22,8 @@ package org.eclipse.inception.ui.kb.stmt.coloring;
 
 import java.util.List;
 
+import org.eclipse.inception.kb.model.KnowledgeBase;
 import org.eclipse.inception.ui.kb.config.KnowledgeBaseServiceUIAutoConfiguration;
-
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 
 /**
  * <p>

@@ -39,6 +39,10 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.jcas.tcas.Annotation;
 import org.eclipse.inception.conceptlinking.service.ConceptLinkingService;
+import org.eclipse.inception.kb.ConceptFeatureTraits;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.graph.KBHandle;
+import org.eclipse.inception.kb.model.KnowledgeBase;
 import org.eclipse.inception.recommendation.api.evaluation.DataSplitter;
 import org.eclipse.inception.recommendation.api.evaluation.EvaluationResult;
 import org.eclipse.inception.recommendation.api.model.Recommender;
@@ -52,11 +56,6 @@ import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.schema.api.feature.LinkWithRoleModel;
 import org.eclipse.inception.support.uima.Range;
-
-import de.tudarmstadt.ukp.inception.kb.ConceptFeatureTraits;
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 
 public class NamedEntityLinker
     extends RecommendationEngine

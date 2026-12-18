@@ -21,8 +21,7 @@
 package org.eclipse.inception.ui.kb.event;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
-
-import de.tudarmstadt.ukp.inception.kb.graph.KBProperty;
+import org.eclipse.inception.kb.graph.KBProperty;
 
 /**
  * Event broadcast when a {@link KBProperty} is being selected.

@@ -20,7 +20,7 @@
  */
 package org.eclipse.inception.remoteapi.aero.model;
 
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
+import org.eclipse.inception.kb.model.KnowledgeBase;
 
 public class RKnowledgeBase
 {

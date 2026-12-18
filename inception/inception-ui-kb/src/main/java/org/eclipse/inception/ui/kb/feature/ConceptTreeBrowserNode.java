@@ -31,11 +31,10 @@ import org.apache.wicket.extensions.markup.html.repeater.tree.NestedTree;
 import org.apache.wicket.extensions.markup.html.repeater.tree.content.Folder;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
+import org.eclipse.inception.kb.graph.KBObject;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.ui.kb.event.AjaxConceptNavigateEvent;
 import org.eclipse.inception.ui.kb.event.AjaxConceptSelectionEvent;
-
-import de.tudarmstadt.ukp.inception.kb.graph.KBObject;
 
 public class ConceptTreeBrowserNode
     extends Folder<KBObject>

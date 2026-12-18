@@ -23,8 +23,7 @@ package org.eclipse.inception.ui.kb;
 import org.apache.wicket.Component;
 import org.apache.wicket.behavior.Behavior;
 import org.apache.wicket.model.IModel;
-
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
+import org.eclipse.inception.kb.model.KnowledgeBase;
 
 /**
  * Behavior which allows a component to be visible only if the given {@link KnowledgeBase} is

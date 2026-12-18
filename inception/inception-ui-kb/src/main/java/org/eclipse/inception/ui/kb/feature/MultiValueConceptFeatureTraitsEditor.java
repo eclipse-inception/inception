@@ -20,9 +20,9 @@
  */
 package org.eclipse.inception.ui.kb.feature;
 
-import static de.tudarmstadt.ukp.inception.kb.ConceptFeatureValueType.CONCEPT;
 import static java.util.Collections.emptyList;
 import static org.apache.commons.lang3.StringUtils.isBlank;
+import static org.eclipse.inception.kb.ConceptFeatureValueType.CONCEPT;
 import static org.eclipse.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
 
 import java.util.Arrays;
@@ -40,18 +40,17 @@ import org.apache.wicket.model.LambdaModel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.conceptlinking.service.ConceptLinkingService;
+import org.eclipse.inception.kb.ConceptFeatureValueType;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.MultiValueConceptFeatureTraits;
+import org.eclipse.inception.kb.graph.KBHandle;
+import org.eclipse.inception.kb.model.KnowledgeBase;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.schema.api.feature.RecommendableFeatureTrait;
 import org.eclipse.inception.schema.api.feature.RetainSuggestionInfoPanel;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
-
-import de.tudarmstadt.ukp.inception.kb.ConceptFeatureValueType;
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.MultiValueConceptFeatureTraits;
-import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 
 /**
  * Component for editing the traits of knowledge-base-related features in the feature detail editor

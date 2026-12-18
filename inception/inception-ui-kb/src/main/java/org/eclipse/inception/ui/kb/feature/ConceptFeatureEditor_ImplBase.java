@@ -44,6 +44,9 @@ import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.conceptlinking.config.EntityLinkingProperties;
 import org.eclipse.inception.conceptlinking.service.ConceptLinkingService;
+import org.eclipse.inception.kb.ConceptFeatureTraits_ImplBase;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.graph.KBHandle;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
@@ -54,10 +57,6 @@ import org.eclipse.inception.support.kendo.KendoChoiceDescriptionScriptReference
 import org.eclipse.inception.support.wicket.WicketUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.kb.ConceptFeatureTraits_ImplBase;
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
 
 /**
  * Component for editing knowledge-base-related features on annotations.

@@ -27,8 +27,7 @@ import org.apache.wicket.markup.html.form.DropDownChoice;
 import org.apache.wicket.markup.html.form.EnumChoiceRenderer;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.CompoundPropertyModel;
-
-import de.tudarmstadt.ukp.inception.kb.RepositoryType;
+import org.eclipse.inception.kb.RepositoryType;
 
 public class AccessSettingsPanel
     extends Panel

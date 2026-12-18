@@ -30,14 +30,13 @@ import org.apache.wicket.event.Broadcast;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.graph.KBInstance;
+import org.eclipse.inception.kb.graph.KBObject;
+import org.eclipse.inception.kb.model.KnowledgeBase;
 import org.eclipse.inception.ui.kb.event.AjaxInstanceSelectionEvent;
 import org.eclipse.inception.ui.kb.stmt.StatementDetailPreference;
 import org.eclipse.inception.ui.kb.stmt.model.StatementGroupBean;
-
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.graph.KBInstance;
-import de.tudarmstadt.ukp.inception.kb.graph.KBObject;
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 
 public class InstanceInfoPanel
     extends AbstractInfoPanel<KBInstance>

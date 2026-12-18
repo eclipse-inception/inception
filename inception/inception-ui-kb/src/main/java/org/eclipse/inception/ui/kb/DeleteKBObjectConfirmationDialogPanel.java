@@ -28,9 +28,8 @@ import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.StringResourceModel;
 import org.eclipse.inception.bootstrap.dialog.ConfirmationDialogContentPanel_ImplBase;
+import org.eclipse.inception.kb.graph.KBObject;
 import org.eclipse.rdf4j.model.Statement;
-
-import de.tudarmstadt.ukp.inception.kb.graph.KBObject;
 
 public class DeleteKBObjectConfirmationDialogPanel
     extends ConfirmationDialogContentPanel_ImplBase

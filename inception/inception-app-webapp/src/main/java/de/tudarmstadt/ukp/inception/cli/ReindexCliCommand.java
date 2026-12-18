@@ -20,12 +20,13 @@
  */
 package de.tudarmstadt.ukp.inception.cli;
 
-import static de.tudarmstadt.ukp.inception.kb.RepositoryType.LOCAL;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.kb.RepositoryType.LOCAL;
 
 import java.util.List;
 import java.util.concurrent.Callable;
 
+import org.eclipse.inception.kb.KnowledgeBaseService;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.scheduling.LoggingTaskMonitor;
 import org.eclipse.inception.scheduling.SchedulingService;
@@ -34,7 +35,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnNotWebApplication;
 import org.springframework.stereotype.Component;
 
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.search.ReindexTask;
 import picocli.CommandLine.Command;

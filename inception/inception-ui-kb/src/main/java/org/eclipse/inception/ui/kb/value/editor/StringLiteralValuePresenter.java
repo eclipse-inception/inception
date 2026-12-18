@@ -24,8 +24,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
-
-import de.tudarmstadt.ukp.inception.kb.graph.KBStatement;
+import org.eclipse.inception.kb.graph.KBStatement;
 
 public class StringLiteralValuePresenter
     extends ValuePresenter

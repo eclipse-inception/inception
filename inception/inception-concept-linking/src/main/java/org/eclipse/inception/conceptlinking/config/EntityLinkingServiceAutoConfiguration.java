@@ -31,6 +31,8 @@ import org.eclipse.inception.conceptlinking.recommender.NamedEntityLinkerFactory
 import org.eclipse.inception.conceptlinking.service.ConceptLinkingService;
 import org.eclipse.inception.conceptlinking.service.ConceptLinkingServiceImpl;
 import org.eclipse.inception.documents.api.RepositoryProperties;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.config.KnowledgeBaseServiceAutoConfiguration;
 import org.eclipse.inception.recommendation.api.RecommendationService;
 import org.eclipse.inception.recommendation.config.RecommenderServiceAutoConfiguration;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
@@ -43,9 +45,6 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
-
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBaseServiceAutoConfiguration;
 
 @Configuration
 @AutoConfigureAfter({ KnowledgeBaseServiceAutoConfiguration.class,

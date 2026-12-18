@@ -24,10 +24,9 @@ import org.apache.wicket.markup.html.panel.EmptyPanel;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
+import org.eclipse.inception.kb.model.KnowledgeBase;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.ui.core.settings.ProjectSettingsPanelBase;
-
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 
 public class ProjectKnowledgeBasePanel
     extends ProjectSettingsPanelBase

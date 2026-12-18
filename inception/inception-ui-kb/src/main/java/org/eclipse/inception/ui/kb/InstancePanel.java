@@ -30,10 +30,9 @@ import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.eclipse.inception.bootstrap.BootstrapAjaxTabbedPanel;
-
-import de.tudarmstadt.ukp.inception.kb.graph.KBInstance;
-import de.tudarmstadt.ukp.inception.kb.graph.KBObject;
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
+import org.eclipse.inception.kb.graph.KBInstance;
+import org.eclipse.inception.kb.graph.KBObject;
+import org.eclipse.inception.kb.model.KnowledgeBase;
 
 public class InstancePanel
     extends Panel

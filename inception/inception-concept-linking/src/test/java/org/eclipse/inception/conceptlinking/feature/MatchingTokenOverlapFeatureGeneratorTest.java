@@ -28,12 +28,11 @@ import java.util.stream.Stream;
 
 import org.eclipse.inception.conceptlinking.feature.MatchingTokenOverlapFeatureGenerator;
 import org.eclipse.inception.conceptlinking.model.CandidateEntity;
+import org.eclipse.inception.kb.graph.KBHandle;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-
-import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
 
 class MatchingTokenOverlapFeatureGeneratorTest
 {

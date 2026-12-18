@@ -20,8 +20,8 @@
  */
 package org.eclipse.inception.project.initializers.wikidatalinking;
 
-import static de.tudarmstadt.ukp.inception.kb.RepositoryType.REMOTE;
 import static org.apache.commons.lang3.StringUtils.substringAfterLast;
+import static org.eclipse.inception.kb.RepositoryType.REMOTE;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
@@ -31,6 +31,9 @@ import java.util.Optional;
 
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.request.resource.ResourceReference;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.model.KnowledgeBase;
+import org.eclipse.inception.kb.yaml.KnowledgeBaseProfile;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.project.initializers.KnowledgeBaseInitializer;
 import org.eclipse.rdf4j.repository.config.RepositoryImplConfig;
@@ -38,9 +41,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
-import de.tudarmstadt.ukp.inception.kb.yaml.KnowledgeBaseProfile;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
 
 public class ProfileBasedKnowledgeBaseInitializer

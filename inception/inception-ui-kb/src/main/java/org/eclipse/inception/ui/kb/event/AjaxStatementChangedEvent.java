@@ -22,9 +22,8 @@ package org.eclipse.inception.ui.kb.event;
 
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.kb.graph.KBStatement;
 import org.wicketstuff.event.annotation.AbstractAjaxAwareEvent;
-
-import de.tudarmstadt.ukp.inception.kb.graph.KBStatement;
 
 /**
  * An {@code AjaxStatementChangedEvent} serves as an event object sent around whenever a statement

@@ -20,10 +20,10 @@
  */
 package org.eclipse.inception.ui.kb.project;
 
-import static de.tudarmstadt.ukp.inception.kb.IriConstants.getFtsBackendName;
 import static java.util.Collections.emptyList;
 import static java.util.Comparator.comparing;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
+import static org.eclipse.inception.kb.IriConstants.getFtsBackendName;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -50,17 +50,16 @@ import org.apache.wicket.model.StringResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.Validatable;
+import org.eclipse.inception.kb.IriConstants;
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.config.KnowledgeBaseProperties;
+import org.eclipse.inception.kb.config.KnowledgeBasePropertiesImpl;
 import org.eclipse.inception.support.kendo.FreeTextMultiSelect;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.lambda.LambdaBehavior;
 import org.eclipse.inception.ui.kb.project.validators.Validators;
 import org.eclipse.rdf4j.model.IRI;
 import org.wicketstuff.kendo.ui.form.multiselect.lazy.MultiSelect;
-
-import de.tudarmstadt.ukp.inception.kb.IriConstants;
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBaseProperties;
-import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBasePropertiesImpl;
 
 public class QuerySettingsPanel
     extends Panel

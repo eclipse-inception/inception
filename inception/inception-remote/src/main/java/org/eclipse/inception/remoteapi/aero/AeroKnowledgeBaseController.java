@@ -30,6 +30,8 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
+import org.eclipse.inception.kb.KnowledgeBaseService;
+import org.eclipse.inception.kb.model.KnowledgeBase;
 import org.eclipse.inception.remoteapi.Controller_ImplBase;
 import org.eclipse.inception.remoteapi.aero.exception.ObjectNotFoundException;
 import org.eclipse.inception.remoteapi.aero.model.RKnowledgeBase;
@@ -51,8 +53,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
-import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;

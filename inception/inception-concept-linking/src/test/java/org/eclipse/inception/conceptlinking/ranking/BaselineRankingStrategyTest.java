@@ -38,9 +38,8 @@ import org.eclipse.inception.conceptlinking.feature.EntityRankingFeatureGenerato
 import org.eclipse.inception.conceptlinking.feature.LevenshteinFeatureGenerator;
 import org.eclipse.inception.conceptlinking.model.CandidateEntity;
 import org.eclipse.inception.conceptlinking.ranking.BaselineRankingStrategy;
+import org.eclipse.inception.kb.graph.KBHandle;
 import org.junit.jupiter.api.Test;
-
-import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
 
 public class BaselineRankingStrategyTest
 {
