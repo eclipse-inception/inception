@@ -312,7 +312,7 @@ public class BulkRecommenderPanel
             // annotated based on the training data from the finished documents...
             //
             // see
-            // de.tudarmstadt.ukp.clarin.webanno.webapp.remoteapi.aero.AeroTaskBulkPredictionController.create()
+            // org.eclipse.inception.remoteapi.next.TaskBulkPredictionController.create()
             var engine = factory.build(recommender);
             if (engine.getTrainingCapability() == TRAINING_REQUIRED) {
                 continue;
