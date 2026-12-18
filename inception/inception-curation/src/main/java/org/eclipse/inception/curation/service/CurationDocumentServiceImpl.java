@@ -43,6 +43,8 @@ import org.apache.uima.cas.CAS;
 import org.eclipse.inception.api.casstorage.CasStorageService;
 import org.eclipse.inception.api.casstorage.ConcurentCasModificationException;
 import org.eclipse.inception.curation.config.CurationDocumentServiceAutoConfiguration;
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.documents.event.AfterCasWrittenEvent;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.AnnotationSet;
@@ -58,8 +60,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.documents.event.AfterCasWrittenEvent;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 

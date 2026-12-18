@@ -20,14 +20,14 @@
  */
 package de.tudarmstadt.ukp.inception.project.export.task;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskState.CANCELLED;
-import static de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskState.COMPLETED;
-import static de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskState.FAILED;
-import static de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskState.RUNNING;
 import static de.tudarmstadt.ukp.inception.project.export.controller.ExportServiceController.BASE_URL;
 import static java.lang.String.format;
 import static java.lang.System.currentTimeMillis;
 import static org.apache.commons.lang3.exception.ExceptionUtils.getRootCauseMessage;
+import static org.eclipse.inception.api.export.ProjectExportTaskState.CANCELLED;
+import static org.eclipse.inception.api.export.ProjectExportTaskState.COMPLETED;
+import static org.eclipse.inception.api.export.ProjectExportTaskState.FAILED;
+import static org.eclipse.inception.api.export.ProjectExportTaskState.RUNNING;
 import static org.eclipse.inception.support.logging.Logging.KEY_PROJECT_ID;
 import static org.eclipse.inception.support.logging.Logging.KEY_REPOSITORY_PATH;
 import static org.eclipse.inception.support.logging.Logging.KEY_USERNAME;
@@ -36,6 +36,11 @@ import java.io.File;
 import java.lang.invoke.MethodHandles;
 import java.nio.channels.ClosedByInterruptException;
 
+import org.eclipse.inception.api.export.ProjectExportException;
+import org.eclipse.inception.api.export.ProjectExportRequest_ImplBase;
+import org.eclipse.inception.api.export.ProjectExportTaskHandle;
+import org.eclipse.inception.api.export.ProjectExportTaskMonitor;
+import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.slf4j.Logger;
@@ -45,11 +50,6 @@ import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportException;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportRequest_ImplBase;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskHandle;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskMonitor;
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.project.export.model.ProjectExportTask;
 import jakarta.servlet.ServletContext;
 

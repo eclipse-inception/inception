@@ -61,8 +61,11 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.util.resource.IResourceStream;
 import org.eclipse.inception.annotation.filters.SourceDocumentFilterStateChanged;
 import org.eclipse.inception.annotation.filters.SourceDocumentStateFilterPanel;
+import org.eclipse.inception.api.export.DocumentImportExportService;
 import org.eclipse.inception.api.format.FormatSupport;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.documents.api.DocumentStorageService;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
@@ -78,9 +81,6 @@ import org.springframework.http.MediaType;
 import org.wicketstuff.event.annotation.OnEvent;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.behavior.CssClassNameAppender;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentStorageService;
 
 public class SourceDocumentTable
     extends Panel

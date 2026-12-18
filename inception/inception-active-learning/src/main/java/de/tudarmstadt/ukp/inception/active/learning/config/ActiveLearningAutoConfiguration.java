@@ -20,6 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.active.learning.config;
 
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.security.UserDao;
@@ -36,7 +37,6 @@ import de.tudarmstadt.ukp.inception.active.learning.ActiveLearningServiceImpl;
 import de.tudarmstadt.ukp.inception.active.learning.log.ActiveLearningRecommendationEventAdapter;
 import de.tudarmstadt.ukp.inception.active.learning.log.ActiveLearningSuggestionOfferedAdapter;
 import de.tudarmstadt.ukp.inception.active.learning.sidebar.ActiveLearningSidebarFactory;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;

@@ -39,6 +39,9 @@ import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
 import org.apache.commons.io.IOUtils;
+import org.eclipse.inception.api.export.FullProjectExportRequest;
+import org.eclipse.inception.api.export.ProjectExportTaskMonitor;
+import org.eclipse.inception.api.export.ProjectImportRequest;
 import org.eclipse.inception.constraints.ConstraintsService;
 import org.eclipse.inception.constraints.export.ConstraintsExporter;
 import org.eclipse.inception.export.model.ExportedProject;
@@ -51,10 +54,6 @@ import org.junit.jupiter.api.io.TempDir;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import de.tudarmstadt.ukp.clarin.webanno.api.export.FullProjectExportRequest;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskMonitor;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectImportRequest;
 
 @ExtendWith(MockitoExtension.class)
 class ConstraintsExporterTest

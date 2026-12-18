@@ -20,6 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.project.initializers.phi.config;
 
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.recommendation.imls.opennlp.config.OpenNlpRecommenderAutoConfiguration;
 import org.eclipse.inception.recommendation.imls.opennlp.ner.OpenNlpNerRecommenderFactory;
 import org.eclipse.inception.recommendation.imls.stringmatch.config.StringMatchingRecommenderAutoConfiguration;
@@ -32,7 +33,6 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.project.initializers.phi.PhiProjectInitializer;
 import de.tudarmstadt.ukp.inception.project.initializers.phi.PhiSpanLayerInitializer;

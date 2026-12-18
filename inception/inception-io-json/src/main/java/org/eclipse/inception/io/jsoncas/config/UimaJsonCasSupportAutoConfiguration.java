@@ -20,6 +20,8 @@
  */
 package org.eclipse.inception.io.jsoncas.config;
 
+import org.eclipse.inception.api.export.DocumentImportExportService;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.io.jsoncas.LegacyUimaJsonFormatSupport;
 import org.eclipse.inception.io.jsoncas.UimaJsonCasFormatSupport;
 import org.eclipse.inception.io.jsoncas.UimaJsonCasStructureFormatSupport;
@@ -27,9 +29,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 @Configuration
 @EnableConfigurationProperties(LegacyUimaJsonCasFormatProperties.class)

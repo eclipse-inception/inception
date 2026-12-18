@@ -43,6 +43,7 @@ import java.util.function.Function;
 
 import org.apache.uima.cas.CAS;
 import org.eclipse.inception.api.casstorage.session.CasStorageSession;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
@@ -57,7 +58,6 @@ import de.tudarmstadt.ukp.clarin.webanno.agreement.diagnostics.AgreementDiagnost
 import de.tudarmstadt.ukp.clarin.webanno.agreement.PairwiseAgreementResult;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.AgreementMeasure;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.DefaultAgreementTraits;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.scheduling.Task;
 
 public class CalculatePairwiseAgreementTask

@@ -29,6 +29,7 @@ import org.apache.wicket.markup.html.panel.EmptyPanel;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.eclipse.inception.api.annotation.actionbar.ActionBarContext;
 import org.eclipse.inception.api.annotation.actionbar.ActionBarExtension;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.workload.matrix.MatrixWorkloadExtension;
 import org.eclipse.inception.workload.matrix.config.MatrixWorkloadManagerAutoConfiguration;
@@ -36,7 +37,6 @@ import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**

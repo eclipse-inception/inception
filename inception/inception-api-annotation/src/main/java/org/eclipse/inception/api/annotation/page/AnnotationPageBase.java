@@ -34,6 +34,7 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.util.string.StringValue;
 import org.eclipse.inception.api.annotation.exception.ValidationException;
 import org.eclipse.inception.constraints.evaluator.ConstraintsEvaluator;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
@@ -48,7 +49,6 @@ import org.eclipse.inception.ui.core.page.ProjectPageBase;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import jakarta.persistence.NoResultException;
 

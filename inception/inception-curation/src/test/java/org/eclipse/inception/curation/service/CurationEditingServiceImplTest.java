@@ -60,6 +60,7 @@ import org.eclipse.inception.curation.service.CurationMergeService;
 import org.eclipse.inception.curation.service.CurationNotPossibleException;
 import org.eclipse.inception.curation.service.DocumentNotCuratableException;
 import org.eclipse.inception.curation.sidebar.CurationSidebarManagerPrefs;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
@@ -74,7 +75,6 @@ import org.junit.jupiter.params.provider.EnumSource;
 
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 class CurationEditingServiceImplTest

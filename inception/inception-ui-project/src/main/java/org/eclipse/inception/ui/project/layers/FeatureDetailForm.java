@@ -60,6 +60,7 @@ import org.eclipse.inception.annotation.layer.chain.api.ChainLayerSupport;
 import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
 import org.eclipse.inception.api.casstorage.CasStorageService;
 import org.eclipse.inception.bootstrap.dialog.ChallengeResponseDialog;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
@@ -74,8 +75,6 @@ import org.eclipse.inception.support.lambda.LambdaBehavior;
 import org.eclipse.inception.support.lambda.LambdaButton;
 import org.eclipse.inception.support.lambda.LambdaModelAdapter;
 import org.eclipse.inception.support.spring.ApplicationEventPublisherHolder;
-
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 public class FeatureDetailForm
     extends Form<AnnotationFeature>

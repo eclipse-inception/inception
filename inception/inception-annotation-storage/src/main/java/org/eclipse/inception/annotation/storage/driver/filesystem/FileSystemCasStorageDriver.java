@@ -61,6 +61,7 @@ import org.eclipse.inception.annotation.storage.config.CasStorageProperties;
 import org.eclipse.inception.annotation.storage.driver.CasStorageDriver;
 import org.eclipse.inception.api.casstorage.CasBackup;
 import org.eclipse.inception.api.casstorage.ConcurentCasModificationException;
+import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.DocumentRef;
 import org.eclipse.inception.model.SourceDocument;
@@ -73,7 +74,6 @@ import com.github.benmanes.caffeine.cache.Caffeine;
 import com.github.benmanes.caffeine.cache.LoadingCache;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.type.CASMetadata;
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 
 import java.util.stream.Stream;
 import java.util.List;

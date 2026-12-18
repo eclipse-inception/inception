@@ -24,8 +24,7 @@ import static de.tudarmstadt.ukp.inception.remoteapi.SourceDocumentStateUtils.so
 
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
-
-import de.tudarmstadt.ukp.inception.documents.event.DocumentStateChangedEvent;
+import org.eclipse.inception.documents.event.DocumentStateChangedEvent;
 
 public class DocumentStateChangeMessage
 {

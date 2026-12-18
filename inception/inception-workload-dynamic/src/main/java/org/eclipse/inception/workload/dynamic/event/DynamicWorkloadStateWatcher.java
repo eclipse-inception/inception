@@ -20,10 +20,10 @@
  */
 package org.eclipse.inception.workload.dynamic.event;
 
+import org.eclipse.inception.documents.event.AnnotationStateChangeEvent;
 import org.eclipse.inception.workload.dynamic.config.DynamicWorkloadManagerAutoConfiguration;
 import org.springframework.context.event.EventListener;
 
-import de.tudarmstadt.ukp.inception.documents.event.AnnotationStateChangeEvent;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 /**

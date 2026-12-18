@@ -87,6 +87,7 @@ import org.eclipse.inception.curation.api.CurationVID;
 import org.eclipse.inception.curation.api.DiffAdapterRegistry;
 import org.eclipse.inception.curation.api.DocumentAnnotationMergeService;
 import org.eclipse.inception.curation.api.Position;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
@@ -109,7 +110,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.wicketstuff.event.annotation.OnEvent;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 import de.tudarmstadt.ukp.inception.recommendation.api.event.AjaxRecommendationAcceptedEvent;
 import de.tudarmstadt.ukp.inception.recommendation.api.event.AjaxRecommendationRejectedEvent;

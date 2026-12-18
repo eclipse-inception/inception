@@ -85,6 +85,8 @@ import org.eclipse.inception.api.casstorage.session.CasHolder;
 import org.eclipse.inception.api.casstorage.session.CasKey;
 import org.eclipse.inception.api.casstorage.session.CasSessionException;
 import org.eclipse.inception.api.casstorage.session.CasStorageSession;
+import org.eclipse.inception.documents.api.RepositoryProperties;
+import org.eclipse.inception.documents.api.RepositoryPropertiesImpl;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.DocumentRef;
 import org.eclipse.inception.model.Project;
@@ -100,8 +102,6 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.type.CASMetadata;
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryPropertiesImpl;
 
 import org.apache.commons.io.FileUtils;
 

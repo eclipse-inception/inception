@@ -34,6 +34,7 @@ import org.eclipse.inception.annotation.layer.span.recommender.SpanSuggestionSup
 import org.eclipse.inception.annotation.layer.span.undo.SpanAnnotationActionUndoSupport;
 import org.eclipse.inception.annotation.layer.span.undo.UnitAnnotationActionUndoSupport;
 import org.eclipse.inception.constraints.ConstraintsService;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -42,7 +43,6 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 

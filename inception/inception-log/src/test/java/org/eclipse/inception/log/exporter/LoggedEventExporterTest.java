@@ -39,6 +39,10 @@ import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
 import org.apache.commons.lang3.function.FailableConsumer;
+import org.eclipse.inception.api.export.FullProjectExportRequest;
+import org.eclipse.inception.api.export.ProjectExportTaskMonitor;
+import org.eclipse.inception.api.export.ProjectImportRequest;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.export.model.ExportedProject;
 import org.eclipse.inception.log.EventRepositoryImpl;
 import org.eclipse.inception.log.api.model.LoggedEvent;
@@ -55,11 +59,6 @@ import org.mockito.Captor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.stubbing.Answer;
-
-import de.tudarmstadt.ukp.clarin.webanno.api.export.FullProjectExportRequest;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskMonitor;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectImportRequest;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 @ExtendWith(MockitoExtension.class)
 public class LoggedEventExporterTest

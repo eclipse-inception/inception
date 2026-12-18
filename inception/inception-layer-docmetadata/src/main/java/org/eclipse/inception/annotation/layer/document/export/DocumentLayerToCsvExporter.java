@@ -36,6 +36,8 @@ import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
 import org.eclipse.inception.annotation.layer.document.api.DocumentMetadataLayerSupport;
 import org.eclipse.inception.api.casstorage.session.CasStorageSession;
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.documents.api.export.CrossDocumentExporter_ImplBase;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
@@ -44,9 +46,6 @@ import org.eclipse.inception.model.LinkMode;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.http.MediaType;
-
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.documents.api.export.CrossDocumentExporter_ImplBase;
 
 public class DocumentLayerToCsvExporter
     extends CrossDocumentExporter_ImplBase

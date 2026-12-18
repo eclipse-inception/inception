@@ -31,10 +31,9 @@ import java.util.List;
 import org.apache.uima.cas.CAS;
 import org.dkpro.core.api.xml.type.XmlDocument;
 import org.eclipse.inception.api.casstorage.session.CasStorageSession;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.logging.LogMessage;
-
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 /**
  * @deprecated We no longer store the document structure in the annotator/curator CASes, only in the

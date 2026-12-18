@@ -40,9 +40,16 @@ import org.eclipse.inception.annotation.storage.config.CasStorageCacheProperties
 import org.eclipse.inception.annotation.storage.config.CasStoragePropertiesImpl;
 import org.eclipse.inception.annotation.storage.driver.filesystem.FileSystemCasStorageDriver;
 import org.eclipse.inception.api.casstorage.CasStorageService;
+import org.eclipse.inception.api.export.DocumentImportExportService;
+import org.eclipse.inception.api.export.ProjectImportRequest;
 import org.eclipse.inception.curation.export.CuratedDocumentsExporter;
 import org.eclipse.inception.diag.ChecksRegistry;
 import org.eclipse.inception.diag.RepairsRegistry;
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.documents.api.RepositoryProperties;
+import org.eclipse.inception.documents.api.RepositoryPropertiesImpl;
+import org.eclipse.inception.export.DocumentImportExportServiceImpl;
+import org.eclipse.inception.export.config.DocumentImportExportServicePropertiesImpl;
 import org.eclipse.inception.io.xmi.XmiFormatSupport;
 import org.eclipse.inception.io.xmi.config.UimaFormatsPropertiesImpl.XmiFormatProperties;
 import org.eclipse.inception.model.AnnotationSet;
@@ -57,13 +64,6 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectImportRequest;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryPropertiesImpl;
-import de.tudarmstadt.ukp.inception.export.DocumentImportExportServiceImpl;
-import de.tudarmstadt.ukp.inception.export.config.DocumentImportExportServicePropertiesImpl;
 import de.tudarmstadt.ukp.inception.project.export.ProjectExportServiceImpl;
 
 @ExtendWith(MockitoExtension.class)

@@ -20,6 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.kb.config;
 
+import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.config.InstanceMetadataProperties;
 import org.eclipse.inception.support.config.InstanceMetadataPropertiesImpl;
@@ -28,7 +29,6 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
 import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseServiceImpl;
 import de.tudarmstadt.ukp.inception.kb.exporter.KnowledgeBaseExporter;

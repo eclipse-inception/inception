@@ -20,7 +20,7 @@
  */
 package de.tudarmstadt.ukp.inception.project.initializers.neannotation;
 
-import static de.tudarmstadt.ukp.inception.export.JsonImportUtil.importTagSetFromJson;
+import static org.eclipse.inception.export.JsonImportUtil.importTagSetFromJson;
 
 import java.io.IOException;
 import java.util.Collections;

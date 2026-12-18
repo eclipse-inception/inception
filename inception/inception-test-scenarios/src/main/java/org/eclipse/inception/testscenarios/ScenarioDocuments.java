@@ -27,11 +27,10 @@ import java.io.IOException;
 import java.io.InputStream;
 
 import org.apache.uima.UIMAException;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.text.TextFormatSupport;
-
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 /**
  * Imports the sample documents that ship next to a scenario.

@@ -27,6 +27,8 @@ import static org.eclipse.inception.ui.core.page.ProjectPageBase.NS_PROJECT;
 import java.lang.invoke.MethodHandles;
 import java.util.List;
 
+import org.eclipse.inception.api.export.ProjectExporter;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,8 +41,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExporter;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.project.export.ProjectExportExtension;
 import de.tudarmstadt.ukp.inception.project.export.ProjectExportExtensionPoint;

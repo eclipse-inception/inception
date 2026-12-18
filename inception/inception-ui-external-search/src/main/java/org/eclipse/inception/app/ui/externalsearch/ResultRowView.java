@@ -44,6 +44,7 @@ import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.app.ui.externalsearch.utils.DocumentImporter;
 import org.eclipse.inception.app.ui.externalsearch.utils.HighlightLabel;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.externalsearch.ExternalSearchHighlight;
 import org.eclipse.inception.externalsearch.ExternalSearchResult;
 import org.eclipse.inception.model.Project;
@@ -56,7 +57,6 @@ import org.slf4j.LoggerFactory;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.image.Icon;
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7IconType;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 public class ResultRowView
     extends Panel

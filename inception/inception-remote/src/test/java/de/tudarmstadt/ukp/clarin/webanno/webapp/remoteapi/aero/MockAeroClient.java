@@ -34,6 +34,7 @@ import java.io.UnsupportedEncodingException;
 
 import org.apache.commons.io.FileUtils;
 import org.eclipse.inception.annotation.storage.OpenCasStorageSessionForRequestFilter;
+import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.support.logging.LoggingFilter;
 import org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers;
@@ -44,7 +45,6 @@ import org.springframework.web.context.WebApplicationContext;
 
 import de.tudarmstadt.ukp.clarin.webanno.webapp.remoteapi.aero.model.RProject;
 import de.tudarmstadt.ukp.clarin.webanno.webapp.remoteapi.aero.model.RResponse;
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import tools.jackson.core.type.TypeReference;
 
 class MockAeroClient

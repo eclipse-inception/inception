@@ -64,6 +64,7 @@ import org.eclipse.inception.curation.api.CurationVID;
 import org.eclipse.inception.curation.api.DiffAdapterRegistry;
 import org.eclipse.inception.curation.casdiff.DiffAdapterRegistryImpl;
 import org.eclipse.inception.curation.casdiff.DiffSupportRegistryImpl;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
@@ -95,7 +96,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 @ExtendWith(MockitoExtension.class)

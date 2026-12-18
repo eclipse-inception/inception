@@ -36,6 +36,7 @@ import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
 
+import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.logging.LogMessage;
@@ -45,7 +46,6 @@ import org.slf4j.MDC;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.scheduling.controller.SchedulerWebsocketController;
 
 public abstract class Task

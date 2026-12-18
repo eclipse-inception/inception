@@ -27,11 +27,11 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 
 import org.apache.commons.io.FileUtils;
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.search.FeatureIndexingSupportRegistry;
 import de.tudarmstadt.ukp.inception.search.index.PhysicalIndex;
 import de.tudarmstadt.ukp.inception.search.index.PhysicalIndexFactoryImplBase;

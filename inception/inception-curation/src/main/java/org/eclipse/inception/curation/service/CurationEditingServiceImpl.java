@@ -48,6 +48,7 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.impl.CASImpl;
 import org.eclipse.inception.curation.config.CurationServiceAutoConfiguration;
 import org.eclipse.inception.curation.merge.strategy.MergeStrategy;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
@@ -55,7 +56,6 @@ import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.security.model.User;
 import org.slf4j.Logger;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 /**

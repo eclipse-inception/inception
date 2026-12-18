@@ -50,6 +50,7 @@ import org.eclipse.inception.api.annotation.actionbar.finish.FinishDocumentDialo
 import org.eclipse.inception.api.annotation.exception.ValidationException;
 import org.eclipse.inception.api.annotation.page.AnnotationPageBase;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.AnnotationDocumentStateChangeFlag;
 import org.eclipse.inception.model.SourceDocument;
@@ -65,7 +66,6 @@ import org.eclipse.inception.workload.ui.ResetAnnotationDocumentConfirmationDial
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.behavior.CssClassNameModifier;
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7IconType;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 

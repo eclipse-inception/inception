@@ -45,6 +45,10 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
 import org.apache.commons.lang3.Validate;
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.documents.event.AfterCasWrittenEvent;
+import org.eclipse.inception.documents.event.AfterDocumentCreatedEvent;
+import org.eclipse.inception.documents.event.BeforeDocumentRemovedEvent;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
@@ -60,10 +64,6 @@ import org.springframework.context.event.EventListener;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.event.TransactionalEventListener;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.documents.event.AfterCasWrittenEvent;
-import de.tudarmstadt.ukp.inception.documents.event.AfterDocumentCreatedEvent;
-import de.tudarmstadt.ukp.inception.documents.event.BeforeDocumentRemovedEvent;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.project.api.event.AfterProjectCreatedEvent;

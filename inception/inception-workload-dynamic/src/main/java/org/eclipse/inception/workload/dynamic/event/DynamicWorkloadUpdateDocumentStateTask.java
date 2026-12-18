@@ -26,13 +26,13 @@ import static org.eclipse.inception.workload.dynamic.DynamicWorkloadExtension.DY
 
 import java.util.Objects;
 
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.workload.dynamic.DynamicWorkloadExtension;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.scheduling.DebouncingTask;
 import jakarta.persistence.EntityManager;

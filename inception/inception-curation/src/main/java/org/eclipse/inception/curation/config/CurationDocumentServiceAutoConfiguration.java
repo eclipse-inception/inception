@@ -23,6 +23,7 @@ package org.eclipse.inception.curation.config;
 import org.eclipse.inception.api.casstorage.CasStorageService;
 import org.eclipse.inception.curation.service.CurationDocumentService;
 import org.eclipse.inception.curation.service.CurationDocumentServiceImpl;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
@@ -30,7 +31,6 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import jakarta.persistence.EntityManager;
 
 @Configuration

@@ -39,6 +39,7 @@ import org.apache.wicket.model.util.ListModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.util.io.BOMInputStream;
 import org.eclipse.inception.bootstrap.BootstrapFileInputField;
+import org.eclipse.inception.export.TagsetImportExportUtils;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.TagSet;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
@@ -47,8 +48,6 @@ import org.eclipse.inception.support.wicket.WicketExceptionUtil;
 import org.eclipse.inception.ui.core.settings.ProjectSettingsPanelBase;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.export.TagsetImportExportUtils;
 
 public class TagSetImportPanel
     extends Panel

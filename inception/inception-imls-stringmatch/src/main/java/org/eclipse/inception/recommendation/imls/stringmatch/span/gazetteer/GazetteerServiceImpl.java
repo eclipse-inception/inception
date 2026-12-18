@@ -36,6 +36,7 @@ import java.util.List;
 
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.Validate;
+import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.recommendation.imls.stringmatch.config.StringMatchingRecommenderAutoConfiguration;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.gazetteer.model.Gazetteer;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.gazetteer.model.GazetteerEntry;
@@ -44,7 +45,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import jakarta.persistence.EntityManager;
 

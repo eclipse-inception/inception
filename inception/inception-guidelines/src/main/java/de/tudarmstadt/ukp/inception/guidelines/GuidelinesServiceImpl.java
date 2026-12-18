@@ -48,11 +48,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
+import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.model.Project;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.guidelines.config.GuidelinesServiceAutoConfiguration;
 
 /**

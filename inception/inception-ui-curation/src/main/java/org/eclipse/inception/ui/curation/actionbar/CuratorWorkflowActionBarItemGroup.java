@@ -52,6 +52,7 @@ import org.eclipse.inception.curation.merge.strategy.MergeStrategyFactory;
 import org.eclipse.inception.curation.model.CurationWorkflow;
 import org.eclipse.inception.curation.service.CurationDocumentService;
 import org.eclipse.inception.curation.service.CurationService;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.editorstate.DocumentEditor;
 import org.eclipse.inception.security.UserDao;
@@ -61,7 +62,6 @@ import org.eclipse.inception.ui.curation.page.MergeDialog;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.behavior.CssClassNameModifier;
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7IconType;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 public class CuratorWorkflowActionBarItemGroup
     extends Panel

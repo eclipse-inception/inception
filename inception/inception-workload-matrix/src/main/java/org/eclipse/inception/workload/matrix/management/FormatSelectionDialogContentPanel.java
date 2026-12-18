@@ -34,12 +34,11 @@ import org.apache.wicket.markup.html.form.LambdaChoiceRenderer;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.api.export.DocumentImportExportService;
 import org.eclipse.inception.support.lambda.AjaxPayloadCallback;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
-
-import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
 
 public class FormatSelectionDialogContentPanel
     extends Panel

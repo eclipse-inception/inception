@@ -57,6 +57,7 @@ import org.apache.commons.io.output.CloseShieldOutputStream;
 import org.apache.uima.cas.CAS;
 import org.eclipse.inception.api.casstorage.session.CasStorageSession;
 import org.eclipse.inception.curation.api.DiffAdapterRegistry;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.AnnotationFeature;
@@ -72,7 +73,6 @@ import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.DefaultAgreementTraits;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.coding.FullCodingAgreementResult;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 public class AgreementServiceImpl
     implements AgreementService

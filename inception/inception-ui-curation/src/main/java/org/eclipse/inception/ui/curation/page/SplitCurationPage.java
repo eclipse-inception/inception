@@ -41,6 +41,7 @@ import org.eclipse.inception.curation.service.CurationDocumentService;
 import org.eclipse.inception.curation.service.CurationEditingService;
 import org.eclipse.inception.curation.service.CurationNotPossibleException;
 import org.eclipse.inception.curation.service.CurationService;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.editor.AnnotationEditorFactory;
 import org.eclipse.inception.editor.AnnotationEditorRegistry;
 import org.eclipse.inception.model.AnnotationDocument;
@@ -63,7 +64,6 @@ import org.eclipse.inception.ui.curation.readiness.CurationReadinessBadgePanel;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.wicketstuff.annotation.mount.MountPath;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 @MountPath(NS_PROJECT + "/${" + PAGE_PARAM_PROJECT + "}" + SplitCurationPage.PAGE_PATH + "/#{"

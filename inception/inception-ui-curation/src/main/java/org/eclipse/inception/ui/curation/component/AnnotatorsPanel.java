@@ -70,6 +70,7 @@ import org.eclipse.inception.curation.merge.CasMerge;
 import org.eclipse.inception.curation.merge.CasMergeOperationResult;
 import org.eclipse.inception.curation.merge.MergeConflictException;
 import org.eclipse.inception.curation.service.CurationDocumentService;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
@@ -99,7 +100,6 @@ import org.slf4j.LoggerFactory;
 import org.wicketstuff.jquery.ui.widget.menu.IMenuItem;
 
 import de.tudarmstadt.ukp.clarin.webanno.brat.schema.BratSchemaGenerator;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**

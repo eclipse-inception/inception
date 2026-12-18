@@ -20,13 +20,13 @@
  */
 package de.tudarmstadt.ukp.inception.search.index.mtas.config;
 
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.context.annotation.Bean;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.search.FeatureIndexingSupportRegistry;
 import de.tudarmstadt.ukp.inception.search.config.SearchServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.search.index.PhysicalIndexRegistry;

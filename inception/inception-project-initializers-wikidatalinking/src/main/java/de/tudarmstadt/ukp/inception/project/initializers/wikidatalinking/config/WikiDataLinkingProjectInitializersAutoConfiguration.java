@@ -27,6 +27,7 @@ import java.util.Map;
 
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.eclipse.inception.annotation.feature.string.StringFeatureSupport;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.recommendation.imls.opennlp.ner.OpenNlpNerRecommenderFactory;
 import org.eclipse.inception.recommendation.imls.stringmatch.config.StringMatchingRecommenderAutoConfiguration;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.StringMatchingRecommenderFactory;
@@ -40,7 +41,6 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
 import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBaseServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.kb.yaml.KnowledgeBaseProfile;

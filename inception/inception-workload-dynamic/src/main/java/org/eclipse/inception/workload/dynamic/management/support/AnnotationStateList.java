@@ -45,6 +45,7 @@ import org.apache.wicket.markup.html.list.ListView;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.AnnotationSet;
@@ -54,8 +55,6 @@ import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.workload.dynamic.management.support.event.AnnotatorColumnCellClickEvent;
 import org.eclipse.inception.workload.dynamic.management.support.event.AnnotatorColumnCellShowAnnotatorCommentEvent;
 import org.eclipse.inception.workload.dynamic.management.support.event.AnnotatorStateOpenContextMenuEvent;
-
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 public class AnnotationStateList
     extends Panel

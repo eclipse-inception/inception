@@ -20,9 +20,9 @@
  */
 package de.tudarmstadt.ukp.inception.project.export.model;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportRequest_ImplBase;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskHandle;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskMonitor;
+import org.eclipse.inception.api.export.ProjectExportRequest_ImplBase;
+import org.eclipse.inception.api.export.ProjectExportTaskHandle;
+import org.eclipse.inception.api.export.ProjectExportTaskMonitor;
 
 public interface ProjectExportTask<R extends ProjectExportRequest_ImplBase>
     extends Runnable

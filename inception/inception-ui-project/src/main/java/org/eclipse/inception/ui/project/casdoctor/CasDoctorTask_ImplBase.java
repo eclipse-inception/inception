@@ -31,12 +31,12 @@ import java.util.List;
 import org.apache.uima.UIMAException;
 import org.apache.uima.cas.CAS;
 import org.eclipse.inception.api.casstorage.CasStorageService;
+import org.eclipse.inception.api.export.DocumentImportExportService;
+import org.eclipse.inception.documents.api.DocumentStorageService;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentStorageService;
 import de.tudarmstadt.ukp.inception.scheduling.ProjectTask;
 import de.tudarmstadt.ukp.inception.scheduling.Task;
 

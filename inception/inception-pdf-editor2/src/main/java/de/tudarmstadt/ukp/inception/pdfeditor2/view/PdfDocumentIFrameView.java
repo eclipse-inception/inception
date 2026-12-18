@@ -42,6 +42,8 @@ import org.apache.wicket.request.resource.ContentDisposition;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.util.resource.StringResourceStream;
 import org.dkpro.core.api.pdf.type.PdfPage;
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.documents.api.DocumentStorageService;
 import org.eclipse.inception.io.pdf.VisualPdfReader;
 import org.eclipse.inception.io.pdf.visual.VisualPDFTextStripper;
 import org.eclipse.inception.io.pdf.visual.model.VModel;
@@ -52,8 +54,6 @@ import org.eclipse.inception.support.wicket.WicketExceptionUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentStorageService;
 import de.tudarmstadt.ukp.inception.pdfeditor2.PdfAnnotationEditor;
 import de.tudarmstadt.ukp.inception.pdfeditor2.view.pdfjs.PdfJsViewerPage;
 

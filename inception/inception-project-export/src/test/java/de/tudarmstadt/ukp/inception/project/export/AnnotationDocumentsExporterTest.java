@@ -45,8 +45,16 @@ import org.eclipse.inception.annotation.storage.config.CasStorageBackupPropertie
 import org.eclipse.inception.annotation.storage.config.CasStorageCachePropertiesImpl;
 import org.eclipse.inception.annotation.storage.config.CasStoragePropertiesImpl;
 import org.eclipse.inception.annotation.storage.driver.filesystem.FileSystemCasStorageDriver;
+import org.eclipse.inception.api.export.DocumentImportExportService;
+import org.eclipse.inception.api.export.FullProjectExportRequest;
+import org.eclipse.inception.api.export.ProjectExportTaskMonitor;
+import org.eclipse.inception.api.export.ProjectImportRequest;
 import org.eclipse.inception.diag.ChecksRegistry;
 import org.eclipse.inception.diag.RepairsRegistry;
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.documents.api.RepositoryPropertiesImpl;
+import org.eclipse.inception.export.DocumentImportExportServiceImpl;
+import org.eclipse.inception.export.config.DocumentImportExportServicePropertiesImpl;
 import org.eclipse.inception.export.model.ExportedProject;
 import org.eclipse.inception.io.xmi.XmiFormatSupport;
 import org.eclipse.inception.io.xmi.config.UimaFormatsPropertiesImpl.XmiFormatProperties;
@@ -64,15 +72,6 @@ import org.junit.jupiter.api.io.TempDir;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.FullProjectExportRequest;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskMonitor;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectImportRequest;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryPropertiesImpl;
-import de.tudarmstadt.ukp.inception.export.DocumentImportExportServiceImpl;
-import de.tudarmstadt.ukp.inception.export.config.DocumentImportExportServicePropertiesImpl;
 
 @ExtendWith(MockitoExtension.class)
 public class AnnotationDocumentsExporterTest

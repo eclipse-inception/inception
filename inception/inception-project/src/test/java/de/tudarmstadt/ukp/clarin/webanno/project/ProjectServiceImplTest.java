@@ -32,6 +32,8 @@ import static org.mockito.Mockito.when;
 import java.io.File;
 import java.util.List;
 
+import org.eclipse.inception.documents.api.RepositoryAutoConfiguration;
+import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.ProjectPermission;
 import org.eclipse.inception.security.UserDao;
@@ -54,8 +56,6 @@ import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Import;
 
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryAutoConfiguration;
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 @DataJpaTest( //

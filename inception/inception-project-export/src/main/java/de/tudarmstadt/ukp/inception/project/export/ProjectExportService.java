@@ -25,14 +25,14 @@ import java.io.IOException;
 import java.util.List;
 import java.util.zip.ZipFile;
 
+import org.eclipse.inception.api.export.FullProjectExportRequest;
+import org.eclipse.inception.api.export.ProjectExportException;
+import org.eclipse.inception.api.export.ProjectExportRequest_ImplBase;
+import org.eclipse.inception.api.export.ProjectExportTaskHandle;
+import org.eclipse.inception.api.export.ProjectExportTaskMonitor;
+import org.eclipse.inception.api.export.ProjectImportRequest;
 import org.eclipse.inception.model.Project;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.export.FullProjectExportRequest;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportException;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportRequest_ImplBase;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskHandle;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskMonitor;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectImportRequest;
 import de.tudarmstadt.ukp.inception.project.export.model.ProjectExportTask;
 
 public interface ProjectExportService

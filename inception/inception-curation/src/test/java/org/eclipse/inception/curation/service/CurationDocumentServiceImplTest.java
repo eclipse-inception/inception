@@ -49,9 +49,14 @@ import java.nio.file.Path;
 import org.apache.uima.util.CasCreationUtils;
 import org.eclipse.inception.annotation.storage.config.CasStorageServiceAutoConfiguration;
 import org.eclipse.inception.api.casstorage.CasStorageService;
+import org.eclipse.inception.api.export.DocumentImportExportService;
 import org.eclipse.inception.constraints.config.ConstraintsServiceAutoConfiguration;
 import org.eclipse.inception.curation.config.CurationDocumentServiceAutoConfiguration;
 import org.eclipse.inception.curation.service.CurationDocumentServiceImpl;
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.documents.api.RepositoryAutoConfiguration;
+import org.eclipse.inception.documents.config.DocumentServiceAutoConfiguration;
+import org.eclipse.inception.documents.event.DocumentStateChangedEvent;
 import org.eclipse.inception.log.config.EventLoggingAutoConfiguration;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationDocumentState;
@@ -81,12 +86,7 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.event.ApplicationEvents;
 import org.springframework.test.context.event.RecordApplicationEvents;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
 import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryAutoConfiguration;
-import de.tudarmstadt.ukp.inception.documents.config.DocumentServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.documents.event.DocumentStateChangedEvent;
 
 @EnableAutoConfiguration
 @DataJpaTest(showSql = false, //

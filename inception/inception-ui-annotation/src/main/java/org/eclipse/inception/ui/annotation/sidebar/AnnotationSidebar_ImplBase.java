@@ -27,6 +27,7 @@ import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.markup.html.panel.GenericPanel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
@@ -37,8 +38,6 @@ import org.eclipse.inception.rendering.editorstate.DocumentEditor;
 import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
 import org.eclipse.inception.support.uima.Range;
 import org.eclipse.inception.ui.annotation.AnnotationPageBase2;
-
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 public abstract class AnnotationSidebar_ImplBase
     extends GenericPanel<AnnotatorState>

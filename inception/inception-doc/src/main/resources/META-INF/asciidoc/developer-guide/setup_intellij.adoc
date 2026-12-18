@@ -76,7 +76,7 @@ For this, follow the excellent https://github.com/dmitry-zhuravlev/hotswap-agent
 
 == Building documentation
 
-The documentation can be built using a support class in `inception-doc/src/test/java/de/tudarmstadt/ukp/inception/doc/GenerateDocumentation.java`.
+The documentation can be built using a support class in `inception-doc/src/test/java/org/eclipse/inception/doc/GenerateDocumentation.java`.
 To make it usable from Intellij IDEA, you need to build the whole project at least once. Run the
 class. If it fails, alter the run configuration and add a new environment variable `INTELLIJ=true`
 and check that the working directory is the {product-name} root directory. The resulting documentation

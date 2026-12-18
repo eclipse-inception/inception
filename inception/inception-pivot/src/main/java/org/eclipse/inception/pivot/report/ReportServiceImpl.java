@@ -29,6 +29,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
@@ -48,7 +49,6 @@ import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import jakarta.persistence.EntityManager;
 import tools.jackson.databind.ObjectMapper;
 

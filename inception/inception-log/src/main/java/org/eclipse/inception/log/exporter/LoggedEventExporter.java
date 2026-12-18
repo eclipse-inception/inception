@@ -34,6 +34,12 @@ import java.util.stream.Collectors;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
+import org.eclipse.inception.api.export.FullProjectExportRequest;
+import org.eclipse.inception.api.export.ProjectExportTaskMonitor;
+import org.eclipse.inception.api.export.ProjectExporter;
+import org.eclipse.inception.api.export.ProjectImportRequest;
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.documents.exporters.SourceDocumentExporter;
 import org.eclipse.inception.export.model.ExportedProject;
 import org.eclipse.inception.log.EventRepositoryImpl;
 import org.eclipse.inception.log.api.model.LoggedEvent;
@@ -45,12 +51,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.export.FullProjectExportRequest;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskMonitor;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExporter;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectImportRequest;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.documents.exporters.SourceDocumentExporter;
 import tools.jackson.core.util.MinimalPrettyPrinter;
 import tools.jackson.databind.MappingIterator;
 import tools.jackson.databind.json.JsonMapper;

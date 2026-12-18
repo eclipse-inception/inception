@@ -28,6 +28,7 @@ import static java.util.Arrays.asList;
 import java.io.IOException;
 import java.util.EventListener;
 
+import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.support.logging.LoggingFilter;
 import org.eclipse.inception.support.logging.LoggingProperties;
 import org.eclipse.inception.support.logging.LoggingPropertiesImpl;
@@ -41,7 +42,6 @@ import org.springframework.orm.jpa.support.OpenEntityManagerInViewFilter;
 import org.springframework.security.web.session.HttpSessionEventPublisher;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

@@ -57,6 +57,7 @@ import org.eclipse.inception.curation.merge.CasMerge;
 import org.eclipse.inception.diam.editor.actions.ScrollToHandler;
 import org.eclipse.inception.diam.editor.actions.SelectAnnotationHandler;
 import org.eclipse.inception.diam.editor.lazydetails.LazyDetailsLookupService;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.editor.AnnotationEditorExtensionImplBase;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
@@ -78,8 +79,6 @@ import org.eclipse.inception.ui.curation.sidebar.config.CurationSidebarAutoConfi
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
-
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 /**
  * <p>

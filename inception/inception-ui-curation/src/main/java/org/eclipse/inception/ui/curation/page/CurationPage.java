@@ -45,6 +45,7 @@ import org.eclipse.inception.curation.service.CurationDocumentService;
 import org.eclipse.inception.curation.service.CurationEditingService;
 import org.eclipse.inception.curation.service.CurationNotPossibleException;
 import org.eclipse.inception.curation.service.CurationService;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.AnnotationSet;
@@ -65,8 +66,6 @@ import org.eclipse.inception.ui.curation.sidebar.CurationEditorExtension;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.slf4j.Logger;
 import org.wicketstuff.annotation.mount.MountPath;
-
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 @MountPath(NS_PROJECT + "/${" + PAGE_PARAM_PROJECT + "}" + CurationPage.PAGE_PATH + "/#{"
         + PAGE_PARAM_DOCUMENT + "}")

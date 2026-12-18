@@ -20,6 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.assistant.config;
 
+import org.eclipse.inception.documents.api.DocumentAccess;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -34,8 +36,6 @@ import de.tudarmstadt.ukp.inception.assistant.tool.ClockToolLibrary;
 import de.tudarmstadt.ukp.inception.assistant.tool.DocumentsToolLibrary;
 import de.tudarmstadt.ukp.inception.assistant.tool.RecommenderToolLibrary;
 import de.tudarmstadt.ukp.inception.assistant.tool.SearchToolLibrary;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentAccess;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 

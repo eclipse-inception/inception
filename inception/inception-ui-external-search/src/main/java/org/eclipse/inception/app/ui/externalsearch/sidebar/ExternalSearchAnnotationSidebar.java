@@ -50,9 +50,11 @@ import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.api.export.DocumentImportExportService;
 import org.eclipse.inception.app.ui.externalsearch.ExternalResultDataProvider;
 import org.eclipse.inception.app.ui.externalsearch.utils.DocumentImporter;
 import org.eclipse.inception.app.ui.externalsearch.utils.HighlightLabel;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.externalsearch.ExternalSearchResult;
 import org.eclipse.inception.externalsearch.ExternalSearchService;
 import org.eclipse.inception.externalsearch.HighlightUtils;
@@ -80,8 +82,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.wicketstuff.event.annotation.OnEvent;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class ExternalSearchAnnotationSidebar

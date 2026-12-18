@@ -64,6 +64,8 @@ import org.eclipse.inception.annotation.events.FeatureValueUpdatedEvent;
 import org.eclipse.inception.api.annotation.actionbar.ActionBar;
 import org.eclipse.inception.api.annotation.exception.NotEditableException;
 import org.eclipse.inception.api.annotation.preferences.UserPreferencesService;
+import org.eclipse.inception.documents.api.DocumentAccess;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.editor.AnnotationEditorBase;
 import org.eclipse.inception.editor.AnnotationEditorFactory;
 import org.eclipse.inception.editor.AnnotationEditorRegistry;
@@ -104,8 +106,6 @@ import org.springframework.security.access.AccessDeniedException;
 import org.wicketstuff.event.annotation.OnEvent;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.image.Icon;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentAccess;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import jakarta.persistence.NoResultException;
 

@@ -41,6 +41,10 @@ import java.util.zip.ZipFile;
 import javax.sql.DataSource;
 
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
+import org.eclipse.inception.api.export.ProjectImportRequest;
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.documents.api.RepositoryProperties;
+import org.eclipse.inception.documents.cli.RebuildStateUpdatedFieldsCliCommand;
 import org.eclipse.inception.log.EventLoggingListener;
 import org.eclipse.inception.log.api.EventRepository;
 import org.eclipse.inception.log.api.model.LoggedEvent;
@@ -67,13 +71,9 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectImportRequest;
 import de.tudarmstadt.ukp.clarin.webanno.project.initializers.webanno.StandardProjectInitializer;
 import de.tudarmstadt.ukp.inception.INCEpTION;
 import de.tudarmstadt.ukp.inception.app.config.InceptionApplicationContextInitializer;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
-import de.tudarmstadt.ukp.inception.documents.cli.RebuildStateUpdatedFieldsCliCommand;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.project.export.ProjectExportService;

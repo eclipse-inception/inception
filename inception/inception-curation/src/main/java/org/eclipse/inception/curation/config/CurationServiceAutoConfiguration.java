@@ -22,6 +22,7 @@ package org.eclipse.inception.curation.config;
 
 import java.util.List;
 
+import org.eclipse.inception.api.export.DocumentImportExportService;
 import org.eclipse.inception.curation.api.CurationSessionService;
 import org.eclipse.inception.curation.api.DiffAdapterRegistry;
 import org.eclipse.inception.curation.api.DocumentAnnotationMergeService;
@@ -45,6 +46,7 @@ import org.eclipse.inception.curation.service.CurationSessionServiceImpl;
 import org.eclipse.inception.curation.service.DocumentAnnotationMergeServiceImpl;
 import org.eclipse.inception.curation.settings.CurationProjectSettingsMenuItem;
 import org.eclipse.inception.curation.settings.CurationProjectSettingsPanelFactory;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -54,8 +56,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.context.annotation.Primary;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import jakarta.persistence.EntityManager;

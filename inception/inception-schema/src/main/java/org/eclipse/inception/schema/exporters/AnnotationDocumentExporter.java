@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.schema.exporters;
 
-import static de.tudarmstadt.ukp.clarin.webanno.api.export.FullProjectExportRequest.FORMAT_AUTO;
 import static de.tudarmstadt.ukp.inception.project.api.ProjectService.ANNOTATION_FOLDER;
 import static de.tudarmstadt.ukp.inception.project.api.ProjectService.DOCUMENT_FOLDER;
 import static de.tudarmstadt.ukp.inception.project.api.ProjectService.PROJECT_FOLDER;
@@ -36,6 +35,7 @@ import static java.util.stream.Collectors.toMap;
 import static org.apache.commons.io.FileUtils.forceDelete;
 import static org.apache.commons.io.FilenameUtils.getExtension;
 import static org.eclipse.inception.api.casstorage.CasAccessMode.UNMANAGED_NON_INITIALIZING_ACCESS;
+import static org.eclipse.inception.api.export.FullProjectExportRequest.FORMAT_AUTO;
 import static org.eclipse.inception.model.AnnotationSet.INITIAL_SET;
 import static org.eclipse.inception.model.Mode.ANNOTATION;
 import static org.eclipse.inception.security.UserDaoImpl.RESERVED_USERNAMES;
@@ -63,7 +63,16 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.apache.uima.UIMAException;
 import org.eclipse.inception.api.casstorage.CasStorageService;
 import org.eclipse.inception.api.casstorage.session.CasStorageSession;
+import org.eclipse.inception.api.export.DocumentImportExportService;
+import org.eclipse.inception.api.export.FullProjectExportRequest;
+import org.eclipse.inception.api.export.ProjectExportException;
+import org.eclipse.inception.api.export.ProjectExportTaskMonitor;
+import org.eclipse.inception.api.export.ProjectExporter;
+import org.eclipse.inception.api.export.ProjectImportRequest;
 import org.eclipse.inception.api.format.FormatSupport;
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.documents.api.RepositoryProperties;
+import org.eclipse.inception.documents.exporters.SourceDocumentExporter;
 import org.eclipse.inception.export.model.ExportedAnnotationDocument;
 import org.eclipse.inception.export.model.ExportedProject;
 import org.eclipse.inception.model.AnnotationDocument;
@@ -78,16 +87,6 @@ import org.eclipse.inception.support.uima.CasObfuscationUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-
-import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.FullProjectExportRequest;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportException;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskMonitor;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExporter;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectImportRequest;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
-import de.tudarmstadt.ukp.inception.documents.exporters.SourceDocumentExporter;
 
 /**
  * <p>

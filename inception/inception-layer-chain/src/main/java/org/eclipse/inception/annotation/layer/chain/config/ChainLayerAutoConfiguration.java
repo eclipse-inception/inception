@@ -29,13 +29,12 @@ import org.eclipse.inception.annotation.layer.chain.pivot.ChainCoveredTextExtrac
 import org.eclipse.inception.annotation.layer.chain.pivot.ChainRangeExtractorSupport;
 import org.eclipse.inception.annotation.layer.chain.undo.ChainAnnotationActionUndoSupport;
 import org.eclipse.inception.constraints.ConstraintsService;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 @Configuration
 public class ChainLayerAutoConfiguration

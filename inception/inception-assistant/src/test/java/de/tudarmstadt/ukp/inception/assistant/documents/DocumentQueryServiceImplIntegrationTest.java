@@ -31,6 +31,8 @@ import java.io.File;
 import java.nio.file.Path;
 import java.util.Optional;
 
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.documents.api.RepositoryPropertiesImpl;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
 import org.junit.jupiter.api.BeforeEach;
@@ -44,8 +46,6 @@ import org.mockito.quality.Strictness;
 
 import de.tudarmstadt.ukp.inception.assistant.config.AssistantDocumentIndexPropertiesImpl;
 import de.tudarmstadt.ukp.inception.assistant.embedding.EmbeddingService;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryPropertiesImpl;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 @ExtendWith(MockitoExtension.class)

@@ -75,6 +75,8 @@ import org.eclipse.inception.annotation.layer.span.api.event.SpanDeletedEvent;
 import org.eclipse.inception.api.annotation.exception.NotEditableException;
 import org.eclipse.inception.api.annotation.keybindings.KeyBindingsPanel;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.documents.api.DocumentAccess;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
@@ -123,8 +125,6 @@ import de.tudarmstadt.ukp.inception.active.learning.event.ActiveLearningSessionC
 import de.tudarmstadt.ukp.inception.active.learning.event.ActiveLearningSessionStartedEvent;
 import de.tudarmstadt.ukp.inception.active.learning.event.ActiveLearningSuggestionOfferedEvent;
 import de.tudarmstadt.ukp.inception.active.learning.strategy.UncertaintySamplingStrategy;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentAccess;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;

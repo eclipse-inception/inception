@@ -28,11 +28,11 @@ import static org.eclipse.inception.annotation.layer.document.api.DocumentMetada
 import java.util.List;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.testscenarios.accounts.ScenarioAccountService;
 
 import de.tudarmstadt.ukp.clarin.webanno.project.initializers.NamedEntityLayerInitializer;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.project.initializers.doclabeling.BasicDocumentLabelLayerInitializer;

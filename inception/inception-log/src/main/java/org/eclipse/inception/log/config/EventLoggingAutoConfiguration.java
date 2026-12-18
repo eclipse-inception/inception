@@ -22,6 +22,7 @@ package org.eclipse.inception.log.config;
 
 import java.util.List;
 
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.log.EventLoggingListener;
 import org.eclipse.inception.log.EventRepositoryImpl;
 import org.eclipse.inception.log.adapter.EventLoggingAdapter;
@@ -37,7 +38,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import jakarta.persistence.EntityManager;
 
 /**

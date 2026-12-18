@@ -49,13 +49,13 @@ import org.eclipse.inception.curation.model.CurationWorkflow;
 import org.eclipse.inception.curation.service.CurationDocumentService;
 import org.eclipse.inception.curation.service.CurationMergeService;
 import org.eclipse.inception.curation.service.CurationService;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.recommendation.tasks.RecommendationTask_ImplBase;
 import de.tudarmstadt.ukp.inception.scheduling.ProjectTask;
 

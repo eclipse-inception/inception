@@ -80,17 +80,17 @@ http://uima.apache.org/d/uimaj-current/apidocs/index.html[UIMA CAS]. One CAS cor
 document in INCEpTION. Annotations from a CAS can be read and manipulated via the
 https://uima.apache.org/d/uimafit-current/api/org/apache/uima/fit/util/CasUtil.html[CasUtil].
 
-We start by creating a new class `de.tudarmstadt.ukp.inception.recommendation.imls.datamajority.DataMajorityNerRecommender` that implements `RecommendationEngine`.
+We start by creating a new class `org.eclipse.inception.recommendation.imls.datamajority.DataMajorityNerRecommender` that implements `RecommendationEngine`.
 Please see the JavaDoc of the respective methods for their semantics.
 
 .Class and member definition for the DataMajorityNerRecommender
 [source,java,indent=0]
 ----
-include::{source-dir}inception-example-imls-data-majority/src/main/java/de/tudarmstadt/ukp/inception/recommendation/imls/datamajority/DataMajorityNerRecommender.java[tags=classDefinition]
+include::{source-dir}inception-example-imls-data-majority/src/main/java/org/eclipse/inception/recommendation/imls/datamajority/DataMajorityNerRecommender.java[tags=classDefinition]
 
 include::{source-dir}inception-recommendation-api/src/main/java/de/tudarmstadt/ukp/inception/recommendation/api/recommender/RecommendationEngine.java[tags=methodDefinition]
 
-include::{source-dir}inception-example-imls-data-majority/src/main/java/de/tudarmstadt/ukp/inception/recommendation/imls/datamajority/DataMajorityNerRecommender.java[tags=utility]
+include::{source-dir}inception-example-imls-data-majority/src/main/java/org/eclipse/inception/recommendation/imls/datamajority/DataMajorityNerRecommender.java[tags=utility]
 }
 ----
 
@@ -116,7 +116,7 @@ overriding `RecommendationEngine::isReadyForPrediction`.
 .Training routine
 [source,java,indent=0]
 ----
-include::{source-dir}inception-example-imls-data-majority/src/main/java/de/tudarmstadt/ukp/inception/recommendation/imls/datamajority/DataMajorityNerRecommender.java[tags=train]
+include::{source-dir}inception-example-imls-data-majority/src/main/java/org/eclipse/inception/recommendation/imls/datamajority/DataMajorityNerRecommender.java[tags=train]
 ----
 
 Extracting annotations itself is done by iterating over all documents and selecting all annotations
@@ -126,7 +126,7 @@ to extract the correct annotations.
 .Extracting annotations from the documents
 [source,java,indent=0]
 ----
-include::{source-dir}inception-example-imls-data-majority/src/main/java/de/tudarmstadt/ukp/inception/recommendation/imls/datamajority/DataMajorityNerRecommender.java[tags=extractAnnotations]
+include::{source-dir}inception-example-imls-data-majority/src/main/java/org/eclipse/inception/recommendation/imls/datamajority/DataMajorityNerRecommender.java[tags=extractAnnotations]
 ----
 
 The training itself is done by counting the number of occurrences for each label that was seen in the
@@ -135,7 +135,7 @@ documents. The label is then the one which occurred the most in the training doc
 .Training the model
 [source,java,indent=0]
 ----
-include::{source-dir}inception-example-imls-data-majority/src/main/java/de/tudarmstadt/ukp/inception/recommendation/imls/datamajority/DataMajorityNerRecommender.java[tags=trainModel]
+include::{source-dir}inception-example-imls-data-majority/src/main/java/org/eclipse/inception/recommendation/imls/datamajority/DataMajorityNerRecommender.java[tags=trainModel]
 ----
 
 We also compute a dummy score here which is displayed in the UI and used for e.g. active learning.
@@ -149,7 +149,7 @@ From there, it will be read by {product-name} and displayed to the user.
 .Predicting annotations for a CAS
 [source,java,indent=0]
 ----
-include::{source-dir}inception-example-imls-data-majority/src/main/java/de/tudarmstadt/ukp/inception/recommendation/imls/datamajority/DataMajorityNerRecommender.java[tags=predict1]
+include::{source-dir}inception-example-imls-data-majority/src/main/java/org/eclipse/inception/recommendation/imls/datamajority/DataMajorityNerRecommender.java[tags=predict1]
 ----
 
 For a document, we consider possible candidates for a named entity to be tokens that are upper case.
@@ -165,7 +165,7 @@ the score through the UIMA feature obtained by calling `getScoreExplanationFeatu
 .Making the predictions
 [source,java,indent=0]
 ----
-include::{source-dir}inception-example-imls-data-majority/src/main/java/de/tudarmstadt/ukp/inception/recommendation/imls/datamajority/DataMajorityNerRecommender.java[tags=predict2]
+include::{source-dir}inception-example-imls-data-majority/src/main/java/org/eclipse/inception/recommendation/imls/datamajority/DataMajorityNerRecommender.java[tags=predict2]
 ----
 
 We use the dummy score here from the training as the recommender score.
@@ -191,7 +191,7 @@ comparison with the user-defined threshold to activate the recommender.
 .Evaluating the recommender
 [source,java,indent=0]
 ----
-include::{source-dir}inception-example-imls-data-majority/src/main/java/de/tudarmstadt/ukp/inception/recommendation/imls/datamajority/DataMajorityNerRecommender.java[tags=evaluate]
+include::{source-dir}inception-example-imls-data-majority/src/main/java/org/eclipse/inception/recommendation/imls/datamajority/DataMajorityNerRecommender.java[tags=evaluate]
 ----
 
 
@@ -204,7 +204,7 @@ token span layers without cross sentence annotations.
 .The RecommendationFactory
 [source,java,indent=0]
 ----
-include::{source-dir}inception-example-imls-data-majority/src/main/java/de/tudarmstadt/ukp/inception/recommendation/imls/datamajority/DataMajorityRecommenderFactory.java[tags=classDefinition]
+include::{source-dir}inception-example-imls-data-majority/src/main/java/org/eclipse/inception/recommendation/imls/datamajority/DataMajorityRecommenderFactory.java[tags=classDefinition]
 ----
 
 

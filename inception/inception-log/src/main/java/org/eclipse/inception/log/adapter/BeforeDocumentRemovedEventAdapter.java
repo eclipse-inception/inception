@@ -20,9 +20,8 @@
  */
 package org.eclipse.inception.log.adapter;
 
+import org.eclipse.inception.documents.event.BeforeDocumentRemovedEvent;
 import org.springframework.stereotype.Component;
-
-import de.tudarmstadt.ukp.inception.documents.event.BeforeDocumentRemovedEvent;
 
 @Component
 public class BeforeDocumentRemovedEventAdapter

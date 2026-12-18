@@ -43,6 +43,7 @@ import org.apache.commons.lang3.Validate;
 import org.eclipse.inception.constraints.config.ConstraintsProperties;
 import org.eclipse.inception.constraints.model.ParsedConstraints;
 import org.eclipse.inception.constraints.model.Rule;
+import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.model.ConstraintSet;
 import org.eclipse.inception.model.Project;
 import org.slf4j.Logger;
@@ -56,7 +57,7 @@ import com.github.benmanes.caffeine.cache.LoadingCache;
 
 import org.eclipse.inception.constraints.grammar.ConstraintsParser;
 import org.eclipse.inception.constraints.grammar.ParseException;
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
+
 import de.tudarmstadt.ukp.inception.project.api.event.AfterProjectRemovedEvent;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;

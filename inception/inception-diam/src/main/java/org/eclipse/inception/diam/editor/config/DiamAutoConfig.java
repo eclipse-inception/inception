@@ -60,6 +60,7 @@ import org.eclipse.inception.diam.editor.lazydetails.LazyDetailsLookupService;
 import org.eclipse.inception.diam.editor.lazydetails.LazyDetailsLookupServiceImpl;
 import org.eclipse.inception.diam.model.compact.CompactSerializer;
 import org.eclipse.inception.diam.model.compact.CompactSerializerImpl;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.editor.AnnotationEditorExtensionRegistry;
 import org.eclipse.inception.rendering.pipeline.RenderingPipeline;
 import org.eclipse.inception.rendering.vmodel.serialization.VDocumentSerializerExtensionPoint;
@@ -75,7 +76,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.ClientSiderUserPreferencesProviderRegistry;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.websocket.security.StompSecurityConfigurer;

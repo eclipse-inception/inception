@@ -84,6 +84,8 @@ import org.eclipse.inception.app.ui.search.sidebar.options.CreateAnnotationsOpti
 import org.eclipse.inception.app.ui.search.sidebar.options.DeleteAnnotationsOptions;
 import org.eclipse.inception.app.ui.search.sidebar.options.SearchOptions;
 import org.eclipse.inception.bootstrap.IconToggleBox;
+import org.eclipse.inception.documents.api.DocumentAccess;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
@@ -121,8 +123,6 @@ import de.agilecoders.wicket.core.markup.html.bootstrap.navigation.BootstrapPagi
 import de.agilecoders.wicket.core.markup.html.bootstrap.navigation.ajax.BootstrapAjaxPagingNavigator;
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7IconType;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentAccess;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.search.ResultsGroup;
 import de.tudarmstadt.ukp.inception.search.SearchResult;

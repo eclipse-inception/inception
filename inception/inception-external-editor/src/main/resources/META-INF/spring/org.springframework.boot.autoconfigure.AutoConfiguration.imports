@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.externaleditor.config.ExternalEditorAutoConfiguration
+org.eclipse.inception.externaleditor.config.ExternalEditorAutoConfiguration

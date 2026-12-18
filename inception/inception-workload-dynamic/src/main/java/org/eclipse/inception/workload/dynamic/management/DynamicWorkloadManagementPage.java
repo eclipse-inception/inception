@@ -88,6 +88,8 @@ import org.eclipse.inception.annotation.filters.SourceDocumentStateFilterPanel;
 import org.eclipse.inception.api.annotation.comment.AnnotatorCommentDialogPanel;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
 import org.eclipse.inception.bootstrap.dialog.ChallengeResponseDialog;
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.documents.api.SourceDocumentStateStats;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.AnnotationSet;
@@ -133,8 +135,6 @@ import org.wicketstuff.kendo.ui.form.multiselect.lazy.MultiSelect;
 import org.wicketstuff.kendo.ui.renderer.ChoiceRenderer;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.form.BootstrapRadioChoice;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.documents.api.SourceDocumentStateStats;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**

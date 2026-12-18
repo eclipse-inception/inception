@@ -24,11 +24,10 @@ import org.eclipse.inception.annotation.layer.behavior.ProtectedElementBehavior;
 import org.eclipse.inception.annotation.layer.behavior.SpanAnchoringModeBehavior;
 import org.eclipse.inception.annotation.layer.behavior.SpanCrossSentenceBehavior;
 import org.eclipse.inception.annotation.layer.behavior.SpanOverlapBehavior;
+import org.eclipse.inception.api.export.DocumentImportExportService;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 @Configuration
 public class LayerBehaviorAutoConfiguration

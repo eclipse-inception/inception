@@ -50,6 +50,7 @@ import org.eclipse.inception.curation.casdiff.CasDiffSummaryState;
 import org.eclipse.inception.curation.service.CurationDocumentService;
 import org.eclipse.inception.curation.service.CurationEditingService;
 import org.eclipse.inception.curation.service.CurationService;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
@@ -64,8 +65,6 @@ import org.eclipse.inception.ui.curation.overview.CurationUnit;
 import org.eclipse.inception.ui.curation.overview.CurationUnitOverview;
 import org.slf4j.Logger;
 import org.wicketstuff.event.annotation.OnEvent;
-
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 public class CurationUnitOverviewSidebar
     extends AnnotationSidebar_ImplBase

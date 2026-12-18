@@ -20,8 +20,8 @@
  */
 package de.tudarmstadt.ukp.inception.project.initializers.phi;
 
-import static de.tudarmstadt.ukp.inception.export.JsonImportUtil.importTagSetFromJson;
 import static java.util.Collections.emptyList;
+import static org.eclipse.inception.export.JsonImportUtil.importTagSetFromJson;
 
 import java.io.IOException;
 import java.util.List;

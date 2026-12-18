@@ -22,13 +22,13 @@ package de.tudarmstadt.ukp.inception.project.export.task;
 
 import static org.eclipse.inception.ui.core.page.ProjectPageBase.NS_PROJECT;
 
+import org.eclipse.inception.api.export.ProjectExportTaskHandle;
+import org.eclipse.inception.api.export.ProjectExportTaskMonitor;
+import org.eclipse.inception.api.export.ProjectExportTaskState;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskHandle;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskMonitor;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskState;
 import de.tudarmstadt.ukp.inception.project.export.model.MProjectExportStateUpdate;
 
 public class NotifyingProjectExportTaskMonitor

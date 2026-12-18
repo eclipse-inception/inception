@@ -20,6 +20,7 @@
  */
 package org.eclipse.inception.recommendation.imls.weblicht.config;
 
+import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.recommendation.imls.weblicht.WeblichtRecommenderFactory;
 import org.eclipse.inception.recommendation.imls.weblicht.WeblichtRecommenderFactoryImpl;
 import org.eclipse.inception.recommendation.imls.weblicht.chains.WeblichtChainService;
@@ -29,7 +30,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;

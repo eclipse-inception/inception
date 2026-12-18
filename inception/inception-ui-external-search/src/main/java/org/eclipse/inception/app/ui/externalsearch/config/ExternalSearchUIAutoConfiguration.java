@@ -26,6 +26,7 @@ import org.eclipse.inception.app.ui.externalsearch.project.ProjectDocumentReposi
 import org.eclipse.inception.app.ui.externalsearch.sidebar.ExternalSearchAnnotationSidebarFactory;
 import org.eclipse.inception.app.ui.externalsearch.utils.DocumentImporter;
 import org.eclipse.inception.app.ui.externalsearch.utils.DocumentImporterImpl;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.externalsearch.ExternalSearchService;
 import org.eclipse.inception.externalsearch.config.ExternalSearchAutoConfiguration;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
@@ -34,8 +35,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 /**
  * Provides all UI-level Spring beans for the external search functionality.

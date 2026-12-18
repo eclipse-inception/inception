@@ -43,6 +43,11 @@ import org.eclipse.inception.diam.editor.DiamRequest;
 import org.eclipse.inception.diam.editor.actions.EditorAjaxRequestHandlerBase;
 import org.eclipse.inception.diam.model.ajax.AjaxResponse;
 import org.eclipse.inception.diam.model.ajax.DefaultAjaxResponse;
+import org.eclipse.inception.externaleditor.ExternalAnnotationEditorBase;
+import org.eclipse.inception.externaleditor.command.EditorCommand;
+import org.eclipse.inception.externaleditor.command.LoadAnnotationsCommand;
+import org.eclipse.inception.externaleditor.command.QueuedEditorCommandsMetaDataKey;
+import org.eclipse.inception.externaleditor.model.AnnotationEditorProperties;
 import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
@@ -56,11 +61,6 @@ import de.tudarmstadt.ukp.clarin.webanno.brat.render.BratSerializer;
 import de.tudarmstadt.ukp.clarin.webanno.brat.resource.BratCssReference;
 import de.tudarmstadt.ukp.clarin.webanno.brat.resource.BratResourceReference;
 import de.tudarmstadt.ukp.clarin.webanno.brat.schema.BratSchemaGenerator;
-import de.tudarmstadt.ukp.inception.externaleditor.ExternalAnnotationEditorBase;
-import de.tudarmstadt.ukp.inception.externaleditor.command.EditorCommand;
-import de.tudarmstadt.ukp.inception.externaleditor.command.LoadAnnotationsCommand;
-import de.tudarmstadt.ukp.inception.externaleditor.command.QueuedEditorCommandsMetaDataKey;
-import de.tudarmstadt.ukp.inception.externaleditor.model.AnnotationEditorProperties;
 import jakarta.servlet.ServletContext;
 
 /**

@@ -20,6 +20,7 @@
  */
 package org.eclipse.inception.io.html.config;
 
+import org.eclipse.inception.externaleditor.policy.DefaultHtmlDocumentPolicy;
 import org.eclipse.inception.io.html.HtmlArchiveFormatSupport;
 import org.eclipse.inception.io.html.HtmlFormatSupport;
 import org.eclipse.inception.io.html.LegacyHtmlFormatSupport;
@@ -27,8 +28,6 @@ import org.eclipse.inception.io.html.MHtmlFormatSupport;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.externaleditor.policy.DefaultHtmlDocumentPolicy;
 
 @Configuration
 public class HtmlSupportAutoConfiguration

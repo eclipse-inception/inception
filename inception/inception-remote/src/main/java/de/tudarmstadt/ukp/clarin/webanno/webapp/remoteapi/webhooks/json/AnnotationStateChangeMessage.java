@@ -24,8 +24,7 @@ import static de.tudarmstadt.ukp.inception.remoteapi.AnnotationDocumentStateUtil
 
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
-
-import de.tudarmstadt.ukp.inception.documents.event.AnnotationStateChangeEvent;
+import org.eclipse.inception.documents.event.AnnotationStateChangeEvent;
 
 public class AnnotationStateChangeMessage
 {

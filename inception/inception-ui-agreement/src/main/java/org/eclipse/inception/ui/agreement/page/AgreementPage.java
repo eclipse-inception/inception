@@ -20,8 +20,6 @@
  */
 package org.eclipse.inception.ui.agreement.page;
 
-import static de.tudarmstadt.ukp.inception.documents.api.export.CrossDocumentExporter.EXT_CSV;
-import static de.tudarmstadt.ukp.inception.documents.api.export.CrossDocumentExporter.EXT_JSON;
 import static de.tudarmstadt.ukp.inception.scheduling.TaskScope.LAST_USER_SESSION;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Arrays.asList;
@@ -31,6 +29,8 @@ import static java.util.Comparator.naturalOrder;
 import static java.util.Comparator.nullsFirst;
 import static java.util.stream.Collectors.groupingBy;
 import static org.apache.commons.collections4.CollectionUtils.isEmpty;
+import static org.eclipse.inception.documents.api.export.CrossDocumentExporter.EXT_CSV;
+import static org.eclipse.inception.documents.api.export.CrossDocumentExporter.EXT_JSON;
 import static org.eclipse.inception.model.AnnotationSet.CURATION_SET;
 import static org.eclipse.inception.model.AnnotationSet.INITIAL_SET;
 import static org.eclipse.inception.model.AnnotationSet.forUser;
@@ -70,6 +70,10 @@ import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.annotation.layer.chain.api.ChainLayerSupport;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.documents.api.RepositoryProperties;
+import org.eclipse.inception.documents.api.export.CrossDocumentExporter;
+import org.eclipse.inception.documents.api.export.CrossDocumentExporterRegistry;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
@@ -102,10 +106,6 @@ import de.tudarmstadt.ukp.clarin.webanno.agreement.task.CalculatePairwiseAgreeme
 import de.tudarmstadt.ukp.clarin.webanno.agreement.task.CalculatePerDocumentAgreementTask;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
-import de.tudarmstadt.ukp.inception.documents.api.export.CrossDocumentExporter;
-import de.tudarmstadt.ukp.inception.documents.api.export.CrossDocumentExporterRegistry;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 @MountPath(NS_PROJECT + "/${" + PAGE_PARAM_PROJECT + "}/agreement")

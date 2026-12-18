@@ -22,11 +22,10 @@ package org.eclipse.inception.ui.project.documents;
 
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.ui.core.settings.ProjectSettingsPanelBase;
 import org.wicketstuff.event.annotation.OnEvent;
-
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 /**
  * A Panel used to add Documents to the selected {@link Project}

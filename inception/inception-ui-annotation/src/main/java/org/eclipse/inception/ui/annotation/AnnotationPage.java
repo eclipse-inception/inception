@@ -29,6 +29,7 @@ import static org.eclipse.inception.ui.core.page.ProjectPageBase.PAGE_PARAM_PROJ
 import org.apache.wicket.model.LambdaModel;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.AnnotationSet;
@@ -45,8 +46,6 @@ import org.eclipse.inception.ui.annotation.ws.DocumentEditorWorkspace_ImplBase;
 import org.eclipse.inception.ui.annotation.ws.split.SplitEditorWorkspace;
 import org.eclipse.inception.ui.core.page.ApplicationPageBase;
 import org.wicketstuff.annotation.mount.MountPath;
-
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 @MountPath(NS_PROJECT + "/${" + PAGE_PARAM_PROJECT + "}/annotate/#{" + PAGE_PARAM_DOCUMENT + "}")
 public class AnnotationPage

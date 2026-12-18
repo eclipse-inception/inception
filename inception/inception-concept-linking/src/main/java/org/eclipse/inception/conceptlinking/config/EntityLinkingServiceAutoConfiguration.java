@@ -30,6 +30,7 @@ import org.eclipse.inception.conceptlinking.feature.MatchingTokenOverlapFeatureG
 import org.eclipse.inception.conceptlinking.recommender.NamedEntityLinkerFactory;
 import org.eclipse.inception.conceptlinking.service.ConceptLinkingService;
 import org.eclipse.inception.conceptlinking.service.ConceptLinkingServiceImpl;
+import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,7 +42,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
 import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBaseServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;

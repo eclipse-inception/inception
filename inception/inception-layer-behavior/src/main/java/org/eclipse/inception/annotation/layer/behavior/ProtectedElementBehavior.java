@@ -41,6 +41,8 @@ import org.eclipse.inception.annotation.layer.span.api.SpanAnnotationRequest_Imp
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerBehavior;
 import org.eclipse.inception.api.annotation.exception.IllegalPlacementException;
 import org.eclipse.inception.api.casstorage.session.CasStorageSession;
+import org.eclipse.inception.api.export.DocumentImportExportService;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.io.xml.dkprocore.XmlNodeUtils;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.schema.api.adapter.TypeAdapter;
@@ -49,10 +51,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 /**
  * <p>

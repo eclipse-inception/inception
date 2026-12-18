@@ -21,6 +21,7 @@
 package de.tudarmstadt.ukp.clarin.webanno.agreement.config;
 
 import org.eclipse.inception.curation.api.DiffAdapterRegistry;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -36,7 +37,6 @@ import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.gwetac1.GwetAC1Agree
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.gwetac2.GwetAC2AgreementMeasureSupport;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.krippendorffalpha.KrippendorffAlphaAgreementMeasureSupport;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.krippendorffalphaunitizing.KrippendorffAlphaUnitizingAgreementMeasureSupport;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 @EnableConfigurationProperties({ AgreementDiagnosticsPropertiesImpl.class })
 public class AgreementAutoConfiguration

@@ -22,11 +22,10 @@ package org.eclipse.inception.log.adapter;
 
 import java.io.IOException;
 
+import org.eclipse.inception.documents.event.AfterCasWrittenEvent;
 import org.eclipse.inception.log.model.CasDetails;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.springframework.stereotype.Component;
-
-import de.tudarmstadt.ukp.inception.documents.event.AfterCasWrittenEvent;
 
 @Component
 public class AfterCasWrittenEventAdapter

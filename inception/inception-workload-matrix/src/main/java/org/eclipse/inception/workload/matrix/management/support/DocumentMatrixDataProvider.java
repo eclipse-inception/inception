@@ -40,8 +40,7 @@ import org.apache.wicket.extensions.markup.html.repeater.data.table.filter.IFilt
 import org.apache.wicket.extensions.markup.html.repeater.util.SortableDataProvider;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
-
-import de.tudarmstadt.ukp.inception.documents.api.SourceDocumentStateStats;
+import org.eclipse.inception.documents.api.SourceDocumentStateStats;
 
 public class DocumentMatrixDataProvider
     extends SortableDataProvider<DocumentMatrixRow, DocumentMatrixSortKey>

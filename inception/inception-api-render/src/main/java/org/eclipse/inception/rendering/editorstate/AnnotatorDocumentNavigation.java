@@ -22,9 +22,8 @@ package org.eclipse.inception.rendering.editorstate;
 
 import java.util.List;
 
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.SourceDocument;
-
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 public interface AnnotatorDocumentNavigation
 {

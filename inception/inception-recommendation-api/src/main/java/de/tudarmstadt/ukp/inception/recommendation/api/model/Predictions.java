@@ -38,6 +38,7 @@ import java.util.Set;
 
 import org.apache.commons.lang3.Validate;
 import org.apache.uima.cas.text.AnnotationPredicates;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
@@ -46,8 +47,6 @@ import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 /**
  * If the prediction task has run it stores the predicted annotations for an annotation layer in the

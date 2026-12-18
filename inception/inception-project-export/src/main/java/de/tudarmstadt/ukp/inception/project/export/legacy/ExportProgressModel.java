@@ -23,11 +23,10 @@ package de.tudarmstadt.ukp.inception.project.export.legacy;
 import java.util.Optional;
 
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.api.export.ProjectExportTaskMonitor;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.wicketstuff.progressbar.Progression;
 import org.wicketstuff.progressbar.ProgressionModel;
-
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskMonitor;
 
 /**
  * @deprecated Old export page code - to be removed in a future release.

@@ -30,6 +30,7 @@ import java.io.File;
 import java.net.InetSocketAddress;
 import java.util.concurrent.atomic.AtomicReference;
 
+import org.eclipse.inception.documents.api.RepositoryPropertiesImpl;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.config.InstanceMetadataPropertiesImpl;
 import org.junit.jupiter.api.AfterEach;
@@ -47,7 +48,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.sun.net.httpserver.HttpServer;
 
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryPropertiesImpl;
 import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBasePropertiesImpl;
 import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
 

@@ -59,6 +59,7 @@ import org.eclipse.inception.conceptlinking.feature.EntityRankingFeatureGenerato
 import org.eclipse.inception.conceptlinking.model.CandidateEntity;
 import org.eclipse.inception.conceptlinking.ranking.BaselineRankingStrategy;
 import org.eclipse.inception.conceptlinking.util.FileUtils;
+import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.logging.BaseLoggers;
 import org.eclipse.inception.support.wicket.WicketUtil;
@@ -74,7 +75,6 @@ import org.springframework.core.annotation.AnnotationAwareOrderComparator;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.kb.ConceptFeatureValueType;
 import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
 import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;

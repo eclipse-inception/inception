@@ -32,11 +32,10 @@ import java.util.Set;
 import org.apache.uima.cas.CAS;
 import org.apache.wicket.request.resource.ResourceReference;
 import org.eclipse.inception.api.format.UimaReaderWriterFormatSupport_ImplBase;
+import org.eclipse.inception.externaleditor.policy.DefaultHtmlDocumentPolicy;
 import org.eclipse.inception.io.xml.dkprocore.XmlNodeUtils;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.support.xml.sanitizer.PolicyCollection;
-
-import de.tudarmstadt.ukp.inception.externaleditor.policy.DefaultHtmlDocumentPolicy;
 
 public abstract class HtmlFormatSupportImplBase
     extends UimaReaderWriterFormatSupport_ImplBase

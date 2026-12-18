@@ -25,11 +25,10 @@ import static org.apache.uima.fit.factory.CollectionReaderFactory.createReaderDe
 import org.apache.uima.collection.CollectionReaderDescription;
 import org.apache.uima.resource.ResourceInitializationException;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
+import org.eclipse.inception.externaleditor.policy.DefaultHtmlDocumentPolicy;
 import org.eclipse.inception.io.html.config.HtmlSupportAutoConfiguration;
 import org.eclipse.inception.io.html.dkprocore.HtmlDocumentReader;
 import org.eclipse.inception.model.Project;
-
-import de.tudarmstadt.ukp.inception.externaleditor.policy.DefaultHtmlDocumentPolicy;
 
 /**
  * Support for HTML format.

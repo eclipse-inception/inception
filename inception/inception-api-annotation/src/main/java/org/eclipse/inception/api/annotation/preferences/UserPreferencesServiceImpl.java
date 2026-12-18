@@ -43,6 +43,7 @@ import java.util.Properties;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.Validate;
 import org.eclipse.inception.api.annotation.config.AnnotationAutoConfiguration;
+import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.model.Mode;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.rendering.coloring.ColoringService;
@@ -59,7 +60,6 @@ import org.springframework.beans.PropertyAccessorFactory;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.preferences.PreferenceKey;
 import de.tudarmstadt.ukp.inception.preferences.PreferenceValue;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;

@@ -32,6 +32,7 @@ import java.io.IOException;
 import java.util.Map;
 
 import org.eclipse.inception.api.casstorage.session.CasStorageSession;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.recommendation.imls.llm.AnnotationEditorContext;
@@ -42,7 +43,6 @@ import org.eclipse.inception.security.UserDao;
 
 import de.tudarmstadt.ukp.inception.assistant.model.MCallResponse;
 import de.tudarmstadt.ukp.inception.assistant.model.MCallResponse.Builder;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 public class DocumentsToolLibrary
     implements ToolLibrary

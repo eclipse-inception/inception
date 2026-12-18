@@ -23,11 +23,11 @@ package de.tudarmstadt.ukp.inception.project.export.task.backup;
 import java.io.File;
 import java.io.IOException;
 
+import org.eclipse.inception.api.export.FullProjectExportRequest;
+import org.eclipse.inception.api.export.ProjectExportException;
+import org.eclipse.inception.api.export.ProjectExportTaskMonitor;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.export.FullProjectExportRequest;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportException;
-import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskMonitor;
 import de.tudarmstadt.ukp.inception.project.export.ProjectExportService;
 import de.tudarmstadt.ukp.inception.project.export.task.ProjectExportTask_ImplBase;
 

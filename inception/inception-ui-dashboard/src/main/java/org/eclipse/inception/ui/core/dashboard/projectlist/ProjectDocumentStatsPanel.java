@@ -31,11 +31,10 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.panel.GenericPanel;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.documents.api.SourceDocumentStateStats;
 import org.eclipse.inception.support.lambda.LambdaClassAttributeModifier;
 import org.eclipse.inception.support.lambda.LambdaStyleAttributeModifier;
 import org.eclipse.inception.support.wicket.SymbolLabel;
-
-import de.tudarmstadt.ukp.inception.documents.api.SourceDocumentStateStats;
 
 public class ProjectDocumentStatsPanel
     extends GenericPanel<SourceDocumentStateStats>

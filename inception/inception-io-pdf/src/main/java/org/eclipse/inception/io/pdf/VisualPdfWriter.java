@@ -66,6 +66,8 @@ import org.apache.uima.util.CasIOUtils;
 import org.apache.uima.util.TypeSystemUtil;
 import org.dkpro.core.api.io.JCasFileWriter_ImplBase;
 import org.dkpro.core.api.pdf.type.PdfPage;
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.documents.api.DocumentStorageService;
 import org.eclipse.inception.io.pdf.visual.model.VModel;
 import org.eclipse.inception.io.pdf.visual.model.VPage;
 import org.eclipse.inception.model.AnnotationLayer;
@@ -81,8 +83,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.xml.sax.SAXException;
 
 import de.tudarmstadt.ukp.dkpro.core.api.metadata.type.DocumentMetaData;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentStorageService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class VisualPdfWriter

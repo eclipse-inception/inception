@@ -34,6 +34,7 @@ import java.util.List;
 import org.eclipse.inception.curation.api.CurationSessionService;
 import org.eclipse.inception.curation.service.CurationDocumentService;
 import org.eclipse.inception.curation.service.CurationSessionServiceImpl;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.ProjectPermission;
@@ -51,7 +52,6 @@ import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesServiceImpl;
 import de.tudarmstadt.ukp.inception.preferences.model.UserProjectPreference;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;

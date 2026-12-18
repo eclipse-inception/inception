@@ -26,10 +26,10 @@ import static org.eclipse.inception.model.AnnotationDocumentStateChangeFlag.EXPL
 import static org.eclipse.inception.support.uima.FeatureStructureBuilder.buildFS;
 
 import org.eclipse.inception.api.casstorage.session.CasStorageSession;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationDocument;
 
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 class Fixtures
 {

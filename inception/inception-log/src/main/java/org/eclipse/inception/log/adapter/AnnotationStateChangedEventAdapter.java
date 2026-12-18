@@ -26,11 +26,10 @@ import static org.eclipse.inception.model.AnnotationDocumentState.IGNORE;
 import java.io.IOException;
 import java.util.Objects;
 
+import org.eclipse.inception.documents.event.AnnotationStateChangeEvent;
 import org.eclipse.inception.log.api.model.StateChangeDetails;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.springframework.stereotype.Component;
-
-import de.tudarmstadt.ukp.inception.documents.event.AnnotationStateChangeEvent;
 
 @Component
 public class AnnotationStateChangedEventAdapter

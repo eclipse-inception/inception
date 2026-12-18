@@ -35,14 +35,13 @@ import org.apache.uima.collection.CollectionReaderDescription;
 import org.apache.uima.resource.ResourceInitializationException;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
 import org.apache.uima.util.TypeSystemUtil;
+import org.eclipse.inception.api.export.DocumentImportExportService;
 import org.eclipse.inception.api.format.UimaReaderWriterFormatSupport_ImplBase;
 import org.eclipse.inception.io.pdf.visual.PdfVModelUtils;
 import org.eclipse.inception.io.xml.dkprocore.XmlNodeUtils;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.schema.service.AnnotationSchemaServiceImpl;
-
-import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
 
 public class UimaJsonCasFormatSupport
     extends UimaReaderWriterFormatSupport_ImplBase

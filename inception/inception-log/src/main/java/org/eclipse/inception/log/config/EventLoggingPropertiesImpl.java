@@ -25,10 +25,9 @@ import java.util.Set;
 
 import org.eclipse.inception.annotation.events.BeforeDocumentOpenedEvent;
 import org.eclipse.inception.annotation.events.PreparingToOpenDocumentEvent;
+import org.eclipse.inception.documents.event.AfterCasWrittenEvent;
 import org.springframework.boot.availability.AvailabilityChangeEvent;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-
-import de.tudarmstadt.ukp.inception.documents.event.AfterCasWrittenEvent;
 
 @ConfigurationProperties("event-logging")
 public class EventLoggingPropertiesImpl

@@ -34,6 +34,7 @@ import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
 import org.eclipse.inception.curation.api.CurationVID;
 import org.eclipse.inception.diam.editor.actions.ScrollToHandler;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.editor.state.AnnotatorStateImpl;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
@@ -49,8 +50,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 @ExtendWith(MockitoExtension.class)
 class CurationEditorExtensionTest

@@ -30,18 +30,18 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.api.casstorage.CasProvider;
+import org.eclipse.inception.api.export.DocumentImportExportService;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.editor.AnnotationEditorFactory;
 import org.eclipse.inception.editor.view.DocumentViewFactory;
+import org.eclipse.inception.externaleditor.ExternalAnnotationEditorBase;
+import org.eclipse.inception.externaleditor.model.AnnotationEditorProperties;
 import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
 import de.tudarmstadt.ukp.inception.apacheannotatoreditor.resources.ApacheAnnotatorJsCssResourceReference;
 import de.tudarmstadt.ukp.inception.apacheannotatoreditor.resources.ApacheAnnotatorJsJavascriptResourceReference;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.externaleditor.ExternalAnnotationEditorBase;
-import de.tudarmstadt.ukp.inception.externaleditor.model.AnnotationEditorProperties;
 import jakarta.servlet.ServletContext;
 
 public class ApacheAnnotatorHtmlAnnotationEditor

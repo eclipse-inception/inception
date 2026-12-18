@@ -22,6 +22,7 @@ package org.eclipse.inception.pivot.config;
 
 import java.util.List;
 
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.pivot.aggregator.AggregatorSupportRegistryImpl;
 import org.eclipse.inception.pivot.aggregator.CountAggregatorSupport;
 import org.eclipse.inception.pivot.aggregator.ValueMapAggregatorSupport;
@@ -45,7 +46,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import jakarta.persistence.EntityManager;
 
 @Configuration

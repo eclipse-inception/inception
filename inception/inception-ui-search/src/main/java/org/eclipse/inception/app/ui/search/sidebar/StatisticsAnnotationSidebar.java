@@ -51,6 +51,7 @@ import org.apache.wicket.util.resource.ResourceStreamNotFoundException;
 import org.eclipse.inception.api.annotation.preferences.UserPreferencesService;
 import org.eclipse.inception.app.ui.search.Formats;
 import org.eclipse.inception.app.ui.search.sidebar.options.StatisticsOptions;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
@@ -66,7 +67,6 @@ import org.eclipse.inception.ui.annotation.sidebar.SidebarContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.search.ExecutionException;
 import de.tudarmstadt.ukp.inception.search.Granularities;
 import de.tudarmstadt.ukp.inception.search.LayerStatistics;

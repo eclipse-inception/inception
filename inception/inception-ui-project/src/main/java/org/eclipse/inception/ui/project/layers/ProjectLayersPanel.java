@@ -72,6 +72,7 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.annotation.layer.chain.api.ChainLayerSupport;
 import org.eclipse.inception.bootstrap.BootstrapFileInputField;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.export.LayerImportExportUtils;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
@@ -99,7 +100,6 @@ import de.tudarmstadt.ukp.clarin.webanno.project.initializers.SentenceLayerIniti
 import de.tudarmstadt.ukp.clarin.webanno.project.initializers.TokenLayerInitializer;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.export.LayerImportExportUtils;
 import de.tudarmstadt.ukp.inception.project.api.FeatureInitializer;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;

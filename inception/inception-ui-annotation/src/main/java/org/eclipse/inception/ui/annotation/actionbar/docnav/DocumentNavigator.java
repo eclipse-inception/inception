@@ -41,6 +41,8 @@ import org.eclipse.inception.api.annotation.actionbar.export.ExportDocumentDialo
 import org.eclipse.inception.api.annotation.config.KeyBindingsProperties;
 import org.eclipse.inception.api.annotation.config.KeyBindingsUtil;
 import org.eclipse.inception.api.annotation.page.AnnotationPageBase;
+import org.eclipse.inception.documents.api.DocumentAccess;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.SourceDocument;
@@ -50,8 +52,6 @@ import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.ui.annotation.actionbar.open.OpenDocumentDialog;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentAccess;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import jakarta.persistence.NoResultException;

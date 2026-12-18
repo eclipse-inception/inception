@@ -29,9 +29,9 @@ import java.io.UncheckedIOException;
 import java.util.List;
 
 import org.apache.commons.io.FileUtils;
+import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.model.Project;
 
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.project.api.footprint.Footprint;
 import de.tudarmstadt.ukp.inception.project.api.footprint.FootprintProvider;
 

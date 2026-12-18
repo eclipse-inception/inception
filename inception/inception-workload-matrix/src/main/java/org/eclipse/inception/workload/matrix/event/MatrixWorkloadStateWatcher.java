@@ -20,10 +20,10 @@
  */
 package org.eclipse.inception.workload.matrix.event;
 
+import org.eclipse.inception.documents.event.AnnotationStateChangeEvent;
 import org.eclipse.inception.workload.matrix.config.MatrixWorkloadManagerAutoConfiguration;
 import org.springframework.context.event.EventListener;
 
-import de.tudarmstadt.ukp.inception.documents.event.AnnotationStateChangeEvent;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 /**

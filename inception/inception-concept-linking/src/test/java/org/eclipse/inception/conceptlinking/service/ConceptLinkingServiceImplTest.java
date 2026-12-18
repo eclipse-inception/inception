@@ -29,6 +29,7 @@ import java.io.File;
 import org.eclipse.inception.conceptlinking.config.EntityLinkingPropertiesImpl;
 import org.eclipse.inception.conceptlinking.service.ConceptLinkingServiceImpl;
 import org.eclipse.inception.conceptlinking.util.TestFixtures;
+import org.eclipse.inception.documents.api.RepositoryPropertiesImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -40,7 +41,6 @@ import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryPropertiesImpl;
 import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
 import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseServiceImpl;
 import de.tudarmstadt.ukp.inception.kb.config.KnowledgeBasePropertiesImpl;

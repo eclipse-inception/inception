@@ -20,11 +20,11 @@
  */
 package de.tudarmstadt.ukp.inception.guidelines.config;
 
+import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.guidelines.GuidelinesService;
 import de.tudarmstadt.ukp.inception.guidelines.GuidelinesServiceImpl;
 import de.tudarmstadt.ukp.inception.guidelines.exporters.GuidelinesExporter;

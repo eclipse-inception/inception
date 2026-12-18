@@ -20,6 +20,7 @@
  */
 package org.eclipse.inception.workload.matrix.config;
 
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.workload.matrix.MatrixWorkloadExtension;
 import org.eclipse.inception.workload.matrix.MatrixWorkloadExtensionImpl;
@@ -34,7 +35,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 

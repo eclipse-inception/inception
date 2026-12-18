@@ -40,9 +40,12 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.api.casstorage.CasStorageService;
+import org.eclipse.inception.api.export.DocumentImportExportService;
 import org.eclipse.inception.diag.ChecksRegistry;
 import org.eclipse.inception.diag.RepairsRegistry;
 import org.eclipse.inception.diag.repairs.Repair.Safe;
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.documents.api.DocumentStorageService;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
@@ -51,9 +54,6 @@ import org.eclipse.inception.ui.core.settings.ProjectSettingsPanelBase;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
-import de.tudarmstadt.ukp.inception.documents.api.DocumentStorageService;
 import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 public class ProjectCasDoctorPanel

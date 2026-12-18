@@ -23,11 +23,10 @@ package org.eclipse.inception.log.adapter;
 import java.io.IOException;
 import java.util.Objects;
 
+import org.eclipse.inception.documents.event.DocumentStateChangedEvent;
 import org.eclipse.inception.log.api.model.StateChangeDetails;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.springframework.stereotype.Component;
-
-import de.tudarmstadt.ukp.inception.documents.event.DocumentStateChangedEvent;
 
 @Component
 public class DocumentStateChangedEventAdapter

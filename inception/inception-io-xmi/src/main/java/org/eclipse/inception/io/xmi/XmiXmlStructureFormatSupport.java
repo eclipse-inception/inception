@@ -39,12 +39,11 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.resource.ResourceInitializationException;
 import org.apache.uima.resource.metadata.TypeSystemDescription;
 import org.dkpro.core.io.xmi.XmiWriter;
+import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.io.xmi.config.UimaFormatsAutoConfiguration;
 import org.eclipse.inception.io.xmi.config.UimaFormatsPropertiesImpl.XmiFormatProperties;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
-
-import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 /**
  * <p>
