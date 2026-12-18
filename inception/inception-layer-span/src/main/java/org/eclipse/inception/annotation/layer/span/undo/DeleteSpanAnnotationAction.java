@@ -28,8 +28,7 @@ import org.eclipse.inception.annotation.layer.span.api.event.SpanEvent;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.logging.LogMessage;
-
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.PostAction;
+import org.eclipse.inception.ui.annotation.actionbar.undo.PostAction;
 
 public class DeleteSpanAnnotationAction
     extends CreateSpanAnnotationAction

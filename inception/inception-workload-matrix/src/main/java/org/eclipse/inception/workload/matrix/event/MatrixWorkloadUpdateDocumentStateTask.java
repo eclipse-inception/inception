@@ -30,12 +30,12 @@ import java.util.Objects;
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.scheduling.DebouncingTask;
 import org.eclipse.inception.workload.matrix.MatrixWorkloadExtension;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;

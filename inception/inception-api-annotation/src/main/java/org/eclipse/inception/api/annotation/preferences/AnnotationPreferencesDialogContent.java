@@ -62,6 +62,8 @@ import org.eclipse.inception.editor.AnnotationEditorRegistry;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Mode;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.preferences.PreferencesService;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.rendering.coloring.ColoringStrategyType;
 import org.eclipse.inception.rendering.coloring.ReadonlyColoringStrategy;
 import org.eclipse.inception.rendering.editorstate.AnnotationPreference;
@@ -74,9 +76,6 @@ import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.slf4j.Logger;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * Modal Window to configure layers, window size, etc.

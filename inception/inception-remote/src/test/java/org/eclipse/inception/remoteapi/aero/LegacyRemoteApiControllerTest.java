@@ -31,6 +31,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import java.nio.file.Path;
 
 import org.eclipse.inception.remoteapi.legacy.LegacyRemoteApiController;
+import org.eclipse.inception.search.config.SearchServiceAutoConfiguration;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.deployment.DeploymentModeServiceImpl;
@@ -56,8 +57,6 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
-
-import de.tudarmstadt.ukp.inception.search.config.SearchServiceAutoConfiguration;
 
 /**
  * Tests for the deprecated legacy remote API. This test lives in the {@code aero} package so that

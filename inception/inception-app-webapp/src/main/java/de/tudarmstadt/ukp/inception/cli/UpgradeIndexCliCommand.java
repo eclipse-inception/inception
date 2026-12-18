@@ -30,14 +30,14 @@ import java.util.concurrent.Callable;
 import org.eclipse.inception.assistant.documents.DocumentQueryService;
 import org.eclipse.inception.kb.KnowledgeBaseService;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
+import org.eclipse.inception.search.SearchService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnNotWebApplication;
 import org.springframework.stereotype.Component;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.search.SearchService;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 

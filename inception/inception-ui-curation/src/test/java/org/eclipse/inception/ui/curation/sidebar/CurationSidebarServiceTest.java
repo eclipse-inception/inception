@@ -39,6 +39,9 @@ import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.ProjectPermission;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.preferences.PreferencesServiceImpl;
+import org.eclipse.inception.preferences.model.UserProjectPreference;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.junit.jupiter.api.AfterEach;
@@ -52,17 +55,13 @@ import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
-import de.tudarmstadt.ukp.inception.preferences.PreferencesServiceImpl;
-import de.tudarmstadt.ukp.inception.preferences.model.UserProjectPreference;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-
 @DataJpaTest(showSql = false, //
         properties = { //
                 "spring.main.banner-mode=off" })
 @EnableAutoConfiguration
 @EntityScan({ //
         "org.eclipse.inception.curation", //
-        "de.tudarmstadt.ukp.inception.preferences.model", //
+        "org.eclipse.inception.preferences.model", //
         "org.eclipse.inception.model", //
         "org.eclipse.inception.security.model" })
 public class CurationSidebarServiceTest

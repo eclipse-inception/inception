@@ -47,6 +47,11 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistryImpl;
+import org.eclipse.inception.search.FeatureIndexingSupportRegistryImpl;
+import org.eclipse.inception.search.PrimitiveUimaIndexingSupport;
+import org.eclipse.inception.search.index.mtas.MtasUimaParser;
+import org.eclipse.inception.search.index.mtas.MtasUtils;
+import org.eclipse.inception.search.model.AnnotationSearchState;
 import org.eclipse.inception.ui.kb.feature.ConceptFeatureSupport;
 import org.eclipse.inception.ui.kb.feature.ConceptLabelCache;
 import org.eclipse.inception.ui.kb.search.ConceptFeatureIndexingSupport;
@@ -58,11 +63,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.search.FeatureIndexingSupportRegistryImpl;
-import de.tudarmstadt.ukp.inception.search.PrimitiveUimaIndexingSupport;
-import de.tudarmstadt.ukp.inception.search.index.mtas.MtasUimaParser;
-import de.tudarmstadt.ukp.inception.search.index.mtas.MtasUtils;
-import de.tudarmstadt.ukp.inception.search.model.AnnotationSearchState;
 import mtas.analysis.token.MtasToken;
 
 @ExtendWith(MockitoExtension.class)

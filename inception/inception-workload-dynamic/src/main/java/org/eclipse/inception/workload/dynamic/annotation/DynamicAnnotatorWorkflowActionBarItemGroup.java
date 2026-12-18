@@ -48,6 +48,7 @@ import org.eclipse.inception.api.annotation.page.AnnotationPageBase;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.editorstate.DocumentEditor;
@@ -60,7 +61,6 @@ import org.eclipse.inception.workload.ui.ResetAnnotationDocumentConfirmationDial
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.behavior.CssClassNameModifier;
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7IconType;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * This is only enabled for annotators of a project with the dynamic workload enabled. An annotator

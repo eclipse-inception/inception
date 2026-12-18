@@ -23,8 +23,7 @@ package org.eclipse.inception.project.initializers;
 import java.util.Optional;
 
 import org.apache.wicket.request.resource.ResourceReference;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
+import org.eclipse.inception.project.api.ProjectInitializer;
 
 public interface QuickProjectInitializer
     extends ProjectInitializer

@@ -52,6 +52,8 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.ProjectState;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.project.api.ProjectInitializationRequest;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.project.export.ProjectExportService;
 import org.eclipse.inception.project.initializers.webanno.StandardProjectInitializer;
 import org.eclipse.inception.recommendation.api.LearningRecordService;
@@ -77,8 +79,6 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import de.tudarmstadt.ukp.inception.INCEpTION;
 import de.tudarmstadt.ukp.inception.app.config.InceptionApplicationContextInitializer;
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 @ActiveProfiles({ //
         PROFILE_APPLICATION_MODE, //

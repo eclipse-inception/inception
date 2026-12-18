@@ -54,6 +54,7 @@ import org.eclipse.inception.agreement.PairwiseAgreementResult;
 import org.eclipse.inception.agreement.results.coding.event.PairwiseAgreementScoreClickedEvent;
 import org.eclipse.inception.bootstrap.PopoverBehavior;
 import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
@@ -64,7 +65,6 @@ import org.slf4j.LoggerFactory;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.components.PopoverConfig;
 import de.agilecoders.wicket.core.markup.html.bootstrap.components.TooltipConfig.Placement;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class PairwiseCodingAgreementTable
     extends GenericPanel<PairwiseAgreementResult>

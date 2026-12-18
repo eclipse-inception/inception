@@ -45,6 +45,7 @@ import org.eclipse.inception.api.export.ProjectExportTaskHandle;
 import org.eclipse.inception.constraints.ConstraintsService;
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.project.export.ProjectExportService;
 import org.eclipse.inception.project.export.settings.FormatDropdownChoice;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
@@ -54,8 +55,6 @@ import org.eclipse.inception.support.wicket.AjaxDownloadBehavior;
 import org.eclipse.inception.ui.core.settings.ProjectSettingsPanelBase;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.wicketstuff.progressbar.ProgressBar;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * A Panel used to add Project Guidelines in a selected {@link Project}

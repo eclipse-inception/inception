@@ -35,6 +35,9 @@ import org.eclipse.inception.io.tei.TeiXmlDocumentFormatSupport;
 import org.eclipse.inception.io.xml.CustomXmlFormatLoader;
 import org.eclipse.inception.io.xml.XmlFormatSupport;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.preferences.ClientSidePreferenceKey;
+import org.eclipse.inception.preferences.ClientSidePreferenceMapValue;
+import org.eclipse.inception.preferences.ClientSideUserPreferencesProvider;
 import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
@@ -44,10 +47,6 @@ import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.support.wicket.resource.Strings;
 
 import com.networknt.schema.Schema;
-
-import de.tudarmstadt.ukp.inception.preferences.ClientSidePreferenceKey;
-import de.tudarmstadt.ukp.inception.preferences.ClientSidePreferenceMapValue;
-import de.tudarmstadt.ukp.inception.preferences.ClientSideUserPreferencesProvider;
 
 /**
  * Support for HTML-oriented editor component.

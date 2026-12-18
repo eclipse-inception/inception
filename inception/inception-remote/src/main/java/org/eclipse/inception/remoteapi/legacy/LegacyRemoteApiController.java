@@ -50,6 +50,7 @@ import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.ProjectPermission;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.model.SourceDocumentState;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.WebAnnoConst;
@@ -76,7 +77,6 @@ import org.springframework.web.multipart.MultipartFile;
 import com.github.openjson.JSONArray;
 import com.github.openjson.JSONObject;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.persistence.NoResultException;
 import jakarta.servlet.http.HttpServletResponse;

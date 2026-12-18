@@ -62,6 +62,7 @@ import org.eclipse.inception.externalsearch.event.ExternalSearchQueryEvent;
 import org.eclipse.inception.externalsearch.model.DocumentRepository;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.rendering.pipeline.RenderAnnotationsEvent;
 import org.eclipse.inception.rendering.request.RenderRequest;
 import org.eclipse.inception.rendering.vmodel.VDocument;
@@ -81,8 +82,6 @@ import org.eclipse.inception.ui.annotation.sidebar.SidebarContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.wicketstuff.event.annotation.OnEvent;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class ExternalSearchAnnotationSidebar
     extends AnnotationSidebar_ImplBase

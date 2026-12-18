@@ -25,11 +25,10 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectAccess;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.ui.core.dashboard.settings.documents.ProjectDocumentsPage;
 import org.eclipse.inception.ui.core.dashboard.settings.layers.ProjectLayersPage;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectAccess;
 
 public class LayerHintDashlet
     extends Dashlet_ImplBase

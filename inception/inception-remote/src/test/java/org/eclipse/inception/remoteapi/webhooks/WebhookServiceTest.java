@@ -44,6 +44,7 @@ import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.ProjectState;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.model.SourceDocumentState;
+import org.eclipse.inception.project.api.event.ProjectStateChangedEvent;
 import org.eclipse.inception.remoteapi.config.RemoteApiAutoConfiguration;
 import org.eclipse.inception.remoteapi.webhooks.Webhook;
 import org.eclipse.inception.remoteapi.webhooks.WebhooksConfiguration;
@@ -80,8 +81,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
-
-import de.tudarmstadt.ukp.inception.project.api.event.ProjectStateChangedEvent;
 
 @SpringBootTest( //
         webEnvironment = RANDOM_PORT, //

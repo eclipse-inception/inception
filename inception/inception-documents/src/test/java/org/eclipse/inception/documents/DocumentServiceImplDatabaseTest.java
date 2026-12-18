@@ -52,6 +52,7 @@ import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.ProjectPermission;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.model.User;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -65,7 +66,6 @@ import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.context.ApplicationEventPublisher;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import jakarta.persistence.EntityManager;
 
 /**

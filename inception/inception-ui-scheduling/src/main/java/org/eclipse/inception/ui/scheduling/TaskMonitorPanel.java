@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.ui.scheduling;
 
-import static de.tudarmstadt.ukp.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.eclipse.inception.security.WicketSecurityUtils.getCsrfTokenFromSession;
 import static org.eclipse.inception.support.wicket.WicketUtil.constructEndpointUrl;
 import static org.eclipse.inception.support.wicket.WicketUtil.constructWsEndpointUrl;
+import static org.eclipse.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 
 import java.util.Map;
 

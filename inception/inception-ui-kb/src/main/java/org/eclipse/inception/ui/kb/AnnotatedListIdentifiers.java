@@ -43,14 +43,13 @@ import org.eclipse.inception.kb.KnowledgeBaseService;
 import org.eclipse.inception.kb.graph.KBObject;
 import org.eclipse.inception.kb.model.KnowledgeBase;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.search.SearchResult;
+import org.eclipse.inception.search.SearchService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.ui.kb.search.ConceptFeatureIndexingSupport;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.search.SearchResult;
-import de.tudarmstadt.ukp.inception.search.SearchService;
 
 public class AnnotatedListIdentifiers
     extends Panel

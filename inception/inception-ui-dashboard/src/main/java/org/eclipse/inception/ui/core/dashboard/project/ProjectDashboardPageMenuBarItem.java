@@ -29,12 +29,11 @@ import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.ui.core.page.ProjectContext;
 import org.eclipse.inception.ui.core.page.ProjectPageBase;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class ProjectDashboardPageMenuBarItem
     extends Panel

@@ -24,10 +24,10 @@ import static org.eclipse.inception.rendering.editorstate.AnnotationPreference.S
 import static org.eclipse.inception.rendering.editorstate.AnnotationPreference.SIDEBAR_SIZE_MAX;
 import static org.eclipse.inception.rendering.editorstate.AnnotationPreference.SIDEBAR_SIZE_MIN;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import org.eclipse.inception.preferences.PreferenceKey;
+import org.eclipse.inception.preferences.PreferenceValue;
 
-import de.tudarmstadt.ukp.inception.preferences.PreferenceKey;
-import de.tudarmstadt.ukp.inception.preferences.PreferenceValue;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class AnnotationPageLayoutState

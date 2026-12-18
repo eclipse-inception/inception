@@ -95,6 +95,7 @@ import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.help.DocLink;
@@ -135,7 +136,6 @@ import org.wicketstuff.kendo.ui.form.multiselect.lazy.MultiSelect;
 import org.wicketstuff.kendo.ui.renderer.ChoiceRenderer;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.form.BootstrapRadioChoice;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * The workload page. It shall give project admins a fast overview on how each annotators progress

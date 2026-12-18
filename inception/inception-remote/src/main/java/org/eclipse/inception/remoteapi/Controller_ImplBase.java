@@ -55,6 +55,7 @@ import org.eclipse.inception.model.Mode;
 import org.eclipse.inception.model.PermissionLevel;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.remoteapi.aero.exception.AccessForbiddenException;
 import org.eclipse.inception.remoteapi.aero.exception.IllegalNameException;
 import org.eclipse.inception.remoteapi.aero.exception.IncompatibleDocumentException;
@@ -75,7 +76,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.multipart.MultipartFile;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import jakarta.persistence.NoResultException;
 
 public abstract class Controller_ImplBase

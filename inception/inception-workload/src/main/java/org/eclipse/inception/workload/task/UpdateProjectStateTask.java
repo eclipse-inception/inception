@@ -28,13 +28,13 @@ import java.util.Objects;
 
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.scheduling.DebouncingTask;
 import org.eclipse.inception.scheduling.MatchResult;
 import org.eclipse.inception.scheduling.MatchableTask;
 import org.eclipse.inception.scheduling.Task;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import jakarta.persistence.NoResultException;
 
 public class UpdateProjectStateTask

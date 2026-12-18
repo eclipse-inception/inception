@@ -27,10 +27,9 @@ import org.apache.wicket.markup.html.panel.Panel;
 import org.eclipse.inception.api.annotation.actionbar.ActionBarContext;
 import org.eclipse.inception.api.annotation.actionbar.ActionBarExtension;
 import org.eclipse.inception.brat.config.BratAnnotationEditorAutoConfiguration;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 /**
  * <p>

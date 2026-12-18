@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.kb;
 
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.withProjectLogger;
 import static java.lang.Math.max;
 import static java.lang.Math.min;
 import static java.lang.Math.round;
@@ -45,6 +44,7 @@ import static org.eclipse.inception.kb.RepositoryType.REMOTE;
 import static org.eclipse.inception.kb.http.PerThreadSslCheckingHttpClientUtils.restoreSslVerification;
 import static org.eclipse.inception.kb.http.PerThreadSslCheckingHttpClientUtils.skipCertificateChecks;
 import static org.eclipse.inception.kb.querybuilder.SPARQLQueryBuilder.DEFAULT_LIMIT;
+import static org.eclipse.inception.project.api.ProjectService.withProjectLogger;
 import static org.eclipse.inception.support.SettingsUtil.PROP_VERSION;
 import static org.eclipse.inception.support.SettingsUtil.getVersionProperties;
 import static org.eclipse.inception.support.logging.BaseLoggers.BOOT_LOG;
@@ -109,6 +109,7 @@ import org.eclipse.inception.kb.reification.ReificationStrategy;
 import org.eclipse.inception.kb.reification.WikiDataReification;
 import org.eclipse.inception.kb.yaml.KnowledgeBaseProfile;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.event.BeforeProjectRemovedEvent;
 import org.eclipse.inception.security.client.auth.basic.BasicAuthenticationTraits;
 import org.eclipse.inception.security.client.auth.oauth.MemoryOAuthSessionRepository;
 import org.eclipse.inception.security.client.auth.oauth.OAuthAuthenticationClientImpl;
@@ -172,7 +173,6 @@ import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.github.benmanes.caffeine.cache.LoadingCache;
 
-import de.tudarmstadt.ukp.inception.project.api.event.BeforeProjectRemovedEvent;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;

@@ -28,14 +28,13 @@ import org.eclipse.inception.brat.render.BratSerializer;
 import org.eclipse.inception.brat.render.BratSerializerImpl;
 import org.eclipse.inception.brat.schema.BratSchemaGenerator;
 import org.eclipse.inception.brat.schema.BratSchemaGeneratorImpl;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 @ConditionalOnWebApplication
 @Configuration

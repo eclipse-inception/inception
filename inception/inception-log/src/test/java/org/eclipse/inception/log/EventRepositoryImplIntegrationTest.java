@@ -55,6 +55,7 @@ import org.eclipse.inception.log.api.model.SummarizedLoggedEvent;
 import org.eclipse.inception.log.model.LoggedEventEntity;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocumentState;
+import org.eclipse.inception.project.config.ProjectServiceAutoConfiguration;
 import org.eclipse.inception.security.config.SecurityAutoConfiguration;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.json.JSONUtil;
@@ -70,7 +71,6 @@ import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 
-import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
 import jakarta.persistence.EntityManager;
 
 @EnableAutoConfiguration

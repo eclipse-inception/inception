@@ -11,9 +11,9 @@
       "licenseComments": "Font Awesome Free: icons under CC BY 4.0, fonts under SIL OFL 1.1, code under MIT. Only icons are used here. The modifications made for INCEpTION (Technische Universität Darmstadt) are also licensed under CC BY 4.0.",
       "description": "Icons derived from the Font Awesome Free file, user-graduate and robot icons (classic solid).",
       "hasFiles": [
-        "de/tudarmstadt/ukp/inception/processing/BulkProcessingSidebarIcon.svg",
-        "de/tudarmstadt/ukp/inception/processing/curation/BulkCurationProcessor.svg",
-        "de/tudarmstadt/ukp/inception/processing/recommender/BulkRecommenderProcessor.svg"
+        "org/eclipse/inception/processing/BulkProcessingSidebarIcon.svg",
+        "org/eclipse/inception/processing/curation/BulkCurationProcessor.svg",
+        "org/eclipse/inception/processing/recommender/BulkRecommenderProcessor.svg"
       ],
       "externalRefs": [
         {

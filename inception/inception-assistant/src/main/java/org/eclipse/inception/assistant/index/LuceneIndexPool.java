@@ -20,7 +20,7 @@
  */
 package org.eclipse.inception.assistant.index;
 
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.PROJECT_FOLDER;
+import static org.eclipse.inception.project.api.ProjectService.PROJECT_FOLDER;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;

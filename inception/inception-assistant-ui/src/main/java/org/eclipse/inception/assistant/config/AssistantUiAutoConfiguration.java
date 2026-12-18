@@ -20,9 +20,9 @@
  */
 package org.eclipse.inception.assistant.config;
 
-import static de.tudarmstadt.ukp.inception.websocket.config.MessageExpressionAuthorizationManager.expression;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_PROJECT;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_PROJECT;
+import static org.eclipse.inception.websocket.config.MessageExpressionAuthorizationManager.expression;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.PARAM_PROJECT;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_PROJECT;
 
 import java.lang.invoke.MethodHandles;
 
@@ -31,14 +31,13 @@ import org.eclipse.inception.assistant.sidebar.AssistantSidebarFactory;
 import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
+import org.eclipse.inception.websocket.security.StompSecurityConfigurer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.websocket.security.StompSecurityConfigurer;
 
 @ConditionalOnWebApplication
 @Configuration

@@ -76,6 +76,7 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
@@ -99,8 +100,6 @@ import org.eclipse.inception.ui.curation.page.CuratableDocumentPage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.wicketstuff.jquery.ui.widget.menu.IMenuItem;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * Panel with the annotator's annotations.

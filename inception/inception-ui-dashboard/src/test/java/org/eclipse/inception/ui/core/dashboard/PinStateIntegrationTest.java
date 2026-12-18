@@ -26,6 +26,9 @@ import java.io.IOException;
 import java.nio.file.Path;
 
 import org.eclipse.inception.documents.api.RepositoryAutoConfiguration;
+import org.eclipse.inception.preferences.PreferencesServiceImpl;
+import org.eclipse.inception.project.api.ProjectService;
+import org.eclipse.inception.project.config.ProjectServiceAutoConfiguration;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.config.SecurityAutoConfiguration;
 import org.eclipse.inception.security.model.User;
@@ -45,10 +48,6 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
-import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.preferences.PreferencesServiceImpl;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-
 @DataJpaTest( //
         showSql = false, //
         properties = { //
@@ -57,7 +56,7 @@ import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 @EntityScan({ //
         "org.eclipse.inception.model", //
         "org.eclipse.inception.security.model", //
-        "de.tudarmstadt.ukp.inception.preferences.model" })
+        "org.eclipse.inception.preferences.model" })
 @Import({ //
         SecurityAutoConfiguration.class, //
         ProjectServiceAutoConfiguration.class, //

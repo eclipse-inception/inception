@@ -53,6 +53,7 @@ import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.IValidator;
 import org.apache.wicket.validation.ValidationError;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
@@ -60,8 +61,6 @@ import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehav
 import org.eclipse.inception.ui.core.page.ProjectPageBase;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class ProjectDetailPanel
     extends GenericPanel<Project>

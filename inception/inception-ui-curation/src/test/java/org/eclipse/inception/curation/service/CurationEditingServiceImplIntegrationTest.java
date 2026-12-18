@@ -87,6 +87,10 @@ import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.model.SourceDocumentState;
+import org.eclipse.inception.preferences.PreferencesService;
+import org.eclipse.inception.preferences.config.PreferencesServiceAutoConfig;
+import org.eclipse.inception.project.api.ProjectService;
+import org.eclipse.inception.project.config.ProjectServiceAutoConfiguration;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.schema.config.AnnotationSchemaServiceAutoConfiguration;
@@ -113,11 +117,6 @@ import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.preferences.config.PreferencesServiceAutoConfig;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-
 /**
  * Starting curation of a document, as both curation pages do when a document is opened, with real
  * CAS storage, a real database and a real merge: whether the curation CAS exists afterwards, what
@@ -132,7 +131,7 @@ import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 @EntityScan({ //
         "org.eclipse.inception.model", //
         "org.eclipse.inception.security.model", //
-        "de.tudarmstadt.ukp.inception.preferences.model", //
+        "org.eclipse.inception.preferences.model", //
         "org.eclipse.inception.curation.model" })
 @Import({ //
         EventLoggingAutoConfiguration.class, //

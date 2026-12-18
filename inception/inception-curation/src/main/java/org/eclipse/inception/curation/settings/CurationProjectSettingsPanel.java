@@ -39,12 +39,11 @@ import org.eclipse.inception.curation.model.CurationWorkflow;
 import org.eclipse.inception.curation.service.CurationService;
 import org.eclipse.inception.curation.sidebar.CurationSidebarManagerPrefs;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.preferences.PreferencesService;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaForm;
 import org.eclipse.inception.ui.core.settings.ProjectSettingsPanelBase;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class CurationProjectSettingsPanel
     extends ProjectSettingsPanelBase

@@ -28,15 +28,14 @@ import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.preferences.PreferencesService;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.ui.core.dashboard.DashboardMenu;
 import org.eclipse.inception.ui.core.menu.MenuItem;
 import org.eclipse.inception.ui.core.menu.MenuItemRegistry;
 import org.eclipse.inception.ui.core.page.ProjectPageBase;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * Project settings menu page.

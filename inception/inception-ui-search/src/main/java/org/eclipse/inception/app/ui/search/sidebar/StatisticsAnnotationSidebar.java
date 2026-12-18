@@ -55,6 +55,12 @@ import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.search.ExecutionException;
+import org.eclipse.inception.search.Granularities;
+import org.eclipse.inception.search.LayerStatistics;
+import org.eclipse.inception.search.Metrics;
+import org.eclipse.inception.search.SearchService;
+import org.eclipse.inception.search.config.SearchProperties;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.help.DocLink;
@@ -66,13 +72,6 @@ import org.eclipse.inception.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
 import org.eclipse.inception.ui.annotation.sidebar.SidebarContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.search.ExecutionException;
-import de.tudarmstadt.ukp.inception.search.Granularities;
-import de.tudarmstadt.ukp.inception.search.LayerStatistics;
-import de.tudarmstadt.ukp.inception.search.Metrics;
-import de.tudarmstadt.ukp.inception.search.SearchService;
-import de.tudarmstadt.ukp.inception.search.config.SearchProperties;
 
 public class StatisticsAnnotationSidebar
     extends AnnotationSidebar_ImplBase

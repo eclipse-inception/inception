@@ -36,12 +36,12 @@ import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.ProjectState;
 import org.eclipse.inception.model.SourceDocumentState;
+import org.eclipse.inception.project.api.ProjectService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnNotWebApplication;
 import org.springframework.stereotype.Component;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;

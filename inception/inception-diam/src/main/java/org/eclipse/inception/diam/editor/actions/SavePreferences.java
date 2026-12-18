@@ -28,12 +28,11 @@ import org.eclipse.inception.diam.editor.DiamRequest;
 import org.eclipse.inception.diam.editor.config.DiamAutoConfig;
 import org.eclipse.inception.diam.model.ajax.AjaxResponse;
 import org.eclipse.inception.diam.model.ajax.DefaultAjaxResponse;
+import org.eclipse.inception.preferences.ClientSidePreferenceMapValue;
+import org.eclipse.inception.preferences.ClientSiderUserPreferencesProviderRegistry;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.security.UserDao;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.inception.preferences.ClientSidePreferenceMapValue;
-import de.tudarmstadt.ukp.inception.preferences.ClientSiderUserPreferencesProviderRegistry;
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 /**
  * <p>

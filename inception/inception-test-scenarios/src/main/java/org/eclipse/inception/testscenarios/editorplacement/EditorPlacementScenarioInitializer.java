@@ -31,15 +31,14 @@ import java.util.Optional;
 
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectInitializationRequest;
+import org.eclipse.inception.project.api.ProjectInitializer;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.project.initializers.NamedEntityLayerInitializer;
 import org.eclipse.inception.project.initializers.QuickProjectInitializer;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.testscenarios.config.InceptionTestScenariosAutoConfiguration;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * Builds a project with <b>three</b> plain documents and no annotations at all.

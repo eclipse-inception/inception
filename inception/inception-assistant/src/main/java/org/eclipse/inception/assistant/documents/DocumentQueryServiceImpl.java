@@ -67,13 +67,12 @@ import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.documents.event.AfterDocumentCreatedEvent;
 import org.eclipse.inception.documents.event.BeforeDocumentRemovedEvent;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.event.AfterProjectRemovedEvent;
+import org.eclipse.inception.project.api.event.BeforeProjectRemovedEvent;
 import org.eclipse.inception.scheduling.SchedulingService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.event.EventListener;
-
-import de.tudarmstadt.ukp.inception.project.api.event.AfterProjectRemovedEvent;
-import de.tudarmstadt.ukp.inception.project.api.event.BeforeProjectRemovedEvent;
 
 public class DocumentQueryServiceImpl
     implements DocumentQueryService

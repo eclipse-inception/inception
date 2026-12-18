@@ -21,6 +21,7 @@
 package org.eclipse.inception.project.initializers.phi.config;
 
 import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.project.initializers.phi.PhiProjectInitializer;
 import org.eclipse.inception.project.initializers.phi.PhiSpanLayerInitializer;
 import org.eclipse.inception.project.initializers.phi.PhiSpanOpenNlpNerRecommenderInitializer;
@@ -39,8 +40,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 @AutoConfigureAfter({ //
         RecommenderServiceAutoConfiguration.class, //

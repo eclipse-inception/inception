@@ -25,13 +25,12 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+import org.eclipse.inception.preferences.PreferenceKey;
+import org.eclipse.inception.preferences.PreferenceValue;
 import org.eclipse.inception.rendering.coloring.ColoringStrategyType;
 import org.eclipse.inception.rendering.coloring.ReadonlyColoringStrategy;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferenceKey;
-import de.tudarmstadt.ukp.inception.preferences.PreferenceValue;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class AnnotationLayerVisibilityState

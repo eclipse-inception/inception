@@ -26,10 +26,10 @@ import static org.eclipse.inception.ui.annotation.ws.split.DiffModeUserPrefs.Dif
 import java.util.EnumSet;
 import java.util.Set;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import org.eclipse.inception.preferences.PreferenceKey;
+import org.eclipse.inception.preferences.PreferenceValue;
 
-import de.tudarmstadt.ukp.inception.preferences.PreferenceKey;
-import de.tudarmstadt.ukp.inception.preferences.PreferenceValue;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 /**
  * How a user wants diff mode to show the differences in the two editors. There is no UI for this

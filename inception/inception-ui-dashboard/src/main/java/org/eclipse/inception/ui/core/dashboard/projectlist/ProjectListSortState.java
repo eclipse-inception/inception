@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.ui.core.dashboard.projectlist;
 
+import org.eclipse.inception.preferences.PreferenceValue;
+
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferenceValue;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ProjectListSortState

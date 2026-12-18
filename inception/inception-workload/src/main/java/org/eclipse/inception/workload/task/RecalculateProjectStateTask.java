@@ -27,6 +27,7 @@ import static org.eclipse.inception.scheduling.MatchResult.UNQUEUE_EXISTING_AND_
 import java.util.Objects;
 
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.scheduling.DebouncingTask;
 import org.eclipse.inception.scheduling.MatchResult;
 import org.eclipse.inception.scheduling.MatchableTask;
@@ -35,7 +36,6 @@ import org.eclipse.inception.workload.extension.WorkloadManagerExtension;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import jakarta.persistence.NoResultException;
 
 public class RecalculateProjectStateTask

@@ -47,6 +47,7 @@ import org.eclipse.inception.agreement.PerDocumentAgreementResult;
 import org.eclipse.inception.agreement.measures.DefaultAgreementTraits;
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
@@ -54,8 +55,6 @@ import org.eclipse.inception.support.wicket.DefaultRefreshingView;
 import org.eclipse.inception.support.wicket.DescriptionTooltipBehavior;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class PerDocumentAgreementTable
     extends GenericPanel<PerDocumentAgreementResult>

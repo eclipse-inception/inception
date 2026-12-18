@@ -32,9 +32,8 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.api.annotation.page.AnnotationNavigationUserPrefs;
 import org.eclipse.inception.editor.AnnotationEditorRegistry;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.support.lambda.LambdaForm;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 public class AnnotationNavigationUserPrefsPanel
     extends GenericPanel<Project>

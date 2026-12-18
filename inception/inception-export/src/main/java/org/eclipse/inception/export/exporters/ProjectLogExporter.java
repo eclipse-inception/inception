@@ -34,11 +34,10 @@ import org.eclipse.inception.api.export.ProjectImportRequest;
 import org.eclipse.inception.export.config.DocumentImportExportServiceAutoConfiguration;
 import org.eclipse.inception.export.model.ExportedProject;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.support.io.ZipUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * <p>

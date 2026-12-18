@@ -26,11 +26,10 @@ import java.util.Set;
 
 import org.eclipse.inception.model.PermissionLevel;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.testscenarios.config.InceptionTestScenariosAutoConfiguration;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * The only place that creates the {@link ScenarioAccount scenario accounts}.

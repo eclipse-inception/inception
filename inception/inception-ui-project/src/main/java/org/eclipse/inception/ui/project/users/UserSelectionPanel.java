@@ -40,6 +40,7 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.ProjectUserPermissions;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.Realm;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
@@ -52,8 +53,6 @@ import org.wicketstuff.jquery.core.Options;
 import org.wicketstuff.kendo.ui.KendoDataSource;
 import org.wicketstuff.kendo.ui.form.multiselect.lazy.MultiSelect;
 import org.wicketstuff.kendo.ui.renderer.ChoiceRenderer;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 class UserSelectionPanel
     extends ListPanel_ImplBase

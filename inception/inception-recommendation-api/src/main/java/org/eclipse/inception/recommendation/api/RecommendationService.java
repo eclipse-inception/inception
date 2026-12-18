@@ -32,6 +32,7 @@ import org.apache.uima.cas.text.AnnotationFS;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.preferences.PreferenceKey;
 import org.eclipse.inception.recommendation.api.model.AnnotationSuggestion;
 import org.eclipse.inception.recommendation.api.model.EvaluatedRecommender;
 import org.eclipse.inception.recommendation.api.model.LearningRecordChangeLocation;
@@ -50,8 +51,6 @@ import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.logging.LogMessageGroup;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferenceKey;
 
 /**
  * The main contact point of the Recommendation module. This interface can be injected in the Wicket

@@ -30,6 +30,8 @@ import java.util.Optional;
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.request.resource.ResourceReference;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectInitializationRequest;
+import org.eclipse.inception.project.api.ProjectInitializer;
 import org.eclipse.inception.project.initializers.DependencyLayerInitializer;
 import org.eclipse.inception.project.initializers.LemmaLayerInitializer;
 import org.eclipse.inception.project.initializers.MorphologicalFeaturesLayerInitializer;
@@ -40,9 +42,6 @@ import org.eclipse.inception.project.initializers.TokenLayerInitializer;
 import org.eclipse.inception.project.initializers.config.ProjectInitializersAutoConfiguration;
 import org.eclipse.inception.support.wicket.resource.Strings;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
 
 /**
  * <p>

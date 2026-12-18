@@ -27,12 +27,11 @@ import java.util.List;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.Tag;
 import org.eclipse.inception.model.TagSet;
+import org.eclipse.inception.project.api.ProjectInitializer;
 import org.eclipse.inception.project.initializers.TagSetInitializer;
 import org.eclipse.inception.project.initializers.sentencelabeling.config.InceptionSentenceLabelingProjectInitializersAutoConfiguration;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.beans.factory.annotation.Autowired;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
 
 /**
  * <p>

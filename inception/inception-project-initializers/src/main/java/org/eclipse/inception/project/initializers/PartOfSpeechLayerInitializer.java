@@ -33,6 +33,8 @@ import org.apache.wicket.request.resource.ResourceReference;
 import org.eclipse.inception.annotation.layer.LayerFactory;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectInitializationRequest;
+import org.eclipse.inception.project.api.ProjectInitializer;
 import org.eclipse.inception.project.initializers.config.ProjectInitializersAutoConfiguration;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.wicket.resource.Strings;
@@ -40,8 +42,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import de.tudarmstadt.ukp.dkpro.core.api.lexmorph.type.pos.POS;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
 
 /**
  * <p>

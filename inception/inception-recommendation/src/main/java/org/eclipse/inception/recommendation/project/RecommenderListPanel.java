@@ -35,6 +35,7 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.recommendation.api.RecommendationService;
 import org.eclipse.inception.recommendation.api.model.Recommender;
 import org.eclipse.inception.recommendation.api.model.RecommenderGeneralSettings;
@@ -43,8 +44,6 @@ import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehav
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.wicket.ListPanel_ImplBase;
 import org.eclipse.inception.support.wicket.OverviewListChoice;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 public class RecommenderListPanel
     extends ListPanel_ImplBase

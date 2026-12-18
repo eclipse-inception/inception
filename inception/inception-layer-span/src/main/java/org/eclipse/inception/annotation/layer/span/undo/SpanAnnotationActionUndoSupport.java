@@ -25,10 +25,9 @@ import org.eclipse.inception.annotation.layer.span.api.event.SpanCreatedEvent;
 import org.eclipse.inception.annotation.layer.span.api.event.SpanDeletedEvent;
 import org.eclipse.inception.annotation.layer.span.api.event.SpanEvent;
 import org.eclipse.inception.annotation.layer.span.config.SpanLayerAutoConfiguration;
+import org.eclipse.inception.ui.annotation.actionbar.undo.actions.UndoableAnnotationAction;
+import org.eclipse.inception.ui.annotation.actionbar.undo.actions.UndoableAnnotationActionSupport;
 import org.springframework.context.ApplicationEvent;
-
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.actions.UndoableAnnotationAction;
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.actions.UndoableAnnotationActionSupport;
 
 /**
  * <p>

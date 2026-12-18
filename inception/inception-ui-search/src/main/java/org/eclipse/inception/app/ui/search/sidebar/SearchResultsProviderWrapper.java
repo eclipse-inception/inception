@@ -26,10 +26,9 @@ import java.util.List;
 
 import org.apache.wicket.markup.repeater.data.IDataProvider;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.search.ResultsGroup;
+import org.eclipse.inception.search.SearchResult;
 import org.eclipse.inception.security.model.User;
-
-import de.tudarmstadt.ukp.inception.search.ResultsGroup;
-import de.tudarmstadt.ukp.inception.search.SearchResult;
 
 public class SearchResultsProviderWrapper
     implements IDataProvider<ResultsGroup>

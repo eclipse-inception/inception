@@ -24,10 +24,9 @@ import org.eclipse.inception.annotation.layer.document.api.event.DocumentMetadat
 import org.eclipse.inception.annotation.layer.document.api.event.DocumentMetadataDeletedEvent;
 import org.eclipse.inception.annotation.layer.document.api.event.DocumentMetadataEvent;
 import org.eclipse.inception.annotation.layer.document.config.DocumentMetadataLayerSupportAutoConfiguration;
+import org.eclipse.inception.ui.annotation.actionbar.undo.actions.UndoableAnnotationAction;
+import org.eclipse.inception.ui.annotation.actionbar.undo.actions.UndoableAnnotationActionSupport;
 import org.springframework.context.ApplicationEvent;
-
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.actions.UndoableAnnotationAction;
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.actions.UndoableAnnotationActionSupport;
 
 /**
  * <p>

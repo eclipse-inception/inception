@@ -28,7 +28,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import de.tudarmstadt.ukp.inception.search.ResultsGroup;
+import org.eclipse.inception.search.ResultsGroup;
 
 public class SearchResultsPagesCache
     implements Serializable

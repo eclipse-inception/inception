@@ -35,13 +35,12 @@ import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.search.ExecutionException;
+import org.eclipse.inception.search.ResultsGroup;
+import org.eclipse.inception.search.SearchService;
 import org.eclipse.inception.security.model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.search.ExecutionException;
-import de.tudarmstadt.ukp.inception.search.ResultsGroup;
-import de.tudarmstadt.ukp.inception.search.SearchService;
 
 public class SearchResultsProvider
     implements IDataProvider<ResultsGroup>

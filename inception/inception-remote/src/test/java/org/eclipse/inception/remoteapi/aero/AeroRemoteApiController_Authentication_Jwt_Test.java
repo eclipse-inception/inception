@@ -36,6 +36,8 @@ import java.util.Date;
 
 import org.apache.commons.lang3.RandomStringUtils;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
+import org.eclipse.inception.search.config.SearchServiceAutoConfiguration;
 import org.eclipse.inception.security.Realm;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
@@ -65,8 +67,6 @@ import org.springframework.test.context.DynamicPropertySource;
 
 import com.giffing.wicket.spring.boot.starter.WicketAutoConfiguration;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.search.config.SearchServiceAutoConfiguration;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 

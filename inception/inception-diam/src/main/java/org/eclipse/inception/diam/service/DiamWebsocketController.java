@@ -20,18 +20,18 @@
  */
 package org.eclipse.inception.diam.service;
 
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_DOCUMENT;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_PROJECT;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_USER;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_DOCUMENT;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_PROJECT;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_USER;
 import static java.lang.Integer.MAX_VALUE;
 import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 import static org.eclipse.inception.support.json.JSONUtil.fromJsonString;
 import static org.eclipse.inception.support.json.JSONUtil.toJsonString;
 import static org.eclipse.inception.support.logging.Logging.KEY_REPOSITORY_PATH;
 import static org.eclipse.inception.support.logging.Logging.KEY_USERNAME;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.PARAM_DOCUMENT;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.PARAM_PROJECT;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.PARAM_USER;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_DOCUMENT;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_PROJECT;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_USER;
 import static org.springframework.messaging.simp.SimpMessageType.MESSAGE;
 
 import java.io.IOException;
@@ -55,6 +55,7 @@ import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Mode;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.recommendation.api.event.TransientAnnotationStateChangedEvent;
 import org.eclipse.inception.rendering.pipeline.RenderingPipeline;
 import org.eclipse.inception.rendering.request.RenderRequest;
@@ -83,7 +84,6 @@ import com.flipkart.zjsonpatch.Jackson3JsonDiff;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.github.benmanes.caffeine.cache.LoadingCache;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import jakarta.persistence.NoResultException;
 import jakarta.servlet.ServletContext;
 import tools.jackson.databind.JsonNode;

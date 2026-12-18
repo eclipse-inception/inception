@@ -32,13 +32,12 @@ import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.eclipse.inception.support.uima.Range;
-
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.PostAction;
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.PostActionScrollToAndHighlight;
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.PostActionScrollToAndSelect;
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.actions.AnnotationAction_ImplBase;
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.actions.RedoableAnnotationAction;
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.actions.UndoableAnnotationAction;
+import org.eclipse.inception.ui.annotation.actionbar.undo.PostAction;
+import org.eclipse.inception.ui.annotation.actionbar.undo.PostActionScrollToAndHighlight;
+import org.eclipse.inception.ui.annotation.actionbar.undo.PostActionScrollToAndSelect;
+import org.eclipse.inception.ui.annotation.actionbar.undo.actions.AnnotationAction_ImplBase;
+import org.eclipse.inception.ui.annotation.actionbar.undo.actions.RedoableAnnotationAction;
+import org.eclipse.inception.ui.annotation.actionbar.undo.actions.UndoableAnnotationAction;
 
 public class CreateSpanAnnotationAction
     extends AnnotationAction_ImplBase

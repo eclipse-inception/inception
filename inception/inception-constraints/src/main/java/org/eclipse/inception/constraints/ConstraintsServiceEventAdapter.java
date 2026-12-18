@@ -21,11 +21,10 @@
 package org.eclipse.inception.constraints;
 
 import org.eclipse.inception.model.ConstraintSet;
+import org.eclipse.inception.project.api.event.BeforeProjectRemovedEvent;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
-
-import de.tudarmstadt.ukp.inception.project.api.event.BeforeProjectRemovedEvent;
 
 @Component
 public class ConstraintsServiceEventAdapter

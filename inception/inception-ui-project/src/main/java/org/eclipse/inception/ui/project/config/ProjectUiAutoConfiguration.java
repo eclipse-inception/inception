@@ -20,13 +20,12 @@
  */
 package org.eclipse.inception.ui.project.config;
 
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.ui.project.ProjectPageMenuItem;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 @ConditionalOnWebApplication
 @Configuration

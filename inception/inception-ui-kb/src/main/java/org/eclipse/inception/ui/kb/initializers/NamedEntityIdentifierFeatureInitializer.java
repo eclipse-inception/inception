@@ -32,6 +32,7 @@ import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.request.resource.ResourceReference;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectInitializer;
 import org.eclipse.inception.project.initializers.LayerInitializer;
 import org.eclipse.inception.project.initializers.NamedEntityLayerInitializer;
 import org.eclipse.inception.project.initializers.TokenLayerInitializer;
@@ -41,7 +42,6 @@ import org.eclipse.inception.ui.kb.config.KnowledgeBaseServiceUIAutoConfiguratio
 import org.springframework.beans.factory.annotation.Autowired;
 
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
 
 /**
  * Adds the {@code identifier} feature provided since DKPro Core 1.9.0 as a concept feature.

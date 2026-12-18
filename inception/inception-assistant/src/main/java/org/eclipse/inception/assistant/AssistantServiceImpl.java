@@ -56,6 +56,11 @@ import org.eclipse.inception.assistant.model.MTextMessage;
 import org.eclipse.inception.assistant.retriever.RetrieverExtensionPoint;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.preferences.ClientSidePreferenceKey;
+import org.eclipse.inception.preferences.ClientSidePreferenceMapValue;
+import org.eclipse.inception.preferences.ClientSideUserPreferencesProvider;
+import org.eclipse.inception.project.api.event.AfterProjectRemovedEvent;
+import org.eclipse.inception.project.api.event.BeforeProjectRemovedEvent;
 import org.eclipse.inception.recommendation.imls.llm.ToolLibraryExtensionPoint;
 import org.eclipse.inception.recommendation.imls.llm.client.LlmChatClient;
 import org.eclipse.inception.recommendation.imls.llm.client.LlmChatClientExtensionPoint;
@@ -78,12 +83,6 @@ import org.springframework.security.core.session.SessionRegistry;
 import com.knuddels.jtokkit.api.Encoding;
 import com.knuddels.jtokkit.api.EncodingRegistry;
 import com.networknt.schema.Schema;
-
-import de.tudarmstadt.ukp.inception.preferences.ClientSidePreferenceKey;
-import de.tudarmstadt.ukp.inception.preferences.ClientSidePreferenceMapValue;
-import de.tudarmstadt.ukp.inception.preferences.ClientSideUserPreferencesProvider;
-import de.tudarmstadt.ukp.inception.project.api.event.AfterProjectRemovedEvent;
-import de.tudarmstadt.ukp.inception.project.api.event.BeforeProjectRemovedEvent;
 
 public class AssistantServiceImpl
     implements AssistantService, ClientSideUserPreferencesProvider

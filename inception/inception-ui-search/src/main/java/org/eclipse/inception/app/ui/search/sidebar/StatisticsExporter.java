@@ -20,9 +20,9 @@
  */
 package org.eclipse.inception.app.ui.search.sidebar;
 
-import static de.tudarmstadt.ukp.inception.search.Metrics.DOC_COUNT;
 import static org.apache.commons.csv.CSVFormat.EXCEL;
 import static org.apache.commons.csv.CSVFormat.MONGODB_TSV;
+import static org.eclipse.inception.search.Metrics.DOC_COUNT;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -37,10 +37,9 @@ import org.apache.commons.collections4.ListUtils;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
 import org.eclipse.inception.app.ui.search.Formats;
-
-import de.tudarmstadt.ukp.inception.search.ExecutionException;
-import de.tudarmstadt.ukp.inception.search.LayerStatistics;
-import de.tudarmstadt.ukp.inception.search.Metrics;
+import org.eclipse.inception.search.ExecutionException;
+import org.eclipse.inception.search.LayerStatistics;
+import org.eclipse.inception.search.Metrics;
 
 public class StatisticsExporter
 {

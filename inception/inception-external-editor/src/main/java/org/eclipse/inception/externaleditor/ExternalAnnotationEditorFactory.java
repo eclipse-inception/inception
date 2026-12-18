@@ -28,6 +28,10 @@ import org.eclipse.inception.api.casstorage.CasProvider;
 import org.eclipse.inception.editor.AnnotationEditorBase;
 import org.eclipse.inception.editor.AnnotationEditorFactoryImplBase;
 import org.eclipse.inception.externaleditor.config.ExternalEditorPluginDescripion;
+import org.eclipse.inception.preferences.ClientSidePreferenceKey;
+import org.eclipse.inception.preferences.ClientSidePreferenceMapValue;
+import org.eclipse.inception.preferences.ClientSideUserPreferencesProvider;
+import org.eclipse.inception.preferences.PreferenceValue;
 import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
@@ -38,11 +42,6 @@ import org.eclipse.inception.support.xml.sanitizer.PolicyCollection;
 import org.eclipse.inception.support.xml.sanitizer.PolicyCollectionIOUtils;
 
 import com.networknt.schema.Schema;
-
-import de.tudarmstadt.ukp.inception.preferences.ClientSidePreferenceKey;
-import de.tudarmstadt.ukp.inception.preferences.ClientSidePreferenceMapValue;
-import de.tudarmstadt.ukp.inception.preferences.ClientSideUserPreferencesProvider;
-import de.tudarmstadt.ukp.inception.preferences.PreferenceValue;
 
 public class ExternalAnnotationEditorFactory
     extends AnnotationEditorFactoryImplBase

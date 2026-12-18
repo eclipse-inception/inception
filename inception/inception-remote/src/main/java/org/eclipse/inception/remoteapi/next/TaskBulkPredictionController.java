@@ -36,6 +36,7 @@ import java.util.stream.Collectors;
 
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.processing.recommender.BulkPredictionTask;
 import org.eclipse.inception.recommendation.api.RecommendationService;
 import org.eclipse.inception.recommendation.api.model.Recommender;
 import org.eclipse.inception.remoteapi.AnnotationDocumentStateUtils;
@@ -56,7 +57,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import de.tudarmstadt.ukp.inception.processing.recommender.BulkPredictionTask;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -187,7 +187,7 @@ public class TaskBulkPredictionController
             // annotated based on the training data from the finished documents...
             //
             // see
-            // de.tudarmstadt.ukp.inception.processing.recommender.BulkRecommenderPanel.listRecommenders()
+            // org.eclipse.inception.processing.recommender.BulkRecommenderPanel.listRecommenders()
             throw new IllegalArgumentException("Recommender [" + aRecommender.getName()
                     + "] requires training and cannot be triggered in this way");
         }

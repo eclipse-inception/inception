@@ -22,10 +22,9 @@ package org.eclipse.inception.log.adapter;
 
 import java.io.IOException;
 
+import org.eclipse.inception.project.api.event.AfterProjectCreatedEvent;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.springframework.stereotype.Component;
-
-import de.tudarmstadt.ukp.inception.project.api.event.AfterProjectCreatedEvent;
 
 @Component
 public class AfterProjectCreatedEventAdapter

@@ -20,9 +20,6 @@
  */
 package org.eclipse.inception.documents.exporters;
 
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.DOCUMENT_FOLDER;
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.PROJECT_FOLDER;
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.SOURCE_FOLDER;
 import static java.lang.System.currentTimeMillis;
 import static java.nio.file.Files.createDirectories;
 import static java.nio.file.Files.newInputStream;
@@ -30,6 +27,9 @@ import static java.util.function.Function.identity;
 import static java.util.stream.Collectors.toMap;
 import static org.apache.commons.io.IOUtils.closeQuietly;
 import static org.apache.commons.lang3.time.DurationFormatUtils.formatDurationWords;
+import static org.eclipse.inception.project.api.ProjectService.DOCUMENT_FOLDER;
+import static org.eclipse.inception.project.api.ProjectService.PROJECT_FOLDER;
+import static org.eclipse.inception.project.api.ProjectService.SOURCE_FOLDER;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -56,11 +56,10 @@ import org.eclipse.inception.export.model.ExportedProject;
 import org.eclipse.inception.export.model.ExportedSourceDocument;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * <p>

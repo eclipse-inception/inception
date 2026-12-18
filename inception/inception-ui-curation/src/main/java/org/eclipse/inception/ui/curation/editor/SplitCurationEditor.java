@@ -42,6 +42,7 @@ import org.eclipse.inception.brat.annotation.BratSentenceOrientedAnnotationEdito
 import org.eclipse.inception.editor.AnnotationEditorBase;
 import org.eclipse.inception.editor.AnnotationEditorRegistry;
 import org.eclipse.inception.editor.ContextMenuLookup;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
@@ -53,8 +54,6 @@ import org.eclipse.inception.ui.curation.component.AnnotatorsPanel;
 import org.eclipse.inception.ui.curation.component.model.AnnotatorSegmentState;
 import org.apache.wicket.markup.head.IHeaderResponse;
 import org.wicketstuff.jquery.core.Options;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 /**
  * Editor showing the curation document and the annotators' documents in a split pane.

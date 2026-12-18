@@ -21,12 +21,11 @@
 package org.eclipse.inception.brat.preferences;
 
 import org.eclipse.inception.api.annotation.preferences.AnnotationEditorDefaultPreferencesProperties;
+import org.eclipse.inception.preferences.PreferenceKey;
+import org.eclipse.inception.preferences.PreferenceValue;
 import org.eclipse.inception.support.spring.ApplicationContextProvider;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferenceKey;
-import de.tudarmstadt.ukp.inception.preferences.PreferenceValue;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class BratAnnotationEditorManagerPrefs

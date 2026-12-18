@@ -22,9 +22,8 @@ package org.eclipse.inception.documents.cli;
 
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.log.api.EventRepository;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.support.logging.BaseLoggers;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class StateUpdatedFieldsMigration
 {

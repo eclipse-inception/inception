@@ -56,14 +56,13 @@ import org.eclipse.inception.bootstrap.BootstrapModalDialog;
 import org.eclipse.inception.curation.model.CurationWorkflow;
 import org.eclipse.inception.curation.settings.MergeStrategyPanel;
 import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.AjaxCallback;
 import org.eclipse.inception.support.lambda.AjaxFormCallback;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class MergeDialog
     extends BootstrapModalDialog

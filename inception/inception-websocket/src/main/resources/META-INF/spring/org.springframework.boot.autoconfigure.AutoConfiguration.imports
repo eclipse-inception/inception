@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.websocket.config.WebsocketSecurityConfig
+org.eclipse.inception.websocket.config.WebsocketSecurityConfig

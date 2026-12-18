@@ -20,9 +20,9 @@
  */
 package org.eclipse.inception.ui.core.dashboard.projectlist;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import org.eclipse.inception.preferences.PreferenceValue;
 
-import de.tudarmstadt.ukp.inception.preferences.PreferenceValue;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ProjectInitializationState

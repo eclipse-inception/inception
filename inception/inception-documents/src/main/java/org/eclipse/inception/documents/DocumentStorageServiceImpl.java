@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.documents;
 
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.DOCUMENT_FOLDER;
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.PROJECT_FOLDER;
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.SOURCE_FOLDER;
 import static java.nio.file.Files.createDirectories;
 import static org.apache.commons.io.IOUtils.copyLarge;
+import static org.eclipse.inception.project.api.ProjectService.DOCUMENT_FOLDER;
+import static org.eclipse.inception.project.api.ProjectService.PROJECT_FOLDER;
+import static org.eclipse.inception.project.api.ProjectService.SOURCE_FOLDER;
 
 import java.io.File;
 import java.io.FileInputStream;

@@ -47,6 +47,9 @@ import java.util.function.Predicate;
 
 import org.apache.commons.lang3.Validate;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
+import org.eclipse.inception.project.api.event.AfterProjectRemovedEvent;
+import org.eclipse.inception.project.api.event.BeforeProjectRemovedEvent;
 import org.eclipse.inception.scheduling.config.SchedulingProperties;
 import org.eclipse.inception.scheduling.config.SchedulingServiceAutoConfiguration;
 import org.eclipse.inception.security.model.User;
@@ -61,10 +64,6 @@ import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.core.session.SessionDestroyedEvent;
 import org.springframework.security.core.session.SessionRegistry;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.project.api.event.AfterProjectRemovedEvent;
-import de.tudarmstadt.ukp.inception.project.api.event.BeforeProjectRemovedEvent;
 
 /**
  * <p>

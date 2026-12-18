@@ -29,14 +29,13 @@ import java.util.stream.Collectors;
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.request.resource.ResourceReference;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectInitializer;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.project.initializers.QuickProjectInitializer;
 import org.eclipse.inception.project.initializers.config.ProjectInitializersAutoConfiguration;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * <p>

@@ -25,10 +25,10 @@ import static java.util.Collections.unmodifiableSet;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import org.eclipse.inception.preferences.PreferenceKey;
+import org.eclipse.inception.preferences.PreferenceValue;
 
-import de.tudarmstadt.ukp.inception.preferences.PreferenceKey;
-import de.tudarmstadt.ukp.inception.preferences.PreferenceValue;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 /**
  * Per-user, per-project curation settings. Stored as JSON traits via the preferences subsystem,

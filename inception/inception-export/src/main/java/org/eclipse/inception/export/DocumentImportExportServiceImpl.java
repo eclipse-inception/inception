@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.export;
 
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.withProjectLogger;
 import static java.nio.file.Files.createTempDirectory;
 import static java.util.Arrays.asList;
 import static java.util.Collections.unmodifiableList;
@@ -32,6 +31,7 @@ import static org.apache.uima.util.CasCreationUtils.mergeTypeSystems;
 import static org.eclipse.inception.api.casstorage.CasAccessMode.EXCLUSIVE_WRITE_ACCESS;
 import static org.eclipse.inception.api.casstorage.CasAccessMode.UNMANAGED_ACCESS;
 import static org.eclipse.inception.api.format.FormatSupport.addOrUpdateDocumentMetadata;
+import static org.eclipse.inception.project.api.ProjectService.withProjectLogger;
 import static org.eclipse.inception.support.WebAnnoConst.INITIAL_CAS_PSEUDO_USER;
 import static org.eclipse.inception.support.uima.WebAnnoCasUtil.exists;
 import static org.eclipse.inception.support.uima.WebAnnoCasUtil.getRealCas;

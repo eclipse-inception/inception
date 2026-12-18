@@ -37,6 +37,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.apache.commons.lang3.tuple.Pair;
 import org.eclipse.inception.documents.event.AnnotationStateChangeEvent;
 import org.eclipse.inception.documents.event.DocumentStateChangedEvent;
+import org.eclipse.inception.project.api.event.ProjectStateChangedEvent;
 import org.eclipse.inception.remoteapi.config.RemoteApiAutoConfiguration;
 import org.eclipse.inception.remoteapi.webhooks.json.AnnotationStateChangeMessage;
 import org.eclipse.inception.remoteapi.webhooks.json.DocumentStateChangeMessage;
@@ -50,8 +51,6 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.core.annotation.AnnotationAwareOrderComparator;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.transaction.event.TransactionalEventListener;
-
-import de.tudarmstadt.ukp.inception.project.api.event.ProjectStateChangedEvent;
 
 /**
  * <p>

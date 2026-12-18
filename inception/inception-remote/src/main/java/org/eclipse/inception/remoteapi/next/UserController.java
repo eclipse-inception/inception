@@ -31,6 +31,7 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 import java.lang.invoke.MethodHandles;
 import java.util.List;
 
+import org.eclipse.inception.project.api.ProjectAccess;
 import org.eclipse.inception.remoteapi.Controller_ImplBase;
 import org.eclipse.inception.remoteapi.aero.model.RMessageLevel;
 import org.eclipse.inception.remoteapi.aero.model.RResponse;
@@ -49,7 +50,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectAccess;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;

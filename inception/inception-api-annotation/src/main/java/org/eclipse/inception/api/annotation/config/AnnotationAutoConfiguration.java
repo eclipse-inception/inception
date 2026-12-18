@@ -37,6 +37,7 @@ import org.eclipse.inception.api.annotation.rendering.PreRenderer;
 import org.eclipse.inception.api.annotation.rendering.PreRendererImpl;
 import org.eclipse.inception.api.annotation.rendering.RenderNotificationRenderStep;
 import org.eclipse.inception.documents.api.RepositoryProperties;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.rendering.coloring.ColoringService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.config.AnnotationSchemaProperties;
@@ -47,8 +48,6 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 @Configuration
 @EnableConfigurationProperties({ //

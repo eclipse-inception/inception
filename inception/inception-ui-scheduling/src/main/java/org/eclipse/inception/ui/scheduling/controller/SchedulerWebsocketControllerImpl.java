@@ -20,7 +20,7 @@
  */
 package org.eclipse.inception.ui.scheduling.controller;
 
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_PROJECT;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.PARAM_PROJECT;
 
 import java.security.Principal;
 import java.util.List;

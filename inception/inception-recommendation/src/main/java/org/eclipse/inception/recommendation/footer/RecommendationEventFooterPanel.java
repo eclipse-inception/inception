@@ -20,13 +20,13 @@
  */
 package org.eclipse.inception.recommendation.footer;
 
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_PROJECT;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_USER;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.TOPIC_RECOMMENDER;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 import static java.lang.String.format;
 import static java.util.Collections.emptyMap;
 import static org.eclipse.inception.security.WicketSecurityUtils.getCsrfTokenFromSession;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_PROJECT;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_USER;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.TOPIC_RECOMMENDER;
+import static org.eclipse.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 
 import java.lang.invoke.MethodHandles;
 import java.util.Map;

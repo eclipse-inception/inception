@@ -20,6 +20,7 @@
  */
 package org.eclipse.inception.ui.scheduling.config;
 
+import org.eclipse.inception.project.api.ProjectAccess;
 import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.scheduling.controller.SchedulerController;
 import org.eclipse.inception.security.UserDao;
@@ -29,8 +30,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectAccess;
 
 @ConditionalOnWebApplication
 @Configuration

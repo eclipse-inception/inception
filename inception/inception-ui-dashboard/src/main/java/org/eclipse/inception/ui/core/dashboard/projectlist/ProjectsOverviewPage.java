@@ -92,6 +92,10 @@ import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.PermissionLevel;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.ProjectUserPermissions;
+import org.eclipse.inception.preferences.PreferenceKey;
+import org.eclipse.inception.preferences.PreferencesService;
+import org.eclipse.inception.project.api.ProjectAccess;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.project.export.ProjectExportService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
@@ -118,10 +122,6 @@ import org.wicketstuff.event.annotation.OnEvent;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.behavior.CssClassNameAppender;
 import de.agilecoders.wicket.core.markup.html.bootstrap.navigation.ajax.BootstrapAjaxPagingNavigator;
-import de.tudarmstadt.ukp.inception.preferences.PreferenceKey;
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.project.api.ProjectAccess;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 @MountPath(value = "/")
 public class ProjectsOverviewPage

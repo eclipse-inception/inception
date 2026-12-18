@@ -53,10 +53,9 @@ import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.security.model.User;
 import org.slf4j.Logger;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 /**
  * <p>

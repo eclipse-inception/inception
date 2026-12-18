@@ -23,11 +23,11 @@ package org.eclipse.inception.ui.core.dashboard.settings;
 import static org.eclipse.inception.model.PermissionLevel.MANAGER;
 
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.ui.core.menu.ProjectMenuItem;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import wicket.contrib.input.events.key.KeyType;
 
 public abstract class ProjectSettingsMenuItemBase

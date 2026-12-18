@@ -46,6 +46,7 @@ import org.eclipse.inception.log.api.EventRepository;
 import org.eclipse.inception.log.api.EventRepository.DocumentStateSnapshot;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocumentState;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.workload.api.ProgressMetric;
@@ -57,7 +58,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import jakarta.servlet.ServletContext;
 
 @ConditionalOnWebApplication

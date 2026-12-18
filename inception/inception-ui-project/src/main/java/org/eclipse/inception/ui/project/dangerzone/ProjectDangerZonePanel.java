@@ -35,12 +35,11 @@ import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.bootstrap.dialog.ChallengeResponseDialog;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.ui.core.page.ProjectPageBase;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class ProjectDangerZonePanel
     extends Panel

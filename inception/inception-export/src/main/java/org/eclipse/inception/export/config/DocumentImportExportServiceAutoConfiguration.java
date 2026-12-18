@@ -32,13 +32,12 @@ import org.eclipse.inception.export.exporters.ProjectLogExporter;
 import org.eclipse.inception.export.exporters.ProjectMetaInfExporter;
 import org.eclipse.inception.export.exporters.ProjectSettingsExporter;
 import org.eclipse.inception.io.xmi.XmiFormatSupport;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 @Configuration
 // @EnableConfigurationProperties({ DocumentImportExportServicePropertiesImpl.class })

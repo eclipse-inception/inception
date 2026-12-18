@@ -32,14 +32,13 @@ import org.apache.wicket.request.cycle.RequestCycle;
 import org.eclipse.inception.api.annotation.actionbar.ActionBarContext;
 import org.eclipse.inception.api.annotation.actionbar.ActionBarExtension;
 import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.workload.dynamic.DynamicWorkloadExtension;
 import org.eclipse.inception.workload.dynamic.config.DynamicWorkloadManagerAutoConfiguration;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * This is only enabled for annotators of a project with the dynamic workload enabled. Upon entering

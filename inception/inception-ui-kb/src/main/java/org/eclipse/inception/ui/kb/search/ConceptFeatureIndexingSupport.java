@@ -30,10 +30,9 @@ import org.eclipse.inception.kb.graph.KBHandle;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.schema.api.feature.FeatureSupport;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
+import org.eclipse.inception.search.FeatureIndexingSupport;
 import org.eclipse.inception.ui.kb.config.KnowledgeBaseServiceUIAutoConfiguration;
 import org.springframework.beans.factory.annotation.Autowired;
-
-import de.tudarmstadt.ukp.inception.search.FeatureIndexingSupport;
 
 /**
  * <p>

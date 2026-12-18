@@ -8,7 +8,7 @@
 
   <Loggers>
 <!--     <Logger name="mtas" level="INFO"/> -->
-<!--     <Logger name="de.tudarmstadt.ukp.inception.search" level="TRACE"/> -->
+<!--     <Logger name="org.eclipse.inception.search" level="TRACE"/> -->
 <!--     <Logger name="de.tudarmstadt.ukp.clarin.webanno.api.dao.DocumentServiceImpl" level="INFO"/> -->
 <!-- 		<logger name="de.tudarmstadt.ukp.clarin.webanno.api.dao.CasStorageServiceImpl" level="INFO"/> -->
 <!-- 		<Logger name="de.tudarmstadt.ukp.clarin.webanno.api.dao.casstorage.CasStorageSession" level="INFO"/> -->

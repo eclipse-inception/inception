@@ -20,9 +20,9 @@
  */
 package org.eclipse.inception.assistant.sidebar;
 
-import static de.tudarmstadt.ukp.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 import static java.lang.String.format;
 import static org.eclipse.inception.security.WicketSecurityUtils.getCsrfTokenFromSession;
+import static org.eclipse.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 
 import java.lang.invoke.MethodHandles;
 import java.util.Map;

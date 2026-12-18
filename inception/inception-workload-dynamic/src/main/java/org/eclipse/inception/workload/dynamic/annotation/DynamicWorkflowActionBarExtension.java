@@ -27,14 +27,13 @@ import static org.eclipse.inception.workload.dynamic.DynamicWorkloadExtension.DY
 import org.apache.wicket.markup.html.panel.Panel;
 import org.eclipse.inception.api.annotation.actionbar.ActionBarContext;
 import org.eclipse.inception.api.annotation.actionbar.ActionBarExtension;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.workload.dynamic.config.DynamicWorkloadManagerAutoConfiguration;
 import org.eclipse.inception.workload.extension.WorkloadManagerExtension;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * <p>

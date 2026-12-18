@@ -30,11 +30,11 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.ui.annotation.editor.DocumentEditorPanel;
 
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import jakarta.persistence.NoResultException;
 
 public class ReferenceDocumentNavigator

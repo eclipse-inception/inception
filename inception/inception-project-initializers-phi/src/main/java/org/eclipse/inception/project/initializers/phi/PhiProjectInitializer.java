@@ -36,16 +36,15 @@ import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.io.jsoncas.UimaJsonCasFormatSupport;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.preferences.PreferencesService;
+import org.eclipse.inception.project.api.ProjectInitializationRequest;
+import org.eclipse.inception.project.api.ProjectInitializer;
 import org.eclipse.inception.project.initializers.QuickProjectInitializer;
 import org.eclipse.inception.project.initializers.phi.config.InceptionPhiProjectInitializersAutoConfiguration;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.wicket.resource.Strings;
 import org.springframework.context.ApplicationContext;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
 
 /**
  * <p>

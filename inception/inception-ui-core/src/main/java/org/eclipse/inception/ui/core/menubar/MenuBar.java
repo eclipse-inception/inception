@@ -46,6 +46,7 @@ import org.apache.wicket.resource.FileSystemResourceReference;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.model.PermissionLevel;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.SettingsUtil;
@@ -57,8 +58,6 @@ import org.eclipse.inception.ui.core.logout.LogoutPanel;
 import org.eclipse.inception.ui.core.page.ProjectContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class MenuBar
     extends Panel

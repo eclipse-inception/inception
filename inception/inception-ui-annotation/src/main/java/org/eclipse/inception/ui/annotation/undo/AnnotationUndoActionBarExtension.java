@@ -24,10 +24,9 @@ import org.apache.wicket.markup.html.panel.Panel;
 import org.eclipse.inception.api.annotation.actionbar.ActionBarContext;
 import org.eclipse.inception.api.annotation.actionbar.ActionBarExtension;
 import org.eclipse.inception.ui.annotation.AnnotationPage;
+import org.eclipse.inception.ui.annotation.actionbar.undo.UndoPanel;
 import org.eclipse.inception.ui.annotation.config.AnnotationUIAutoConfiguration;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.UndoPanel;
 
 /**
  * <p>

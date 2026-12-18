@@ -20,15 +20,16 @@
  */
 package org.eclipse.inception.project.export.config;
 
-import static de.tudarmstadt.ukp.inception.websocket.config.MessageExpressionAuthorizationManager.expression;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_PROJECT;
 import static org.eclipse.inception.ui.core.page.ProjectPageBase.NS_PROJECT;
+import static org.eclipse.inception.websocket.config.MessageExpressionAuthorizationManager.expression;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.PARAM_PROJECT;
 
 import java.lang.invoke.MethodHandles;
 import java.util.List;
 
 import org.eclipse.inception.api.export.ProjectExporter;
 import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.project.export.ProjectExportExtension;
 import org.eclipse.inception.project.export.ProjectExportExtensionPoint;
 import org.eclipse.inception.project.export.ProjectExportExtensionPointImpl;
@@ -40,6 +41,7 @@ import org.eclipse.inception.project.export.task.backup.BackupProjectExportExten
 import org.eclipse.inception.project.export.task.curated.CuratedDocumentsProjectExportExtension;
 import org.eclipse.inception.project.export.task.export.TransformingProjectExportExtension;
 import org.eclipse.inception.scheduling.SchedulingService;
+import org.eclipse.inception.websocket.security.StompSecurityConfigurer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -52,12 +54,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.websocket.security.StompSecurityConfigurer;
-
 @Configuration
 @AutoConfigureAfter(name = {
-        "de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration" })
+        "org.eclipse.inception.project.config.ProjectServiceAutoConfiguration" })
 @ConditionalOnBean(ProjectService.class)
 public class ProjectExportServiceAutoConfiguration
 {

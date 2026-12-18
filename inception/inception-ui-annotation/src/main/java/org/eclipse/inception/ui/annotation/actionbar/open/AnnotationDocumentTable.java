@@ -62,13 +62,12 @@ import org.eclipse.inception.annotation.filters.AnnotationDocumentStateFilterPan
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.search.DocumentStatistics;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.eclipse.inception.support.wicket.EmptyStateToolbar;
 import org.eclipse.inception.support.wicket.SymbolLambdaColumn;
 import org.eclipse.inception.support.wicket.WicketUtil;
 import org.wicketstuff.event.annotation.OnEvent;
-
-import de.tudarmstadt.ukp.inception.search.DocumentStatistics;
 
 public class AnnotationDocumentTable
     extends Panel

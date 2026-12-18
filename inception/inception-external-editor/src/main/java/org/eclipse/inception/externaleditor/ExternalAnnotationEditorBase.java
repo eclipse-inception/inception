@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.externaleditor;
 
-import static de.tudarmstadt.ukp.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 import static java.lang.String.format;
 import static java.lang.invoke.MethodHandles.lookup;
 import static org.apache.wicket.markup.head.JavaScriptHeaderItem.forReference;
@@ -29,6 +28,7 @@ import static org.eclipse.inception.security.WicketSecurityUtils.getCsrfTokenFro
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 import static org.eclipse.inception.support.wicket.ServletContextUtils.referenceToUrl;
 import static org.eclipse.inception.support.wicket.WicketUtil.wrapInTryCatch;
+import static org.eclipse.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 import static org.slf4j.LoggerFactory.getLogger;
 
 import java.io.IOException;
@@ -67,6 +67,8 @@ import org.eclipse.inception.externaleditor.resources.ExternalEditorJavascriptRe
 import org.eclipse.inception.io.xml.css.StylesheetRegistry;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.preferences.ClientSideUserPreferencesProvider;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
@@ -82,8 +84,6 @@ import org.eclipse.inception.support.wicket.ContextMenu;
 import org.slf4j.Logger;
 
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7CssReference;
-import de.tudarmstadt.ukp.inception.preferences.ClientSideUserPreferencesProvider;
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import jakarta.servlet.ServletContext;
 
 public abstract class ExternalAnnotationEditorBase

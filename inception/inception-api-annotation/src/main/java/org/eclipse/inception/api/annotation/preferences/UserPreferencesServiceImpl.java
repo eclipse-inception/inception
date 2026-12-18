@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.api.annotation.preferences;
 
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.PROJECT_FOLDER;
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.SETTINGS_FOLDER;
 import static java.util.Arrays.asList;
 import static java.util.stream.Collectors.toMap;
 import static org.apache.commons.lang3.StringUtils.replaceChars;
+import static org.eclipse.inception.project.api.ProjectService.PROJECT_FOLDER;
+import static org.eclipse.inception.project.api.ProjectService.SETTINGS_FOLDER;
 import static org.eclipse.inception.rendering.editorstate.AnchoringModePrefs.KEY_ANCHORING_MODE;
 import static org.eclipse.inception.rendering.editorstate.AnnotationLayerVisibilityState.KEY_LAYERS_STATE;
 import static org.eclipse.inception.rendering.editorstate.AnnotationPageLayoutState.KEY_LAYOUT_STATE;
@@ -46,6 +46,9 @@ import org.eclipse.inception.api.annotation.config.AnnotationAutoConfiguration;
 import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.model.Mode;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.preferences.PreferenceKey;
+import org.eclipse.inception.preferences.PreferenceValue;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.rendering.coloring.ColoringService;
 import org.eclipse.inception.rendering.editorstate.AnnotationPreference;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
@@ -59,10 +62,6 @@ import org.springframework.beans.BeansException;
 import org.springframework.beans.PropertyAccessorFactory;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferenceKey;
-import de.tudarmstadt.ukp.inception.preferences.PreferenceValue;
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 /**
  * <p>

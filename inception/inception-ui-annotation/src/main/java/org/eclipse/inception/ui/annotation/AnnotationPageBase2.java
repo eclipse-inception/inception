@@ -82,6 +82,8 @@ import org.eclipse.inception.model.AnnotationDocumentStateChangeFlag;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.preferences.PreferencesService;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.editorstate.DocumentEditor;
@@ -95,6 +97,7 @@ import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.kendo.AjaxSplitterBehavior;
 import org.eclipse.inception.support.spring.ApplicationEventPublisherHolder;
 import org.eclipse.inception.support.wicket.UrlFragmentBehavior;
+import org.eclipse.inception.ui.annotation.actionbar.undo.UndoKeyBindingsPanel;
 import org.eclipse.inception.ui.annotation.detail.AnnotationDetailEditorPanel;
 import org.eclipse.inception.ui.annotation.editor.DocumentEditorPanel;
 import org.eclipse.inception.ui.annotation.sidebar.SidebarPanel;
@@ -108,10 +111,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeansException;
 import org.wicketstuff.event.annotation.OnEvent;
 import org.wicketstuff.jquery.core.Options;
-
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.UndoKeyBindingsPanel;
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public abstract class AnnotationPageBase2
     extends AnnotationPageBase

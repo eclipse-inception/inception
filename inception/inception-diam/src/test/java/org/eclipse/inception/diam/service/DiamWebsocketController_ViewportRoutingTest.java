@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.diam.service;
 
-import static de.tudarmstadt.ukp.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.time.Duration.ofSeconds;
 import static java.util.Collections.emptyList;
@@ -35,6 +34,7 @@ import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
 import static org.eclipse.inception.model.PermissionLevel.CURATOR;
 import static org.eclipse.inception.security.model.Role.ROLE_USER;
 import static org.eclipse.inception.support.json.JSONUtil.fromJsonString;
+import static org.eclipse.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 import static org.springframework.messaging.simp.SimpMessageHeaderAccessor.DESTINATION_HEADER;
 import static org.springframework.messaging.simp.SimpMessageHeaderAccessor.SUBSCRIPTION_ID_HEADER;
@@ -67,6 +67,9 @@ import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.preferences.config.PreferencesServiceAutoConfig;
+import org.eclipse.inception.project.api.ProjectService;
+import org.eclipse.inception.project.config.ProjectServiceAutoConfiguration;
 import org.eclipse.inception.rendering.config.RenderingAutoConfig;
 import org.eclipse.inception.rendering.request.RenderRequest;
 import org.eclipse.inception.rendering.vmodel.VDocument;
@@ -83,6 +86,8 @@ import org.eclipse.inception.support.logging.Logging;
 import org.eclipse.inception.support.spring.ApplicationContextProvider;
 import org.eclipse.inception.support.test.websocket.WebSocketStompTestClient;
 import org.eclipse.inception.text.config.TextFormatsAutoConfiguration;
+import org.eclipse.inception.websocket.config.WebsocketAutoConfiguration;
+import org.eclipse.inception.websocket.config.WebsocketSecurityConfig;
 import org.eclipse.inception.workload.config.WorkloadManagementAutoConfiguration;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -120,11 +125,6 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.socket.messaging.SessionUnsubscribeEvent;
 
-import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.preferences.config.PreferencesServiceAutoConfig;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.websocket.config.WebsocketAutoConfiguration;
-import de.tudarmstadt.ukp.inception.websocket.config.WebsocketSecurityConfig;
 import jakarta.persistence.EntityManager;
 
 @SpringBootTest( //
@@ -155,7 +155,7 @@ import jakarta.persistence.EntityManager;
         DocumentServiceAutoConfiguration.class, //
         DocumentImportExportServiceAutoConfiguration.class })
 @EntityScan({ //
-        "de.tudarmstadt.ukp.inception.preferences.model", //
+        "org.eclipse.inception.preferences.model", //
         "org.eclipse.inception.model", //
         "org.eclipse.inception.security.model", //
         "org.eclipse.inception.log.model" })

@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.schema.service;
 
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.withProjectLogger;
 import static java.lang.String.join;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
@@ -39,6 +38,7 @@ import static org.apache.uima.util.CasCreationUtils.mergeTypeSystems;
 import static org.apache.uima.util.TypeSystemUtil.isFeatureName;
 import static org.eclipse.inception.model.LinkMode.WITH_ROLE;
 import static org.eclipse.inception.model.MultiValueMode.ARRAY;
+import static org.eclipse.inception.project.api.ProjectService.withProjectLogger;
 import static org.eclipse.inception.schema.api.AttachedAnnotation.Direction.INCOMING;
 import static org.eclipse.inception.schema.api.AttachedAnnotation.Direction.LOOP;
 import static org.eclipse.inception.schema.api.AttachedAnnotation.Direction.OUTGOING;

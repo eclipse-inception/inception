@@ -36,6 +36,7 @@ import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.model.PermissionLevel;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.ui.core.config.DashboardProperties;
 import org.eclipse.inception.ui.core.dashboard.DashboardMenu;
@@ -47,8 +48,6 @@ import org.eclipse.inception.ui.core.menu.MenuItemRegistry;
 import org.eclipse.inception.ui.core.page.ProjectPageBase;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.wicketstuff.annotation.mount.MountPath;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * Project dashboard page

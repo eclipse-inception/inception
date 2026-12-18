@@ -25,6 +25,8 @@ import java.util.Optional;
 
 import org.apache.wicket.model.IModel;
 import org.eclipse.inception.diam.sidebar.config.AnnotationBrowserSidebarAutoConfiguration;
+import org.eclipse.inception.preferences.ClientSidePreferenceKey;
+import org.eclipse.inception.preferences.ClientSideUserPreferencesProvider;
 import org.eclipse.inception.rendering.editorstate.AnnotatorViewState;
 import org.eclipse.inception.support.io.WatchedResourceFile;
 import org.eclipse.inception.support.json.JSONUtil;
@@ -37,8 +39,6 @@ import com.networknt.schema.Schema;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.image.Icon;
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7IconType;
-import de.tudarmstadt.ukp.inception.preferences.ClientSidePreferenceKey;
-import de.tudarmstadt.ukp.inception.preferences.ClientSideUserPreferencesProvider;
 
 /**
  * <p>

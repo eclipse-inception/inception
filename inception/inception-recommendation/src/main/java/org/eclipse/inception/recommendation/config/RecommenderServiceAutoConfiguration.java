@@ -20,16 +20,18 @@
  */
 package org.eclipse.inception.recommendation.config;
 
-import static de.tudarmstadt.ukp.inception.websocket.config.MessageExpressionAuthorizationManager.expression;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_PROJECT;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_USER;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_PROJECT;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_USER;
+import static org.eclipse.inception.websocket.config.MessageExpressionAuthorizationManager.expression;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.PARAM_PROJECT;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.PARAM_USER;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_PROJECT;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_USER;
 
 import java.lang.invoke.MethodHandles;
 import java.util.List;
 
 import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.preferences.PreferencesService;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.recommendation.RecommendationEditorExtension;
 import org.eclipse.inception.recommendation.actionbar.RecommenderActionBarExtension;
 import org.eclipse.inception.recommendation.api.LearningRecordService;
@@ -58,6 +60,7 @@ import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.security.UserDao;
+import org.eclipse.inception.websocket.security.StompSecurityConfigurer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -70,9 +73,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.session.SessionRegistry;
 
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.websocket.security.StompSecurityConfigurer;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 

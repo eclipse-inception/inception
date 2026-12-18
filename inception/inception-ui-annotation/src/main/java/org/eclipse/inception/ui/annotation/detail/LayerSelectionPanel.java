@@ -46,6 +46,7 @@ import org.eclipse.inception.api.annotation.preferences.UserPreferencesService;
 import org.eclipse.inception.model.AnchoringMode;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.rendering.editorstate.AnchoringModePrefs;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
@@ -57,8 +58,6 @@ import org.eclipse.inception.support.lambda.LambdaBehavior;
 import org.eclipse.inception.ui.annotation.event.AnchoringModeChangedEvent;
 import org.eclipse.inception.ui.annotation.event.DefaultLayerChangedEvent;
 import org.eclipse.inception.ui.core.page.ProjectPageBase;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 public class LayerSelectionPanel
     extends GenericPanel<AnnotatorState>

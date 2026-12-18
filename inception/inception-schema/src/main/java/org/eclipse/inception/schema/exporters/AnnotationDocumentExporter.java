@@ -20,9 +20,6 @@
  */
 package org.eclipse.inception.schema.exporters;
 
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.ANNOTATION_FOLDER;
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.DOCUMENT_FOLDER;
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.PROJECT_FOLDER;
 import static java.lang.Math.ceil;
 import static java.lang.System.currentTimeMillis;
 import static java.nio.file.Files.newInputStream;
@@ -38,6 +35,9 @@ import static org.eclipse.inception.api.casstorage.CasAccessMode.UNMANAGED_NON_I
 import static org.eclipse.inception.api.export.FullProjectExportRequest.FORMAT_AUTO;
 import static org.eclipse.inception.model.AnnotationSet.INITIAL_SET;
 import static org.eclipse.inception.model.Mode.ANNOTATION;
+import static org.eclipse.inception.project.api.ProjectService.ANNOTATION_FOLDER;
+import static org.eclipse.inception.project.api.ProjectService.DOCUMENT_FOLDER;
+import static org.eclipse.inception.project.api.ProjectService.PROJECT_FOLDER;
 import static org.eclipse.inception.security.UserDaoImpl.RESERVED_USERNAMES;
 import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 import static org.eclipse.inception.support.WebAnnoConst.INITIAL_CAS_PSEUDO_USER;

@@ -20,6 +20,8 @@
  */
 package org.eclipse.inception.ui.annotation.config;
 
+import org.eclipse.inception.preferences.PreferencesService;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.ui.annotation.AnnotationPageMenuItem;
 import org.eclipse.inception.ui.annotation.sidebar.addeditor.AddEditorSidebarFooterItemFactory;
@@ -32,8 +34,6 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import jakarta.servlet.ServletContext;
 
 @ConditionalOnWebApplication

@@ -34,12 +34,11 @@ import org.apache.wicket.util.string.StringValue;
 import org.eclipse.inception.externalsearch.ExternalSearchResult;
 import org.eclipse.inception.externalsearch.ExternalSearchService;
 import org.eclipse.inception.externalsearch.model.DocumentRepository;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.ui.core.page.ProjectPageBase;
 import org.wicketstuff.annotation.mount.MountPath;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 @MountPath(NS_PROJECT + "/${" + PAGE_PARAM_PROJECT + "}/search/${" + PAGE_PARAM_REPOSITORY_ID
         + "}/${" + PAGE_PARAM_COLLECTION_ID + "}/${" + PAGE_PARAM_DOCUMENT_ID + "}")

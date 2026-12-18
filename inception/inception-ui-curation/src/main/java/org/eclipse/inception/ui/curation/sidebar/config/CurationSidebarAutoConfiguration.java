@@ -25,6 +25,7 @@ import org.eclipse.inception.curation.api.DiffAdapterRegistry;
 import org.eclipse.inception.curation.service.CurationSessionServiceImpl;
 import org.eclipse.inception.diam.editor.lazydetails.LazyDetailsLookupService;
 import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.schema.api.layer.LayerSupportRegistry;
@@ -39,8 +40,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplicat
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 @ConditionalOnWebApplication
 @Configuration

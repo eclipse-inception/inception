@@ -26,10 +26,9 @@ import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.markup.html.TransparentWebMarkupContainer;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.ui.core.page.UIState;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 public class DarkModeWrapper
     extends TransparentWebMarkupContainer

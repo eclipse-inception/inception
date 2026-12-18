@@ -34,6 +34,8 @@ import java.nio.file.Path;
 
 import org.apache.commons.lang3.RandomStringUtils;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
+import org.eclipse.inception.search.config.SearchServiceAutoConfiguration;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.spring.ApplicationContextProvider;
@@ -57,9 +59,6 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
 import com.giffing.wicket.spring.boot.starter.WicketAutoConfiguration;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.search.config.SearchServiceAutoConfiguration;
 
 /**
  * This is basically the same as {@link AeroRemoteApiController_Authentication_Test} but with

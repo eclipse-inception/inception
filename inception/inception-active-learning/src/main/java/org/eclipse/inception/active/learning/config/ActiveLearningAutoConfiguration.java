@@ -26,6 +26,7 @@ import org.eclipse.inception.active.learning.log.ActiveLearningRecommendationEve
 import org.eclipse.inception.active.learning.log.ActiveLearningSuggestionOfferedAdapter;
 import org.eclipse.inception.active.learning.sidebar.ActiveLearningSidebarFactory;
 import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.recommendation.api.LearningRecordService;
 import org.eclipse.inception.recommendation.api.RecommendationService;
 import org.eclipse.inception.recommendation.config.RecommenderServiceAutoConfiguration;
@@ -39,8 +40,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 @Configuration
 @AutoConfigureAfter(RecommenderServiceAutoConfiguration.class)

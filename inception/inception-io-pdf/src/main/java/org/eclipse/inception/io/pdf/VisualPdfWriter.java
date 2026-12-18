@@ -73,6 +73,7 @@ import org.eclipse.inception.io.pdf.visual.model.VPage;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.rendering.pipeline.RenderingPipeline;
 import org.eclipse.inception.rendering.request.RenderRequest;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
@@ -83,7 +84,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.xml.sax.SAXException;
 
 import de.tudarmstadt.ukp.dkpro.core.api.metadata.type.DocumentMetaData;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class VisualPdfWriter
     extends JCasFileWriter_ImplBase

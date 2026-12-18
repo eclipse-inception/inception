@@ -20,9 +20,9 @@
  */
 package org.eclipse.inception.assistant.documents;
 
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.PROJECT_FOLDER;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
+import static org.eclipse.inception.project.api.ProjectService.PROJECT_FOLDER;
 
 import java.io.File;
 import java.io.UncheckedIOException;
@@ -31,9 +31,8 @@ import java.util.List;
 import org.apache.commons.io.FileUtils;
 import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.model.Project;
-
-import de.tudarmstadt.ukp.inception.project.api.footprint.Footprint;
-import de.tudarmstadt.ukp.inception.project.api.footprint.FootprintProvider;
+import org.eclipse.inception.project.api.footprint.Footprint;
+import org.eclipse.inception.project.api.footprint.FootprintProvider;
 
 public class AssistantIndexFootprintProvider
     implements FootprintProvider

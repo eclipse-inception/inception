@@ -21,6 +21,8 @@
 package org.eclipse.inception.ui.curation.config;
 
 import org.eclipse.inception.api.annotation.rendering.PreRenderer;
+import org.eclipse.inception.preferences.PreferencesService;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.rendering.coloring.ColoringService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.config.AnnotationSchemaProperties;
@@ -38,8 +40,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplicat
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import jakarta.servlet.ServletContext;
 
 @ConditionalOnWebApplication

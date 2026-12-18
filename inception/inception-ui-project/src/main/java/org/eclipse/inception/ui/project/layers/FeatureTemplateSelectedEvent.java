@@ -21,9 +21,8 @@
 package org.eclipse.inception.ui.project.layers;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.project.api.FeatureInitializer;
 import org.wicketstuff.event.annotation.AbstractAjaxAwareEvent;
-
-import de.tudarmstadt.ukp.inception.project.api.FeatureInitializer;
 
 public class FeatureTemplateSelectedEvent
     extends AbstractAjaxAwareEvent

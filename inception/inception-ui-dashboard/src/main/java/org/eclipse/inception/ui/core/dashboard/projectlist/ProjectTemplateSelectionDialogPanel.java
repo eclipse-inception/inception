@@ -48,6 +48,11 @@ import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.preferences.PreferenceKey;
+import org.eclipse.inception.preferences.PreferencesService;
+import org.eclipse.inception.project.api.ProjectInitializationRequest;
+import org.eclipse.inception.project.api.ProjectInitializer;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.project.initializers.QuickProjectInitializer;
 import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.security.UserDao;
@@ -56,12 +61,6 @@ import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.ui.core.dashboard.project.ProjectDashboardPage;
 import org.eclipse.inception.ui.core.page.ProjectPageBase;
 import org.slf4j.Logger;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferenceKey;
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class ProjectTemplateSelectionDialogPanel
     extends Panel

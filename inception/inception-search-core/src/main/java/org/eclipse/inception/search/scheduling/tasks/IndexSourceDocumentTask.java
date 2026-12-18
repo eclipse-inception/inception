@@ -1,0 +1,133 @@
+/*
+ * Copyright (c) Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package org.eclipse.inception.search.scheduling.tasks;
+
+import static org.eclipse.inception.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
+import static org.eclipse.inception.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
+import static org.eclipse.inception.scheduling.MatchResult.DISCARD_OR_QUEUE_THIS;
+import static org.eclipse.inception.scheduling.MatchResult.NO_MATCH;
+import static org.eclipse.inception.scheduling.MatchResult.UNQUEUE_EXISTING_AND_QUEUE_THIS;
+
+import java.io.IOException;
+import java.lang.invoke.MethodHandles;
+import java.util.Objects;
+
+import org.apache.commons.lang3.Validate;
+import org.eclipse.inception.api.casstorage.session.CasStorageSession;
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.scheduling.MatchResult;
+import org.eclipse.inception.scheduling.Progress;
+import org.eclipse.inception.scheduling.Task;
+import org.eclipse.inception.search.ReindexTask;
+import org.eclipse.inception.search.SearchService;
+import org.eclipse.inception.support.uima.WebAnnoCasUtil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+
+/**
+ * Document indexer task. Indexes the given document in a project
+ */
+public class IndexSourceDocumentTask
+    extends IndexingTask_ImplBase
+{
+    public static final String TYPE = "IndexSourceDocumentTask";
+
+    private static final Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+
+    private @Autowired SearchService searchService;
+    private @Autowired DocumentService documentService;
+
+    private int done = 0;
+
+    public IndexSourceDocumentTask(Builder<? extends Builder<?>> aBuilder)
+    {
+        super(aBuilder //
+                .withProject(aBuilder.sourceDocument.getProject()) //
+                .withType(TYPE));
+    }
+
+    @Override
+    public String getTitle()
+    {
+        return "Indexing document...";
+    }
+
+    @Override
+    public void execute()
+    {
+        try (var session = CasStorageSession.open()) {
+            var cas = documentService.createOrReadInitialCas(getSourceDocument(), AUTO_CAS_UPGRADE,
+                    SHARED_READ_ONLY_ACCESS);
+            searchService.indexDocument(getSourceDocument(), WebAnnoCasUtil.casToByteArray(cas));
+        }
+        catch (IOException e) {
+            LOG.error("Error indexing source document {}", getSourceDocument(), e);
+        }
+
+        done++;
+    }
+
+    @Deprecated
+    @Override
+    public Progress getProgress()
+    {
+        return new Progress("", done, 1);
+    }
+
+    @Override
+    public MatchResult matches(Task aTask)
+    {
+        // If a re-indexing task for the project is scheduled, we do not need to schedule a new
+        // source indexing task
+        if (aTask instanceof ReindexTask) {
+            if (Objects.equals(((ReindexTask) aTask).getProject().getId(),
+                    getSourceDocument().getProject().getId())) {
+                return DISCARD_OR_QUEUE_THIS;
+            }
+        }
+
+        if (aTask instanceof IndexSourceDocumentTask) {
+            if (Objects.equals(getSourceDocument().getId(),
+                    ((IndexSourceDocumentTask) aTask).getSourceDocument().getId())) {
+                return UNQUEUE_EXISTING_AND_QUEUE_THIS;
+            }
+        }
+
+        return NO_MATCH;
+    }
+
+    public static Builder<Builder<?>> builder()
+    {
+        return new Builder<>();
+    }
+
+    public static class Builder<T extends Builder<?>>
+        extends IndexingTask_ImplBase.Builder<T>
+    {
+        public IndexSourceDocumentTask build()
+        {
+            Validate.notNull(sourceDocument, "Annotation document must be specified");
+
+            return new IndexSourceDocumentTask(this);
+        }
+    }
+}

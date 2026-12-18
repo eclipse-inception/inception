@@ -42,6 +42,8 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.preferences.PreferenceKey;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.lambda.LambdaBehavior;
@@ -50,9 +52,6 @@ import org.eclipse.inception.support.wicket.input.InputBehavior;
 import org.eclipse.inception.ui.core.menu.MenuItem;
 import org.eclipse.inception.ui.core.menu.ProjectMenuItem;
 import org.eclipse.inception.ui.core.page.ProjectPageBase;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferenceKey;
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 public class DashboardMenu
     extends Panel

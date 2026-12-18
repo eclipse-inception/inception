@@ -20,9 +20,9 @@
  */
 package org.eclipse.inception.scheduling.controller;
 
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_PROJECT;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_PROJECT;
 import static org.eclipse.inception.security.config.InceptionSecurityWebUIApiAutoConfiguration.BASE_API_URL;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.PARAM_PROJECT;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_PROJECT;
 
 import java.util.Properties;
 

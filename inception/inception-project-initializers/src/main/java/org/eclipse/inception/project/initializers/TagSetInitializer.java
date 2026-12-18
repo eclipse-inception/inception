@@ -20,7 +20,7 @@
  */
 package org.eclipse.inception.project.initializers;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
+import org.eclipse.inception.project.api.ProjectInitializer;
 
 public interface TagSetInitializer
     extends ProjectInitializer

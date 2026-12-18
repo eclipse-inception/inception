@@ -24,10 +24,9 @@ import org.eclipse.inception.annotation.layer.span.UnitEvent;
 import org.eclipse.inception.annotation.layer.span.UnitMergedEvent;
 import org.eclipse.inception.annotation.layer.span.UnitSplitEvent;
 import org.eclipse.inception.annotation.layer.span.config.SpanLayerAutoConfiguration;
+import org.eclipse.inception.ui.annotation.actionbar.undo.actions.UndoableAnnotationAction;
+import org.eclipse.inception.ui.annotation.actionbar.undo.actions.UndoableAnnotationActionSupport;
 import org.springframework.context.ApplicationEvent;
-
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.actions.UndoableAnnotationAction;
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.actions.UndoableAnnotationActionSupport;
 
 /**
  * <p>

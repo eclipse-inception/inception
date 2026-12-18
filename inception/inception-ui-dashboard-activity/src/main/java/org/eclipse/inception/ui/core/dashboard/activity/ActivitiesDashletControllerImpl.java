@@ -66,6 +66,7 @@ import org.eclipse.inception.log.api.model.LoggedEvent;
 import org.eclipse.inception.log.api.model.SummarizedLoggedEvent;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.ui.annotation.AnnotationPageMenuItem;
@@ -82,7 +83,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import jakarta.persistence.NoResultException;
 import jakarta.servlet.ServletContext;
 

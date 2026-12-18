@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.documents;
 
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.withProjectLogger;
 import static jakarta.persistence.LockModeType.PESSIMISTIC_WRITE;
 import static java.lang.String.format;
 import static java.lang.String.join;
@@ -56,6 +55,7 @@ import static org.eclipse.inception.model.SourceDocumentState.ANNOTATION_IN_PROG
 import static org.eclipse.inception.model.SourceDocumentState.CURATION_FINISHED;
 import static org.eclipse.inception.model.SourceDocumentState.CURATION_IN_PROGRESS;
 import static org.eclipse.inception.model.SourceDocumentState.NEW;
+import static org.eclipse.inception.project.api.ProjectService.withProjectLogger;
 import static org.eclipse.inception.security.ValidationUtils.FILESYSTEM_ILLEGAL_PREFIX_CHARACTERS;
 import static org.eclipse.inception.security.ValidationUtils.FILESYSTEM_RESERVED_CHARACTERS;
 import static org.eclipse.inception.security.ValidationUtils.RELAXED_SHELL_SPECIAL_CHARACTERS;
@@ -128,6 +128,8 @@ import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.model.SourceDocumentState;
 import org.eclipse.inception.model.SourceDocumentStateTransition;
 import org.eclipse.inception.model.SourceDocument_;
+import org.eclipse.inception.project.api.ProjectService;
+import org.eclipse.inception.project.api.event.BeforeProjectRemovedEvent;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.security.model.User_;
 import org.eclipse.inception.support.logging.BaseLoggers;
@@ -139,8 +141,6 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.event.EventListener;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.project.api.event.BeforeProjectRemovedEvent;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 

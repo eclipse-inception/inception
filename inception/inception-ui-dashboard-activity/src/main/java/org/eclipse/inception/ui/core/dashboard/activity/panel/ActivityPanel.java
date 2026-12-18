@@ -40,12 +40,11 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.eclipse.inception.support.svelte.SvelteBehavior;
 import org.eclipse.inception.ui.core.dashboard.activity.ActivitiesDashletController;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class ActivityPanel
     extends GenericPanel<Map<String, String>>

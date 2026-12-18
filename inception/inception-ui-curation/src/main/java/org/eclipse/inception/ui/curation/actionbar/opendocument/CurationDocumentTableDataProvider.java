@@ -44,8 +44,7 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.danekja.java.util.function.serializable.SerializableFunction;
 import org.eclipse.inception.model.SourceDocument;
-
-import de.tudarmstadt.ukp.inception.search.DocumentStatistics;
+import org.eclipse.inception.search.DocumentStatistics;
 
 public class CurationDocumentTableDataProvider
     extends SortableDataProvider<SourceDocument, CurationDocumentTableSortKeys>

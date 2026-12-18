@@ -39,6 +39,9 @@ import org.apache.uima.cas.Type;
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.project.api.ProjectInitializationRequest;
+import org.eclipse.inception.project.api.ProjectInitializer;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.project.initializers.NamedEntityLayerInitializer;
 import org.eclipse.inception.project.initializers.QuickProjectInitializer;
 import org.eclipse.inception.security.UserDao;
@@ -47,10 +50,6 @@ import org.eclipse.inception.testscenarios.accounts.ScenarioAccountService;
 import org.eclipse.inception.testscenarios.curation.CurationScenarioInitializer_ImplBase;
 import org.eclipse.inception.testscenarios.recommender.RecommenderScenarioInitializer;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * A project under a given workload manager, with one annotator part-way through the first of two

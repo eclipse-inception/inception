@@ -55,6 +55,8 @@ import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.model.SourceDocumentState;
+import org.eclipse.inception.project.api.ProjectService;
+import org.eclipse.inception.project.config.ProjectServiceAutoConfiguration;
 import org.eclipse.inception.scheduling.config.SchedulingServiceAutoConfiguration;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.config.AnnotationSchemaServiceAutoConfiguration;
@@ -85,9 +87,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
-import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 @EnableAutoConfiguration
 @DataJpaTest(showSql = false, //

@@ -20,14 +20,14 @@
  */
 package org.eclipse.inception.ui.refdoc;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import org.eclipse.inception.preferences.PreferenceKey;
+import org.eclipse.inception.preferences.PreferenceValue;
 
-import de.tudarmstadt.ukp.inception.preferences.PreferenceKey;
-import de.tudarmstadt.ukp.inception.preferences.PreferenceValue;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 /**
  * Per-user/project layout preferences for the {@link ReferenceDocumentSidebar}. Persisted via the
- * {@link de.tudarmstadt.ukp.inception.preferences.PreferencesService} so the sidebar keeps its
+ * {@link org.eclipse.inception.preferences.PreferencesService} so the sidebar keeps its
  * state across page reloads and sessions - the counterpart of the main editor's
  * {@code AnnotationPageLayoutState}.
  */

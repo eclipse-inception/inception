@@ -28,6 +28,7 @@ import static org.eclipse.inception.model.PermissionLevel.CURATOR;
 import org.apache.wicket.Component;
 import org.apache.wicket.Page;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.ui.annotation.config.AnnotationUIAutoConfiguration;
 import org.eclipse.inception.ui.core.menu.ProjectMenuItem;
@@ -35,7 +36,6 @@ import org.springframework.core.annotation.Order;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.image.Icon;
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7IconType;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import jakarta.servlet.ServletContext;
 import wicket.contrib.input.events.key.KeyType;
 

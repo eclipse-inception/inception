@@ -26,6 +26,7 @@ import static org.slf4j.LoggerFactory.getLogger;
 
 import org.apache.wicket.Component;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.rendering.editorstate.AnnotatorViewState;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.ui.annotation.sidebar.AnnotationSidebarFactory_ImplBase;
@@ -35,8 +36,6 @@ import org.eclipse.inception.ui.curation.page.CuratableDocumentPage;
 import org.eclipse.inception.ui.curation.sidebar.config.CurationSidebarAutoConfiguration;
 import org.slf4j.Logger;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * <p>

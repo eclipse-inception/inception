@@ -40,8 +40,7 @@ import org.eclipse.inception.diam.service.DiamWebsocketController;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
-
-import de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants;
+import org.eclipse.inception.websocket.config.WebSocketConstants;
 
 public class ViewportDefinition
 {

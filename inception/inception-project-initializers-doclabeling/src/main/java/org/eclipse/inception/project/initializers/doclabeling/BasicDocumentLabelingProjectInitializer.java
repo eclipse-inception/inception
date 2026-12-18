@@ -32,6 +32,9 @@ import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.request.resource.ResourceReference;
 import org.eclipse.inception.annotation.layer.document.sidebar.DocumentMetadataSidebarFactory;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.preferences.PreferencesService;
+import org.eclipse.inception.project.api.ProjectInitializationRequest;
+import org.eclipse.inception.project.api.ProjectInitializer;
 import org.eclipse.inception.project.initializers.QuickProjectInitializer;
 import org.eclipse.inception.project.initializers.TokenLayerInitializer;
 import org.eclipse.inception.project.initializers.doclabeling.config.InceptionDocumentLabelingProjectInitializersAutoConfiguration;
@@ -39,10 +42,6 @@ import org.eclipse.inception.support.wicket.resource.Strings;
 import org.eclipse.inception.workload.matrix.MatrixWorkloadExtension;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
 
 /**
  * <p>

@@ -44,6 +44,9 @@ import org.apache.uima.cas.text.AnnotationFS;
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.project.api.ProjectInitializationRequest;
+import org.eclipse.inception.project.api.ProjectInitializer;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.project.initializers.CoreferenceLayerInitializer;
 import org.eclipse.inception.project.initializers.QuickProjectInitializer;
 import org.eclipse.inception.project.initializers.basic.BasicRelationLayerInitializer;
@@ -52,10 +55,6 @@ import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.testscenarios.accounts.ScenarioAccountService;
 import org.eclipse.inception.testscenarios.config.InceptionTestScenariosAutoConfiguration;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * Builds a project for the bulk actions of the search sidebar. Every document contains the word

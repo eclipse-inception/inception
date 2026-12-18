@@ -90,6 +90,7 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.ReorderableTag;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.recommendation.api.LearningRecordService;
 import org.eclipse.inception.recommendation.api.RecommendationService;
 import org.eclipse.inception.recommendation.api.event.AjaxRecommendationAcceptedEvent;
@@ -136,8 +137,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.AccessDeniedException;
 import org.wicketstuff.event.annotation.OnEvent;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 public class ActiveLearningSidebar
     extends AnnotationSidebar_ImplBase

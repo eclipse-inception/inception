@@ -40,6 +40,7 @@ import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.Realm;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
@@ -51,8 +52,6 @@ import org.eclipse.inception.support.lambda.LambdaBehavior;
 import org.eclipse.inception.ui.core.dashboard.admin.AdminSettingsDashboardPageBase;
 import org.wicketstuff.annotation.mount.MountPath;
 import org.wicketstuff.event.annotation.OnEvent;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * Manage Application wide Users.

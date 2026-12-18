@@ -43,6 +43,10 @@ import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.preferences.PreferencesService;
+import org.eclipse.inception.project.api.ProjectService;
+import org.eclipse.inception.search.DocumentStatistics;
+import org.eclipse.inception.search.SearchService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
@@ -50,10 +54,6 @@ import org.eclipse.inception.support.wicket.input.InputBehavior;
 import org.eclipse.inception.ui.core.page.ProjectPageBase;
 import org.wicketstuff.event.annotation.OnEvent;
 
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.search.DocumentStatistics;
-import de.tudarmstadt.ukp.inception.search.SearchService;
 import wicket.contrib.input.events.key.KeyType;
 
 /**

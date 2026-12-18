@@ -23,12 +23,11 @@ package org.eclipse.inception.schema.service;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.TagSet;
+import org.eclipse.inception.project.api.event.BeforeProjectRemovedEvent;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.config.AnnotationSchemaServiceAutoConfiguration;
 import org.springframework.context.event.EventListener;
 import org.springframework.transaction.annotation.Transactional;
-
-import de.tudarmstadt.ukp.inception.project.api.event.BeforeProjectRemovedEvent;
 
 /**
  * <p>

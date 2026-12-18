@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.annotation.storage;
 
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.withProjectLogger;
 import static java.lang.String.format;
 import static java.lang.System.currentTimeMillis;
 import static java.util.Collections.newSetFromMap;
@@ -33,6 +32,7 @@ import static org.eclipse.inception.api.casstorage.CasAccessMode.UNMANAGED_ACCES
 import static org.eclipse.inception.api.casstorage.CasAccessMode.UNMANAGED_NON_INITIALIZING_ACCESS;
 import static org.eclipse.inception.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
 import static org.eclipse.inception.api.casstorage.CasUpgradeMode.NO_CAS_UPGRADE;
+import static org.eclipse.inception.project.api.ProjectService.withProjectLogger;
 import static org.eclipse.inception.support.uima.WebAnnoCasUtil.getRealCas;
 import static org.eclipse.inception.support.uima.WebAnnoCasUtil.transferCasOwnershipToCurrentThread;
 

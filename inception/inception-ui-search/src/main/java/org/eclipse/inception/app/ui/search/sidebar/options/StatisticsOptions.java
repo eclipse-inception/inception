@@ -23,11 +23,10 @@ package org.eclipse.inception.app.ui.search.sidebar.options;
 import java.io.Serializable;
 
 import org.eclipse.inception.app.ui.search.Formats;
-
-import de.tudarmstadt.ukp.inception.search.ExecutionException;
-import de.tudarmstadt.ukp.inception.search.Granularities;
-import de.tudarmstadt.ukp.inception.search.LayerStatistics;
-import de.tudarmstadt.ukp.inception.search.Metrics;
+import org.eclipse.inception.search.ExecutionException;
+import org.eclipse.inception.search.Granularities;
+import org.eclipse.inception.search.LayerStatistics;
+import org.eclipse.inception.search.Metrics;
 
 public class StatisticsOptions
     implements Serializable

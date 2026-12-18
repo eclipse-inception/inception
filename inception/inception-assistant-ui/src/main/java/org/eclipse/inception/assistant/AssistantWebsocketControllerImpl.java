@@ -20,13 +20,13 @@
  */
 package org.eclipse.inception.assistant;
 
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_DOCUMENT;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_PROJECT;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_USER;
 import static org.eclipse.inception.assistant.model.MChatRoles.USER;
 import static org.eclipse.inception.support.logging.Logging.KEY_PROJECT_ID;
 import static org.eclipse.inception.support.logging.Logging.KEY_REPOSITORY_PATH;
 import static org.eclipse.inception.support.logging.Logging.KEY_USERNAME;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.PARAM_DOCUMENT;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.PARAM_PROJECT;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.PARAM_USER;
 
 import java.io.IOException;
 import java.security.Principal;
@@ -38,6 +38,7 @@ import org.eclipse.inception.assistant.model.MChatMessage;
 import org.eclipse.inception.assistant.model.MTextMessage;
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.documents.api.RepositoryProperties;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,7 +57,6 @@ import org.springframework.messaging.simp.annotation.SubscribeMapping;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import jakarta.servlet.ServletContext;
 
 @Controller

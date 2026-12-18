@@ -38,6 +38,7 @@ import org.eclipse.inception.documents.cli.StateUpdatedFieldsMigration;
 import org.eclipse.inception.documents.exporters.CrossDocumentExporterRegistryImpl;
 import org.eclipse.inception.documents.exporters.SourceDocumentExporter;
 import org.eclipse.inception.log.api.EventRepository;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.beans.factory.ObjectProvider;
@@ -47,7 +48,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 

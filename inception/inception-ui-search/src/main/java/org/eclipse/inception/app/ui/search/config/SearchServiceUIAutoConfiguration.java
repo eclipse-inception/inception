@@ -21,14 +21,13 @@
 package org.eclipse.inception.app.ui.search.config;
 
 import org.eclipse.inception.app.ui.search.sidebar.SearchAnnotationSidebarFactory;
+import org.eclipse.inception.search.SearchService;
+import org.eclipse.inception.search.config.SearchServiceAutoConfiguration;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.search.SearchService;
-import de.tudarmstadt.ukp.inception.search.config.SearchServiceAutoConfiguration;
 
 @ConditionalOnWebApplication
 @Configuration

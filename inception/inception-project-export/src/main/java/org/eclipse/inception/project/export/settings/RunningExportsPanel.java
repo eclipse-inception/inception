@@ -20,8 +20,8 @@
  */
 package org.eclipse.inception.project.export.settings;
 
-import static de.tudarmstadt.ukp.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 import static java.lang.String.format;
+import static org.eclipse.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 
 import java.util.Map;
 

@@ -35,10 +35,9 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.util.ListModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.footprint.Footprint;
+import org.eclipse.inception.project.api.footprint.FootprintProviderRegistry;
 import org.eclipse.inception.support.lambda.LambdaStyleAttributeModifier;
-
-import de.tudarmstadt.ukp.inception.project.api.footprint.Footprint;
-import de.tudarmstadt.ukp.inception.project.api.footprint.FootprintProviderRegistry;
 
 public class FootprintPanel
     extends GenericPanel<Project>

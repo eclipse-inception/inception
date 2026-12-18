@@ -47,6 +47,8 @@ import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.TagSet;
+import org.eclipse.inception.project.api.ProjectService;
+import org.eclipse.inception.project.config.ProjectServiceAutoConfiguration;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.adapter.IllegalFeatureValueException;
 import org.eclipse.inception.schema.config.AnnotationSchemaServiceAutoConfiguration;
@@ -66,9 +68,6 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-
-import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 @EnableAutoConfiguration
 @DataJpaTest(showSql = false, //

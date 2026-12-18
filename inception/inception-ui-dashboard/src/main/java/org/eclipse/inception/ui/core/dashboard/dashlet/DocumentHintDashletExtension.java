@@ -23,10 +23,9 @@ package org.eclipse.inception.ui.core.dashboard.dashlet;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectAccess;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectAccess;
 
 @Order(100)
 @Component

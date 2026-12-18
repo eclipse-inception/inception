@@ -20,9 +20,6 @@
  */
 package org.eclipse.inception.annotation.storage.driver.filesystem;
 
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.ANNOTATION_FOLDER;
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.DOCUMENT_FOLDER;
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.PROJECT_FOLDER;
 import static java.lang.System.currentTimeMillis;
 import static java.nio.file.Files.move;
 import static java.nio.file.Files.newInputStream;
@@ -31,6 +28,9 @@ import static java.util.regex.Pattern.compile;
 import static java.util.regex.Pattern.quote;
 import static org.apache.commons.io.comparator.LastModifiedFileComparator.LASTMODIFIED_COMPARATOR;
 import static org.apache.commons.lang3.time.DurationFormatUtils.formatDurationHMS;
+import static org.eclipse.inception.project.api.ProjectService.ANNOTATION_FOLDER;
+import static org.eclipse.inception.project.api.ProjectService.DOCUMENT_FOLDER;
+import static org.eclipse.inception.project.api.ProjectService.PROJECT_FOLDER;
 import static org.eclipse.inception.support.logging.BaseLoggers.BOOT_LOG;
 import static org.eclipse.inception.support.uima.WebAnnoCasUtil.setDocumentId;
 

@@ -20,10 +20,10 @@
  */
 package org.eclipse.inception.constraints;
 
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.PROJECT_FOLDER;
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.withProjectLogger;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Objects.isNull;
+import static org.eclipse.inception.project.api.ProjectService.PROJECT_FOLDER;
+import static org.eclipse.inception.project.api.ProjectService.withProjectLogger;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -46,6 +46,7 @@ import org.eclipse.inception.constraints.model.Rule;
 import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.model.ConstraintSet;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.event.AfterProjectRemovedEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -58,7 +59,6 @@ import com.github.benmanes.caffeine.cache.LoadingCache;
 import org.eclipse.inception.constraints.grammar.ConstraintsParser;
 import org.eclipse.inception.constraints.grammar.ParseException;
 
-import de.tudarmstadt.ukp.inception.project.api.event.AfterProjectRemovedEvent;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;

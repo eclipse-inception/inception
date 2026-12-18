@@ -38,6 +38,7 @@ import org.eclipse.inception.api.export.ProjectExportTaskHandle;
 import org.eclipse.inception.api.export.ProjectExportTaskMonitor;
 import org.eclipse.inception.model.PermissionLevel;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.project.export.ProjectExportService;
 import org.eclipse.inception.project.export.model.MProjectExportStateUpdate;
 import org.eclipse.inception.project.export.model.RExportLogMessage;
@@ -60,7 +61,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import io.swagger.v3.oas.annotations.Operation;
 
 @Controller

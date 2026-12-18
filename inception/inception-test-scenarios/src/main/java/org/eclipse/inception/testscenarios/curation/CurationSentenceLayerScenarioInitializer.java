@@ -27,6 +27,8 @@ import java.util.Optional;
 
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectInitializer;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.project.initializers.NamedEntityLayerInitializer;
 import org.eclipse.inception.project.initializers.SentenceLayerInitializer;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
@@ -36,8 +38,6 @@ import org.eclipse.inception.testscenarios.config.InceptionTestScenariosAutoConf
 import org.springframework.core.annotation.Order;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * The curation scenario with an <b>editable Sentence layer</b>, which is what makes the curation

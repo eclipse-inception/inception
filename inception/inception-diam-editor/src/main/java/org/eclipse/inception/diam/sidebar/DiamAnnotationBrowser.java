@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.diam.sidebar;
 
-import static de.tudarmstadt.ukp.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 import static java.lang.String.format;
 import static org.apache.wicket.markup.head.JavaScriptHeaderItem.forReference;
 import static org.eclipse.inception.diam.sidebar.preferences.DiamSidebarManagerPrefs.KEY_DIAM_SIDEBAR_MANAGER_PREFS;
 import static org.eclipse.inception.security.WicketSecurityUtils.getCsrfTokenFromSession;
+import static org.eclipse.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 
 import java.util.Map;
 
@@ -39,13 +39,13 @@ import org.eclipse.inception.diam.editor.DiamJavaScriptReference;
 import org.eclipse.inception.diam.model.compactv2.CompactSerializerV2Impl;
 import org.eclipse.inception.diam.model.websocket.ViewportDefinition;
 import org.eclipse.inception.editor.AnnotationEditorExtensionRegistry;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.rendering.editorstate.DiamContext;
 import org.eclipse.inception.rendering.editorstate.DocumentEditorManager;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.svelte.SvelteBehavior;
 import org.eclipse.inception.support.wicket.ContextMenu;
 
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import jakarta.servlet.ServletContext;
 
 public class DiamAnnotationBrowser

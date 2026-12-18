@@ -32,6 +32,7 @@ import static org.springframework.test.web.servlet.setup.MockMvcBuilders.standal
 import org.eclipse.inception.api.export.ProjectExportTaskHandle;
 import org.eclipse.inception.api.export.ProjectExportTaskMonitor;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.project.export.ProjectExportService;
 import org.eclipse.inception.project.export.controller.ExportServiceController;
 import org.eclipse.inception.project.export.controller.ExportServiceControllerImpl;
@@ -44,8 +45,6 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.springframework.test.web.servlet.MockMvc;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * Checks that fetching the export log requires being a manager of the project the export belongs

@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.search.config.SearchServiceAutoConfiguration
+org.eclipse.inception.search.config.SearchServiceAutoConfiguration

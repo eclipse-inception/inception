@@ -47,6 +47,8 @@ import org.eclipse.inception.curation.service.DocumentAnnotationMergeServiceImpl
 import org.eclipse.inception.curation.settings.CurationProjectSettingsMenuItem;
 import org.eclipse.inception.curation.settings.CurationProjectSettingsPanelFactory;
 import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.preferences.PreferencesService;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,8 +58,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.context.annotation.Primary;
 
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 

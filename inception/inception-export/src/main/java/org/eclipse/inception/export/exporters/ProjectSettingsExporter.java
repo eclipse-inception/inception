@@ -33,9 +33,8 @@ import org.eclipse.inception.export.config.DocumentImportExportServiceAutoConfig
 import org.eclipse.inception.export.model.ExportedProject;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.ScriptDirection;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.support.SettingsUtil;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * <p>

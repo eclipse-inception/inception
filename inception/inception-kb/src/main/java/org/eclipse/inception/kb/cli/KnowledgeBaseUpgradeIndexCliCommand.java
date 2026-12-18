@@ -27,10 +27,10 @@ import java.util.concurrent.Callable;
 
 import org.eclipse.inception.kb.KnowledgeBaseService;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 

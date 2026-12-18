@@ -50,14 +50,13 @@ import org.eclipse.inception.bootstrap.BootstrapModalDialog;
 import org.eclipse.inception.model.PermissionLevel;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.ProjectUserPermissions;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.Realm;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.lambda.LambdaModelAdapter;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class ProjectUserDetailPanel
     extends GenericPanel<ProjectUserPermissions>

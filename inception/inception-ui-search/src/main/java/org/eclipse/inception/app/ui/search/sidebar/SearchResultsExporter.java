@@ -31,8 +31,7 @@ import java.io.OutputStreamWriter;
 import java.util.List;
 
 import org.apache.commons.csv.CSVPrinter;
-
-import de.tudarmstadt.ukp.inception.search.ResultsGroup;
+import org.eclipse.inception.search.ResultsGroup;
 
 public class SearchResultsExporter
 {

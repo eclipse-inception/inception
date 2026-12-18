@@ -38,12 +38,11 @@ import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.eclipse.inception.support.lambda.LambdaForm;
 import org.eclipse.inception.ui.annotation.sidebar.AnnotationSidebarFactory;
 import org.eclipse.inception.ui.annotation.sidebar.AnnotationSidebarRegistry;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 public class DefaultAnnotationSidebarStatePanel
     extends Panel

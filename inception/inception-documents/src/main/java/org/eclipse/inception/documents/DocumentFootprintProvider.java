@@ -20,14 +20,14 @@
  */
 package org.eclipse.inception.documents;
 
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.ANNOTATION_FOLDER;
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.SOURCE_FOLDER;
 import static java.nio.file.Files.isDirectory;
 import static java.nio.file.Files.isRegularFile;
 import static java.nio.file.Files.newDirectoryStream;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
 import static org.apache.commons.io.FileUtils.sizeOfDirectory;
+import static org.eclipse.inception.project.api.ProjectService.ANNOTATION_FOLDER;
+import static org.eclipse.inception.project.api.ProjectService.SOURCE_FOLDER;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -35,9 +35,8 @@ import java.nio.file.Files;
 import java.util.List;
 
 import org.eclipse.inception.model.Project;
-
-import de.tudarmstadt.ukp.inception.project.api.footprint.Footprint;
-import de.tudarmstadt.ukp.inception.project.api.footprint.FootprintProvider;
+import org.eclipse.inception.project.api.footprint.Footprint;
+import org.eclipse.inception.project.api.footprint.FootprintProvider;
 
 public class DocumentFootprintProvider
     implements FootprintProvider

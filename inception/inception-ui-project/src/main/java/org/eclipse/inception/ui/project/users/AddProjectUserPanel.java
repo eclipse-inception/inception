@@ -36,11 +36,10 @@ import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.ValidationError;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.ProjectUserPermissions;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class AddProjectUserPanel
     extends GenericPanel<Project>

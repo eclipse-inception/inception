@@ -41,6 +41,8 @@ import org.eclipse.inception.api.export.ProjectImportRequest;
 import org.eclipse.inception.export.model.ExportedProject;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.ProjectPermission;
+import org.eclipse.inception.project.api.ProjectService;
+import org.eclipse.inception.project.exporters.ProjectPermissionsExporter;
 import org.eclipse.inception.security.Realm;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
@@ -54,9 +56,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationContext;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-
-import de.tudarmstadt.ukp.clarin.webanno.project.exporters.ProjectPermissionsExporter;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 @ExtendWith(MockitoExtension.class)
 public class ProjectPermissionsExporterTest

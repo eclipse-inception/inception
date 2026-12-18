@@ -26,6 +26,7 @@ import java.io.IOException;
 import java.util.List;
 
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectInitializer;
 import org.eclipse.inception.project.initializers.wikidatalinking.config.WikiDataLinkingProjectInitializersAutoConfiguration;
 import org.eclipse.inception.recommendation.api.RecommendationService;
 import org.eclipse.inception.recommendation.api.model.Recommender;
@@ -34,7 +35,6 @@ import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.ui.kb.initializers.NamedEntityIdentifierFeatureInitializer;
 
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
 
 /**
  * <p>

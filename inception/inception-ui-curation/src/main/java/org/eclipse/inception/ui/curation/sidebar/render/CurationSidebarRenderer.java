@@ -48,6 +48,7 @@ import org.eclipse.inception.curation.casdiff.internal.AID;
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.rendering.pipeline.RenderStep;
 import org.eclipse.inception.rendering.request.RenderRequest;
 import org.eclipse.inception.rendering.vmodel.VArc;
@@ -64,8 +65,6 @@ import org.eclipse.inception.ui.curation.sidebar.config.CurationSidebarAutoConfi
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * <p>

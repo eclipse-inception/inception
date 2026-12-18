@@ -24,6 +24,7 @@ import java.util.List;
 
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.ui.core.dashboard.DashboardMenu;
@@ -33,8 +34,6 @@ import org.eclipse.inception.ui.core.menu.MenuItem;
 import org.eclipse.inception.ui.core.menu.MenuItemRegistry;
 import org.eclipse.inception.ui.core.page.ApplicationPageBase;
 import org.wicketstuff.annotation.mount.MountPath;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * Admin menu page.

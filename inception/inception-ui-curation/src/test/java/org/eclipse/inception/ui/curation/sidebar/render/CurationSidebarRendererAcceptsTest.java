@@ -32,6 +32,7 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.fit.factory.CasFactory;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.rendering.request.RenderRequest;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.ui.curation.sidebar.CurationEditorExtension;
@@ -41,8 +42,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
  * The curation extension can be requested by the client, e.g. through the DIAM websocket, so

@@ -41,9 +41,8 @@ import org.eclipse.inception.api.annotation.page.AnnotationEditorManagerPrefs;
 import org.eclipse.inception.editor.AnnotationEditorFactory;
 import org.eclipse.inception.editor.AnnotationEditorRegistry;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.support.lambda.LambdaForm;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 public class AnnotationEditorManagerPrefsPanel
     extends GenericPanel<Project>

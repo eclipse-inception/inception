@@ -32,6 +32,8 @@ import org.eclipse.inception.documents.api.RepositoryPropertiesImpl;
 import org.eclipse.inception.export.exporters.ProjectSettingsExporter;
 import org.eclipse.inception.export.model.ExportedProject;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.ProjectServiceImpl;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.security.UserDao;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -40,9 +42,6 @@ import org.junit.jupiter.api.io.TempDir;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
-
-import de.tudarmstadt.ukp.clarin.webanno.project.ProjectServiceImpl;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 @ExtendWith(MockitoExtension.class)
 class ProjectSettingsExporterTest

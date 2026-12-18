@@ -46,6 +46,7 @@ import org.eclipse.inception.annotation.storage.CasMetadataUtils;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.recommendation.api.RecommendationService;
 import org.eclipse.inception.recommendation.api.evaluation.EvaluationResult;
 import org.eclipse.inception.recommendation.api.event.PredictionsSwitchedEvent;
@@ -67,7 +68,6 @@ import org.wicketstuff.event.annotation.OnEvent;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.image.Icon;
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7IconType;
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 public class RecommenderInfoPanel
     extends Panel

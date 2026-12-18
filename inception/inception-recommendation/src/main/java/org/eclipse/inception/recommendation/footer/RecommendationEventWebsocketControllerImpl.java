@@ -20,12 +20,12 @@
  */
 package org.eclipse.inception.recommendation.footer;
 
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_PROJECT;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_USER;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.TOPIC_RECOMMENDER;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
 import static org.eclipse.inception.recommendation.api.RecommenderPredictionSources.RECOMMENDER_SOURCE;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_PROJECT;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_USER;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.TOPIC_RECOMMENDER;
 
 import java.lang.invoke.MethodHandles;
 

@@ -25,8 +25,7 @@ import java.io.Serializable;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
-
-import de.tudarmstadt.ukp.inception.search.SearchResult;
+import org.eclipse.inception.search.SearchResult;
 
 public class SearchOptions
     implements Serializable

@@ -26,11 +26,10 @@ import java.util.Optional;
 
 import org.eclipse.inception.model.AnchoringMode;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.preferences.PreferenceKey;
+import org.eclipse.inception.preferences.PreferenceValue;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferenceKey;
-import de.tudarmstadt.ukp.inception.preferences.PreferenceValue;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class AnchoringModePrefs

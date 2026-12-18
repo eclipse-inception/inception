@@ -34,6 +34,7 @@ import java.util.Optional;
 import org.apache.commons.lang3.tuple.Pair;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.recommendation.api.RecommendationService;
 import org.eclipse.inception.recommendation.api.SuggestionSupport;
 import org.eclipse.inception.recommendation.api.SuggestionSupportQuery;
@@ -48,8 +49,6 @@ import org.eclipse.inception.rendering.vmodel.VDocument;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 /**
  * <p>

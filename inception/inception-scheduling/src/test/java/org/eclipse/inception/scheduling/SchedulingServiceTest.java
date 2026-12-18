@@ -35,6 +35,7 @@ import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.scheduling.DebouncingTask;
 import org.eclipse.inception.scheduling.MatchResult;
 import org.eclipse.inception.scheduling.MatchableTask;
@@ -52,8 +53,6 @@ import org.springframework.beans.factory.config.AutowireCapableBeanFactory;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.ApplicationContext;
 import org.springframework.security.core.session.SessionRegistryImpl;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 @ExtendWith(MockitoExtension.class)
 public class SchedulingServiceTest

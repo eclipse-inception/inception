@@ -47,6 +47,7 @@ import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationFeature_;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationLayer_;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.recommendation.api.RecommendationService;
 import org.eclipse.inception.recommendation.api.SuggestionSupportRegistry;
 import org.eclipse.inception.recommendation.api.model.Recommender;
@@ -68,7 +69,6 @@ import org.eclipse.inception.ui.annotation.sidebar.SidebarContext;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import jakarta.persistence.EntityManager;
 import wicket.contrib.input.events.key.KeyType;
 

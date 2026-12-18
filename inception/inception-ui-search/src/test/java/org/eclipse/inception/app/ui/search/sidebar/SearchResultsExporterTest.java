@@ -30,11 +30,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.eclipse.inception.app.ui.search.sidebar.SearchResultsExporter;
+import org.eclipse.inception.search.ResultsGroup;
+import org.eclipse.inception.search.SearchResult;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-
-import de.tudarmstadt.ukp.inception.search.ResultsGroup;
-import de.tudarmstadt.ukp.inception.search.SearchResult;
 
 class SearchResultsExporterTest
 {

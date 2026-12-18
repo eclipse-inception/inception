@@ -25,11 +25,10 @@ import static org.eclipse.inception.api.annotation.page.AnnotationEditorManagerP
 import org.apache.wicket.markup.html.panel.Panel;
 import org.eclipse.inception.api.annotation.actionbar.ActionBarExtension;
 import org.eclipse.inception.api.annotation.page.AnnotationPageBase;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.ui.annotation.AnnotationPageBase2;
 import org.eclipse.inception.ui.annotation.sidebar.SidebarFooterItemFactory_ImplBase;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 @Order(ActionBarExtension.ORDER_SETTINGS)
 public class PreferencesSidebarFooterItemFactory

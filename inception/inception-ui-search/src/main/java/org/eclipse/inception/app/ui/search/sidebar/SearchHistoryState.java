@@ -23,8 +23,8 @@ package org.eclipse.inception.app.ui.search.sidebar;
 import java.util.ArrayList;
 import java.util.List;
 
-import de.tudarmstadt.ukp.inception.preferences.PreferenceKey;
-import de.tudarmstadt.ukp.inception.preferences.PreferenceValue;
+import org.eclipse.inception.preferences.PreferenceKey;
+import org.eclipse.inception.preferences.PreferenceValue;
 
 public class SearchHistoryState
     implements PreferenceValue

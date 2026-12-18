@@ -73,6 +73,7 @@ import org.eclipse.inception.model.OverlapMode;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.model.TagSet;
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.rendering.request.RenderRequest;
 import org.eclipse.inception.rendering.vmodel.VCommentType;
 import org.eclipse.inception.rendering.vmodel.VDocument;
@@ -95,8 +96,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 @ExtendWith(MockitoExtension.class)
 class CurationSidebarRendererTest

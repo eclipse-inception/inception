@@ -20,10 +20,10 @@
  */
 package org.eclipse.inception.recommendation.imls.stringmatch.span.gazetteer;
 
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.withProjectLogger;
 import static java.lang.String.join;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.apache.commons.lang3.StringUtils.trimToNull;
+import static org.eclipse.inception.project.api.ProjectService.withProjectLogger;
 
 import java.io.File;
 import java.io.FileInputStream;

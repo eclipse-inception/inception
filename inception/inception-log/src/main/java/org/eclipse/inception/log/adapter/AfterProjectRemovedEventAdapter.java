@@ -20,9 +20,8 @@
  */
 package org.eclipse.inception.log.adapter;
 
+import org.eclipse.inception.project.api.event.AfterProjectRemovedEvent;
 import org.springframework.stereotype.Component;
-
-import de.tudarmstadt.ukp.inception.project.api.event.AfterProjectRemovedEvent;
 
 @Component
 public class AfterProjectRemovedEventAdapter

@@ -30,10 +30,9 @@ import org.eclipse.inception.kb.KnowledgeBaseService;
 import org.eclipse.inception.kb.model.KnowledgeBase;
 import org.eclipse.inception.kb.yaml.KnowledgeBaseProfile;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectInitializationRequest;
 import org.eclipse.inception.project.initializers.KnowledgeBaseInitializer;
 import org.eclipse.inception.project.initializers.wikidatalinking.config.WikiDataLinkingProjectInitializersAutoConfiguration;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
 
 /**
  * <p>

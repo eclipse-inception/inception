@@ -24,10 +24,9 @@ import org.eclipse.inception.annotation.layer.chain.api.event.ChainLinkCreatedEv
 import org.eclipse.inception.annotation.layer.chain.api.event.ChainSpanCreatedEvent;
 import org.eclipse.inception.annotation.layer.chain.api.event.ChainSpanEvent;
 import org.eclipse.inception.annotation.layer.chain.config.ChainLayerAutoConfiguration;
+import org.eclipse.inception.ui.annotation.actionbar.undo.actions.UndoableAnnotationAction;
+import org.eclipse.inception.ui.annotation.actionbar.undo.actions.UndoableAnnotationActionSupport;
 import org.springframework.context.ApplicationEvent;
-
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.actions.UndoableAnnotationAction;
-import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.actions.UndoableAnnotationActionSupport;
 
 /**
  * <p>

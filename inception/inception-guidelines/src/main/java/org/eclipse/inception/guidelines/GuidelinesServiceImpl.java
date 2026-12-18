@@ -20,8 +20,6 @@
  */
 package org.eclipse.inception.guidelines;
 
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.PROJECT_FOLDER;
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.withProjectLogger;
 import static java.lang.String.CASE_INSENSITIVE_ORDER;
 import static java.nio.file.Files.createFile;
 import static java.nio.file.Files.deleteIfExists;
@@ -34,6 +32,8 @@ import static java.util.stream.Collectors.toCollection;
 import static org.apache.commons.io.FileUtils.forceDelete;
 import static org.apache.commons.io.FileUtils.forceMkdir;
 import static org.eclipse.inception.guidelines.GuidelineFiles.NOT_A_PDF_MESSAGE;
+import static org.eclipse.inception.project.api.ProjectService.PROJECT_FOLDER;
+import static org.eclipse.inception.project.api.ProjectService.withProjectLogger;
 
 import java.io.BufferedInputStream;
 import java.io.File;

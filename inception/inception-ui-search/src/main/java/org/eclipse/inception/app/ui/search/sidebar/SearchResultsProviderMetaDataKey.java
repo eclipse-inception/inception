@@ -22,8 +22,7 @@ package org.eclipse.inception.app.ui.search.sidebar;
 
 import org.apache.wicket.Component;
 import org.apache.wicket.MetaDataKey;
-
-import de.tudarmstadt.ukp.inception.search.SearchService;
+import org.eclipse.inception.search.SearchService;
 
 public class SearchResultsProviderMetaDataKey
     extends MetaDataKey<SearchResultsProviderWrapper>

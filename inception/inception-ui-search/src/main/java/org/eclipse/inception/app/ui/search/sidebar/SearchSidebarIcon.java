@@ -34,10 +34,15 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.app.ui.search.sidebar.options.SearchOptions;
 import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.rendering.editorstate.AnnotatorViewState;
 import org.eclipse.inception.rendering.pipeline.RenderAnnotationsEvent;
 import org.eclipse.inception.rendering.vmodel.VRange;
 import org.eclipse.inception.rendering.vmodel.VTextMarker;
+import org.eclipse.inception.search.ExecutionException;
+import org.eclipse.inception.search.SearchQueryRequest;
+import org.eclipse.inception.search.SearchResult;
+import org.eclipse.inception.search.SearchService;
 import org.eclipse.inception.security.UserDao;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -45,11 +50,6 @@ import org.wicketstuff.event.annotation.OnEvent;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.image.Icon;
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7IconType;
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.search.ExecutionException;
-import de.tudarmstadt.ukp.inception.search.SearchQueryRequest;
-import de.tudarmstadt.ukp.inception.search.SearchResult;
-import de.tudarmstadt.ukp.inception.search.SearchService;
 
 public class SearchSidebarIcon
     extends GenericPanel<AnnotatorViewState>

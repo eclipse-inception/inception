@@ -20,6 +20,7 @@
  */
 package org.eclipse.inception.project.initializers.config;
 
+import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.project.initializers.ChunkLayerInitializer;
 import org.eclipse.inception.project.initializers.CoreferenceLayerInitializer;
 import org.eclipse.inception.project.initializers.CoreferenceRelationTagSetInitializer;
@@ -45,8 +46,6 @@ import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 @Configuration
 public class ProjectInitializersAutoConfiguration

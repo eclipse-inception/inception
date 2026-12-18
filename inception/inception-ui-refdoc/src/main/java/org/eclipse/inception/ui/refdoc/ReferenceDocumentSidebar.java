@@ -46,6 +46,7 @@ import org.eclipse.inception.api.annotation.preferences.UserPreferencesService;
 import org.eclipse.inception.editor.state.AnnotatorStateImpl;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.editorstate.DiamContext;
 import org.eclipse.inception.rendering.editorstate.DocumentEditor;
@@ -65,7 +66,6 @@ import org.eclipse.inception.ui.annotation.sidebar.SidebarContext;
 import org.wicketstuff.event.annotation.OnEvent;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.image.Icon;
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 public class ReferenceDocumentSidebar
     extends AnnotationSidebar_ImplBase

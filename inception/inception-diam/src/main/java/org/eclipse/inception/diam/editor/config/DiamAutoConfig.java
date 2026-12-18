@@ -20,15 +20,15 @@
  */
 package org.eclipse.inception.diam.editor.config;
 
-import static de.tudarmstadt.ukp.inception.websocket.config.MessageExpressionAuthorizationManager.expression;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_DOCUMENT;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_PROJECT;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.PARAM_USER;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_DOCUMENT;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_PROJECT;
-import static de.tudarmstadt.ukp.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_USER;
 import static org.eclipse.inception.diam.service.DiamWebsocketController.PARAM_SESSION_OWNER;
 import static org.eclipse.inception.diam.service.DiamWebsocketController.TOPIC_ELEMENT_SESSION_OWNER;
+import static org.eclipse.inception.websocket.config.MessageExpressionAuthorizationManager.expression;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.PARAM_DOCUMENT;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.PARAM_PROJECT;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.PARAM_USER;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_DOCUMENT;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_PROJECT;
+import static org.eclipse.inception.websocket.config.WebSocketConstants.TOPIC_ELEMENT_USER;
 
 import java.lang.invoke.MethodHandles;
 import java.util.List;
@@ -62,6 +62,8 @@ import org.eclipse.inception.diam.model.compact.CompactSerializer;
 import org.eclipse.inception.diam.model.compact.CompactSerializerImpl;
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.editor.AnnotationEditorExtensionRegistry;
+import org.eclipse.inception.preferences.ClientSiderUserPreferencesProviderRegistry;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.rendering.pipeline.RenderingPipeline;
 import org.eclipse.inception.rendering.vmodel.serialization.VDocumentSerializerExtensionPoint;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
@@ -69,16 +71,13 @@ import org.eclipse.inception.schema.api.config.AnnotationSchemaProperties;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.schema.api.layer.LayerSupportRegistry;
 import org.eclipse.inception.security.UserDao;
+import org.eclipse.inception.websocket.security.StompSecurityConfigurer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
-
-import de.tudarmstadt.ukp.inception.preferences.ClientSiderUserPreferencesProviderRegistry;
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.websocket.security.StompSecurityConfigurer;
 
 @Configuration
 public class DiamAutoConfig

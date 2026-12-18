@@ -32,8 +32,7 @@ import org.apache.wicket.extensions.markup.html.repeater.util.SortableDataProvid
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
-
-import de.tudarmstadt.ukp.inception.search.LayerStatistics;
+import org.eclipse.inception.search.LayerStatistics;
 
 public class StatisticsProvider
     extends SortableDataProvider<LayerStatistics, String>

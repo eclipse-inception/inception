@@ -27,9 +27,8 @@ import java.util.List;
 
 import org.eclipse.inception.kb.KnowledgeBaseService;
 import org.eclipse.inception.model.Project;
-
-import de.tudarmstadt.ukp.inception.project.api.footprint.Footprint;
-import de.tudarmstadt.ukp.inception.project.api.footprint.FootprintProvider;
+import org.eclipse.inception.project.api.footprint.Footprint;
+import org.eclipse.inception.project.api.footprint.FootprintProvider;
 
 public class KnowledgeBaseFootprintProvider
     implements FootprintProvider

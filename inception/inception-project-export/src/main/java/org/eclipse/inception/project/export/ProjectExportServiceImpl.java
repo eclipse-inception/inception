@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.project.export;
 
-import static de.tudarmstadt.ukp.inception.project.api.ProjectService.withProjectLogger;
 import static java.lang.System.currentTimeMillis;
 import static java.util.Arrays.asList;
 import static java.util.Collections.unmodifiableList;
@@ -29,6 +28,7 @@ import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.commons.lang3.time.DurationFormatUtils.formatDurationWords;
 import static org.eclipse.inception.api.export.ProjectExportTaskState.NOT_STARTED;
 import static org.eclipse.inception.api.export.ProjectExportTaskState.RUNNING;
+import static org.eclipse.inception.project.api.ProjectService.withProjectLogger;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -67,6 +67,8 @@ import org.eclipse.inception.api.export.ProjectExporter;
 import org.eclipse.inception.api.export.ProjectImportRequest;
 import org.eclipse.inception.export.model.ExportedProject;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
+import org.eclipse.inception.project.api.event.PrepareProjectExportEvent;
 import org.eclipse.inception.project.export.config.ProjectExportServiceAutoConfiguration;
 import org.eclipse.inception.project.export.model.ProjectExportTask;
 import org.eclipse.inception.project.export.task.backup.BackupProjectExportTask;
@@ -88,9 +90,6 @@ import org.springframework.context.event.EventListener;
 import org.springframework.core.annotation.AnnotationAwareOrderComparator;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ConcurrentReferenceHashMap;
-
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.project.api.event.PrepareProjectExportEvent;
 
 /**
  * <p>

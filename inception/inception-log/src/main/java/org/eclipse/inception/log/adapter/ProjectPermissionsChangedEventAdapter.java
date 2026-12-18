@@ -26,10 +26,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 
 import org.eclipse.inception.model.PermissionLevel;
+import org.eclipse.inception.project.api.event.ProjectPermissionsChangedEvent;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.springframework.stereotype.Component;
-
-import de.tudarmstadt.ukp.inception.project.api.event.ProjectPermissionsChangedEvent;
 
 @Component
 public class ProjectPermissionsChangedEventAdapter

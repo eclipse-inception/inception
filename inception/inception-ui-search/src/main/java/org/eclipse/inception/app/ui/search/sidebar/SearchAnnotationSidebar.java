@@ -92,6 +92,7 @@ import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.LinkMode;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.preferences.PreferencesService;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.editorstate.DiamContext;
@@ -100,6 +101,11 @@ import org.eclipse.inception.rendering.selection.ActiveEditorChangedEvent;
 import org.eclipse.inception.rendering.selection.SelectionChangedEvent;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.search.ResultsGroup;
+import org.eclipse.inception.search.SearchResult;
+import org.eclipse.inception.search.SearchService;
+import org.eclipse.inception.search.config.SearchProperties;
+import org.eclipse.inception.search.event.SearchQueryEvent;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
@@ -123,12 +129,6 @@ import de.agilecoders.wicket.core.markup.html.bootstrap.navigation.BootstrapPagi
 import de.agilecoders.wicket.core.markup.html.bootstrap.navigation.ajax.BootstrapAjaxPagingNavigator;
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7IconType;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.search.ResultsGroup;
-import de.tudarmstadt.ukp.inception.search.SearchResult;
-import de.tudarmstadt.ukp.inception.search.SearchService;
-import de.tudarmstadt.ukp.inception.search.config.SearchProperties;
-import de.tudarmstadt.ukp.inception.search.event.SearchQueryEvent;
 
 public class SearchAnnotationSidebar
     extends AnnotationSidebar_ImplBase

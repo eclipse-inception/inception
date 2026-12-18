@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.project.export.controller;
 
-import static de.tudarmstadt.ukp.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 import static java.lang.invoke.MethodHandles.lookup;
 import static java.util.Collections.emptyList;
 import static org.eclipse.inception.security.model.Role.ROLE_USER;
 import static org.eclipse.inception.ui.core.page.ProjectPageBase.NS_PROJECT;
+import static org.eclipse.inception.websocket.config.WebsocketConfig.WS_ENDPOINT;
 import static org.slf4j.LoggerFactory.getLogger;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 import static org.springframework.security.config.Customizer.withDefaults;
@@ -40,6 +40,8 @@ import org.eclipse.inception.documents.config.DocumentServiceAutoConfiguration;
 import org.eclipse.inception.export.config.DocumentImportExportServiceAutoConfiguration;
 import org.eclipse.inception.model.PermissionLevel;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
+import org.eclipse.inception.project.config.ProjectServiceAutoConfiguration;
 import org.eclipse.inception.project.export.config.ProjectExportServiceAutoConfiguration;
 import org.eclipse.inception.schema.config.AnnotationSchemaServiceAutoConfiguration;
 import org.eclipse.inception.security.InceptionDaoAuthenticationProvider;
@@ -51,6 +53,8 @@ import org.eclipse.inception.support.findbugs.SuppressFBWarnings;
 import org.eclipse.inception.support.logging.Logging;
 import org.eclipse.inception.support.spring.ApplicationContextProvider;
 import org.eclipse.inception.support.test.websocket.WebSocketStompTestClient;
+import org.eclipse.inception.websocket.config.WebsocketAutoConfiguration;
+import org.eclipse.inception.websocket.config.WebsocketSecurityConfig;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -74,10 +78,6 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
-import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.websocket.config.WebsocketAutoConfiguration;
-import de.tudarmstadt.ukp.inception.websocket.config.WebsocketSecurityConfig;
 import jakarta.persistence.EntityManager;
 
 @SpringBootTest( //
