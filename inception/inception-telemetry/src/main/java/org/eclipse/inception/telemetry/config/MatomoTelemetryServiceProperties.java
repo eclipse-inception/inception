@@ -23,10 +23,6 @@ package org.eclipse.inception.telemetry.config;
 public interface MatomoTelemetryServiceProperties
 {
     String DEFAULT_SERVER_SCHEME = "https";
-    String DEFAULT_SERVER_HOST = "blinky.ukp.informatik.tu-darmstadt.de";
-    String DEFAULT_SERVER_PATH = "matomo/piwik.php";
-    int DEFAULT_SITE_ID = 2;
-    String DEFAULT_CONTEXT = "https://webanno.github.io/telemetry";
 
     String getServerScheme();
 
@@ -37,4 +33,6 @@ public interface MatomoTelemetryServiceProperties
     int getSiteId();
 
     String getContext();
+
+    String getDescription();
 }

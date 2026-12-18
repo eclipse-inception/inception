@@ -30,10 +30,16 @@ public class MatomoTelemetryServicePropertiesImpl
     implements MatomoTelemetryServiceProperties
 {
     private String serverScheme = DEFAULT_SERVER_SCHEME;
-    private String serverHost = DEFAULT_SERVER_HOST;
-    private String serverPath = DEFAULT_SERVER_PATH;
-    private int siteId = DEFAULT_SITE_ID;
-    private String context = DEFAULT_CONTEXT;
+    private String serverHost;
+    private String serverPath;
+    private int siteId;
+    private String context;
+
+    /**
+     * Text shown to the administrator when asking for consent to send telemetry data, e.g. to say
+     * who receives the data and why. Markdown is supported.
+     */
+    private String description;
 
     @Override
     public String getServerScheme()
@@ -88,5 +94,16 @@ public class MatomoTelemetryServicePropertiesImpl
     public void setContext(String aContext)
     {
         context = aContext;
+    }
+
+    @Override
+    public String getDescription()
+    {
+        return description;
+    }
+
+    public void setDescription(String aDescription)
+    {
+        description = aDescription;
     }
 }

@@ -24,6 +24,7 @@ import static java.lang.String.format;
 import static java.time.temporal.ChronoUnit.SECONDS;
 import static java.util.Arrays.asList;
 import static java.util.Collections.newSetFromMap;
+import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.commons.lang3.StringUtils.prependIfMissing;
 import static org.eclipse.inception.support.SettingsUtil.PROP_VERSION;
 import static org.eclipse.inception.support.SettingsUtil.getVersionProperties;
@@ -32,6 +33,7 @@ import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 import java.net.URI;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -78,7 +80,7 @@ public class MatomoTelemetrySupportImpl
     implements MatomoTelemetrySupport, DisposableBean
 {
     public static final String MATOMO_TELEMETRY_SUPPORT_ID = "MatomoTelemetry";
-    public static final int CURRENT_SETTINGS_VERSION = 3;
+    public static final int CURRENT_SETTINGS_VERSION = 4;
 
     public static final String ACTION_BOOT = "boot";
     public static final String ACTION_HELLO = "hello";
@@ -115,6 +117,25 @@ public class MatomoTelemetrySupportImpl
         applicationName = aApplicationName;
         sessionRegistry = aSessionRegistry;
         properties = aMatomoProperties;
+
+        var missing = new ArrayList<String>();
+        if (isBlank(properties.getServerHost())) {
+            missing.add("telemetry.matomo.server-host");
+        }
+        if (isBlank(properties.getServerPath())) {
+            missing.add("telemetry.matomo.server-path");
+        }
+        if (properties.getSiteId() < 1) {
+            missing.add("telemetry.matomo.site-id");
+        }
+        if (isBlank(properties.getContext())) {
+            missing.add("telemetry.matomo.context");
+        }
+
+        if (!missing.isEmpty()) {
+            throw new IllegalStateException("Telemetry is enabled, but the Matomo settings "
+                    + missing + " are not set. Set them, or set [telemetry.enabled=false].");
+        }
     }
 
     private MatomoTracker getTracker()
@@ -136,8 +157,6 @@ public class MatomoTelemetrySupportImpl
                     .apiEndpoint(URI.create(url)) //
                     .connectTimeout(Duration.of(30, SECONDS)) //
                     .socketTimeout(Duration.of(30, SECONDS)) //
-                    .disableSslCertValidation(true) //
-                    .disableSslHostVerification(true) //
                     .build());
         }
         catch (Exception e) {

@@ -31,6 +31,7 @@ import org.eclipse.inception.telemetry.matomo.MatomoTelemetrySupport;
 import org.eclipse.inception.telemetry.matomo.MatomoTelemetrySupportImpl;
 import org.eclipse.inception.telemetry.ui.TelemetryFooterItem;
 import org.eclipse.inception.telemetry.ui.TelemetrySettingsInterceptor;
+import org.eclipse.inception.telemetry.ui.TelemetrySettingsPage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -43,11 +44,13 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.session.SessionRegistry;
 import org.springframework.transaction.PlatformTransactionManager;
 
+import com.giffing.wicket.spring.boot.context.extensions.WicketApplicationInitConfiguration;
+
 @ConditionalOnWebApplication
 @Configuration
 @EnableConfigurationProperties({ TelemetryServicePropertiesImpl.class,
         MatomoTelemetryServicePropertiesImpl.class })
-@ConditionalOnProperty(prefix = "telemetry", name = "enabled", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(prefix = "telemetry", name = "enabled", havingValue = "true", matchIfMissing = false)
 public class TelemetryServiceAutoConfiguration
 {
     @Bean
@@ -81,5 +84,12 @@ public class TelemetryServiceAutoConfiguration
     public TelemetryFooterItem telemetryFooterItem()
     {
         return new TelemetryFooterItem();
+    }
+
+    @Bean
+    public WicketApplicationInitConfiguration telemetrySettingsPageMount()
+    {
+        return aApplication -> aApplication.mountPage(TelemetrySettingsPage.MOUNT_PATH,
+                TelemetrySettingsPage.class);
     }
 }

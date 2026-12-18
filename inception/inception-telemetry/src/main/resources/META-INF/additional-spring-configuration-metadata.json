@@ -3,7 +3,7 @@
     {
       "name": "telemetry.enabled",
       "type": "java.lang.Boolean",
-      "defaultValue": true,
+      "defaultValue": false,
       "description": "Enables anonymous usage telemetry collection."
     }
   ]
