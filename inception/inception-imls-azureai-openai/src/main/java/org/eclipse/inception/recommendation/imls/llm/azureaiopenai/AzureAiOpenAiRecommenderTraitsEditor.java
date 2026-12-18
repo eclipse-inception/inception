@@ -26,6 +26,8 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.util.ListModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngineFactory;
 import org.eclipse.inception.recommendation.imls.llm.azureaiopenai.client.AzureAiChatCompletionRequest;
 import org.eclipse.inception.recommendation.imls.llm.support.preset.Preset;
 import org.eclipse.inception.recommendation.imls.llm.support.traits.LlmRecommenderTraits;
@@ -33,9 +35,6 @@ import org.eclipse.inception.recommendation.imls.llm.support.traits.LlmRecommend
 import org.eclipse.inception.security.client.auth.AuthenticationTraitsEditor;
 import org.eclipse.inception.security.client.auth.apikey.ApiKeyAuthenticationTraits;
 import org.eclipse.inception.security.client.auth.apikey.ApiKeyAuthenticationTraitsEditor;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngineFactory;
 
 public class AzureAiOpenAiRecommenderTraitsEditor
     extends LlmRecommenderTraitsEditor_ImplBase

@@ -20,9 +20,9 @@
  */
 package org.eclipse.inception.annotation.layer.document.recommender;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService.FEATURE_NAME_IS_PREDICTION;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
+import static org.eclipse.inception.recommendation.api.RecommendationService.FEATURE_NAME_IS_PREDICTION;
 import static org.eclipse.inception.support.uima.FeatureStructureBuilder.buildFS;
 
 import org.apache.uima.cas.CAS;
@@ -37,6 +37,12 @@ import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.recommendation.api.LearningRecordService;
+import org.eclipse.inception.recommendation.api.RecommendationService;
+import org.eclipse.inception.recommendation.api.RecommenderTypeSystemUtils;
+import org.eclipse.inception.recommendation.api.model.MetadataSuggestion;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.ExtractionContext;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.support.uima.SegmentationUtils;
@@ -46,13 +52,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommenderTypeSystemUtils;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.MetadataSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.ExtractionContext;
 
 @ExtendWith(MockitoExtension.class)
 class MetadataSuggestionExtractionTest

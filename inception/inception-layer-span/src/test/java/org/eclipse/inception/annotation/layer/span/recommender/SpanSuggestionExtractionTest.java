@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.annotation.layer.span.recommender;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService.FEATURE_NAME_IS_PREDICTION;
 import static org.apache.uima.fit.factory.JCasFactory.createJCas;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
@@ -30,6 +29,7 @@ import static org.eclipse.inception.model.AnchoringMode.CHARACTERS;
 import static org.eclipse.inception.model.AnchoringMode.SENTENCES;
 import static org.eclipse.inception.model.AnchoringMode.SINGLE_TOKEN;
 import static org.eclipse.inception.model.AnchoringMode.TOKENS;
+import static org.eclipse.inception.recommendation.api.RecommendationService.FEATURE_NAME_IS_PREDICTION;
 import static org.eclipse.inception.support.uima.AnnotationBuilder.buildAnnotation;
 
 import org.apache.uima.cas.CAS;
@@ -44,6 +44,13 @@ import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.recommendation.api.LearningRecordService;
+import org.eclipse.inception.recommendation.api.RecommendationService;
+import org.eclipse.inception.recommendation.api.RecommenderTypeSystemUtils;
+import org.eclipse.inception.recommendation.api.model.Offset;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.model.SpanSuggestion;
+import org.eclipse.inception.recommendation.api.recommender.ExtractionContext;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.support.uima.SegmentationUtils;
@@ -57,13 +64,6 @@ import org.springframework.context.ApplicationEventPublisher;
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommenderTypeSystemUtils;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Offset;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SpanSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.ExtractionContext;
 
 @ExtendWith(MockitoExtension.class)
 class SpanSuggestionExtractionTest

@@ -36,13 +36,13 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.initializers.LayerInitializer;
 import org.eclipse.inception.schema.api.config.AnnotationSchemaProperties;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.markdown.MarkdownLabel;
 import org.eclipse.inception.support.spring.ApplicationEventPublisherHolder;
 
-import de.tudarmstadt.ukp.clarin.webanno.project.initializers.LayerInitializer;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 

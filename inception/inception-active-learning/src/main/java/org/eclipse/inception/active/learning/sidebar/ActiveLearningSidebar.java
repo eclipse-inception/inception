@@ -20,13 +20,6 @@
  */
 package org.eclipse.inception.active.learning.sidebar;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService.KEY_RECOMMENDER_GENERAL_SETTINGS;
-import static de.tudarmstadt.ukp.inception.recommendation.api.RecommenderPredictionSources.RECOMMENDER_SOURCE;
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion.FLAG_REJECTED;
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion.FLAG_SKIPPED;
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction.ACCEPTED;
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction.CORRECTED;
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction.REJECTED;
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
 import static java.util.stream.Collectors.toList;
@@ -35,6 +28,13 @@ import static org.apache.uima.fit.util.CasUtil.selectAt;
 import static org.eclipse.inception.active.learning.sidebar.ActiveLearningUserStateMetaData.CURRENT_AL_USER_STATE;
 import static org.eclipse.inception.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
 import static org.eclipse.inception.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
+import static org.eclipse.inception.recommendation.api.RecommendationService.KEY_RECOMMENDER_GENERAL_SETTINGS;
+import static org.eclipse.inception.recommendation.api.RecommenderPredictionSources.RECOMMENDER_SOURCE;
+import static org.eclipse.inception.recommendation.api.model.AnnotationSuggestion.FLAG_REJECTED;
+import static org.eclipse.inception.recommendation.api.model.AnnotationSuggestion.FLAG_SKIPPED;
+import static org.eclipse.inception.recommendation.api.model.LearningRecordUserAction.ACCEPTED;
+import static org.eclipse.inception.recommendation.api.model.LearningRecordUserAction.CORRECTED;
+import static org.eclipse.inception.recommendation.api.model.LearningRecordUserAction.REJECTED;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhenNot;
 
@@ -90,6 +90,18 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.ReorderableTag;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.recommendation.api.LearningRecordService;
+import org.eclipse.inception.recommendation.api.RecommendationService;
+import org.eclipse.inception.recommendation.api.event.AjaxRecommendationAcceptedEvent;
+import org.eclipse.inception.recommendation.api.event.AjaxRecommendationRejectedEvent;
+import org.eclipse.inception.recommendation.api.event.PredictionsSwitchedEvent;
+import org.eclipse.inception.recommendation.api.model.AnnotationSuggestion;
+import org.eclipse.inception.recommendation.api.model.LearningRecord;
+import org.eclipse.inception.recommendation.api.model.Offset;
+import org.eclipse.inception.recommendation.api.model.SpanSuggestion;
+import org.eclipse.inception.recommendation.api.model.SuggestionDocumentGroup;
+import org.eclipse.inception.recommendation.api.model.SuggestionGroup;
+import org.eclipse.inception.recommendation.api.model.SuggestionGroup.Delta;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.editorstate.DiamContext;
@@ -126,18 +138,6 @@ import org.springframework.security.access.AccessDeniedException;
 import org.wicketstuff.event.annotation.OnEvent;
 
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.recommendation.api.event.AjaxRecommendationAcceptedEvent;
-import de.tudarmstadt.ukp.inception.recommendation.api.event.AjaxRecommendationRejectedEvent;
-import de.tudarmstadt.ukp.inception.recommendation.api.event.PredictionsSwitchedEvent;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecord;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Offset;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SpanSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionDocumentGroup;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionGroup;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionGroup.Delta;
 
 public class ActiveLearningSidebar
     extends AnnotationSidebar_ImplBase

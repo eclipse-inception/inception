@@ -47,6 +47,15 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.MultiValueMode;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.recommendation.api.LearningRecordService;
+import org.eclipse.inception.recommendation.api.RecommendationService;
+import org.eclipse.inception.recommendation.api.model.AnnotationSuggestion;
+import org.eclipse.inception.recommendation.api.model.LearningRecord;
+import org.eclipse.inception.recommendation.api.model.LearningRecordUserAction;
+import org.eclipse.inception.recommendation.api.model.MetadataSuggestion;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.model.SuggestionDocumentGroup;
+import org.eclipse.inception.recommendation.api.model.SuggestionGroup;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistryImpl;
 import org.junit.jupiter.api.BeforeEach;
@@ -55,16 +64,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecord;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.MetadataSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionDocumentGroup;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionGroup;
 
 @ExtendWith(MockitoExtension.class)
 class MetadataSuggestionVisibilityCalculationTest

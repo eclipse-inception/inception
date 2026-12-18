@@ -23,6 +23,7 @@ package org.eclipse.inception.workload.dynamic.config;
 import java.util.List;
 
 import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.workload.dynamic.DynamicWorkloadExtension;
 import org.eclipse.inception.workload.dynamic.DynamicWorkloadExtensionImpl;
@@ -45,7 +46,6 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.session.SessionRegistry;
 
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 @Configuration
 @ConditionalOnProperty(prefix = "workload.dynamic", name = "enabled", havingValue = "true", matchIfMissing = true)

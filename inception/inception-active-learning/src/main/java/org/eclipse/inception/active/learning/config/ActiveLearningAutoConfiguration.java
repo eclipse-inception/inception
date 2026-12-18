@@ -26,6 +26,9 @@ import org.eclipse.inception.active.learning.log.ActiveLearningRecommendationEve
 import org.eclipse.inception.active.learning.log.ActiveLearningSuggestionOfferedAdapter;
 import org.eclipse.inception.active.learning.sidebar.ActiveLearningSidebarFactory;
 import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.recommendation.api.LearningRecordService;
+import org.eclipse.inception.recommendation.api.RecommendationService;
+import org.eclipse.inception.recommendation.config.RecommenderServiceAutoConfiguration;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.security.UserDao;
@@ -38,9 +41,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.recommendation.config.RecommenderServiceAutoConfiguration;
 
 @Configuration
 @AutoConfigureAfter(RecommenderServiceAutoConfiguration.class)

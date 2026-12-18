@@ -29,13 +29,12 @@ import org.apache.uima.fit.util.CasUtil;
 import org.eclipse.inception.annotation.layer.relation.recommender.ArcSuggestionRenderer_ImplBase;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.recommendation.api.RecommendationService;
+import org.eclipse.inception.recommendation.api.model.LinkSuggestion;
 import org.eclipse.inception.rendering.vmodel.VArc;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.LinkSuggestion;
 
 public class LinkSuggestionRenderer
     extends ArcSuggestionRenderer_ImplBase<LinkSuggestion>

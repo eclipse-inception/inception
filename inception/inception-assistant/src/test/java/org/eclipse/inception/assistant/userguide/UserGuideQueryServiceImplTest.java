@@ -36,6 +36,7 @@ import org.eclipse.inception.assistant.userguide.UserGuideQueryServiceImpl;
 import org.eclipse.inception.recommendation.imls.llm.client.LlmChatClientExtensionPointImpl;
 import org.eclipse.inception.recommendation.imls.llm.ollama.client.OllamaClientImpl;
 import org.eclipse.inception.recommendation.imls.llm.ollama.client.OllamaLlmChatClient;
+import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.support.test.http.HttpTestUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -47,8 +48,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 @ExtendWith(MockitoExtension.class)
 class UserGuideQueryServiceImplTest

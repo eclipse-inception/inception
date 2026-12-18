@@ -28,6 +28,8 @@ import org.eclipse.inception.assistant.tool.RecommenderToolLibrary;
 import org.eclipse.inception.assistant.tool.SearchToolLibrary;
 import org.eclipse.inception.documents.api.DocumentAccess;
 import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.recommendation.api.RecommendationService;
+import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -35,9 +37,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplicat
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 @ConditionalOnWebApplication
 @Configuration

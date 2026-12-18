@@ -26,12 +26,12 @@ import java.util.List;
 import java.util.concurrent.Callable;
 
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.scheduling.LoggingTaskMonitor;
+import org.eclipse.inception.scheduling.SchedulingService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.scheduling.LoggingTaskMonitor;
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 import de.tudarmstadt.ukp.inception.search.ReindexTask;
 import de.tudarmstadt.ukp.inception.search.SearchService;
 import picocli.CommandLine.Command;

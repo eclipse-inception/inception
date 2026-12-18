@@ -35,15 +35,14 @@ import org.eclipse.inception.api.export.ProjectExporter;
 import org.eclipse.inception.api.export.ProjectImportRequest;
 import org.eclipse.inception.export.model.ExportedProject;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.recommendation.api.RecommendationService;
+import org.eclipse.inception.recommendation.exporter.RecommenderExporter;
 import org.eclipse.inception.recommendation.imls.stringmatch.config.StringMatchingRecommenderAutoConfiguration;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.gazetteer.GazetteerService;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.gazetteer.model.Gazetteer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.recommendation.exporter.RecommenderExporter;
 
 /**
  * <p>

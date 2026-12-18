@@ -26,12 +26,11 @@ import org.apache.wicket.model.IModel;
 import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngine;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngineFactoryImplBase;
 import org.eclipse.inception.recommendation.imls.stringmatch.config.StringMatchingRecommenderAutoConfiguration;
 import org.eclipse.inception.recommendation.imls.stringmatch.relation.settings.StringMatchingRelationRecommenderTraitsEditor;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngine;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngineFactoryImplBase;
 
 /**
  * <p>

@@ -20,22 +20,21 @@
  */
 package org.eclipse.inception.assistant.userguide;
 
-import static de.tudarmstadt.ukp.inception.scheduling.ProgressScope.SCOPE_UNITS;
 import static java.lang.System.currentTimeMillis;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.apache.commons.collections4.ListUtils.partition;
+import static org.eclipse.inception.scheduling.ProgressScope.SCOPE_UNITS;
 
 import java.lang.invoke.MethodHandles;
 import java.net.URL;
 
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.scheduling.Task;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Element;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-
-import de.tudarmstadt.ukp.inception.scheduling.Task;
 
 public class UserGuideIndexingTask
     extends Task

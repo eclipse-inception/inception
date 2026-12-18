@@ -24,10 +24,9 @@ import static org.eclipse.inception.ui.core.page.ProjectPageBase.NS_PROJECT;
 import static org.eclipse.inception.ui.core.page.ProjectPageBase.PAGE_PARAM_PROJECT;
 
 import org.apache.wicket.request.mapper.parameter.PageParameters;
+import org.eclipse.inception.project.export.settings.ProjectExportPanel;
 import org.eclipse.inception.ui.core.dashboard.settings.ProjectSettingsDashboardPageBase;
 import org.wicketstuff.annotation.mount.MountPath;
-
-import de.tudarmstadt.ukp.inception.project.export.settings.ProjectExportPanel;
 
 @MountPath(NS_PROJECT + "/${" + PAGE_PARAM_PROJECT + "}/settings/export2")
 public class ProjectExportPage

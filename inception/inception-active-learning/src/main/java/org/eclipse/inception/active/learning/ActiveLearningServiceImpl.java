@@ -20,15 +20,15 @@
  */
 package org.eclipse.inception.active.learning;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.RecommenderPredictionSources.RECOMMENDER_SOURCE;
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordChangeLocation.AL_SIDEBAR;
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction.ACCEPTED;
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction.CORRECTED;
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction.REJECTED;
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction.SKIPPED;
 import static java.util.Collections.emptyList;
 import static java.util.stream.Collectors.toList;
 import static org.eclipse.inception.model.AnnotationDocumentStateChangeFlag.EXPLICIT_ANNOTATOR_USER_ACTION;
+import static org.eclipse.inception.recommendation.api.RecommenderPredictionSources.RECOMMENDER_SOURCE;
+import static org.eclipse.inception.recommendation.api.model.LearningRecordChangeLocation.AL_SIDEBAR;
+import static org.eclipse.inception.recommendation.api.model.LearningRecordUserAction.ACCEPTED;
+import static org.eclipse.inception.recommendation.api.model.LearningRecordUserAction.CORRECTED;
+import static org.eclipse.inception.recommendation.api.model.LearningRecordUserAction.REJECTED;
+import static org.eclipse.inception.recommendation.api.model.LearningRecordUserAction.SKIPPED;
 
 import java.io.IOException;
 import java.io.Serializable;
@@ -48,6 +48,13 @@ import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.recommendation.api.LearningRecordService;
+import org.eclipse.inception.recommendation.api.RecommendationService;
+import org.eclipse.inception.recommendation.api.model.AnnotationSuggestion;
+import org.eclipse.inception.recommendation.api.model.Predictions;
+import org.eclipse.inception.recommendation.api.model.SpanSuggestion;
+import org.eclipse.inception.recommendation.api.model.SuggestionGroup;
+import org.eclipse.inception.recommendation.api.model.SuggestionGroup.Delta;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupport;
@@ -59,14 +66,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.transaction.annotation.Transactional;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Predictions;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SpanSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionGroup;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionGroup.Delta;
 
 /**
  * <p>

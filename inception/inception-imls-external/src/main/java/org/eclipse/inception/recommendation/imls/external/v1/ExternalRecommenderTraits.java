@@ -20,16 +20,16 @@
  */
 package org.eclipse.inception.recommendation.imls.external.v1;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.recommender.TrainingCapability.TRAINING_NOT_SUPPORTED;
-import static de.tudarmstadt.ukp.inception.recommendation.api.recommender.TrainingCapability.TRAINING_REQUIRED;
-import static de.tudarmstadt.ukp.inception.recommendation.api.recommender.TrainingCapability.TRAINING_SUPPORTED;
+import static org.eclipse.inception.recommendation.api.recommender.TrainingCapability.TRAINING_NOT_SUPPORTED;
+import static org.eclipse.inception.recommendation.api.recommender.TrainingCapability.TRAINING_REQUIRED;
+import static org.eclipse.inception.recommendation.api.recommender.TrainingCapability.TRAINING_SUPPORTED;
 
 import java.io.Serializable;
 
+import org.eclipse.inception.recommendation.api.recommender.TrainingCapability;
+
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.TrainingCapability;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ExternalRecommenderTraits

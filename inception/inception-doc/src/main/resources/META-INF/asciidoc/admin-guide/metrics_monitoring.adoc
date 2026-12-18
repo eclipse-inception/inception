@@ -83,13 +83,13 @@ names to https://prometheus.io/docs/practices/naming/[Prometheus Naming conventi
 [source,yaml]
 ----
 ssl: false
-whitelistObjectNames: ["de.tudarmstadt.ukp.inception.recommendation.metrics:*", 
+whitelistObjectNames: ["org.eclipse.inception.recommendation.metrics:*", 
 "de.tudarmstadt.ukp.clarin.webanno.api.dao.metrics:*", "org.eclipse.inception.security.metrics:*"]
 blacklistObjectNames: ["org.eclipse.inception.brat.metrics:*"]
 lowercaseOutputName: true
 lowercaseOutputLabelNames: true
 rules:
-  - pattern: 'de.tudarmstadt.ukp.inception.recommendation.metrics<name=recommendationMetricsImpl, type=RecommendationMetricsImpl><>(\w+): (\d+)'
+  - pattern: 'org.eclipse.inception.recommendation.metrics<name=recommendationMetricsImpl, type=RecommendationMetricsImpl><>(\w+): (\d+)'
     name: inception_$1
     value: $2
     help: "Inception metric $1"

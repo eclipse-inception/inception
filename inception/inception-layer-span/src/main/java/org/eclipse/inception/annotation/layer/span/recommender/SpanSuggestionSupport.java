@@ -20,8 +20,6 @@
  */
 package org.eclipse.inception.annotation.layer.span.recommender;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion.FLAG_DUPLICATE;
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion.FLAG_OVERLAP;
 import static java.lang.Math.max;
 import static java.lang.Math.min;
 import static java.util.Arrays.asList;
@@ -33,6 +31,8 @@ import static org.apache.uima.cas.text.AnnotationPredicates.colocated;
 import static org.apache.uima.fit.util.CasUtil.getType;
 import static org.apache.uima.fit.util.CasUtil.select;
 import static org.eclipse.inception.model.MultiValueMode.NONE;
+import static org.eclipse.inception.recommendation.api.model.AnnotationSuggestion.FLAG_DUPLICATE;
+import static org.eclipse.inception.recommendation.api.model.AnnotationSuggestion.FLAG_OVERLAP;
 
 import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
@@ -63,6 +63,21 @@ import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.MultiValueMode;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.recommendation.api.LearningRecordService;
+import org.eclipse.inception.recommendation.api.RecommendationService;
+import org.eclipse.inception.recommendation.api.SuggestionRenderer;
+import org.eclipse.inception.recommendation.api.SuggestionSupportQuery;
+import org.eclipse.inception.recommendation.api.SuggestionSupport_ImplBase;
+import org.eclipse.inception.recommendation.api.model.AnnotationSuggestion;
+import org.eclipse.inception.recommendation.api.model.LearningRecord;
+import org.eclipse.inception.recommendation.api.model.LearningRecordChangeLocation;
+import org.eclipse.inception.recommendation.api.model.LearningRecordUserAction;
+import org.eclipse.inception.recommendation.api.model.Offset;
+import org.eclipse.inception.recommendation.api.model.Predictions;
+import org.eclipse.inception.recommendation.api.model.SpanSuggestion;
+import org.eclipse.inception.recommendation.api.model.SuggestionGroup;
+import org.eclipse.inception.recommendation.api.recommender.ExtractionContext;
+import org.eclipse.inception.recommendation.api.util.OverlapIterator;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
@@ -76,21 +91,6 @@ import org.springframework.context.ApplicationEventPublisher;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.recommendation.api.SuggestionRenderer;
-import de.tudarmstadt.ukp.inception.recommendation.api.SuggestionSupportQuery;
-import de.tudarmstadt.ukp.inception.recommendation.api.SuggestionSupport_ImplBase;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecord;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordChangeLocation;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Offset;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Predictions;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SpanSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionGroup;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.ExtractionContext;
-import de.tudarmstadt.ukp.inception.recommendation.api.util.OverlapIterator;
 
 public class SpanSuggestionSupport
     extends SuggestionSupport_ImplBase

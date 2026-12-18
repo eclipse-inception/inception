@@ -21,13 +21,13 @@
 package org.eclipse.inception.recommendation.imls.stringmatch.relation;
 
 import static java.nio.file.Files.newInputStream;
-import static de.tudarmstadt.ukp.inception.recommendation.api.evaluation.DataSplitter.TargetSet.TEST;
-import static de.tudarmstadt.ukp.inception.recommendation.api.evaluation.DataSplitter.TargetSet.TRAIN;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
 import static org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport.FEAT_REL_SOURCE;
 import static org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport.FEAT_REL_TARGET;
 import static org.eclipse.inception.api.casstorage.CasAccessMode.EXCLUSIVE_WRITE_ACCESS;
+import static org.eclipse.inception.recommendation.api.evaluation.DataSplitter.TargetSet.TEST;
+import static org.eclipse.inception.recommendation.api.evaluation.DataSplitter.TargetSet.TRAIN;
 import static org.eclipse.inception.support.test.recommendation.RecommenderTestHelper.getPredictions;
 import static org.eclipse.inception.support.test.recommendation.RecommenderTestHelper.getScore;
 
@@ -48,6 +48,10 @@ import org.eclipse.inception.api.casstorage.session.CasStorageSession;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.recommendation.api.evaluation.DataSplitter;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.PredictionContext;
+import org.eclipse.inception.recommendation.api.recommender.RecommenderContext;
 import org.eclipse.inception.recommendation.imls.stringmatch.relation.StringMatchingRelationRecommender;
 import org.eclipse.inception.recommendation.imls.stringmatch.relation.StringMatchingRelationRecommenderTraits;
 import org.eclipse.inception.support.test.recommendation.RecommenderTestHelper;
@@ -56,10 +60,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
-import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.DataSplitter;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.PredictionContext;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommenderContext;
 
 public class StringMatchingRelationRecommenderTest
 {

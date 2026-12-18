@@ -52,6 +52,10 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.ProjectState;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.project.export.ProjectExportService;
+import org.eclipse.inception.project.initializers.webanno.StandardProjectInitializer;
+import org.eclipse.inception.recommendation.api.LearningRecordService;
+import org.eclipse.inception.recommendation.api.model.LearningRecord;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.logging.Logging;
 import org.junit.jupiter.api.AfterEach;
@@ -71,14 +75,10 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import de.tudarmstadt.ukp.clarin.webanno.project.initializers.webanno.StandardProjectInitializer;
 import de.tudarmstadt.ukp.inception.INCEpTION;
 import de.tudarmstadt.ukp.inception.app.config.InceptionApplicationContextInitializer;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.project.export.ProjectExportService;
-import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecord;
 
 @ActiveProfiles({ //
         PROFILE_APPLICATION_MODE, //

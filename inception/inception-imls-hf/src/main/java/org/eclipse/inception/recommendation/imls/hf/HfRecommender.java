@@ -29,14 +29,13 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.Feature;
 import org.apache.uima.cas.Type;
 import org.apache.uima.cas.text.AnnotationFS;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.NonTrainableRecommenderEngineImplBase;
+import org.eclipse.inception.recommendation.api.recommender.PredictionContext;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationException;
 import org.eclipse.inception.recommendation.imls.hf.client.HfInferenceClient;
 import org.eclipse.inception.recommendation.imls.hf.model.HfEntityGroup;
 import org.eclipse.inception.support.uima.Range;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.NonTrainableRecommenderEngineImplBase;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.PredictionContext;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationException;
 
 public class HfRecommender
     extends NonTrainableRecommenderEngineImplBase

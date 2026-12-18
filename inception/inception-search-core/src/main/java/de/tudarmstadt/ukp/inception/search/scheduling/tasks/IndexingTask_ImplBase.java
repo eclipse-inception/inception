@@ -24,10 +24,9 @@ import java.util.Objects;
 
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.SourceDocument;
-
-import de.tudarmstadt.ukp.inception.scheduling.MatchableTask;
-import de.tudarmstadt.ukp.inception.scheduling.Progress;
-import de.tudarmstadt.ukp.inception.scheduling.Task;
+import org.eclipse.inception.scheduling.MatchableTask;
+import org.eclipse.inception.scheduling.Progress;
+import org.eclipse.inception.scheduling.Task;
 
 /**
  * Abstract search task

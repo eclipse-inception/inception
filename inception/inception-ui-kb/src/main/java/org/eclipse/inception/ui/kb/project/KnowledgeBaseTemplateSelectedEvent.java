@@ -21,9 +21,8 @@
 package org.eclipse.inception.ui.kb.project;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.project.initializers.KnowledgeBaseInitializer;
 import org.wicketstuff.event.annotation.AbstractAjaxAwareEvent;
-
-import de.tudarmstadt.ukp.clarin.webanno.project.initializers.KnowledgeBaseInitializer;
 
 public class KnowledgeBaseTemplateSelectedEvent
     extends AbstractAjaxAwareEvent

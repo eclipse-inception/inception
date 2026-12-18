@@ -27,8 +27,7 @@ import java.util.Collections;
 import org.apache.wicket.markup.html.form.DropDownChoice;
 import org.apache.wicket.markup.html.form.EnumChoiceRenderer;
 import org.apache.wicket.model.IModel;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.model.Recommender;
 
 public class ExtractionModeSelect
     extends DropDownChoice<ExtractionMode>

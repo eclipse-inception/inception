@@ -20,12 +20,12 @@
  */
 package org.eclipse.inception.recommendation.imls.opennlp.doccat;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.evaluation.EvaluationResult.toEvaluationResult;
-import static de.tudarmstadt.ukp.inception.scheduling.ProgressScope.SCOPE_UNITS;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.uima.fit.util.CasUtil.getType;
 import static org.apache.uima.fit.util.CasUtil.indexCovered;
 import static org.apache.uima.fit.util.CasUtil.selectCovered;
+import static org.eclipse.inception.recommendation.api.evaluation.EvaluationResult.toEvaluationResult;
+import static org.eclipse.inception.scheduling.ProgressScope.SCOPE_UNITS;
 import static org.eclipse.inception.support.uima.Range.rangeCoveringAnnotations;
 import static org.eclipse.inception.support.uima.WebAnnoCasUtil.selectOverlapping;
 
@@ -41,6 +41,16 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.FeatureStructure;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.jcas.cas.AnnotationBase;
+import org.eclipse.inception.recommendation.api.evaluation.DataSplitter;
+import org.eclipse.inception.recommendation.api.evaluation.EvaluationResult;
+import org.eclipse.inception.recommendation.api.evaluation.LabelPair;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.PredictionContext;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngine;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationException;
+import org.eclipse.inception.recommendation.api.recommender.RecommenderContext;
+import org.eclipse.inception.recommendation.api.recommender.TrainingCapability;
+import org.eclipse.inception.recommendation.api.recommender.RecommenderContext.Key;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.eclipse.inception.support.uima.Range;
 import org.slf4j.Logger;
@@ -48,16 +58,6 @@ import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.DataSplitter;
-import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.EvaluationResult;
-import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.LabelPair;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.PredictionContext;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngine;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationException;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommenderContext;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommenderContext.Key;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.TrainingCapability;
 import opennlp.tools.doccat.DoccatFactory;
 import opennlp.tools.doccat.DoccatModel;
 import opennlp.tools.doccat.DocumentCategorizerME;

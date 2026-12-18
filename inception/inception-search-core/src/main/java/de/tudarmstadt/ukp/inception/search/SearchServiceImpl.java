@@ -20,13 +20,13 @@
  */
 package de.tudarmstadt.ukp.inception.search;
 
-import static de.tudarmstadt.ukp.inception.scheduling.TaskState.NOT_STARTED;
-import static de.tudarmstadt.ukp.inception.scheduling.TaskState.RUNNING;
 import static de.tudarmstadt.ukp.inception.search.model.AnnotationSearchState.KEY_SEARCH_STATE;
 import static java.lang.Integer.MAX_VALUE;
 import static java.lang.System.currentTimeMillis;
 import static java.util.Collections.emptyMap;
 import static java.util.concurrent.TimeUnit.SECONDS;
+import static org.eclipse.inception.scheduling.TaskState.NOT_STARTED;
+import static org.eclipse.inception.scheduling.TaskState.RUNNING;
 import static org.springframework.transaction.annotation.Propagation.REQUIRES_NEW;
 
 import java.io.IOException;
@@ -55,6 +55,8 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.scheduling.Progress;
+import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.schema.api.event.LayerConfigurationChangedEvent;
 import org.eclipse.inception.security.model.User;
 import org.slf4j.Logger;
@@ -69,8 +71,6 @@ import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import de.tudarmstadt.ukp.inception.project.api.event.AfterProjectCreatedEvent;
 import de.tudarmstadt.ukp.inception.project.api.event.AfterProjectRemovedEvent;
 import de.tudarmstadt.ukp.inception.project.api.event.BeforeProjectRemovedEvent;
-import de.tudarmstadt.ukp.inception.scheduling.Progress;
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 import de.tudarmstadt.ukp.inception.search.config.SearchServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.search.config.SearchServiceProperties;
 import de.tudarmstadt.ukp.inception.search.index.IndexRebuildRequiredException;

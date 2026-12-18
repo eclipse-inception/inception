@@ -32,6 +32,7 @@ import java.util.Optional;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.Validate;
 import org.eclipse.inception.documents.api.RepositoryProperties;
+import org.eclipse.inception.recommendation.api.model.Recommender;
 import org.eclipse.inception.recommendation.imls.weblicht.config.WeblichtRecommenderAutoConfiguration;
 import org.eclipse.inception.recommendation.imls.weblicht.model.WeblichtChain;
 import org.slf4j.Logger;
@@ -39,7 +40,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 

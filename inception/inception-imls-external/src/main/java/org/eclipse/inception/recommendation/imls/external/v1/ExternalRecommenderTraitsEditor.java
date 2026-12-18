@@ -20,8 +20,8 @@
  */
 package org.eclipse.inception.recommendation.imls.external.v1;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.recommender.TrainingCapability.TRAINING_NOT_SUPPORTED;
 import static java.util.Arrays.asList;
+import static org.eclipse.inception.recommendation.api.recommender.TrainingCapability.TRAINING_NOT_SUPPORTED;
 import static org.eclipse.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
@@ -35,12 +35,11 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.validation.validator.UrlValidator;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.DefaultTrainableRecommenderTraitsEditor;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngineFactory;
+import org.eclipse.inception.recommendation.api.recommender.TrainingCapability;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.DefaultTrainableRecommenderTraitsEditor;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngineFactory;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.TrainingCapability;
 
 public class ExternalRecommenderTraitsEditor
     extends DefaultTrainableRecommenderTraitsEditor

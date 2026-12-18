@@ -20,22 +20,22 @@
  */
 package org.eclipse.inception.testscenarios.curation;
 
-import static de.tudarmstadt.ukp.inception.project.initializers.doclabeling.BasicDocumentLabelLayerInitializer.BASIC_DOCUMENT_LABEL_LABEL_FEATURE_NAME;
-import static de.tudarmstadt.ukp.inception.project.initializers.doclabeling.BasicDocumentLabelLayerInitializer.BASIC_DOCUMENT_LABEL_LAYER_NAME;
 import static java.util.Arrays.asList;
 import static org.eclipse.inception.annotation.layer.document.api.DocumentMetadataLayerSupport.FEATURE_NAME_ORDER;
+import static org.eclipse.inception.project.initializers.doclabeling.BasicDocumentLabelLayerInitializer.BASIC_DOCUMENT_LABEL_LABEL_FEATURE_NAME;
+import static org.eclipse.inception.project.initializers.doclabeling.BasicDocumentLabelLayerInitializer.BASIC_DOCUMENT_LABEL_LAYER_NAME;
 
 import java.util.List;
 
 import org.apache.uima.cas.CAS;
 import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.project.initializers.NamedEntityLayerInitializer;
+import org.eclipse.inception.project.initializers.doclabeling.BasicDocumentLabelLayerInitializer;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.testscenarios.accounts.ScenarioAccountService;
 
-import de.tudarmstadt.ukp.clarin.webanno.project.initializers.NamedEntityLayerInitializer;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.project.initializers.doclabeling.BasicDocumentLabelLayerInitializer;
 
 /**
  * The curation-ready project with two documents, plus a singleton "Document Label" layer with a

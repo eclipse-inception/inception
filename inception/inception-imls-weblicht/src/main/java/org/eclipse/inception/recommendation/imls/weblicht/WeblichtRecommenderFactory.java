@@ -20,10 +20,9 @@
  */
 package org.eclipse.inception.recommendation.imls.weblicht;
 
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngineFactory;
 import org.eclipse.inception.recommendation.imls.weblicht.traits.WeblichtRecommenderTraits;
 import org.eclipse.inception.recommendation.imls.weblicht.traits.WeblichtRecommenderTraitsEditor;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngineFactory;
 
 /**
  * This interface is required so we can safely inject {@link WeblichtRecommenderFactoryImpl} into

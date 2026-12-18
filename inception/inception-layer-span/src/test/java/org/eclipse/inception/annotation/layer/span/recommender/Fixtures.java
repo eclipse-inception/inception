@@ -26,12 +26,11 @@ import java.util.List;
 
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.SourceDocument;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SpanSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionDocumentGroup;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionGroup;
+import org.eclipse.inception.recommendation.api.model.AnnotationSuggestion;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.model.SpanSuggestion;
+import org.eclipse.inception.recommendation.api.model.SuggestionDocumentGroup;
+import org.eclipse.inception.recommendation.api.model.SuggestionGroup;
 
 public class Fixtures
 {

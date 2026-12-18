@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.recommendation.imls.stringmatch.span;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.evaluation.EvaluationResult.toEvaluationResult;
 import static java.util.Arrays.asList;
 import static java.util.Comparator.comparingInt;
 import static org.apache.commons.lang3.StringUtils.isBlank;
@@ -30,6 +29,7 @@ import static org.apache.uima.fit.util.CasUtil.select;
 import static org.eclipse.inception.model.AnchoringMode.SENTENCES;
 import static org.eclipse.inception.model.AnchoringMode.SINGLE_TOKEN;
 import static org.eclipse.inception.model.AnchoringMode.TOKENS;
+import static org.eclipse.inception.recommendation.api.evaluation.EvaluationResult.toEvaluationResult;
 import static org.eclipse.inception.support.uima.WebAnnoCasUtil.selectOverlapping;
 
 import java.io.IOException;
@@ -54,6 +54,15 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.fit.util.FSUtil;
 import org.apache.uima.jcas.tcas.Annotation;
+import org.eclipse.inception.recommendation.api.evaluation.DataSplitter;
+import org.eclipse.inception.recommendation.api.evaluation.EvaluationResult;
+import org.eclipse.inception.recommendation.api.evaluation.LabelPair;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.PredictionContext;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngine;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationException;
+import org.eclipse.inception.recommendation.api.recommender.RecommenderContext;
+import org.eclipse.inception.recommendation.api.recommender.RecommenderContext.Key;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.gazetteer.GazetteerService;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.gazetteer.model.GazetteerEntry;
 import org.eclipse.inception.support.logging.LogMessage;
@@ -67,15 +76,6 @@ import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.DataSplitter;
-import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.EvaluationResult;
-import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.LabelPair;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.PredictionContext;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngine;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationException;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommenderContext;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommenderContext.Key;
 
 public class StringMatchingRecommender
     extends RecommendationEngine

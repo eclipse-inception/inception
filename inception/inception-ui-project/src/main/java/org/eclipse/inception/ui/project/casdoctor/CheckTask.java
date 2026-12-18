@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.ui.project.casdoctor;
 
-import static de.tudarmstadt.ukp.inception.scheduling.TaskScope.PROJECT;
 import static java.util.Arrays.asList;
 import static org.eclipse.inception.api.casstorage.CasAccessMode.UNMANAGED_NON_INITIALIZING_ACCESS;
 import static org.eclipse.inception.model.AnnotationSet.CURATION_SET;
 import static org.eclipse.inception.model.AnnotationSet.INITIAL_SET;
+import static org.eclipse.inception.scheduling.TaskScope.PROJECT;
 import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 
 import java.io.FileNotFoundException;

@@ -50,6 +50,8 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.api.export.ProjectImportRequest;
 import org.eclipse.inception.bootstrap.BootstrapFileInputField;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.export.ProjectExportService;
+import org.eclipse.inception.project.export.ProjectImportExportUtils;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.io.ZipUtils;
@@ -57,9 +59,6 @@ import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.project.export.ProjectExportService;
-import de.tudarmstadt.ukp.inception.project.export.ProjectImportExportUtils;
 
 public class ProjectImportPanel
     extends Panel

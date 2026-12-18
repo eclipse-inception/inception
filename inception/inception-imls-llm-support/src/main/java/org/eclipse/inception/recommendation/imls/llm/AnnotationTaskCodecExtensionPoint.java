@@ -22,11 +22,10 @@ package org.eclipse.inception.recommendation.imls.llm;
 
 import java.util.Optional;
 
+import org.eclipse.inception.recommendation.api.model.Recommender;
 import org.eclipse.inception.recommendation.imls.llm.support.response.AnnotationTaskCodec;
 import org.eclipse.inception.recommendation.imls.llm.support.traits.LlmRecommenderTraits;
 import org.eclipse.inception.support.extensionpoint.ExtensionPoint;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 
 public interface AnnotationTaskCodecExtensionPoint
     extends ExtensionPoint<AnnotationTaskCodecQuery, AnnotationTaskCodec>

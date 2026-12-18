@@ -23,6 +23,9 @@ package org.eclipse.inception.recommendation.imls.weblicht;
 import org.apache.wicket.model.IModel;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngine;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngineFactoryImplBase;
 import org.eclipse.inception.recommendation.imls.weblicht.chains.WeblichtChainService;
 import org.eclipse.inception.recommendation.imls.weblicht.config.WeblichtRecommenderAutoConfiguration;
 import org.eclipse.inception.recommendation.imls.weblicht.traits.WeblichtRecommenderTraits;
@@ -32,9 +35,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import de.tudarmstadt.ukp.dkpro.core.api.lexmorph.type.pos.POS;
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Lemma;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngine;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngineFactoryImplBase;
 
 /**
  * <p>

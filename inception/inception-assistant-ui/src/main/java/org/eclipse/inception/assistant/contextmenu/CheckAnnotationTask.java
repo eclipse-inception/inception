@@ -20,14 +20,14 @@
  */
 package org.eclipse.inception.assistant.contextmenu;
 
-import static de.tudarmstadt.ukp.inception.scheduling.MatchResult.NO_MATCH;
-import static de.tudarmstadt.ukp.inception.scheduling.MatchResult.QUEUE_THIS;
 import static java.lang.String.join;
 import static java.util.Objects.requireNonNull;
 import static org.eclipse.inception.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
 import static org.eclipse.inception.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
 import static org.eclipse.inception.assistant.model.MChatRoles.SYSTEM;
 import static org.eclipse.inception.assistant.model.MChatRoles.USER;
+import static org.eclipse.inception.scheduling.MatchResult.NO_MATCH;
+import static org.eclipse.inception.scheduling.MatchResult.QUEUE_THIS;
 import static org.eclipse.inception.support.json.JSONUtil.toPrettyJsonString;
 import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 
@@ -45,13 +45,13 @@ import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.rendering.vmodel.VID;
+import org.eclipse.inception.scheduling.MatchResult;
+import org.eclipse.inception.scheduling.MatchableTask;
+import org.eclipse.inception.scheduling.Task;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
-import de.tudarmstadt.ukp.inception.scheduling.MatchResult;
-import de.tudarmstadt.ukp.inception.scheduling.MatchableTask;
-import de.tudarmstadt.ukp.inception.scheduling.Task;
 
 public class CheckAnnotationTask
     extends Task

@@ -20,13 +20,12 @@
  */
 package org.eclipse.inception.recommendation.imls.llm.openai;
 
+import org.eclipse.inception.recommendation.api.model.Recommender;
 import org.eclipse.inception.recommendation.imls.llm.AnnotationTaskCodecExtensionPoint;
 import org.eclipse.inception.recommendation.imls.llm.ChatBasedLlmRecommenderImplBase;
 import org.eclipse.inception.recommendation.imls.llm.client.LlmChatClientExtensionPoint;
 import org.eclipse.inception.recommendation.imls.llm.openai.client.ChatGptLlmChatClient;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 
 public class ChatGptRecommender
     extends ChatBasedLlmRecommenderImplBase<ChatGptRecommenderTraits>

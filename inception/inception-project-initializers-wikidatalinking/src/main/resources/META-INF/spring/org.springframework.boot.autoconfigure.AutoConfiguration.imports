@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.project.initializers.wikidatalinking.config.WikiDataLinkingProjectInitializersAutoConfiguration
+org.eclipse.inception.project.initializers.wikidatalinking.config.WikiDataLinkingProjectInitializersAutoConfiguration

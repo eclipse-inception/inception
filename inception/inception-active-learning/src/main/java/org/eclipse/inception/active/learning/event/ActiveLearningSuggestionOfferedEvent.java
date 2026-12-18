@@ -24,9 +24,8 @@ import java.util.List;
 
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.recommendation.api.model.SpanSuggestion;
 import org.springframework.context.ApplicationEvent;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SpanSuggestion;
 
 /**
  * Event generated when a suggestion is offered to the user via the active learning sidebar as part

@@ -27,9 +27,9 @@ import java.util.stream.Stream;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.fit.util.CasUtil;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngine;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngine;
 
 public class PerSentenceContextGenerator
     implements PromptContextGenerator

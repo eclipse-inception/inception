@@ -25,10 +25,10 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Preferences;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SpanSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionGroup;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionGroup.Delta;
+import org.eclipse.inception.recommendation.api.model.Preferences;
+import org.eclipse.inception.recommendation.api.model.SpanSuggestion;
+import org.eclipse.inception.recommendation.api.model.SuggestionGroup;
+import org.eclipse.inception.recommendation.api.model.SuggestionGroup.Delta;
 
 public class UncertaintySamplingStrategy
     implements Serializable, ActiveLearningStrategy

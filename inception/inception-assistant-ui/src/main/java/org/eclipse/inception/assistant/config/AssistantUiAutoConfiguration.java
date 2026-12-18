@@ -28,6 +28,7 @@ import java.lang.invoke.MethodHandles;
 
 import org.eclipse.inception.assistant.contextmenu.CheckAnnotationContextMenuItem;
 import org.eclipse.inception.assistant.sidebar.AssistantSidebarFactory;
+import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.slf4j.Logger;
@@ -37,7 +38,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplicat
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 import de.tudarmstadt.ukp.inception.websocket.security.StompSecurityConfigurer;
 
 @ConditionalOnWebApplication

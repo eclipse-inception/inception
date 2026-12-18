@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.ui.agreement.page;
 
-import static de.tudarmstadt.ukp.inception.scheduling.TaskScope.LAST_USER_SESSION;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
@@ -36,6 +35,7 @@ import static org.eclipse.inception.model.AnnotationSet.INITIAL_SET;
 import static org.eclipse.inception.model.AnnotationSet.forUser;
 import static org.eclipse.inception.model.PermissionLevel.CURATOR;
 import static org.eclipse.inception.model.PermissionLevel.MANAGER;
+import static org.eclipse.inception.scheduling.TaskScope.LAST_USER_SESSION;
 import static org.eclipse.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.enabledWhen;
 import static org.eclipse.inception.ui.core.page.ProjectPageBase.NS_PROJECT;
@@ -88,6 +88,7 @@ import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.help.DocLink;
@@ -106,7 +107,6 @@ import org.wicketstuff.event.annotation.OnEvent;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 @MountPath(NS_PROJECT + "/${" + PAGE_PARAM_PROJECT + "}/agreement")
 public class AgreementPage

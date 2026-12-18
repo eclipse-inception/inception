@@ -45,6 +45,18 @@ import org.eclipse.inception.annotation.layer.relation.api.RelationAdapter;
 import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.recommendation.api.LearningRecordService;
+import org.eclipse.inception.recommendation.api.RecommendationService;
+import org.eclipse.inception.recommendation.api.SuggestionRenderer;
+import org.eclipse.inception.recommendation.api.SuggestionSupportQuery;
+import org.eclipse.inception.recommendation.api.model.AnnotationSuggestion;
+import org.eclipse.inception.recommendation.api.model.LearningRecordChangeLocation;
+import org.eclipse.inception.recommendation.api.model.LearningRecordUserAction;
+import org.eclipse.inception.recommendation.api.model.Position;
+import org.eclipse.inception.recommendation.api.model.Predictions;
+import org.eclipse.inception.recommendation.api.model.RelationPosition;
+import org.eclipse.inception.recommendation.api.model.RelationSuggestion;
+import org.eclipse.inception.recommendation.api.recommender.ExtractionContext;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
@@ -53,19 +65,6 @@ import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.recommendation.api.SuggestionRenderer;
-import de.tudarmstadt.ukp.inception.recommendation.api.SuggestionSupportQuery;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordChangeLocation;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Position;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Predictions;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.RelationPosition;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.RelationSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.ExtractionContext;
 
 public class RelationSuggestionSupport
     extends ArcSuggestionSupport_ImplBase

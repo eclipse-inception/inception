@@ -20,9 +20,6 @@
  */
 package org.eclipse.inception.assistant.documents;
 
-import static de.tudarmstadt.ukp.inception.scheduling.ProgressScope.SCOPE_DOCUMENTS;
-import static de.tudarmstadt.ukp.inception.scheduling.ProgressScope.SCOPE_UNITS;
-import static de.tudarmstadt.ukp.inception.scheduling.TaskState.CANCELLED;
 import static java.lang.Math.floorDiv;
 import static java.time.Duration.ofSeconds;
 import static org.apache.commons.collections4.ListUtils.partition;
@@ -32,6 +29,9 @@ import static org.eclipse.inception.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRA
 import static org.eclipse.inception.assistant.documents.DocumentQueryService.FIELD_SOURCE_DOC_COMPLETE;
 import static org.eclipse.inception.assistant.documents.DocumentQueryService.FIELD_SOURCE_DOC_ID;
 import static org.eclipse.inception.assistant.documents.DocumentQueryServiceImpl.makeDocument;
+import static org.eclipse.inception.scheduling.ProgressScope.SCOPE_DOCUMENTS;
+import static org.eclipse.inception.scheduling.ProgressScope.SCOPE_UNITS;
+import static org.eclipse.inception.scheduling.TaskState.CANCELLED;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
@@ -53,15 +53,14 @@ import org.eclipse.inception.assistant.embedding.EmbeddingService;
 import org.eclipse.inception.assistant.index.LuceneIndexPool;
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.scheduling.DebouncingTask;
+import org.eclipse.inception.scheduling.ProjectTask;
+import org.eclipse.inception.scheduling.TaskScope;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.knuddels.jtokkit.api.EncodingRegistry;
-
-import de.tudarmstadt.ukp.inception.scheduling.DebouncingTask;
-import de.tudarmstadt.ukp.inception.scheduling.ProjectTask;
-import de.tudarmstadt.ukp.inception.scheduling.TaskScope;
 
 public class UpdateDocumentIndexTask
     extends DebouncingTask

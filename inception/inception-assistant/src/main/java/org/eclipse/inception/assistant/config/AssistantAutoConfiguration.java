@@ -43,6 +43,7 @@ import org.eclipse.inception.documents.api.RepositoryProperties;
 import org.eclipse.inception.recommendation.imls.llm.ToolLibraryExtensionPoint;
 import org.eclipse.inception.recommendation.imls.llm.client.LlmChatClientExtensionPoint;
 import org.eclipse.inception.recommendation.imls.llm.ollama.client.OllamaClient;
+import org.eclipse.inception.scheduling.SchedulingService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
@@ -55,8 +56,6 @@ import org.springframework.security.core.session.SessionRegistry;
 
 import com.knuddels.jtokkit.Encodings;
 import com.knuddels.jtokkit.api.EncodingRegistry;
-
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 @ConditionalOnWebApplication
 @Configuration

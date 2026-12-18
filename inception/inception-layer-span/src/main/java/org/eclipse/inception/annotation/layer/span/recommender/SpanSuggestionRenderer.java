@@ -31,6 +31,11 @@ import java.util.Map;
 import org.eclipse.inception.annotation.layer.span.config.SpanRecommenderProperties;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.recommendation.api.RecommendationService;
+import org.eclipse.inception.recommendation.api.SuggestionRenderer;
+import org.eclipse.inception.recommendation.api.model.AnnotationSuggestion;
+import org.eclipse.inception.recommendation.api.model.SpanSuggestion;
+import org.eclipse.inception.recommendation.api.model.SuggestionDocumentGroup;
 import org.eclipse.inception.rendering.request.RenderRequest;
 import org.eclipse.inception.rendering.vmodel.VAnnotationMarker;
 import org.eclipse.inception.rendering.vmodel.VDocument;
@@ -39,12 +44,6 @@ import org.eclipse.inception.rendering.vmodel.VRange;
 import org.eclipse.inception.rendering.vmodel.VSpan;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.recommendation.api.SuggestionRenderer;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SpanSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionDocumentGroup;
 
 public class SpanSuggestionRenderer
     implements SuggestionRenderer

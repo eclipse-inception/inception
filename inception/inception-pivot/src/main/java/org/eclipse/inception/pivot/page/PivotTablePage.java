@@ -83,6 +83,7 @@ import org.eclipse.inception.pivot.report.ReportService;
 import org.eclipse.inception.pivot.table.PivotTable;
 import org.eclipse.inception.pivot.table.PivotTableDataProvider;
 import org.eclipse.inception.pivot.table.PivotTableFilterState;
+import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
@@ -94,7 +95,6 @@ import org.slf4j.LoggerFactory;
 import org.wicketstuff.annotation.mount.MountPath;
 
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 @MountPath(NS_PROJECT + "/${" + PAGE_PARAM_PROJECT + "}/explorer")
 public class PivotTablePage

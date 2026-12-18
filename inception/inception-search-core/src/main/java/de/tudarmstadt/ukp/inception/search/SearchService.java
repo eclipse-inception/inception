@@ -33,9 +33,8 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.scheduling.Progress;
 import org.eclipse.inception.security.model.User;
-
-import de.tudarmstadt.ukp.inception.scheduling.Progress;
 
 public interface SearchService
 {

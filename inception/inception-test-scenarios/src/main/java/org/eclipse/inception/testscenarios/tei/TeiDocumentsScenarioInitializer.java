@@ -32,15 +32,15 @@ import java.util.Optional;
 
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.initializers.QuickProjectInitializer;
+import org.eclipse.inception.project.initializers.basic.BasicSpanLayerInitializer;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.testscenarios.config.InceptionTestScenariosAutoConfiguration;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.project.initializers.QuickProjectInitializer;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializer;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.project.initializers.basic.BasicSpanLayerInitializer;
 
 /**
  * Builds a project with two long TEI documents for checks of TEI in the HTML editor. TEI is the

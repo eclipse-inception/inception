@@ -35,15 +35,14 @@ import java.util.Optional;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.Type;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngine;
 import org.eclipse.inception.recommendation.imls.llm.AnnotationTaskCodecQuery;
 import org.eclipse.inception.recommendation.imls.llm.ChatMessage;
 import org.eclipse.inception.recommendation.imls.llm.support.prompt.PromptContext;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngine;
 
 public final class LabellingAnnotationTaskCodec
     implements AnnotationTaskCodec

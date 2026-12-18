@@ -88,7 +88,7 @@ Please see the JavaDoc of the respective methods for their semantics.
 ----
 include::{source-dir}inception-example-imls-data-majority/src/main/java/org/eclipse/inception/recommendation/imls/datamajority/DataMajorityNerRecommender.java[tags=classDefinition]
 
-include::{source-dir}inception-recommendation-api/src/main/java/de/tudarmstadt/ukp/inception/recommendation/api/recommender/RecommendationEngine.java[tags=methodDefinition]
+include::{source-dir}inception-recommendation-api/src/main/java/org/eclipse/inception/recommendation/api/recommender/RecommendationEngine.java[tags=methodDefinition]
 
 include::{source-dir}inception-example-imls-data-majority/src/main/java/org/eclipse/inception/recommendation/imls/datamajority/DataMajorityNerRecommender.java[tags=utility]
 }
@@ -102,7 +102,7 @@ methods.
 
 === RecommenderContext
 
-Instances of https://github.com/eclipse-inception/inception/blob/main/inception/inception-recommendation-api/src/main/java/de/tudarmstadt/ukp/inception/recommendation/api/recommender/RecommenderContext.java[RecommendationEngine] itself are stateless. If data like trained models need to be
+Instances of https://github.com/eclipse-inception/inception/blob/main/inception/inception-recommendation-api/src/main/java/org/eclipse/inception/recommendation/api/recommender/RecommenderContext.java[RecommendationEngine] itself are stateless. If data like trained models need to be
 saved and loaded, it can be saved in the `RecommenderContext` that is given in the interface methods.
 When needed again, e.g. for prediction, it then can be loaded again. The `Key` class is used in order
 to ensure type safety.

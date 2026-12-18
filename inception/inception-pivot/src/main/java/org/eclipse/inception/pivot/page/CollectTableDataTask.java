@@ -51,6 +51,7 @@ import org.eclipse.inception.pivot.api.aggregator.Aggregator;
 import org.eclipse.inception.pivot.api.extractor.ContextualizedFS;
 import org.eclipse.inception.pivot.api.extractor.Extractor;
 import org.eclipse.inception.pivot.table.PivotTableDataProvider;
+import org.eclipse.inception.scheduling.Task;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.eclipse.inception.support.uima.ICasUtil;
@@ -58,7 +59,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.tudarmstadt.ukp.inception.scheduling.Task;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 
 public class CollectTableDataTask<A extends Serializable, T extends FeatureStructure>

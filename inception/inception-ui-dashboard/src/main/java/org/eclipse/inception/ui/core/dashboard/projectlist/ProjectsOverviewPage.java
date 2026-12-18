@@ -92,6 +92,7 @@ import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.PermissionLevel;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.ProjectUserPermissions;
+import org.eclipse.inception.project.export.ProjectExportService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.lambda.LambdaAjaxBehavior;
@@ -121,7 +122,6 @@ import de.tudarmstadt.ukp.inception.preferences.PreferenceKey;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectAccess;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.project.export.ProjectExportService;
 
 @MountPath(value = "/")
 public class ProjectsOverviewPage

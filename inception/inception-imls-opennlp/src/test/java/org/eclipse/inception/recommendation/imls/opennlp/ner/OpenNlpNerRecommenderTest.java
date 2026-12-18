@@ -20,14 +20,14 @@
  */
 package org.eclipse.inception.recommendation.imls.opennlp.ner;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService.FEATURE_NAME_IS_PREDICTION;
-import static de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService.FEATURE_NAME_SCORE_EXPLANATION_SUFFIX;
 import static java.util.Arrays.asList;
 import static org.apache.uima.fit.factory.CollectionReaderFactory.createReader;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assumptions.assumeThat;
 import static org.dkpro.core.api.datasets.DatasetValidationPolicy.CONTINUE;
 import static org.eclipse.inception.api.casstorage.CasAccessMode.EXCLUSIVE_WRITE_ACCESS;
+import static org.eclipse.inception.recommendation.api.RecommendationService.FEATURE_NAME_IS_PREDICTION;
+import static org.eclipse.inception.recommendation.api.RecommendationService.FEATURE_NAME_SCORE_EXPLANATION_SUFFIX;
 import static org.eclipse.inception.recommendation.imls.opennlp.ner.OpenNlpNerRecommender.whenSuggestionsOverlapKeepLongest;
 import static org.eclipse.inception.support.uima.AnnotationBuilder.buildAnnotation;
 
@@ -50,6 +50,11 @@ import org.eclipse.inception.api.casstorage.session.CasStorageSession;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.recommendation.api.evaluation.IncrementalSplitter;
+import org.eclipse.inception.recommendation.api.evaluation.PercentageBasedSplitter;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.PredictionContext;
+import org.eclipse.inception.recommendation.api.recommender.RecommenderContext;
 import org.eclipse.inception.recommendation.imls.opennlp.ner.OpenNlpNerRecommender;
 import org.eclipse.inception.recommendation.imls.opennlp.ner.OpenNlpNerRecommenderTraits;
 import org.eclipse.inception.support.test.recommendation.DkproTestHelper;
@@ -62,11 +67,6 @@ import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.IncrementalSplitter;
-import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.PercentageBasedSplitter;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.PredictionContext;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommenderContext;
 
 public class OpenNlpNerRecommenderTest
 {

@@ -24,6 +24,7 @@ import org.apache.wicket.Component;
 import org.apache.wicket.model.IModel;
 import org.eclipse.inception.active.learning.config.ActiveLearningAutoConfiguration;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.recommendation.api.RecommendationService;
 import org.eclipse.inception.rendering.editorstate.AnnotatorViewState;
 import org.eclipse.inception.ui.annotation.AnnotationPage;
 import org.eclipse.inception.ui.annotation.sidebar.AnnotationSidebarFactory_ImplBase;
@@ -31,8 +32,6 @@ import org.eclipse.inception.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
 import org.eclipse.inception.ui.annotation.sidebar.SidebarContext;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.core.annotation.Order;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 
 /**
  * <p>

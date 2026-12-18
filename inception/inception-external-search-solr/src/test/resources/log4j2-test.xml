@@ -8,7 +8,7 @@
 
   <Loggers>
 <!--     <Logger name="org" level="DEBUG"/> -->
-<!--     <Logger name="de.tudarmstadt.ukp.inception.recommendation" level="TRACE"/> -->
+<!--     <Logger name="org.eclipse.inception.recommendation" level="TRACE"/> -->
     <Root level="WARN">
       <AppenderRef ref="ConsoleAppender" />
     </Root>

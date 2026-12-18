@@ -43,6 +43,13 @@ import org.eclipse.inception.api.casstorage.session.CasStorageSession;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.recommendation.api.evaluation.DataSplitter;
+import org.eclipse.inception.recommendation.api.evaluation.EvaluationResult;
+import org.eclipse.inception.recommendation.api.evaluation.IncrementalSplitter;
+import org.eclipse.inception.recommendation.api.evaluation.PercentageBasedSplitter;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.PredictionContext;
+import org.eclipse.inception.recommendation.api.recommender.RecommenderContext;
 import org.eclipse.inception.recommendation.imls.opennlp.pos.OpenNlpPosRecommender;
 import org.eclipse.inception.recommendation.imls.opennlp.pos.OpenNlpPosRecommenderTraits;
 import org.eclipse.inception.support.test.recommendation.DkproTestHelper;
@@ -53,13 +60,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.dkpro.core.api.lexmorph.type.pos.POS;
-import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.DataSplitter;
-import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.EvaluationResult;
-import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.IncrementalSplitter;
-import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.PercentageBasedSplitter;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.PredictionContext;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommenderContext;
 
 public class OpenNlpPosRecommenderTest
 {

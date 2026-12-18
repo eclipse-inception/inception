@@ -20,21 +20,21 @@
  */
 package org.eclipse.inception.workload.task;
 
-import static de.tudarmstadt.ukp.inception.scheduling.MatchResult.DISCARD_OR_QUEUE_THIS;
-import static de.tudarmstadt.ukp.inception.scheduling.MatchResult.NO_MATCH;
 import static java.time.Duration.ofSeconds;
+import static org.eclipse.inception.scheduling.MatchResult.DISCARD_OR_QUEUE_THIS;
+import static org.eclipse.inception.scheduling.MatchResult.NO_MATCH;
 
 import java.util.Objects;
 
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.scheduling.DebouncingTask;
+import org.eclipse.inception.scheduling.MatchResult;
+import org.eclipse.inception.scheduling.MatchableTask;
+import org.eclipse.inception.scheduling.Task;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.scheduling.DebouncingTask;
-import de.tudarmstadt.ukp.inception.scheduling.MatchResult;
-import de.tudarmstadt.ukp.inception.scheduling.MatchableTask;
-import de.tudarmstadt.ukp.inception.scheduling.Task;
 import jakarta.persistence.NoResultException;
 
 public class UpdateProjectStateTask

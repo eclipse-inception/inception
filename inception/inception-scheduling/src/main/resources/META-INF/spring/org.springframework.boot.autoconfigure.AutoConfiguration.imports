@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.scheduling.config.SchedulingServiceAutoConfiguration
+org.eclipse.inception.scheduling.config.SchedulingServiceAutoConfiguration

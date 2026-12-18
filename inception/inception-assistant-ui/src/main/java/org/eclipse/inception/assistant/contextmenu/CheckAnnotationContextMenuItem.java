@@ -31,13 +31,12 @@ import org.eclipse.inception.annotation.menu.ContextMenuItemContext;
 import org.eclipse.inception.annotation.menu.ContextMenuItemExtension;
 import org.eclipse.inception.api.annotation.page.AnnotationPageBase;
 import org.eclipse.inception.assistant.sidebar.AssistantSidebarFactory;
+import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaMenuItem;
 import org.eclipse.inception.ui.annotation.sidebar.SidebarPanel;
 import org.wicketstuff.jquery.ui.widget.menu.IMenuItem;
-
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 public class CheckAnnotationContextMenuItem
     implements ContextMenuItemExtension

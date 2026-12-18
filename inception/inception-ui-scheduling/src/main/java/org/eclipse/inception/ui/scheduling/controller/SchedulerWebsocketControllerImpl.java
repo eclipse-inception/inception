@@ -26,6 +26,10 @@ import java.security.Principal;
 import java.util.List;
 import java.util.Objects;
 
+import org.eclipse.inception.scheduling.ProjectTask;
+import org.eclipse.inception.scheduling.SchedulingService;
+import org.eclipse.inception.scheduling.controller.SchedulerWebsocketController;
+import org.eclipse.inception.scheduling.controller.model.MTaskStateUpdate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
@@ -39,10 +43,6 @@ import org.springframework.messaging.simp.annotation.SubscribeMapping;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import de.tudarmstadt.ukp.inception.scheduling.ProjectTask;
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
-import de.tudarmstadt.ukp.inception.scheduling.controller.SchedulerWebsocketController;
-import de.tudarmstadt.ukp.inception.scheduling.controller.model.MTaskStateUpdate;
 import jakarta.servlet.ServletContext;
 
 @Controller

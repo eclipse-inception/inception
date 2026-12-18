@@ -55,6 +55,7 @@ import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Mode;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.recommendation.api.event.TransientAnnotationStateChangedEvent;
 import org.eclipse.inception.rendering.pipeline.RenderingPipeline;
 import org.eclipse.inception.rendering.request.RenderRequest;
 import org.eclipse.inception.rendering.vmodel.serialization.VDocumentSerializerExtensionPoint;
@@ -83,7 +84,6 @@ import com.github.benmanes.caffeine.cache.Caffeine;
 import com.github.benmanes.caffeine.cache.LoadingCache;
 
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.recommendation.api.event.TransientAnnotationStateChangedEvent;
 import jakarta.persistence.NoResultException;
 import jakarta.servlet.ServletContext;
 import tools.jackson.databind.JsonNode;

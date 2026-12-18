@@ -20,13 +20,13 @@
  */
 package org.eclipse.inception.io.bioc;
 
-import static de.tudarmstadt.ukp.inception.project.initializers.basic.BasicRelationLayerInitializer.BASIC_RELATION_LAYER_NAME;
-import static de.tudarmstadt.ukp.inception.project.initializers.basic.BasicSpanLayerInitializer.BASIC_SPAN_LABEL_FEATURE_NAME;
-import static de.tudarmstadt.ukp.inception.project.initializers.basic.BasicSpanLayerInitializer.BASIC_SPAN_LAYER_NAME;
 import static org.apache.commons.collections4.CollectionUtils.isNotEmpty;
 import static org.apache.uima.cas.CAS.FEATURE_FULL_NAME_BEGIN;
 import static org.apache.uima.cas.CAS.FEATURE_FULL_NAME_END;
 import static org.apache.uima.cas.CAS.FEATURE_FULL_NAME_SOFA;
+import static org.eclipse.inception.project.initializers.basic.BasicRelationLayerInitializer.BASIC_RELATION_LAYER_NAME;
+import static org.eclipse.inception.project.initializers.basic.BasicSpanLayerInitializer.BASIC_SPAN_LABEL_FEATURE_NAME;
+import static org.eclipse.inception.project.initializers.basic.BasicSpanLayerInitializer.BASIC_SPAN_LAYER_NAME;
 import static org.eclipse.inception.tsv.internal.tsv3x.Tsv3XCasSchemaAnalyzer.isRelationLayer;
 import static org.eclipse.inception.tsv.internal.tsv3x.Tsv3XCasSchemaAnalyzer.isSpanLayer;
 

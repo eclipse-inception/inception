@@ -21,10 +21,9 @@
 package org.eclipse.inception.workload.dynamic.event;
 
 import org.eclipse.inception.documents.event.AnnotationStateChangeEvent;
+import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.workload.dynamic.config.DynamicWorkloadManagerAutoConfiguration;
 import org.springframework.context.event.EventListener;
-
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 /**
  * Watches the state of the annotations and documents in dynamic workload projects.

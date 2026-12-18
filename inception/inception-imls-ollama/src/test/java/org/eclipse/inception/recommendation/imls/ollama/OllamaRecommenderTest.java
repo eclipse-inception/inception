@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.recommendation.imls.ollama;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService.FEATURE_NAME_IS_PREDICTION;
 import static java.util.Arrays.asList;
 import static org.apache.uima.fit.util.FSUtil.getFeature;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assumptions.assumeThat;
+import static org.eclipse.inception.recommendation.api.RecommendationService.FEATURE_NAME_IS_PREDICTION;
 import static org.eclipse.inception.recommendation.imls.llm.ollama.OllamaRecommenderTraits.DEFAULT_OLLAMA_URL;
 import static org.eclipse.inception.recommendation.imls.llm.support.prompt.PromptingMode.PER_DOCUMENT;
 import static org.eclipse.inception.recommendation.imls.llm.support.prompt.PromptingMode.PER_SENTENCE;
@@ -39,6 +39,10 @@ import org.apache.uima.fit.factory.TypeSystemDescriptionFactory;
 import org.apache.uima.fit.testing.factory.TokenBuilder;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.recommendation.api.RecommenderTypeSystemUtils;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.PredictionContext;
+import org.eclipse.inception.recommendation.api.recommender.RecommenderContext;
 import org.eclipse.inception.recommendation.imls.llm.AnnotationTaskCodecExtensionPointImpl;
 import org.eclipse.inception.recommendation.imls.llm.client.LlmChatClientExtensionPointImpl;
 import org.eclipse.inception.recommendation.imls.llm.ollama.OllamaRecommender;
@@ -64,10 +68,6 @@ import org.slf4j.LoggerFactory;
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommenderTypeSystemUtils;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.PredictionContext;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommenderContext;
 
 @ExtendWith(MockitoExtension.class)
 class OllamaRecommenderTest

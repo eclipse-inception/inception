@@ -46,6 +46,8 @@ import org.eclipse.inception.export.model.ExportedProject;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.recommendation.api.RecommendationService;
+import org.eclipse.inception.recommendation.api.model.Recommender;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.gazetteer.GazetteerService;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.gazetteer.exporter.GazetteerExporter;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.gazetteer.model.Gazetteer;
@@ -57,9 +59,6 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 
 @ExtendWith(MockitoExtension.class)
 public class GazetteerExporterTest

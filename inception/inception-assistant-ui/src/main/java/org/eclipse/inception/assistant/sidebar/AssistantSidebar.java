@@ -34,6 +34,7 @@ import org.eclipse.inception.assistant.AssistantService;
 import org.eclipse.inception.assistant.documents.DocumentQueryService;
 import org.eclipse.inception.bootstrap.IconToggleBox;
 import org.eclipse.inception.rendering.vmodel.VID;
+import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormComponentUpdatingBehavior;
 import org.eclipse.inception.support.lambda.LambdaAjaxFormSubmittingBehavior;
@@ -45,7 +46,6 @@ import org.wicketstuff.event.annotation.OnEvent;
 
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7IconType;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 public class AssistantSidebar
     extends AnnotationSidebar_ImplBase

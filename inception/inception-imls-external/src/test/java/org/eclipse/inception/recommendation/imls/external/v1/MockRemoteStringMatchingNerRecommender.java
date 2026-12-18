@@ -20,8 +20,8 @@
  */
 package org.eclipse.inception.recommendation.imls.external.v1;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService.FEATURE_NAME_IS_PREDICTION;
 import static java.nio.charset.StandardCharsets.UTF_8;
+import static org.eclipse.inception.recommendation.api.RecommendationService.FEATURE_NAME_IS_PREDICTION;
 import static org.eclipse.inception.support.json.JSONUtil.fromJsonString;
 
 import java.io.ByteArrayInputStream;
@@ -40,6 +40,10 @@ import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.fit.factory.JCasFactory;
 import org.apache.uima.fit.util.CasUtil;
 import org.apache.uima.util.XMLInputSource;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.PredictionContext;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationException;
+import org.eclipse.inception.recommendation.api.recommender.RecommenderContext;
 import org.eclipse.inception.recommendation.imls.external.v1.messages.MPredictionRequest;
 import org.eclipse.inception.recommendation.imls.external.v1.messages.MPredictionResponse;
 import org.eclipse.inception.recommendation.imls.external.v1.messages.MTrainingRequest;
@@ -47,11 +51,6 @@ import org.eclipse.inception.recommendation.imls.stringmatch.span.StringMatching
 import org.eclipse.inception.recommendation.imls.stringmatch.span.StringMatchingRecommenderTraits;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.xml.sax.SAXException;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.PredictionContext;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationException;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommenderContext;
 
 public class MockRemoteStringMatchingNerRecommender
 {

@@ -20,22 +20,22 @@
  */
 package org.eclipse.inception.workload.task;
 
-import static de.tudarmstadt.ukp.inception.scheduling.MatchResult.NO_MATCH;
-import static de.tudarmstadt.ukp.inception.scheduling.MatchResult.UNQUEUE_EXISTING_AND_QUEUE_THIS;
 import static java.time.Duration.ofSeconds;
+import static org.eclipse.inception.scheduling.MatchResult.NO_MATCH;
+import static org.eclipse.inception.scheduling.MatchResult.UNQUEUE_EXISTING_AND_QUEUE_THIS;
 
 import java.util.Objects;
 
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.scheduling.DebouncingTask;
+import org.eclipse.inception.scheduling.MatchResult;
+import org.eclipse.inception.scheduling.MatchableTask;
+import org.eclipse.inception.scheduling.Task;
 import org.eclipse.inception.workload.extension.WorkloadManagerExtension;
 import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.scheduling.DebouncingTask;
-import de.tudarmstadt.ukp.inception.scheduling.MatchResult;
-import de.tudarmstadt.ukp.inception.scheduling.MatchableTask;
-import de.tudarmstadt.ukp.inception.scheduling.Task;
 import jakarta.persistence.NoResultException;
 
 public class RecalculateProjectStateTask

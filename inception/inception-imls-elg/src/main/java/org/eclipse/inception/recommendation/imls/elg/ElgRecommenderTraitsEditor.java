@@ -45,16 +45,15 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.recommendation.api.RecommendationService;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.AbstractTraitsEditor;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngineFactory;
 import org.eclipse.inception.recommendation.imls.elg.client.ElgAuthenticationClient;
 import org.eclipse.inception.recommendation.imls.elg.client.ElgCatalogClient;
 import org.eclipse.inception.recommendation.imls.elg.model.ElgCatalogEntity;
 import org.eclipse.inception.recommendation.imls.elg.model.ElgCatalogEntityDetails;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.AbstractTraitsEditor;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngineFactory;
 
 public class ElgRecommenderTraitsEditor
     extends AbstractTraitsEditor

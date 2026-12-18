@@ -24,11 +24,10 @@ import org.apache.wicket.markup.html.form.NumberTextField;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.DefaultTrainableRecommenderTraitsEditor;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngineFactory;
 import org.eclipse.inception.support.lambda.LambdaForm;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.DefaultTrainableRecommenderTraitsEditor;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngineFactory;
 
 public class OpenNlpPosRecommenderTraitsEditor
     extends DefaultTrainableRecommenderTraitsEditor

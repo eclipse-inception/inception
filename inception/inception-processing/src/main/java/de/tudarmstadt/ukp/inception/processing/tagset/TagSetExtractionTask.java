@@ -20,12 +20,12 @@
  */
 package de.tudarmstadt.ukp.inception.processing.tagset;
 
-import static de.tudarmstadt.ukp.inception.scheduling.ProgressScope.SCOPE_DOCUMENTS;
-import static de.tudarmstadt.ukp.inception.scheduling.TaskScope.PROJECT;
 import static java.util.Arrays.asList;
 import static org.apache.uima.cas.CAS.TYPE_NAME_STRING_ARRAY;
 import static org.eclipse.inception.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
 import static org.eclipse.inception.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
+import static org.eclipse.inception.scheduling.ProgressScope.SCOPE_DOCUMENTS;
+import static org.eclipse.inception.scheduling.TaskScope.PROJECT;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
@@ -44,16 +44,15 @@ import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.model.Tag;
 import org.eclipse.inception.model.TagSet;
+import org.eclipse.inception.recommendation.tasks.RecommendationTask_ImplBase;
+import org.eclipse.inception.scheduling.ProjectTask;
+import org.eclipse.inception.scheduling.Task;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureUtil;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-
-import de.tudarmstadt.ukp.inception.recommendation.tasks.RecommendationTask_ImplBase;
-import de.tudarmstadt.ukp.inception.scheduling.ProjectTask;
-import de.tudarmstadt.ukp.inception.scheduling.Task;
 
 public class TagSetExtractionTask
     extends Task

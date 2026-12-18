@@ -32,6 +32,9 @@ import org.eclipse.inception.annotation.layer.document.sidebar.DocumentMetadataS
 import org.eclipse.inception.annotation.layer.document.undo.DocumentMetadataAnnotationActionUndoSupport;
 import org.eclipse.inception.constraints.ConstraintsService;
 import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.recommendation.api.LearningRecordService;
+import org.eclipse.inception.recommendation.api.RecommendationService;
+import org.eclipse.inception.recommendation.config.RecommenderServiceAutoConfiguration;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.schema.api.layer.LayerSupportRegistry;
@@ -43,10 +46,6 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.recommendation.config.RecommenderServiceAutoConfiguration;
 
 /**
  * Provides support for document-level annotations.

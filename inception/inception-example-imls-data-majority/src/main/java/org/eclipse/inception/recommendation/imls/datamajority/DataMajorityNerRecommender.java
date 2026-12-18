@@ -20,9 +20,9 @@
  */
 package org.eclipse.inception.recommendation.imls.datamajority;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.evaluation.EvaluationResult.toEvaluationResult;
-import static de.tudarmstadt.ukp.inception.recommendation.api.recommender.TrainingCapability.TRAINING_REQUIRED;
 import static org.apache.commons.lang3.StringUtils.isNotEmpty;
+import static org.eclipse.inception.recommendation.api.evaluation.EvaluationResult.toEvaluationResult;
+import static org.eclipse.inception.recommendation.api.recommender.TrainingCapability.TRAINING_REQUIRED;
 import static org.eclipse.inception.support.uima.WebAnnoCasUtil.selectOverlapping;
 
 import java.util.ArrayList;
@@ -37,21 +37,21 @@ import org.apache.uima.cas.Feature;
 import org.apache.uima.cas.Type;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.fit.util.CasUtil;
+import org.eclipse.inception.recommendation.api.evaluation.DataSplitter;
+import org.eclipse.inception.recommendation.api.evaluation.EvaluationResult;
+import org.eclipse.inception.recommendation.api.evaluation.LabelPair;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.PredictionContext;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngine;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationException;
+import org.eclipse.inception.recommendation.api.recommender.RecommenderContext;
+import org.eclipse.inception.recommendation.api.recommender.TrainingCapability;
+import org.eclipse.inception.recommendation.api.recommender.RecommenderContext.Key;
 import org.eclipse.inception.support.uima.Range;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.DataSplitter;
-import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.EvaluationResult;
-import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.LabelPair;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.PredictionContext;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngine;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationException;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommenderContext;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommenderContext.Key;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.TrainingCapability;
 
 // tag::classDefinition[]
 public class DataMajorityNerRecommender

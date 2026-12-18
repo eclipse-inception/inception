@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.annotation.layer.document.sidebar;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordChangeLocation.MAIN_EDITOR;
 import static java.lang.String.format;
 import static java.util.Collections.emptyList;
 import static java.util.Comparator.comparing;
@@ -34,6 +33,7 @@ import static org.apache.uima.fit.util.FSUtil.getFeature;
 import static org.apache.wicket.event.Broadcast.BREADTH;
 import static org.eclipse.inception.annotation.layer.document.api.DocumentMetadataLayerSupport.FEATURE_NAME_ORDER;
 import static org.eclipse.inception.curation.casdiff.CasDiff.doDiff;
+import static org.eclipse.inception.recommendation.api.model.LearningRecordChangeLocation.MAIN_EDITOR;
 import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 import static org.eclipse.inception.support.lambda.HtmlElementEvents.CHANGE_EVENT;
 import static org.eclipse.inception.support.lambda.HtmlElementEvents.CLICK_EVENT;
@@ -92,6 +92,12 @@ import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.recommendation.api.RecommendationService;
+import org.eclipse.inception.recommendation.api.event.AjaxRecommendationAcceptedEvent;
+import org.eclipse.inception.recommendation.api.event.AjaxRecommendationRejectedEvent;
+import org.eclipse.inception.recommendation.api.model.MetadataSuggestion;
+import org.eclipse.inception.recommendation.api.model.Predictions;
+import org.eclipse.inception.recommendation.api.model.SuggestionDocumentGroup;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.editorstate.DiamContext;
@@ -109,13 +115,6 @@ import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.wicketstuff.event.annotation.OnEvent;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.recommendation.api.event.AjaxRecommendationAcceptedEvent;
-import de.tudarmstadt.ukp.inception.recommendation.api.event.AjaxRecommendationRejectedEvent;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.MetadataSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Predictions;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionDocumentGroup;
 
 public class DocumentMetadataAnnotationSelectionPanel
     extends GenericPanel<AnnotatorState>

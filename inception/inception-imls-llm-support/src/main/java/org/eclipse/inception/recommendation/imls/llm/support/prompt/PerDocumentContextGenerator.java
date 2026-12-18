@@ -24,8 +24,7 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 import org.apache.uima.cas.CAS;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngine;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngine;
 
 public class PerDocumentContextGenerator
     implements PromptContextGenerator

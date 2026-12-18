@@ -22,6 +22,7 @@ package org.eclipse.inception.workload.config;
 
 import java.util.List;
 
+import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.workload.extension.WorkloadManagerExtension;
 import org.eclipse.inception.workload.extension.WorkloadManagerExtensionPoint;
 import org.eclipse.inception.workload.extension.WorkloadManagerExtensionPointImpl;
@@ -34,7 +35,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 import jakarta.persistence.EntityManager;
 
 @Configuration

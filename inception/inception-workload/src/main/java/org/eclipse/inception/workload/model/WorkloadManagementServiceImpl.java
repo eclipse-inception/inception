@@ -32,6 +32,7 @@ import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.workload.config.WorkloadManagementAutoConfiguration;
 import org.eclipse.inception.workload.extension.WorkloadManagerExtension;
 import org.eclipse.inception.workload.extension.WorkloadManagerExtensionPoint;
@@ -42,7 +43,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import de.tudarmstadt.ukp.inception.project.api.event.PrepareProjectExportEvent;
 import de.tudarmstadt.ukp.inception.project.api.event.ProjectPermissionsChangedEvent;
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 

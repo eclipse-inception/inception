@@ -20,8 +20,6 @@
  */
 package org.eclipse.inception.annotation.layer.span.recommender;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction.REJECTED;
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction.SKIPPED;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
 import static java.util.stream.Collectors.toList;
@@ -31,6 +29,8 @@ import static org.eclipse.inception.annotation.layer.span.recommender.Fixtures.g
 import static org.eclipse.inception.annotation.layer.span.recommender.Fixtures.getVisibleSuggestions;
 import static org.eclipse.inception.annotation.layer.span.recommender.Fixtures.makeSpanSuggestionGroup;
 import static org.eclipse.inception.annotation.layer.span.recommender.SpanSuggestionSupport.hideSuggestionsRejectedOrSkipped;
+import static org.eclipse.inception.recommendation.api.model.LearningRecordUserAction.REJECTED;
+import static org.eclipse.inception.recommendation.api.model.LearningRecordUserAction.SKIPPED;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.lenient;
 
@@ -46,6 +46,13 @@ import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.OverlapMode;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.recommendation.api.LearningRecordService;
+import org.eclipse.inception.recommendation.api.model.AnnotationSuggestion;
+import org.eclipse.inception.recommendation.api.model.LearningRecord;
+import org.eclipse.inception.recommendation.api.model.LearningRecordUserAction;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.model.SpanSuggestion;
+import org.eclipse.inception.recommendation.api.model.SuggestionDocumentGroup;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistryImpl;
 import org.junit.jupiter.api.BeforeEach;
@@ -55,13 +62,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
-import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecord;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SpanSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionDocumentGroup;
 
 @ExtendWith(MockitoExtension.class)
 public class SpanSuggestionVisibilityCalculationTest

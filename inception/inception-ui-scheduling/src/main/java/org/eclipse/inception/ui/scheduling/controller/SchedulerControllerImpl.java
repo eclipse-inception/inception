@@ -26,6 +26,10 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 import java.util.List;
 
+import org.eclipse.inception.scheduling.ProjectTask;
+import org.eclipse.inception.scheduling.SchedulingService;
+import org.eclipse.inception.scheduling.Task;
+import org.eclipse.inception.scheduling.controller.SchedulerController;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.logging.LogLevel;
@@ -39,10 +43,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import de.tudarmstadt.ukp.inception.project.api.ProjectAccess;
-import de.tudarmstadt.ukp.inception.scheduling.ProjectTask;
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
-import de.tudarmstadt.ukp.inception.scheduling.Task;
-import de.tudarmstadt.ukp.inception.scheduling.controller.SchedulerController;
 
 @ConditionalOnWebApplication
 @RestController

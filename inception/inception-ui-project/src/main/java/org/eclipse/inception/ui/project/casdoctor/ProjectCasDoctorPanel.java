@@ -47,14 +47,13 @@ import org.eclipse.inception.diag.repairs.Repair.Safe;
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.documents.api.DocumentStorageService;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.eclipse.inception.ui.core.settings.ProjectSettingsPanelBase;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 public class ProjectCasDoctorPanel
     extends ProjectSettingsPanelBase

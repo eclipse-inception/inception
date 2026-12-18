@@ -20,8 +20,6 @@
  */
 package de.tudarmstadt.ukp.inception.processing.curation;
 
-import static de.tudarmstadt.ukp.inception.scheduling.ProgressScope.SCOPE_DOCUMENTS;
-import static de.tudarmstadt.ukp.inception.scheduling.TaskScope.PROJECT;
 import static java.util.Objects.requireNonNull;
 import static org.eclipse.inception.api.casstorage.CasAccessMode.EXCLUSIVE_WRITE_ACCESS;
 import static org.eclipse.inception.api.casstorage.CasUpgradeMode.FORCE_CAS_UPGRADE;
@@ -31,6 +29,8 @@ import static org.eclipse.inception.model.AnnotationDocumentState.IN_PROGRESS;
 import static org.eclipse.inception.model.AnnotationDocumentStateChangeFlag.EXPLICIT_ANNOTATOR_USER_ACTION;
 import static org.eclipse.inception.model.SourceDocumentState.CURATION_FINISHED;
 import static org.eclipse.inception.model.SourceDocumentState.CURATION_IN_PROGRESS;
+import static org.eclipse.inception.scheduling.ProgressScope.SCOPE_DOCUMENTS;
+import static org.eclipse.inception.scheduling.TaskScope.PROJECT;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
@@ -52,12 +52,11 @@ import org.eclipse.inception.curation.service.CurationService;
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.recommendation.tasks.RecommendationTask_ImplBase;
+import org.eclipse.inception.scheduling.ProjectTask;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-
-import de.tudarmstadt.ukp.inception.recommendation.tasks.RecommendationTask_ImplBase;
-import de.tudarmstadt.ukp.inception.scheduling.ProjectTask;
 
 public class BulkCurationTask
     extends RecommendationTask_ImplBase

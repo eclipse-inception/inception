@@ -31,12 +31,11 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.DefaultTrainableRecommenderTraitsEditor;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngineFactory;
 import org.eclipse.inception.recommendation.imls.stringmatch.relation.StringMatchingRelationRecommenderTraits;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.DefaultTrainableRecommenderTraitsEditor;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngineFactory;
 
 public class StringMatchingRelationRecommenderTraitsEditor
     extends DefaultTrainableRecommenderTraitsEditor

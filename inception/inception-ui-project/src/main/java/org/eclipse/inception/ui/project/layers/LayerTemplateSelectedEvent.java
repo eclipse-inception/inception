@@ -21,9 +21,8 @@
 package org.eclipse.inception.ui.project.layers;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.eclipse.inception.project.initializers.LayerInitializer;
 import org.wicketstuff.event.annotation.AbstractAjaxAwareEvent;
-
-import de.tudarmstadt.ukp.clarin.webanno.project.initializers.LayerInitializer;
 
 public class LayerTemplateSelectedEvent
     extends AbstractAjaxAwareEvent

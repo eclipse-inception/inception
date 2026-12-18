@@ -33,6 +33,7 @@ import org.eclipse.inception.curation.model.CurationWorkflow;
 import org.eclipse.inception.curation.service.CurationService;
 import org.eclipse.inception.curation.settings.MergeStrategyPanel;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
@@ -40,7 +41,6 @@ import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.support.lambda.LambdaForm;
 
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 public class BulkCurationPanel
     extends GenericPanel<Project>

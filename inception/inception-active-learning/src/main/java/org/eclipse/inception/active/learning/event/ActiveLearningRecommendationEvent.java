@@ -24,11 +24,10 @@ import java.util.List;
 
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.recommendation.api.model.AnnotationSuggestion;
+import org.eclipse.inception.recommendation.api.model.LearningRecordUserAction;
+import org.eclipse.inception.recommendation.api.model.SpanSuggestion;
 import org.springframework.context.ApplicationEvent;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SpanSuggestion;
 
 public class ActiveLearningRecommendationEvent
     extends ApplicationEvent

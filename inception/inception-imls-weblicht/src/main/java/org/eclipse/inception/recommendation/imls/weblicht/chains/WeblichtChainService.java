@@ -25,9 +25,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Optional;
 
+import org.eclipse.inception.recommendation.api.model.Recommender;
 import org.eclipse.inception.recommendation.imls.weblicht.model.WeblichtChain;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 
 public interface WeblichtChainService
 {

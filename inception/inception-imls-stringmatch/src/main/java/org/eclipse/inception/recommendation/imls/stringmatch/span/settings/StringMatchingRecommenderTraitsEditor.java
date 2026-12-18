@@ -57,6 +57,9 @@ import org.apache.wicket.model.util.ListModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.bootstrap.BootstrapFileInputField;
 import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.DefaultTrainableRecommenderTraitsEditor;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngineFactory;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.StringMatchingRecommenderTraits;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.gazetteer.GazetteerService;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.gazetteer.model.Gazetteer;
@@ -67,9 +70,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.form.fileinput.FileInputConfig;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.DefaultTrainableRecommenderTraitsEditor;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngineFactory;
 
 public class StringMatchingRecommenderTraitsEditor
     extends DefaultTrainableRecommenderTraitsEditor

@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.externalsearch.pubannotation.format;
 
-import static de.tudarmstadt.ukp.inception.project.initializers.basic.BasicSpanLayerInitializer.BASIC_SPAN_LAYER_NAME;
 import static java.util.Arrays.asList;
 import static org.apache.uima.cas.CAS.TYPE_NAME_ANNOTATION;
 import static org.apache.uima.cas.CAS.TYPE_NAME_STRING;
@@ -29,6 +28,7 @@ import static org.apache.uima.fit.factory.TypeSystemDescriptionFactory.createTyp
 import static org.apache.uima.util.CasCreationUtils.mergeTypeSystems;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.eclipse.inception.externalsearch.pubannotation.format.PubAnnotationToCasConverter.LABEL_FEATURE;
+import static org.eclipse.inception.project.initializers.basic.BasicSpanLayerInitializer.BASIC_SPAN_LAYER_NAME;
 
 import java.util.stream.StreamSupport;
 

@@ -24,11 +24,10 @@ import org.eclipse.inception.documents.event.AfterDocumentCreatedEvent;
 import org.eclipse.inception.documents.event.BeforeDocumentRemovedEvent;
 import org.eclipse.inception.documents.event.DocumentStateChangedEvent;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.workload.task.UpdateProjectStateTask;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
-
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 /**
  * Watches the document state in of projects using matrix workload.

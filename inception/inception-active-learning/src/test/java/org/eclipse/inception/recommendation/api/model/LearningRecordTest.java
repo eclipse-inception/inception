@@ -23,9 +23,8 @@ package org.eclipse.inception.recommendation.api.model;
 import static java.util.Arrays.fill;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import org.eclipse.inception.recommendation.api.model.LearningRecord;
 import org.junit.jupiter.api.Test;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecord;
 
 public class LearningRecordTest
 {

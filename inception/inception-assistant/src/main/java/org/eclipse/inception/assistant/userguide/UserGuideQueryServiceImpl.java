@@ -48,6 +48,7 @@ import org.apache.lucene.store.MMapDirectory;
 import org.eclipse.inception.assistant.config.AssistantProperties;
 import org.eclipse.inception.assistant.embedding.EmbeddingService;
 import org.eclipse.inception.assistant.index.HighDimensionLucene104Codec;
+import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.support.SettingsUtil;
 import org.eclipse.inception.support.json.JSONUtil;
 import org.slf4j.Logger;
@@ -55,8 +56,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.DisposableBean;
 import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.context.event.EventListener;
-
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 public class UserGuideQueryServiceImpl
     implements UserGuideQueryService, DisposableBean

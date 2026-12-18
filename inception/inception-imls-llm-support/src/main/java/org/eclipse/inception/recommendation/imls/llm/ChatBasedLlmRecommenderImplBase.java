@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.recommendation.imls.llm;
 
-import static de.tudarmstadt.ukp.inception.scheduling.ProgressScope.SCOPE_UNITS;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.commons.lang3.exception.ExceptionUtils.getRootCauseMessage;
 import static org.eclipse.inception.recommendation.imls.llm.support.prompt.PromptContextGenerator.VAR_EXAMPLES;
 import static org.eclipse.inception.recommendation.imls.llm.support.prompt.PromptContextGenerator.getPromptContextGenerator;
+import static org.eclipse.inception.scheduling.ProgressScope.SCOPE_UNITS;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
@@ -34,6 +34,10 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.NonTrainableRecommenderEngineImplBase;
+import org.eclipse.inception.recommendation.api.recommender.PredictionContext;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationException;
 import org.eclipse.inception.recommendation.imls.llm.client.ChatOptions;
 import org.eclipse.inception.recommendation.imls.llm.client.LlmChatClientExtensionPoint;
 import org.eclipse.inception.recommendation.imls.llm.client.LlmEndpoint;
@@ -46,10 +50,6 @@ import org.eclipse.inception.support.uima.Range;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.NonTrainableRecommenderEngineImplBase;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.PredictionContext;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationException;
 import tools.jackson.databind.JsonNode;
 
 public abstract class ChatBasedLlmRecommenderImplBase<T extends LlmRecommenderTraits>

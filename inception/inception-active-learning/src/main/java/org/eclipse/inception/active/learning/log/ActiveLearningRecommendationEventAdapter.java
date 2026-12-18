@@ -27,9 +27,8 @@ import org.eclipse.inception.active.learning.config.ActiveLearningAutoConfigurat
 import org.eclipse.inception.active.learning.event.ActiveLearningRecommendationEvent;
 import org.eclipse.inception.log.adapter.EventLoggingAdapter;
 import org.eclipse.inception.log.model.AnnotationDetails;
+import org.eclipse.inception.recommendation.api.model.LearningRecordUserAction;
 import org.eclipse.inception.support.json.JSONUtil;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction;
 
 /**
  * <p>

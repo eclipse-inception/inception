@@ -105,7 +105,7 @@
       <Logger name="org.springframework.boot" level="WARN"/>
       <Logger name="org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer" level="ERROR"/>
       <Logger name="de.tudarmstadt.ukp.inception.search.SearchServiceImpl" level="WARN"/>
-      <Logger name="de.tudarmstadt.ukp.inception.scheduling.SchedulingServiceImpl" level="WARN"/>
+      <Logger name="org.eclipse.inception.scheduling.SchedulingServiceImpl" level="WARN"/>
     </SpringProfile>
     
     <Root level="WARN">

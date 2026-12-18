@@ -20,15 +20,15 @@
  */
 package de.tudarmstadt.ukp.inception.processing.recommender;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordChangeLocation.AUTO_ACCEPT;
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction.ACCEPTED;
-import static de.tudarmstadt.ukp.inception.scheduling.ProgressScope.SCOPE_DOCUMENTS;
-import static de.tudarmstadt.ukp.inception.scheduling.TaskScope.PROJECT;
 import static org.eclipse.inception.api.casstorage.CasAccessMode.EXCLUSIVE_WRITE_ACCESS;
 import static org.eclipse.inception.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
 import static org.eclipse.inception.model.AnnotationDocumentState.FINISHED;
 import static org.eclipse.inception.model.AnnotationDocumentState.IN_PROGRESS;
 import static org.eclipse.inception.model.AnnotationDocumentStateChangeFlag.EXPLICIT_ANNOTATOR_USER_ACTION;
+import static org.eclipse.inception.recommendation.api.model.LearningRecordChangeLocation.AUTO_ACCEPT;
+import static org.eclipse.inception.recommendation.api.model.LearningRecordUserAction.ACCEPTED;
+import static org.eclipse.inception.scheduling.ProgressScope.SCOPE_DOCUMENTS;
+import static org.eclipse.inception.scheduling.TaskScope.PROJECT;
 
 import java.io.IOException;
 import java.io.Serializable;
@@ -56,7 +56,16 @@ import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.recommendation.api.SuggestionSupport;
+import org.eclipse.inception.recommendation.api.SuggestionSupportQuery;
+import org.eclipse.inception.recommendation.api.SuggestionSupportRegistry;
+import org.eclipse.inception.recommendation.api.model.Predictions;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.tasks.PredictionTask;
+import org.eclipse.inception.recommendation.tasks.RecommendationTask_ImplBase;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
+import org.eclipse.inception.scheduling.ProjectTask;
+import org.eclipse.inception.scheduling.SchedulingService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.adapter.FeatureValueUpdateContext;
 import org.eclipse.inception.security.UserDao;
@@ -65,16 +74,6 @@ import org.eclipse.inception.support.logging.LogMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.SuggestionSupport;
-import de.tudarmstadt.ukp.inception.recommendation.api.SuggestionSupportQuery;
-import de.tudarmstadt.ukp.inception.recommendation.api.SuggestionSupportRegistry;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Predictions;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.tasks.PredictionTask;
-import de.tudarmstadt.ukp.inception.recommendation.tasks.RecommendationTask_ImplBase;
-import de.tudarmstadt.ukp.inception.scheduling.ProjectTask;
-import de.tudarmstadt.ukp.inception.scheduling.SchedulingService;
 
 public class BulkPredictionTask
     extends RecommendationTask_ImplBase

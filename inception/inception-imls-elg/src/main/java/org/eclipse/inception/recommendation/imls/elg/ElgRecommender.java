@@ -29,6 +29,10 @@ import java.util.Map.Entry;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.CASRuntimeException;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.NonTrainableRecommenderEngineImplBase;
+import org.eclipse.inception.recommendation.api.recommender.PredictionContext;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationException;
 import org.eclipse.inception.recommendation.imls.elg.model.ElgAnnotation;
 import org.eclipse.inception.recommendation.imls.elg.model.ElgAnnotationsResponse;
 import org.eclipse.inception.recommendation.imls.elg.model.ElgServiceResponse;
@@ -39,11 +43,6 @@ import org.eclipse.inception.support.json.JSONUtil;
 import org.eclipse.inception.support.uima.Range;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.NonTrainableRecommenderEngineImplBase;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.PredictionContext;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationException;
 
 public class ElgRecommender
     extends NonTrainableRecommenderEngineImplBase

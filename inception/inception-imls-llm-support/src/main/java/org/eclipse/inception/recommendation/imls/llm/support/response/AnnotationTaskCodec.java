@@ -26,6 +26,8 @@ import java.util.Map;
 import java.util.Optional;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngine;
 import org.eclipse.inception.recommendation.imls.llm.AnnotationTaskCodecQuery;
 import org.eclipse.inception.recommendation.imls.llm.ChatMessage;
 import org.eclipse.inception.recommendation.imls.llm.support.prompt.PromptContext;
@@ -33,8 +35,6 @@ import org.eclipse.inception.recommendation.imls.llm.support.traits.LlmRecommend
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.support.extensionpoint.Extension;
 
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngine;
 import tools.jackson.databind.JsonNode;
 
 public sealed interface AnnotationTaskCodec

@@ -1,2 +1,2 @@
-de.tudarmstadt.ukp.clarin.webanno.webapp.remoteapi.config.RemoteApiAutoConfiguration
-de.tudarmstadt.ukp.clarin.webanno.webapp.remoteapi.config.InceptionSecurityRemoteApiAutoConfiguration
+org.eclipse.inception.remoteapi.config.RemoteApiAutoConfiguration
+org.eclipse.inception.remoteapi.config.InceptionSecurityRemoteApiAutoConfiguration

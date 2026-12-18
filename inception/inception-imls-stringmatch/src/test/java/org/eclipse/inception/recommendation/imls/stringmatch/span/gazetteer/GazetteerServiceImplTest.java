@@ -39,6 +39,7 @@ import org.eclipse.inception.documents.api.RepositoryPropertiesImpl;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.recommendation.api.model.Recommender;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.gazetteer.GazetteerServiceImpl;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.gazetteer.model.Gazetteer;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.gazetteer.model.GazetteerEntry;
@@ -57,7 +58,6 @@ import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import jakarta.persistence.EntityManager;
 
 @DataJpaTest( //

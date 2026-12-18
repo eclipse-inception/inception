@@ -25,10 +25,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 
+import org.eclipse.inception.recommendation.api.model.Recommender;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.gazetteer.model.Gazetteer;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.gazetteer.model.GazetteerEntry;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 
 public interface GazetteerService
 {

@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.annotation.layer.document.recommender;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion.FLAG_ALL;
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion.FLAG_OVERLAP;
 import static java.util.Arrays.asList;
 import static org.apache.uima.cas.CAS.TYPE_NAME_STRING;
 import static org.apache.uima.cas.CAS.TYPE_NAME_STRING_ARRAY;
+import static org.eclipse.inception.recommendation.api.model.AnnotationSuggestion.FLAG_ALL;
+import static org.eclipse.inception.recommendation.api.model.AnnotationSuggestion.FLAG_OVERLAP;
 
 import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
@@ -42,6 +42,19 @@ import org.eclipse.inception.annotation.layer.document.api.DocumentMetadataLayer
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.recommendation.api.LearningRecordService;
+import org.eclipse.inception.recommendation.api.RecommendationService;
+import org.eclipse.inception.recommendation.api.SuggestionRenderer;
+import org.eclipse.inception.recommendation.api.SuggestionSupportQuery;
+import org.eclipse.inception.recommendation.api.SuggestionSupport_ImplBase;
+import org.eclipse.inception.recommendation.api.model.AnnotationSuggestion;
+import org.eclipse.inception.recommendation.api.model.LearningRecord;
+import org.eclipse.inception.recommendation.api.model.LearningRecordChangeLocation;
+import org.eclipse.inception.recommendation.api.model.LearningRecordUserAction;
+import org.eclipse.inception.recommendation.api.model.MetadataSuggestion;
+import org.eclipse.inception.recommendation.api.model.Predictions;
+import org.eclipse.inception.recommendation.api.model.SuggestionGroup;
+import org.eclipse.inception.recommendation.api.recommender.ExtractionContext;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
@@ -51,20 +64,6 @@ import org.eclipse.inception.schema.api.feature.FeatureUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.recommendation.api.SuggestionRenderer;
-import de.tudarmstadt.ukp.inception.recommendation.api.SuggestionSupportQuery;
-import de.tudarmstadt.ukp.inception.recommendation.api.SuggestionSupport_ImplBase;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecord;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordChangeLocation;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.MetadataSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Predictions;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionGroup;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.ExtractionContext;
 
 public class MetadataSuggestionSupport
     extends SuggestionSupport_ImplBase

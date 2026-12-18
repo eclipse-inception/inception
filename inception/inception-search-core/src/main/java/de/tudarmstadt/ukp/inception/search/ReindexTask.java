@@ -20,10 +20,6 @@
  */
 package de.tudarmstadt.ukp.inception.search;
 
-import static de.tudarmstadt.ukp.inception.scheduling.MatchResult.DISCARD_OR_QUEUE_THIS;
-import static de.tudarmstadt.ukp.inception.scheduling.MatchResult.NO_MATCH;
-import static de.tudarmstadt.ukp.inception.scheduling.MatchResult.UNQUEUE_EXISTING_AND_QUEUE_THIS;
-import static de.tudarmstadt.ukp.inception.scheduling.TaskScope.PROJECT;
 import static de.tudarmstadt.ukp.inception.search.model.AnnotationSearchState.KEY_SEARCH_STATE;
 import static java.util.stream.Collectors.toUnmodifiableSet;
 import static org.eclipse.inception.api.casstorage.CasAccessMode.UNMANAGED_ACCESS;
@@ -31,6 +27,10 @@ import static org.eclipse.inception.api.casstorage.CasAccessMode.UNMANAGED_NON_I
 import static org.eclipse.inception.api.casstorage.CasUpgradeMode.NO_CAS_UPGRADE;
 import static org.eclipse.inception.model.AnnotationSet.CURATION_SET;
 import static org.eclipse.inception.model.SourceDocumentState.CURATION_DOCUMENT_STATES;
+import static org.eclipse.inception.scheduling.MatchResult.DISCARD_OR_QUEUE_THIS;
+import static org.eclipse.inception.scheduling.MatchResult.NO_MATCH;
+import static org.eclipse.inception.scheduling.MatchResult.UNQUEUE_EXISTING_AND_QUEUE_THIS;
+import static org.eclipse.inception.scheduling.TaskScope.PROJECT;
 import static org.eclipse.inception.support.uima.WebAnnoCasUtil.casToByteArray;
 
 import java.io.FileNotFoundException;
@@ -41,6 +41,10 @@ import java.util.Objects;
 import org.eclipse.inception.api.casstorage.session.CasStorageSession;
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.model.AnnotationSet;
+import org.eclipse.inception.scheduling.MatchResult;
+import org.eclipse.inception.scheduling.Progress;
+import org.eclipse.inception.scheduling.ProjectTask;
+import org.eclipse.inception.scheduling.Task;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -48,10 +52,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
-import de.tudarmstadt.ukp.inception.scheduling.MatchResult;
-import de.tudarmstadt.ukp.inception.scheduling.Progress;
-import de.tudarmstadt.ukp.inception.scheduling.ProjectTask;
-import de.tudarmstadt.ukp.inception.scheduling.Task;
 import de.tudarmstadt.ukp.inception.search.index.IndexRebuildRequiredException;
 import de.tudarmstadt.ukp.inception.search.model.BulkIndexingContext;
 import de.tudarmstadt.ukp.inception.search.scheduling.tasks.IndexAnnotationDocumentTask;

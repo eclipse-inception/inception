@@ -20,8 +20,6 @@
  */
 package org.eclipse.inception.annotation.layer.relation.recommender;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordChangeLocation.MAIN_EDITOR;
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction.ACCEPTED;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
 import static org.apache.uima.fit.util.JCasUtil.select;
@@ -32,6 +30,8 @@ import static org.eclipse.inception.model.AnchoringMode.SINGLE_TOKEN;
 import static org.eclipse.inception.model.OverlapMode.NO_OVERLAP;
 import static org.eclipse.inception.model.OverlapMode.OVERLAP_ONLY;
 import static org.eclipse.inception.model.OverlapMode.STACKING_ONLY;
+import static org.eclipse.inception.recommendation.api.model.LearningRecordChangeLocation.MAIN_EDITOR;
+import static org.eclipse.inception.recommendation.api.model.LearningRecordUserAction.ACCEPTED;
 import static org.eclipse.inception.support.uima.ICasUtil.selectFsByAddr;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
@@ -58,6 +58,10 @@ import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.recommendation.api.LearningRecordService;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.model.RelationPosition;
+import org.eclipse.inception.recommendation.api.model.RelationSuggestion;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupport;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
@@ -73,10 +77,6 @@ import de.tudarmstadt.ukp.dkpro.core.api.lexmorph.type.pos.POS;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
 import de.tudarmstadt.ukp.dkpro.core.api.syntax.type.dependency.Dependency;
-import de.tudarmstadt.ukp.inception.recommendation.api.LearningRecordService;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.RelationPosition;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.RelationSuggestion;
 
 /**
  * Verifies that {@code RelationSuggestionSupport.acceptSuggestion} does not silently overwrite an

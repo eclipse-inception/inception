@@ -48,6 +48,8 @@ import org.apache.uima.cas.Feature;
 import org.apache.uima.cas.Type;
 import org.apache.uima.fit.util.FSUtil;
 import org.apache.uima.jcas.tcas.Annotation;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngine;
 import org.eclipse.inception.recommendation.imls.llm.AnnotationTaskCodecQuery;
 import org.eclipse.inception.recommendation.imls.llm.ChatMessage;
 import org.eclipse.inception.recommendation.imls.llm.support.prompt.PromptContext;
@@ -60,8 +62,6 @@ import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngine;
 import tools.jackson.databind.node.StringNode;
 
 public final class SpanJsonAnnotationTaskCodec

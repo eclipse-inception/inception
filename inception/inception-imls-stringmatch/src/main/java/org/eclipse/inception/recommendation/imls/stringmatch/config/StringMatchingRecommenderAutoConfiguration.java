@@ -21,6 +21,8 @@
 package org.eclipse.inception.recommendation.imls.stringmatch.config;
 
 import org.eclipse.inception.documents.api.RepositoryProperties;
+import org.eclipse.inception.recommendation.api.RecommendationService;
+import org.eclipse.inception.recommendation.config.RecommenderServiceAutoConfiguration;
 import org.eclipse.inception.recommendation.imls.stringmatch.relation.StringMatchingRelationRecommenderFactory;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.StringMatchingRecommenderFactory;
 import org.eclipse.inception.recommendation.imls.stringmatch.span.gazetteer.GazetteerService;
@@ -34,8 +36,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.recommendation.config.RecommenderServiceAutoConfiguration;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 

@@ -22,13 +22,13 @@ package org.eclipse.inception.ui.core.dashboard.settings.export;
 
 import org.apache.wicket.Component;
 import org.apache.wicket.Page;
+import org.eclipse.inception.project.export.legacy.LegacyExportProjectSettingsPanelFactory;
 import org.eclipse.inception.ui.core.dashboard.config.DashboardAutoConfiguration;
 import org.eclipse.inception.ui.core.dashboard.settings.ProjectSettingsMenuItemBase;
 import org.springframework.core.annotation.Order;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.image.Icon;
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7IconType;
-import de.tudarmstadt.ukp.inception.project.export.legacy.LegacyExportProjectSettingsPanelFactory;
 
 /**
  * <p>

@@ -20,9 +20,9 @@
  */
 package org.eclipse.inception.ui.project.casdoctor;
 
-import static de.tudarmstadt.ukp.inception.scheduling.TaskScope.PROJECT;
 import static org.eclipse.inception.api.casstorage.CasAccessMode.UNMANAGED_NON_INITIALIZING_ACCESS;
 import static org.eclipse.inception.model.AnnotationSet.INITIAL_SET;
+import static org.eclipse.inception.scheduling.TaskScope.PROJECT;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -34,11 +34,10 @@ import org.eclipse.inception.api.casstorage.CasStorageService;
 import org.eclipse.inception.api.export.DocumentImportExportService;
 import org.eclipse.inception.documents.api.DocumentStorageService;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.scheduling.ProjectTask;
+import org.eclipse.inception.scheduling.Task;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.springframework.beans.factory.annotation.Autowired;
-
-import de.tudarmstadt.ukp.inception.scheduling.ProjectTask;
-import de.tudarmstadt.ukp.inception.scheduling.Task;
 
 public abstract class CasDoctorTask_ImplBase
     extends Task

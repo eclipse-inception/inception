@@ -20,9 +20,8 @@
  */
 package org.eclipse.inception.recommendation.imls.llm;
 
+import org.eclipse.inception.recommendation.api.model.Recommender;
 import org.eclipse.inception.recommendation.imls.llm.support.traits.LlmRecommenderTraits;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 
 public record AnnotationTaskCodecQuery(Recommender recommender, LlmRecommenderTraits traits) {
 

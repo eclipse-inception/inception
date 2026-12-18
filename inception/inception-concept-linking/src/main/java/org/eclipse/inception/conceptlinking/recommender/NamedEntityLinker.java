@@ -20,12 +20,12 @@
  */
 package org.eclipse.inception.conceptlinking.recommender;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.recommender.TrainingCapability.TRAINING_SUPPORTED;
-import static de.tudarmstadt.ukp.inception.scheduling.ProgressScope.SCOPE_UNITS;
 import static java.util.Comparator.comparing;
 import static java.util.stream.Collectors.joining;
 import static org.apache.uima.cas.text.AnnotationPredicates.colocated;
 import static org.eclipse.inception.model.LinkMode.WITH_ROLE;
+import static org.eclipse.inception.recommendation.api.recommender.TrainingCapability.TRAINING_SUPPORTED;
+import static org.eclipse.inception.scheduling.ProgressScope.SCOPE_UNITS;
 import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 import static org.eclipse.inception.support.uima.Range.rangeCoveringAnnotations;
 
@@ -39,6 +39,15 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.jcas.tcas.Annotation;
 import org.eclipse.inception.conceptlinking.service.ConceptLinkingService;
+import org.eclipse.inception.recommendation.api.evaluation.DataSplitter;
+import org.eclipse.inception.recommendation.api.evaluation.EvaluationResult;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.PredictionContext;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngine;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationException;
+import org.eclipse.inception.recommendation.api.recommender.RecommenderContext;
+import org.eclipse.inception.recommendation.api.recommender.TrainingCapability;
+import org.eclipse.inception.recommendation.api.recommender.RecommenderContext.Key;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.schema.api.feature.LinkWithRoleModel;
@@ -48,15 +57,6 @@ import de.tudarmstadt.ukp.inception.kb.ConceptFeatureTraits;
 import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
 import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;
 import de.tudarmstadt.ukp.inception.kb.model.KnowledgeBase;
-import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.DataSplitter;
-import de.tudarmstadt.ukp.inception.recommendation.api.evaluation.EvaluationResult;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.PredictionContext;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngine;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationException;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommenderContext;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommenderContext.Key;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.TrainingCapability;
 
 public class NamedEntityLinker
     extends RecommendationEngine

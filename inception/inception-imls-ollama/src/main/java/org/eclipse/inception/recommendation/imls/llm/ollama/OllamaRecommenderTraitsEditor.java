@@ -31,6 +31,8 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.util.ListModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.validation.validator.UrlValidator;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngineFactory;
 import org.eclipse.inception.recommendation.imls.llm.client.LlmChatClient;
 import org.eclipse.inception.recommendation.imls.llm.client.LlmEndpoint;
 import org.eclipse.inception.recommendation.imls.llm.client.ModelInfo;
@@ -39,9 +41,6 @@ import org.eclipse.inception.recommendation.imls.llm.ollama.client.OllamaOptions
 import org.eclipse.inception.recommendation.imls.llm.support.preset.Preset;
 import org.eclipse.inception.recommendation.imls.llm.support.traits.LlmRecommenderTraits;
 import org.eclipse.inception.recommendation.imls.llm.support.traits.LlmRecommenderTraitsEditor_ImplBase;
-
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.recommender.RecommendationEngineFactory;
 
 public class OllamaRecommenderTraitsEditor
     extends LlmRecommenderTraitsEditor_ImplBase

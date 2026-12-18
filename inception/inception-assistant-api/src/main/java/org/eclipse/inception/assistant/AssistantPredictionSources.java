@@ -20,7 +20,7 @@
  */
 package org.eclipse.inception.assistant;
 
-import de.tudarmstadt.ukp.inception.recommendation.api.model.PredictionsSource;
+import org.eclipse.inception.recommendation.api.model.PredictionsSource;
 
 public enum AssistantPredictionSources
     implements PredictionsSource

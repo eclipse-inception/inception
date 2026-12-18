@@ -55,6 +55,7 @@ import org.eclipse.inception.io.xmi.config.UimaFormatsPropertiesImpl.XmiFormatPr
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.project.export.ProjectExportServiceImpl;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -63,8 +64,6 @@ import org.junit.jupiter.api.io.TempDir;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import de.tudarmstadt.ukp.inception.project.export.ProjectExportServiceImpl;
 
 @ExtendWith(MockitoExtension.class)
 public class CuratedDocumentsExporterTest

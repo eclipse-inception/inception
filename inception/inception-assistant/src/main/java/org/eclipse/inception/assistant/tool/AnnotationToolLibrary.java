@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.assistant.tool;
 
-import static de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion.NEW_ID;
 import static java.lang.Character.isWhitespace;
 import static java.lang.Math.max;
 import static java.lang.Math.min;
@@ -32,6 +31,7 @@ import static org.apache.wicket.util.lang.Objects.defaultIfNull;
 import static org.eclipse.inception.api.casstorage.CasAccessMode.SHARED_READ_ONLY_ACCESS;
 import static org.eclipse.inception.api.casstorage.CasUpgradeMode.AUTO_CAS_UPGRADE;
 import static org.eclipse.inception.assistant.AssistantPredictionSources.ASSISTANT_SOURCE;
+import static org.eclipse.inception.recommendation.api.model.AnnotationSuggestion.NEW_ID;
 import static org.eclipse.inception.support.json.JSONUtil.toPrettyJsonString;
 
 import java.io.IOException;
@@ -53,6 +53,12 @@ import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
+import org.eclipse.inception.recommendation.api.RecommendationService;
+import org.eclipse.inception.recommendation.api.model.AnnotationSuggestion;
+import org.eclipse.inception.recommendation.api.model.Offset;
+import org.eclipse.inception.recommendation.api.model.Predictions;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.model.SpanSuggestion;
 import org.eclipse.inception.recommendation.imls.llm.AnnotationEditorContext;
 import org.eclipse.inception.recommendation.imls.llm.Tool;
 import org.eclipse.inception.recommendation.imls.llm.ToolLibrary;
@@ -62,12 +68,6 @@ import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.uima.Range;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
-import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Offset;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Predictions;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.SpanSuggestion;
 
 public class AnnotationToolLibrary
     implements ToolLibrary

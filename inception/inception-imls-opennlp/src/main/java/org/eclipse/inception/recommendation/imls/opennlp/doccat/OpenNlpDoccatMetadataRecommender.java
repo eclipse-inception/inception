@@ -29,11 +29,11 @@ import java.util.List;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.jcas.tcas.DocumentAnnotation;
+import org.eclipse.inception.recommendation.api.model.Recommender;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.Recommender;
 import opennlp.tools.doccat.DocumentSample;
 
 public class OpenNlpDoccatMetadataRecommender
