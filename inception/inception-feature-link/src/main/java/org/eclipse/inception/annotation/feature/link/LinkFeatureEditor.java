@@ -66,6 +66,7 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.annotation.events.AnnotationDeletedEvent;
 import org.eclipse.inception.annotation.feature.link.LinkFeatureTraits;
 import org.eclipse.inception.annotation.feature.misc.ReorderableTagAutoCompleteField;
+import org.eclipse.inception.constraints.evaluator.PossibleValue;
 import org.eclipse.inception.model.ReorderableTag;
 import org.eclipse.inception.model.Tag;
 import org.eclipse.inception.rendering.editorstate.AnnotationActionHandler;
@@ -98,8 +99,6 @@ import org.wicketstuff.jquery.ui.widget.tooltip.TooltipBehavior;
 import org.wicketstuff.kendo.ui.KendoUIBehavior;
 import org.wicketstuff.kendo.ui.form.TextField;
 import org.wicketstuff.kendo.ui.form.combobox.ComboBoxBehavior;
-
-import de.tudarmstadt.ukp.clarin.webanno.constraints.evaluator.PossibleValue;
 
 public class LinkFeatureEditor
     extends FeatureEditor

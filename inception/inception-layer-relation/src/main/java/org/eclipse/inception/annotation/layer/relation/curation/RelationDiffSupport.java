@@ -25,10 +25,9 @@ import java.util.Set;
 import org.eclipse.inception.annotation.layer.relation.api.RelationAdapter;
 import org.eclipse.inception.annotation.layer.relation.api.RelationDiffAdapter;
 import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
+import org.eclipse.inception.curation.api.DiffSupport;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
-
-import de.tudarmstadt.ukp.inception.curation.api.DiffSupport;
 
 public class RelationDiffSupport
     implements DiffSupport

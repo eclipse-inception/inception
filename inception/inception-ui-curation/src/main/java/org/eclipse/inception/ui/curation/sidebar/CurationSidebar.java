@@ -44,6 +44,7 @@ import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.curation.api.CurationSessionService;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.rendering.selection.DocumentStateChangedInEditorEvent;
 import org.eclipse.inception.security.UserDao;
@@ -53,7 +54,6 @@ import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.eclipse.inception.ui.annotation.sidebar.AnnotationSidebar_ImplBase;
 import org.eclipse.inception.ui.annotation.sidebar.SidebarContext;
 
-import de.tudarmstadt.ukp.inception.curation.api.CurationSessionService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class CurationSidebar

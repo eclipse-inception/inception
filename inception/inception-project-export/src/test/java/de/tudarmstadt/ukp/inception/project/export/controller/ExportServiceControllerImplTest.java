@@ -33,6 +33,7 @@ import static org.springframework.security.config.http.SessionCreationPolicy.STA
 import java.io.File;
 
 import org.eclipse.inception.annotation.storage.config.CasStorageServiceAutoConfiguration;
+import org.eclipse.inception.diag.config.CasDoctorAutoConfiguration;
 import org.eclipse.inception.model.PermissionLevel;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.schema.config.AnnotationSchemaServiceAutoConfiguration;
@@ -68,7 +69,6 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
-import de.tudarmstadt.ukp.clarin.webanno.diag.config.CasDoctorAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;

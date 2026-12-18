@@ -20,16 +20,16 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.agreement;
 
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Tag.INCOMPLETE_POSITION;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.curation.casdiff.Tag.INCOMPLETE_POSITION;
 
 import java.util.List;
 
 import org.dkpro.statistics.agreement.coding.CodingAnnotationStudy;
+import org.eclipse.inception.curation.casdiff.ConfigurationSet;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.coding.FullCodingAgreementResult;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.ConfigurationSet;
 
 class AgreementSummaryTest
 {

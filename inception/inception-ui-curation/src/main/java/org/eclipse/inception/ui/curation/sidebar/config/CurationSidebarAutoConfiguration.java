@@ -20,6 +20,10 @@
  */
 package org.eclipse.inception.ui.curation.sidebar.config;
 
+import org.eclipse.inception.curation.api.CurationSessionService;
+import org.eclipse.inception.curation.api.DiffAdapterRegistry;
+import org.eclipse.inception.curation.service.CurationSessionServiceImpl;
+import org.eclipse.inception.diam.editor.lazydetails.LazyDetailsLookupService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
 import org.eclipse.inception.schema.api.layer.LayerSupportRegistry;
@@ -35,10 +39,6 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import de.tudarmstadt.ukp.inception.curation.api.CurationSessionService;
-import de.tudarmstadt.ukp.inception.curation.api.DiffAdapterRegistry;
-import de.tudarmstadt.ukp.inception.curation.service.CurationSessionServiceImpl;
-import de.tudarmstadt.ukp.inception.diam.editor.lazydetails.LazyDetailsLookupService;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 

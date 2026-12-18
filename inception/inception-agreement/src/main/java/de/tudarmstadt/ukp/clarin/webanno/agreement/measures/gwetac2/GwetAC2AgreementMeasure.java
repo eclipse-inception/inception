@@ -21,10 +21,10 @@
 package de.tudarmstadt.ukp.clarin.webanno.agreement.measures.gwetac2;
 
 import static de.tudarmstadt.ukp.clarin.webanno.agreement.CodingStudyUtils.makeCodingStudy;
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.CasDiff.doDiff;
 import static java.lang.Double.NaN;
 import static java.util.Arrays.asList;
 import static java.util.stream.Collectors.toCollection;
+import static org.eclipse.inception.curation.casdiff.CasDiff.doDiff;
 
 import java.util.LinkedHashSet;
 import java.util.Map;
@@ -36,6 +36,7 @@ import org.dkpro.statistics.agreement.InsufficientDataException;
 import org.dkpro.statistics.agreement.coding.GwetAC2Agreement;
 import org.dkpro.statistics.agreement.coding.ICodingAnnotationStudy;
 import org.dkpro.statistics.agreement.distance.NominalDistanceFunction;
+import org.eclipse.inception.curation.api.DiffAdapterRegistry;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.Tag;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
@@ -43,7 +44,6 @@ import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.DefaultAgreementTraits;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.coding.CodingAgreementMeasure_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.coding.FullCodingAgreementResult;
-import de.tudarmstadt.ukp.inception.curation.api.DiffAdapterRegistry;
 
 public class GwetAC2AgreementMeasure
     extends CodingAgreementMeasure_ImplBase<DefaultAgreementTraits>

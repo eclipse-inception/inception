@@ -25,13 +25,14 @@ import static de.tudarmstadt.ukp.clarin.webanno.agreement.SkipReason.NOT_ANNOTAT
 import static de.tudarmstadt.ukp.clarin.webanno.agreement.SkipReason.NOT_IN_CURATION_STATE;
 import static de.tudarmstadt.ukp.clarin.webanno.agreement.diagnostics.AgreementDiagnosticType.BOUNDARY_DISAGREEMENT;
 import static de.tudarmstadt.ukp.clarin.webanno.agreement.diagnostics.AgreementDiagnosticType.UNUSABLE_DOCUMENTS;
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Tag.INCOMPLETE_POSITION;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.curation.casdiff.Tag.INCOMPLETE_POSITION;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import org.dkpro.statistics.agreement.coding.CodingAnnotationStudy;
+import org.eclipse.inception.curation.casdiff.ConfigurationSet;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.junit.jupiter.api.Test;
@@ -43,7 +44,6 @@ import de.tudarmstadt.ukp.clarin.webanno.agreement.diagnostics.AgreementDiagnost
 import de.tudarmstadt.ukp.clarin.webanno.agreement.diagnostics.SparseCategoriesDiagnostic;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.DefaultAgreementTraits;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.coding.FullCodingAgreementResult;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.ConfigurationSet;
 
 class PairwiseAgreementResultDiagnosticsTest
 {

@@ -26,9 +26,8 @@ import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.jcas.tcas.Annotation;
 import org.eclipse.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
 import org.eclipse.inception.api.type.CasMetadataSupport;
-
-import de.tudarmstadt.ukp.inception.curation.api.Position;
-import de.tudarmstadt.ukp.inception.curation.api.Position_ImplBase;
+import org.eclipse.inception.curation.api.Position;
+import org.eclipse.inception.curation.api.Position_ImplBase;
 
 /**
  * Represents a span position in the text.

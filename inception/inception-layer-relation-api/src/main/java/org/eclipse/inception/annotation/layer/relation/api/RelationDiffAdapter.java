@@ -20,7 +20,7 @@
  */
 package org.eclipse.inception.annotation.layer.relation.api;
 
-import de.tudarmstadt.ukp.inception.curation.api.DiffAdapter;
+import org.eclipse.inception.curation.api.DiffAdapter;
 
 public interface RelationDiffAdapter
     extends DiffAdapter

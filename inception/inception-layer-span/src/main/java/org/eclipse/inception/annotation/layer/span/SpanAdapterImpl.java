@@ -51,6 +51,7 @@ import org.eclipse.inception.annotation.layer.span.api.SpanMovedEvent;
 import org.eclipse.inception.annotation.layer.span.api.event.SpanCreatedEvent;
 import org.eclipse.inception.annotation.layer.span.api.event.SpanDeletedEvent;
 import org.eclipse.inception.api.annotation.exception.IllegalPlacementException;
+import org.eclipse.inception.constraints.ConstraintsService;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.SourceDocument;
@@ -65,8 +66,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.core.annotation.AnnotationAwareOrderComparator;
-
-import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
 
 /**
  * Manage interactions with annotations on a span layer.

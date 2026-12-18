@@ -23,9 +23,8 @@ package org.eclipse.inception.annotation.layer.document.curation;
 import java.util.Set;
 
 import org.eclipse.inception.annotation.layer.document.api.DocumentMetadataLayerSupport;
+import org.eclipse.inception.curation.api.DiffSupport;
 import org.eclipse.inception.model.AnnotationLayer;
-
-import de.tudarmstadt.ukp.inception.curation.api.DiffSupport;
 
 public class DocumentMetadataDiffSupport
     implements DiffSupport

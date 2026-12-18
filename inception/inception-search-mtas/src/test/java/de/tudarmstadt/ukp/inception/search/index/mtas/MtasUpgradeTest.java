@@ -29,6 +29,8 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import java.io.File;
 
 import org.eclipse.inception.annotation.storage.config.CasStorageServiceAutoConfiguration;
+import org.eclipse.inception.constraints.config.ConstraintsServiceAutoConfiguration;
+import org.eclipse.inception.diag.config.CasDoctorAutoConfiguration;
 import org.eclipse.inception.io.xmi.XmiFormatSupport;
 import org.eclipse.inception.io.xmi.config.UimaFormatsPropertiesImpl.XmiFormatProperties;
 import org.eclipse.inception.log.config.EventLoggingAutoConfiguration;
@@ -55,8 +57,6 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.annotation.DirtiesContext.ClassMode;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.tudarmstadt.ukp.clarin.webanno.constraints.config.ConstraintsServiceAutoConfiguration;
-import de.tudarmstadt.ukp.clarin.webanno.diag.config.CasDoctorAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;

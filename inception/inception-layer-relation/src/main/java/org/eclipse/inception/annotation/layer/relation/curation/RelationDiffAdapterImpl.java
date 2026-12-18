@@ -43,10 +43,10 @@ import org.apache.uima.jcas.tcas.Annotation;
 import org.eclipse.inception.annotation.layer.relation.api.RelationDiffAdapter;
 import org.eclipse.inception.annotation.layer.relation.api.RelationPosition;
 import org.eclipse.inception.api.type.CasMetadataSupport;
+import org.eclipse.inception.curation.api.DiffAdapter_ImplBase;
+import org.eclipse.inception.curation.api.Position;
 
 import de.tudarmstadt.ukp.dkpro.core.api.syntax.type.dependency.Dependency;
-import de.tudarmstadt.ukp.inception.curation.api.DiffAdapter_ImplBase;
-import de.tudarmstadt.ukp.inception.curation.api.Position;
 
 public class RelationDiffAdapterImpl
     extends DiffAdapter_ImplBase

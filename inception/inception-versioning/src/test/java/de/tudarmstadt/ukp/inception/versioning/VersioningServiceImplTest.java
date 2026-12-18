@@ -37,6 +37,9 @@ import java.util.stream.StreamSupport;
 
 import org.eclipse.inception.annotation.storage.config.CasStorageServiceAutoConfiguration;
 import org.eclipse.inception.api.casstorage.session.CasStorageSession;
+import org.eclipse.inception.constraints.config.ConstraintsServiceAutoConfiguration;
+import org.eclipse.inception.curation.config.CurationDocumentServiceAutoConfiguration;
+import org.eclipse.inception.diag.config.CasDoctorAutoConfiguration;
 import org.eclipse.inception.io.xmi.config.UimaFormatsAutoConfiguration;
 import org.eclipse.inception.log.config.EventLoggingAutoConfiguration;
 import org.eclipse.inception.model.Project;
@@ -64,10 +67,7 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
-import de.tudarmstadt.ukp.clarin.webanno.constraints.config.ConstraintsServiceAutoConfiguration;
-import de.tudarmstadt.ukp.clarin.webanno.diag.config.CasDoctorAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.curation.config.CurationDocumentServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.config.DocumentServiceAutoConfiguration;

@@ -64,6 +64,8 @@ import org.eclipse.inception.annotation.storage.config.CasStorageCacheProperties
 import org.eclipse.inception.annotation.storage.config.CasStoragePropertiesImpl;
 import org.eclipse.inception.annotation.storage.driver.filesystem.FileSystemCasStorageDriver;
 import org.eclipse.inception.api.casstorage.session.CasStorageSession;
+import org.eclipse.inception.diag.ChecksRegistry;
+import org.eclipse.inception.diag.RepairsRegistry;
 import org.eclipse.inception.io.xmi.XmiFormatSupport;
 import org.eclipse.inception.io.xmi.config.UimaFormatsPropertiesImpl.XmiFormatProperties;
 import org.eclipse.inception.model.AnnotationFeature;
@@ -86,8 +88,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.slf4j.MDC;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.type.CASMetadata;
-import de.tudarmstadt.ukp.clarin.webanno.diag.ChecksRegistry;
-import de.tudarmstadt.ukp.clarin.webanno.diag.RepairsRegistry;
 import de.tudarmstadt.ukp.dkpro.core.api.metadata.type.DocumentMetaData;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryPropertiesImpl;
 import de.tudarmstadt.ukp.inception.export.config.DocumentImportExportServicePropertiesImpl;

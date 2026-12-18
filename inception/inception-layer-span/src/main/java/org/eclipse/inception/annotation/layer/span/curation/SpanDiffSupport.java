@@ -24,9 +24,8 @@ import java.util.Set;
 
 import org.eclipse.inception.annotation.layer.span.api.SpanDiffAdapter;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
+import org.eclipse.inception.curation.api.DiffSupport;
 import org.eclipse.inception.model.AnnotationLayer;
-
-import de.tudarmstadt.ukp.inception.curation.api.DiffSupport;
 
 public class SpanDiffSupport
     implements DiffSupport

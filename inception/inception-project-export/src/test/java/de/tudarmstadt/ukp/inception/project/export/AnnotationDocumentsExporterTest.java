@@ -45,6 +45,8 @@ import org.eclipse.inception.annotation.storage.config.CasStorageBackupPropertie
 import org.eclipse.inception.annotation.storage.config.CasStorageCachePropertiesImpl;
 import org.eclipse.inception.annotation.storage.config.CasStoragePropertiesImpl;
 import org.eclipse.inception.annotation.storage.driver.filesystem.FileSystemCasStorageDriver;
+import org.eclipse.inception.diag.ChecksRegistry;
+import org.eclipse.inception.diag.RepairsRegistry;
 import org.eclipse.inception.export.model.ExportedProject;
 import org.eclipse.inception.io.xmi.XmiFormatSupport;
 import org.eclipse.inception.io.xmi.config.UimaFormatsPropertiesImpl.XmiFormatProperties;
@@ -67,8 +69,6 @@ import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.FullProjectExportRequest;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectExportTaskMonitor;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.ProjectImportRequest;
-import de.tudarmstadt.ukp.clarin.webanno.diag.ChecksRegistry;
-import de.tudarmstadt.ukp.clarin.webanno.diag.RepairsRegistry;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryPropertiesImpl;
 import de.tudarmstadt.ukp.inception.export.DocumentImportExportServiceImpl;

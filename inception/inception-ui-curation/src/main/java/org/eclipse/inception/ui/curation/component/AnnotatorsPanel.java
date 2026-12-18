@@ -20,12 +20,12 @@
  */
 package org.eclipse.inception.ui.curation.component;
 
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.CasDiff.doDiff;
 import static java.lang.String.format;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Collectors.toSet;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.uima.fit.util.CasUtil.select;
+import static org.eclipse.inception.curation.casdiff.CasDiff.doDiff;
 import static org.eclipse.inception.model.AnnotationSet.CURATION_SET;
 import static org.eclipse.inception.model.PermissionLevel.MANAGER;
 import static org.eclipse.inception.model.SourceDocumentState.CURATION_FINISHED;
@@ -63,6 +63,13 @@ import org.eclipse.inception.annotation.layer.chain.api.ChainLayerSupport;
 import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.curation.api.DiffAdapterRegistry;
+import org.eclipse.inception.curation.casdiff.ConfigurationSet;
+import org.eclipse.inception.curation.merge.AlreadyMergedException;
+import org.eclipse.inception.curation.merge.CasMerge;
+import org.eclipse.inception.curation.merge.CasMergeOperationResult;
+import org.eclipse.inception.curation.merge.MergeConflictException;
+import org.eclipse.inception.curation.service.CurationDocumentService;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
@@ -92,13 +99,6 @@ import org.slf4j.LoggerFactory;
 import org.wicketstuff.jquery.ui.widget.menu.IMenuItem;
 
 import de.tudarmstadt.ukp.clarin.webanno.brat.schema.BratSchemaGenerator;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.ConfigurationSet;
-import de.tudarmstadt.ukp.inception.curation.api.DiffAdapterRegistry;
-import de.tudarmstadt.ukp.inception.curation.merge.AlreadyMergedException;
-import de.tudarmstadt.ukp.inception.curation.merge.CasMerge;
-import de.tudarmstadt.ukp.inception.curation.merge.CasMergeOperationResult;
-import de.tudarmstadt.ukp.inception.curation.merge.MergeConflictException;
-import de.tudarmstadt.ukp.inception.curation.service.CurationDocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 

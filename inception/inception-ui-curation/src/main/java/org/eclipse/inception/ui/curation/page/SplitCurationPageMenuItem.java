@@ -20,9 +20,9 @@
  */
 package org.eclipse.inception.ui.curation.page;
 
-import static de.tudarmstadt.ukp.inception.curation.settings.CurationManagerPrefs.KEY_CURATION_MANAGER_PREFS;
-import static de.tudarmstadt.ukp.inception.curation.settings.CurationPageType.WEBANNO;
 import static java.lang.String.format;
+import static org.eclipse.inception.curation.settings.CurationManagerPrefs.KEY_CURATION_MANAGER_PREFS;
+import static org.eclipse.inception.curation.settings.CurationPageType.WEBANNO;
 import static org.eclipse.inception.model.PermissionLevel.CURATOR;
 
 import org.apache.wicket.Component;

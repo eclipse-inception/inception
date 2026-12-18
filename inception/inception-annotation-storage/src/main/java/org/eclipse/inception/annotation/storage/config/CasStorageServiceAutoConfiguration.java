@@ -28,6 +28,7 @@ import org.eclipse.inception.annotation.storage.OpenCasStorageSessionForRequestF
 import org.eclipse.inception.annotation.storage.driver.CasStorageDriver;
 import org.eclipse.inception.annotation.storage.driver.filesystem.FileSystemCasStorageDriver;
 import org.eclipse.inception.api.casstorage.CasStorageService;
+import org.eclipse.inception.diag.CasDoctor;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -35,7 +36,6 @@ import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import de.tudarmstadt.ukp.clarin.webanno.diag.CasDoctor;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 
 @Configuration

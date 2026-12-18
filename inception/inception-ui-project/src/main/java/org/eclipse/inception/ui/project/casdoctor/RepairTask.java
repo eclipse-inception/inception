@@ -36,15 +36,15 @@ import java.util.List;
 
 import org.apache.commons.lang3.Validate;
 import org.eclipse.inception.api.casstorage.CasStorageService;
+import org.eclipse.inception.diag.CasDoctorImpl;
+import org.eclipse.inception.diag.ChecksRegistry;
+import org.eclipse.inception.diag.RepairsRegistry;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.tudarmstadt.ukp.clarin.webanno.diag.CasDoctorImpl;
-import de.tudarmstadt.ukp.clarin.webanno.diag.ChecksRegistry;
-import de.tudarmstadt.ukp.clarin.webanno.diag.RepairsRegistry;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 public class RepairTask

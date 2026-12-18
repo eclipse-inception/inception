@@ -11,7 +11,7 @@
       <AppenderRef ref="ConsoleAppender" />
     </Root>
     
-<!--     <Logger name="de.tudarmstadt.ukp.clarin.webanno.curation.casdiff" level="TRACE" /> -->
+<!--     <Logger name="org.eclipse.inception.curation.casdiff" level="TRACE" /> -->
 <!--     <Logger name="org.eclipse.inception.ui.curation.sidebar.render" level="TRACE" /> -->
   </Loggers>
 </Configuration>

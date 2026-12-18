@@ -59,6 +59,7 @@ import org.eclipse.inception.annotation.layer.relation.api.event.RelationCreated
 import org.eclipse.inception.annotation.layer.relation.api.event.RelationDeletedEvent;
 import org.eclipse.inception.annotation.layer.span.api.event.SpanCreatedEvent;
 import org.eclipse.inception.annotation.layer.span.api.event.SpanDeletedEvent;
+import org.eclipse.inception.curation.service.CurationDocumentService;
 import org.eclipse.inception.log.api.EventRepository;
 import org.eclipse.inception.log.api.model.LoggedEvent;
 import org.eclipse.inception.log.api.model.SummarizedLoggedEvent;
@@ -80,7 +81,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import de.tudarmstadt.ukp.inception.curation.service.CurationDocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 import jakarta.persistence.NoResultException;

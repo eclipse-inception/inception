@@ -24,6 +24,8 @@ import java.util.List;
 
 import org.eclipse.inception.api.casstorage.CasStorageService;
 import org.eclipse.inception.api.format.FormatSupport;
+import org.eclipse.inception.diag.ChecksRegistry;
+import org.eclipse.inception.diag.RepairsRegistry;
 import org.eclipse.inception.io.xmi.XmiFormatSupport;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,8 +34,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
-import de.tudarmstadt.ukp.clarin.webanno.diag.ChecksRegistry;
-import de.tudarmstadt.ukp.clarin.webanno.diag.RepairsRegistry;
 import de.tudarmstadt.ukp.inception.export.DocumentImportExportServiceImpl;
 import de.tudarmstadt.ukp.inception.export.exporters.ProjectLogExporter;
 import de.tudarmstadt.ukp.inception.export.exporters.ProjectMetaInfExporter;

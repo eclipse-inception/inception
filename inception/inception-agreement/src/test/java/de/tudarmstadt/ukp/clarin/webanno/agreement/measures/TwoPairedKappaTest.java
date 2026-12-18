@@ -21,16 +21,16 @@
 package de.tudarmstadt.ukp.clarin.webanno.agreement.measures;
 
 import static de.tudarmstadt.ukp.clarin.webanno.agreement.measures.AgreementTestUtils.getCohenKappaAgreement;
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.CasDiff.doDiff;
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.CasDiffSummaryState.AGREE;
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.CasDiffSummaryState.DISAGREE;
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.CasDiffSummaryState.calculateState;
 import static java.util.Arrays.asList;
 import static org.apache.uima.fit.factory.CollectionReaderFactory.createReader;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 import static org.eclipse.inception.annotation.layer.relation.curation.RelationDiffAdapterImpl.DEPENDENCY_DIFF_ADAPTER;
 import static org.eclipse.inception.annotation.layer.span.curation.SpanDiffAdapterImpl.POS_DIFF_ADAPTER;
+import static org.eclipse.inception.curation.casdiff.CasDiff.doDiff;
+import static org.eclipse.inception.curation.casdiff.CasDiffSummaryState.AGREE;
+import static org.eclipse.inception.curation.casdiff.CasDiffSummaryState.DISAGREE;
+import static org.eclipse.inception.curation.casdiff.CasDiffSummaryState.calculateState;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -39,13 +39,13 @@ import java.util.Map;
 
 import org.apache.uima.cas.CAS;
 import org.apache.uima.fit.factory.JCasFactory;
+import org.eclipse.inception.curation.casdiff.DiffResult;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.tsv.WebannoTsv2Reader;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.DiffResult;
 import de.tudarmstadt.ukp.dkpro.core.api.lexmorph.type.pos.POS;
 import de.tudarmstadt.ukp.dkpro.core.api.syntax.type.dependency.Dependency;
 

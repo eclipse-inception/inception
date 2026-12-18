@@ -20,14 +20,14 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.agreement.measures;
 
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Tag.COMPLETE;
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Tag.DIFFERENCE;
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Tag.INCOMPLETE_POSITION;
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Tag.USED;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
 import static org.assertj.core.api.Assertions.within;
+import static org.eclipse.inception.curation.casdiff.Tag.COMPLETE;
+import static org.eclipse.inception.curation.casdiff.Tag.DIFFERENCE;
+import static org.eclipse.inception.curation.casdiff.Tag.INCOMPLETE_POSITION;
+import static org.eclipse.inception.curation.casdiff.Tag.USED;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
@@ -36,13 +36,13 @@ import java.util.stream.StreamSupport;
 
 import org.dkpro.statistics.agreement.IAnnotationUnit;
 import org.dkpro.statistics.agreement.coding.ICodingAnnotationStudy;
+import org.eclipse.inception.curation.casdiff.ConfigurationSet;
 import org.eclipse.inception.model.Project;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.cohenkappa.CohenKappaAgreementMeasureSupport;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.coding.FullCodingAgreementResult;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.ConfigurationSet;
 
 public class CohenKappaAgreementMeasureTest
     extends AgreementMeasureTestSuite_ImplBase

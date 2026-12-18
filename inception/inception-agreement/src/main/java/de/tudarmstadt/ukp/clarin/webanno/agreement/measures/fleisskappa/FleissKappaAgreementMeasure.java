@@ -21,9 +21,9 @@
 package de.tudarmstadt.ukp.clarin.webanno.agreement.measures.fleisskappa;
 
 import static de.tudarmstadt.ukp.clarin.webanno.agreement.CodingStudyUtils.makeCodingStudy;
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.CasDiff.doDiff;
 import static java.util.Arrays.asList;
 import static java.util.stream.Collectors.toCollection;
+import static org.eclipse.inception.curation.casdiff.CasDiff.doDiff;
 
 import java.util.LinkedHashSet;
 import java.util.Map;
@@ -31,6 +31,7 @@ import java.util.Map;
 import org.apache.uima.cas.CAS;
 import org.dkpro.statistics.agreement.coding.FleissKappaAgreement;
 import org.dkpro.statistics.agreement.coding.ICodingAnnotationStudy;
+import org.eclipse.inception.curation.api.DiffAdapterRegistry;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.Tag;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
@@ -38,7 +39,6 @@ import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.DefaultAgreementTraits;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.coding.CodingAgreementMeasure_ImplBase;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.coding.FullCodingAgreementResult;
-import de.tudarmstadt.ukp.inception.curation.api.DiffAdapterRegistry;
 
 public class FleissKappaAgreementMeasure
     extends CodingAgreementMeasure_ImplBase<DefaultAgreementTraits>

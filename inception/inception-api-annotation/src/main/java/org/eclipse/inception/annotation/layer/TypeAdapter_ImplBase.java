@@ -41,6 +41,8 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.FeatureStructure;
 import org.apache.uima.jcas.tcas.Annotation;
 import org.eclipse.inception.annotation.events.FeatureValueUpdatedEvent;
+import org.eclipse.inception.constraints.ConstraintsService;
+import org.eclipse.inception.constraints.evaluator.ConstraintsEvaluator;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.SourceDocument;
@@ -59,8 +61,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEvent;
 import org.springframework.context.ApplicationEventPublisher;
 
-import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
-import de.tudarmstadt.ukp.clarin.webanno.constraints.evaluator.ConstraintsEvaluator;
 import de.tudarmstadt.ukp.inception.annotation.type.ResumptionLocation;
 
 public abstract class TypeAdapter_ImplBase

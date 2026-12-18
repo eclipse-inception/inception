@@ -58,6 +58,12 @@ import org.eclipse.inception.annotation.layer.span.SpanLayerSupportImpl;
 import org.eclipse.inception.annotation.layer.span.api.SpanAdapter;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
 import org.eclipse.inception.annotation.layer.span.curation.SpanDiffSupport;
+import org.eclipse.inception.constraints.ConstraintsService;
+import org.eclipse.inception.curation.api.CurationSessionService;
+import org.eclipse.inception.curation.api.CurationVID;
+import org.eclipse.inception.curation.api.DiffAdapterRegistry;
+import org.eclipse.inception.curation.casdiff.DiffAdapterRegistryImpl;
+import org.eclipse.inception.curation.casdiff.DiffSupportRegistryImpl;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
@@ -89,12 +95,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.DiffAdapterRegistryImpl;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.DiffSupportRegistryImpl;
-import de.tudarmstadt.ukp.inception.curation.api.CurationSessionService;
-import de.tudarmstadt.ukp.inception.curation.api.CurationVID;
-import de.tudarmstadt.ukp.inception.curation.api.DiffAdapterRegistry;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 

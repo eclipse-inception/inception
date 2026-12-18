@@ -20,7 +20,7 @@
  */
 package org.eclipse.inception.ui.curation.actionbar;
 
-import static de.tudarmstadt.ukp.inception.curation.settings.CurationNavigationUserPrefs.KEY_CURATION_NAVIGATION_USER_PREFS;
+import static org.eclipse.inception.curation.settings.CurationNavigationUserPrefs.KEY_CURATION_NAVIGATION_USER_PREFS;
 import static org.eclipse.inception.model.SourceDocumentState.CURATION_FINISHED;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 

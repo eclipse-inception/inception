@@ -27,8 +27,7 @@ import java.util.stream.Stream;
 import org.apache.wicket.markup.head.HeaderItem;
 import org.apache.wicket.markup.head.JavaScriptHeaderItem;
 import org.apache.wicket.request.resource.JavaScriptResourceReference;
-
-import de.tudarmstadt.ukp.inception.diam.editor.DiamJavaScriptReference;
+import org.eclipse.inception.diam.editor.DiamJavaScriptReference;
 
 public class ExternalEditorJavascriptResourceReference
     extends JavaScriptResourceReference

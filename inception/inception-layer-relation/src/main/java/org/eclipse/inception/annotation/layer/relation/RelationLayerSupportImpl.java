@@ -39,6 +39,7 @@ import org.eclipse.inception.annotation.layer.relation.api.RelationAdapter;
 import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
 import org.eclipse.inception.annotation.layer.relation.api.RelationLayerTraits;
 import org.eclipse.inception.annotation.layer.relation.behavior.RelationLayerBehavior;
+import org.eclipse.inception.constraints.ConstraintsService;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.rendering.Renderer;
@@ -50,8 +51,6 @@ import org.eclipse.inception.support.WebAnnoConst;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
-
-import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
 
 /**
  * <p>

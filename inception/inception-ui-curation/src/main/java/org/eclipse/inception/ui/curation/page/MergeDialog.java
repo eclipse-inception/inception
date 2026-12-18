@@ -53,6 +53,8 @@ import org.apache.wicket.request.RequestHandlerExecutor.ReplaceHandlerException;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.danekja.java.util.function.serializable.SerializableSupplier;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.curation.model.CurationWorkflow;
+import org.eclipse.inception.curation.settings.MergeStrategyPanel;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.support.lambda.AjaxCallback;
@@ -61,8 +63,6 @@ import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.inception.curation.model.CurationWorkflow;
-import de.tudarmstadt.ukp.inception.curation.settings.MergeStrategyPanel;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public class MergeDialog

@@ -21,11 +21,11 @@
 package de.tudarmstadt.ukp.clarin.webanno.agreement;
 
 import static de.tudarmstadt.ukp.clarin.webanno.agreement.CodingStudyUtils.makeCodingStudy;
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.CasDiff.doDiff;
 import static java.util.Arrays.asList;
 import static org.apache.commons.csv.CSVFormat.RFC4180;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.eclipse.inception.annotation.layer.span.curation.SpanDiffAdapterImpl.NER_DIFF_ADAPTER;
+import static org.eclipse.inception.curation.casdiff.CasDiff.doDiff;
 
 import java.io.IOException;
 import java.util.HashMap;

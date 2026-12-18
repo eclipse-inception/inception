@@ -20,14 +20,14 @@
  */
 package de.tudarmstadt.ukp.clarin.webanno.agreement;
 
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Tag.COMPLETE;
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Tag.DIFFERENCE;
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Tag.INCOMPLETE_LABEL;
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Tag.INCOMPLETE_POSITION;
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Tag.STACKED;
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Tag.USED;
 import static org.apache.commons.collections4.CollectionUtils.containsAny;
 import static org.apache.uima.fit.util.FSUtil.getFeature;
+import static org.eclipse.inception.curation.casdiff.Tag.COMPLETE;
+import static org.eclipse.inception.curation.casdiff.Tag.DIFFERENCE;
+import static org.eclipse.inception.curation.casdiff.Tag.INCOMPLETE_LABEL;
+import static org.eclipse.inception.curation.casdiff.Tag.INCOMPLETE_POSITION;
+import static org.eclipse.inception.curation.casdiff.Tag.STACKED;
+import static org.eclipse.inception.curation.casdiff.Tag.USED;
 import static org.eclipse.inception.support.uima.WebAnnoCasUtil.getFeature;
 
 import java.io.PrintStream;
@@ -49,13 +49,13 @@ import org.dkpro.statistics.agreement.coding.ICodingAnnotationStudy;
 import org.eclipse.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
 import org.eclipse.inception.annotation.layer.relation.api.RelationDiffAdapter;
 import org.eclipse.inception.annotation.layer.relation.api.RelationPosition;
+import org.eclipse.inception.curation.casdiff.CasDiff;
+import org.eclipse.inception.curation.casdiff.Configuration;
+import org.eclipse.inception.curation.casdiff.ConfigurationSet;
+import org.eclipse.inception.curation.casdiff.Tag;
 
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.AgreementMeasure;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.coding.FullCodingAgreementResult;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.CasDiff;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Configuration;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.ConfigurationSet;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Tag;
 
 public class CodingStudyUtils
 {

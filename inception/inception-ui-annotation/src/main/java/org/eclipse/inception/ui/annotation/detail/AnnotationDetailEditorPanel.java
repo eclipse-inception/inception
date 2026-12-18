@@ -77,6 +77,8 @@ import org.eclipse.inception.api.annotation.config.KeyBindingsProperties;
 import org.eclipse.inception.api.annotation.config.KeyBindingsUtil;
 import org.eclipse.inception.api.casstorage.CasProvider;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.diam.editing.AnnotationEditingService;
+import org.eclipse.inception.diam.editing.PartialDeleteException;
 import org.eclipse.inception.editor.state.AnnotatorStateImpl;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
@@ -109,8 +111,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.wicketstuff.event.annotation.OnEvent;
 
-import de.tudarmstadt.ukp.inception.diam.editing.AnnotationEditingService;
-import de.tudarmstadt.ukp.inception.diam.editing.PartialDeleteException;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import jakarta.persistence.NoResultException;

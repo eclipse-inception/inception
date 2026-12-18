@@ -33,9 +33,8 @@ import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.fit.util.FSUtil;
 import org.apache.uima.jcas.cas.AnnotationBase;
 import org.eclipse.inception.annotation.layer.document.api.DocumentPosition;
-
-import de.tudarmstadt.ukp.inception.curation.api.DiffAdapter_ImplBase;
-import de.tudarmstadt.ukp.inception.curation.api.Position;
+import org.eclipse.inception.curation.api.DiffAdapter_ImplBase;
+import org.eclipse.inception.curation.api.Position;
 
 public class DocumentMetadataDiffAdapter
     extends DiffAdapter_ImplBase

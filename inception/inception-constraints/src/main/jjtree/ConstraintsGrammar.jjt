@@ -44,7 +44,7 @@ PARSER_BEGIN(ConstraintsParser)
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-package de.tudarmstadt.ukp.clarin.webanno.constraints.grammar;
+package org.eclipse.inception.constraints.grammar;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -52,9 +52,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.StringReader;
 
-import de.tudarmstadt.ukp.clarin.webanno.constraints.grammar.ASTConstraintsSet;
-import de.tudarmstadt.ukp.clarin.webanno.constraints.grammar.ParseException;
-import de.tudarmstadt.ukp.clarin.webanno.constraints.model.ParsedConstraints;
+import org.eclipse.inception.constraints.grammar.ASTConstraintsSet;
+import org.eclipse.inception.constraints.grammar.ParseException;
+import org.eclipse.inception.constraints.model.ParsedConstraints;
 
 public class ConstraintsParser
 {

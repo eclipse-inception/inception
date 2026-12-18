@@ -20,8 +20,6 @@
  */
 package org.eclipse.inception.curation.service;
 
-import static de.tudarmstadt.ukp.inception.curation.service.CurationMergeMode.LOAD_ONLY;
-import static de.tudarmstadt.ukp.inception.curation.sidebar.CurationSidebarManagerPrefs.KEY_CURATION_SIDEBAR_MANAGER_PREFS;
 import static java.util.concurrent.CompletableFuture.runAsync;
 import static org.apache.uima.fit.factory.TypeSystemDescriptionFactory.createTypeSystemDescription;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -29,6 +27,8 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.eclipse.inception.api.casstorage.CasAccessMode.EXCLUSIVE_WRITE_ACCESS;
 import static org.eclipse.inception.api.casstorage.CasUpgradeMode.FORCE_CAS_UPGRADE;
 import static org.eclipse.inception.api.casstorage.CasUpgradeMode.NO_CAS_UPGRADE;
+import static org.eclipse.inception.curation.service.CurationMergeMode.LOAD_ONLY;
+import static org.eclipse.inception.curation.sidebar.CurationSidebarManagerPrefs.KEY_CURATION_SIDEBAR_MANAGER_PREFS;
 import static org.eclipse.inception.model.AnchoringMode.CHARACTERS;
 import static org.eclipse.inception.model.AnnotationDocumentState.FINISHED;
 import static org.eclipse.inception.model.AnnotationSet.CURATION_SET;
@@ -61,6 +61,20 @@ import org.eclipse.inception.annotation.layer.span.curation.SpanDiffSupport;
 import org.eclipse.inception.annotation.storage.config.CasStorageServiceAutoConfiguration;
 import org.eclipse.inception.api.casstorage.CasStorageService;
 import org.eclipse.inception.api.casstorage.session.CasStorageSession;
+import org.eclipse.inception.constraints.ConstraintsService;
+import org.eclipse.inception.constraints.config.ConstraintsServiceAutoConfiguration;
+import org.eclipse.inception.curation.api.CurationSessionService;
+import org.eclipse.inception.curation.casdiff.config.CasDiffAutoConfiguration;
+import org.eclipse.inception.curation.config.CurationDocumentServiceAutoConfiguration;
+import org.eclipse.inception.curation.config.CurationServiceAutoConfiguration;
+import org.eclipse.inception.curation.merge.strategy.MergeIncompleteStrategyFactory;
+import org.eclipse.inception.curation.service.CurationDocumentService;
+import org.eclipse.inception.curation.service.CurationEditingService;
+import org.eclipse.inception.curation.service.CurationMergeService;
+import org.eclipse.inception.curation.service.CurationNotPossibleException;
+import org.eclipse.inception.curation.service.CurationService;
+import org.eclipse.inception.curation.service.DocumentNotCuratableException;
+import org.eclipse.inception.curation.sidebar.CurationSidebarManagerPrefs;
 import org.eclipse.inception.log.config.EventLoggingAutoConfiguration;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
@@ -94,21 +108,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
-import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
-import de.tudarmstadt.ukp.clarin.webanno.constraints.config.ConstraintsServiceAutoConfiguration;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.config.CasDiffAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.curation.api.CurationSessionService;
-import de.tudarmstadt.ukp.inception.curation.config.CurationDocumentServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.curation.config.CurationServiceAutoConfiguration;
-import de.tudarmstadt.ukp.inception.curation.merge.strategy.MergeIncompleteStrategyFactory;
-import de.tudarmstadt.ukp.inception.curation.service.CurationDocumentService;
-import de.tudarmstadt.ukp.inception.curation.service.CurationEditingService;
-import de.tudarmstadt.ukp.inception.curation.service.CurationMergeService;
-import de.tudarmstadt.ukp.inception.curation.service.CurationNotPossibleException;
-import de.tudarmstadt.ukp.inception.curation.service.CurationService;
-import de.tudarmstadt.ukp.inception.curation.service.DocumentNotCuratableException;
-import de.tudarmstadt.ukp.inception.curation.sidebar.CurationSidebarManagerPrefs;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryAutoConfiguration;
 import de.tudarmstadt.ukp.inception.documents.config.DocumentServiceAutoConfiguration;
@@ -133,7 +133,7 @@ import de.tudarmstadt.ukp.inception.project.api.ProjectService;
         "org.eclipse.inception.model", //
         "org.eclipse.inception.security.model", //
         "de.tudarmstadt.ukp.inception.preferences.model", //
-        "de.tudarmstadt.ukp.inception.curation.model" })
+        "org.eclipse.inception.curation.model" })
 @Import({ //
         EventLoggingAutoConfiguration.class, //
         ConstraintsServiceAutoConfiguration.class, //

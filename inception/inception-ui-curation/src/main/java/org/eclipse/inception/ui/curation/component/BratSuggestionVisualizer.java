@@ -54,6 +54,11 @@ import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.api.annotation.comment.AnnotatorCommentDialogPanel;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.diam.editor.DiamAjaxBehavior;
+import org.eclipse.inception.diam.editor.DiamRequest;
+import org.eclipse.inception.diam.editor.actions.EditorAjaxRequestHandlerBase;
+import org.eclipse.inception.diam.editor.actions.LazyDetailsHandler;
+import org.eclipse.inception.diam.editor.lazydetails.LazyDetailsLookupService;
 import org.eclipse.inception.diam.model.ajax.AjaxResponse;
 import org.eclipse.inception.diam.model.ajax.DefaultAjaxResponse;
 import org.eclipse.inception.model.AnnotationDocument;
@@ -89,11 +94,6 @@ import de.tudarmstadt.ukp.clarin.webanno.brat.message.GetCollectionInformationRe
 import de.tudarmstadt.ukp.clarin.webanno.brat.render.BratSerializer;
 import de.tudarmstadt.ukp.clarin.webanno.brat.resource.BratCurationResourceReference;
 import de.tudarmstadt.ukp.clarin.webanno.brat.schema.BratSchemaGenerator;
-import de.tudarmstadt.ukp.inception.diam.editor.DiamAjaxBehavior;
-import de.tudarmstadt.ukp.inception.diam.editor.DiamRequest;
-import de.tudarmstadt.ukp.inception.diam.editor.actions.EditorAjaxRequestHandlerBase;
-import de.tudarmstadt.ukp.inception.diam.editor.actions.LazyDetailsHandler;
-import de.tudarmstadt.ukp.inception.diam.editor.lazydetails.LazyDetailsLookupService;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 

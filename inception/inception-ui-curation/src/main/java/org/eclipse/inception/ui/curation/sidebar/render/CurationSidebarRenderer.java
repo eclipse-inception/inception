@@ -20,10 +20,10 @@
  */
 package org.eclipse.inception.ui.curation.sidebar.render;
 
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.CasDiff.doDiff;
 import static java.util.function.Function.identity;
 import static java.util.stream.Collectors.toMap;
 import static org.apache.uima.cas.text.AnnotationPredicates.colocated;
+import static org.eclipse.inception.curation.casdiff.CasDiff.doDiff;
 import static org.eclipse.inception.model.Mode.ANNOTATION;
 import static org.eclipse.inception.model.PermissionLevel.CURATOR;
 import static org.eclipse.inception.rendering.Renderer.REL_EXTENSION_ID;
@@ -37,6 +37,14 @@ import java.util.List;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.jcas.tcas.Annotation;
 import org.eclipse.inception.annotation.layer.span.api.SpanPosition;
+import org.eclipse.inception.constraints.evaluator.ConstraintsEvaluator;
+import org.eclipse.inception.curation.api.CurationSessionService;
+import org.eclipse.inception.curation.api.CurationVID;
+import org.eclipse.inception.curation.api.DiffAdapterRegistry;
+import org.eclipse.inception.curation.casdiff.CasDiff;
+import org.eclipse.inception.curation.casdiff.Configuration;
+import org.eclipse.inception.curation.casdiff.DiffResult;
+import org.eclipse.inception.curation.casdiff.internal.AID;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.rendering.pipeline.RenderStep;
@@ -56,14 +64,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.constraints.evaluator.ConstraintsEvaluator;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.CasDiff;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Configuration;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.DiffResult;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.internal.AID;
-import de.tudarmstadt.ukp.inception.curation.api.CurationSessionService;
-import de.tudarmstadt.ukp.inception.curation.api.CurationVID;
-import de.tudarmstadt.ukp.inception.curation.api.DiffAdapterRegistry;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 

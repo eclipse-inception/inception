@@ -8,7 +8,7 @@
   </Appenders>
 
   <Loggers>
-<!--     <Logger name="de.tudarmstadt.ukp.inception.conceptlinking" level="TRACE"/> -->
+<!--     <Logger name="org.eclipse.inception.conceptlinking" level="TRACE"/> -->
 <!--     <Logger name="de.tudarmstadt.ukp.inception.kb.querybuilder.SPARQLQueryBuilder" level="TRACE"/> -->
 <!--     <Logger name="org.eclipse.rdf4j.sail.lucene" level="INFO"/> -->
     <Root level="WARN">

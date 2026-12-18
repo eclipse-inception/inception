@@ -55,6 +55,8 @@ import org.eclipse.inception.annotation.layer.relation.config.RelationLayerAutoC
 import org.eclipse.inception.annotation.storage.config.CasStorageServiceAutoConfiguration;
 import org.eclipse.inception.api.casstorage.session.CasStorageSession;
 import org.eclipse.inception.conll.config.ConllFormatsAutoConfiguration;
+import org.eclipse.inception.constraints.config.ConstraintsServiceAutoConfiguration;
+import org.eclipse.inception.diag.config.CasDoctorAutoConfiguration;
 import org.eclipse.inception.io.xmi.XmiFormatSupport;
 import org.eclipse.inception.io.xmi.config.UimaFormatsPropertiesImpl.XmiFormatProperties;
 import org.eclipse.inception.log.config.EventLoggingAutoConfiguration;
@@ -97,8 +99,6 @@ import org.springframework.test.util.AopTestUtils;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.tudarmstadt.ukp.clarin.webanno.constraints.config.ConstraintsServiceAutoConfiguration;
-import de.tudarmstadt.ukp.clarin.webanno.diag.config.CasDoctorAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.project.initializers.config.ProjectInitializersAutoConfiguration;
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;

@@ -26,14 +26,13 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
+import org.eclipse.inception.constraints.model.ParsedConstraints;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Mode;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.security.model.User;
-
-import de.tudarmstadt.ukp.clarin.webanno.constraints.model.ParsedConstraints;
 
 /**
  * Covers information about the state of the annotation editor component that is relevant across

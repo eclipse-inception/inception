@@ -74,6 +74,8 @@ import org.eclipse.inception.api.casstorage.session.CasKey;
 import org.eclipse.inception.api.casstorage.session.CasSessionException;
 import org.eclipse.inception.api.casstorage.session.CasStorageSession;
 import org.eclipse.inception.api.casstorage.session.SessionManagedCas;
+import org.eclipse.inception.diag.CasDoctor;
+import org.eclipse.inception.diag.CasDoctorException;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
@@ -89,9 +91,6 @@ import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.github.benmanes.caffeine.cache.Scheduler;
 import com.github.benmanes.caffeine.cache.stats.CacheStats;
-
-import de.tudarmstadt.ukp.clarin.webanno.diag.CasDoctor;
-import de.tudarmstadt.ukp.clarin.webanno.diag.CasDoctorException;
 
 import java.util.List;
 

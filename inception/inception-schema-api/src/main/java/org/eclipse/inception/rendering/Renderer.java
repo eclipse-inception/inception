@@ -41,6 +41,7 @@ import org.apache.uima.cas.CAS;
 import org.apache.uima.cas.FeatureStructure;
 import org.apache.uima.cas.text.AnnotationFS;
 import org.apache.uima.jcas.tcas.Annotation;
+import org.eclipse.inception.constraints.evaluator.ConstraintsEvaluator;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.rendering.request.RenderRequest;
 import org.eclipse.inception.rendering.vmodel.VComment;
@@ -51,8 +52,6 @@ import org.eclipse.inception.rendering.vmodel.VLazyDetailGroup;
 import org.eclipse.inception.rendering.vmodel.VObject;
 import org.eclipse.inception.schema.api.adapter.TypeAdapter;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
-
-import de.tudarmstadt.ukp.clarin.webanno.constraints.evaluator.ConstraintsEvaluator;
 
 /**
  * Type renderer for span, arc, and chain annotations

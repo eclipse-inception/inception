@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.clarin.webanno.diag.config.CasDoctorAutoConfiguration
+org.eclipse.inception.diag.config.CasDoctorAutoConfiguration

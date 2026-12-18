@@ -30,6 +30,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import org.apache.uima.cas.CAS;
+import org.eclipse.inception.constraints.model.ParsedConstraints;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.SourceDocument;
@@ -37,8 +38,6 @@ import org.eclipse.inception.rendering.coloring.ColoringStrategy;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.editorstate.DiamContext;
 import org.eclipse.inception.security.model.User;
-
-import de.tudarmstadt.ukp.clarin.webanno.constraints.model.ParsedConstraints;
 
 /**
  * Encapsulates information related to rendering an annotated document.

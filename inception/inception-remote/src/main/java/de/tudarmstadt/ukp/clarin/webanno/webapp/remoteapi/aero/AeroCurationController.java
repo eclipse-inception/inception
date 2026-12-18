@@ -32,6 +32,7 @@ import java.lang.invoke.MethodHandles;
 import java.util.Date;
 import java.util.Optional;
 
+import org.eclipse.inception.curation.service.CurationDocumentService;
 import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.Mode;
 import org.eclipse.inception.model.SourceDocumentState;
@@ -56,7 +57,6 @@ import de.tudarmstadt.ukp.clarin.webanno.webapp.remoteapi.aero.exception.Illegal
 import de.tudarmstadt.ukp.clarin.webanno.webapp.remoteapi.aero.model.RAnnotation;
 import de.tudarmstadt.ukp.clarin.webanno.webapp.remoteapi.aero.model.RResponse;
 import de.tudarmstadt.ukp.clarin.webanno.webapp.remoteapi.config.RemoteApiAutoConfiguration;
-import de.tudarmstadt.ukp.inception.curation.service.CurationDocumentService;
 import de.tudarmstadt.ukp.inception.remoteapi.Controller_ImplBase;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;

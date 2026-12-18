@@ -22,7 +22,7 @@ package org.eclipse.inception.ui.curation.overview;
 
 import java.io.Serializable;
 
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.CasDiffSummaryState;
+import org.eclipse.inception.curation.casdiff.CasDiffSummaryState;
 
 /**
  * A model comprises of Curation Segments comprising of the begin and end of the unit,

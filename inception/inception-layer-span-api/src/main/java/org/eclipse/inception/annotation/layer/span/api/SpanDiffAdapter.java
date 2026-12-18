@@ -20,7 +20,7 @@
  */
 package org.eclipse.inception.annotation.layer.span.api;
 
-import de.tudarmstadt.ukp.inception.curation.api.DiffAdapter;
+import org.eclipse.inception.curation.api.DiffAdapter;
 
 public interface SpanDiffAdapter
     extends DiffAdapter

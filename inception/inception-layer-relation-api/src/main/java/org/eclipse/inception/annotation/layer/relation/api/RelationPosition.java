@@ -23,9 +23,8 @@ package org.eclipse.inception.annotation.layer.relation.api;
 import java.util.Objects;
 
 import org.eclipse.inception.annotation.feature.link.LinkFeatureMultiplicityMode;
-
-import de.tudarmstadt.ukp.inception.curation.api.Position;
-import de.tudarmstadt.ukp.inception.curation.api.Position_ImplBase;
+import org.eclipse.inception.curation.api.Position;
+import org.eclipse.inception.curation.api.Position_ImplBase;
 
 /**
  * Represents a span position in the text.

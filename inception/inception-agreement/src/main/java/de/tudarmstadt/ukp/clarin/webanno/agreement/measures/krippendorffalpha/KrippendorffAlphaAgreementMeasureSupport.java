@@ -28,6 +28,7 @@ import java.util.Set;
 
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.curation.api.DiffAdapterRegistry;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
@@ -40,7 +41,6 @@ import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.AgreementMeasureCapa
 import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.DefaultAgreementTraits;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.coding.AbstractCodingAgreementMeasureSupport;
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.coding.FullCodingAgreementResult;
-import de.tudarmstadt.ukp.inception.curation.api.DiffAdapterRegistry;
 
 public class KrippendorffAlphaAgreementMeasureSupport
     extends AbstractCodingAgreementMeasureSupport<DefaultAgreementTraits>

@@ -47,6 +47,8 @@ import org.apache.wicket.request.Url;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.api.casstorage.CasProvider;
+import org.eclipse.inception.diam.editor.DiamAjaxBehavior;
+import org.eclipse.inception.diam.editor.DiamJavaScriptReference;
 import org.eclipse.inception.editor.AnnotationEditorBase;
 import org.eclipse.inception.editor.AnnotationEditorExtensionRegistry;
 import org.eclipse.inception.editor.AnnotationEditorFactory;
@@ -72,8 +74,6 @@ import org.slf4j.Logger;
 
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7CssReference;
 import de.tudarmstadt.ukp.clarin.webanno.api.export.DocumentImportExportService;
-import de.tudarmstadt.ukp.inception.diam.editor.DiamAjaxBehavior;
-import de.tudarmstadt.ukp.inception.diam.editor.DiamJavaScriptReference;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.externaleditor.command.CommandQueue;
 import de.tudarmstadt.ukp.inception.externaleditor.command.EditorCommand;

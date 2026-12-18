@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.ui.curation.sidebar.overview;
 
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.CasDiff.doDiff;
-import static de.tudarmstadt.ukp.inception.curation.service.CurationMergeMode.LOAD_ONLY;
 import static java.lang.System.currentTimeMillis;
 import static java.lang.invoke.MethodHandles.lookup;
 import static java.util.Collections.emptyList;
+import static org.eclipse.inception.curation.casdiff.CasDiff.doDiff;
+import static org.eclipse.inception.curation.service.CurationMergeMode.LOAD_ONLY;
 import static org.eclipse.inception.rendering.selection.FocusPosition.CENTERED;
 import static org.eclipse.inception.support.WebAnnoConst.CURATION_USER;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
@@ -44,6 +44,12 @@ import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.annotation.events.AnnotationEvent;
+import org.eclipse.inception.curation.api.CurationSessionService;
+import org.eclipse.inception.curation.api.DiffAdapterRegistry;
+import org.eclipse.inception.curation.casdiff.CasDiffSummaryState;
+import org.eclipse.inception.curation.service.CurationDocumentService;
+import org.eclipse.inception.curation.service.CurationEditingService;
+import org.eclipse.inception.curation.service.CurationService;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.SourceDocument;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
@@ -59,12 +65,6 @@ import org.eclipse.inception.ui.curation.overview.CurationUnitOverview;
 import org.slf4j.Logger;
 import org.wicketstuff.event.annotation.OnEvent;
 
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.CasDiffSummaryState;
-import de.tudarmstadt.ukp.inception.curation.api.CurationSessionService;
-import de.tudarmstadt.ukp.inception.curation.api.DiffAdapterRegistry;
-import de.tudarmstadt.ukp.inception.curation.service.CurationDocumentService;
-import de.tudarmstadt.ukp.inception.curation.service.CurationEditingService;
-import de.tudarmstadt.ukp.inception.curation.service.CurationService;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 public class CurationUnitOverviewSidebar

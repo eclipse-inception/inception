@@ -43,6 +43,7 @@ import org.eclipse.inception.annotation.layer.document.api.CreateDocumentAnnotat
 import org.eclipse.inception.annotation.layer.document.api.DocumentMetadataLayerAdapter;
 import org.eclipse.inception.annotation.layer.document.api.event.DocumentMetadataCreatedEvent;
 import org.eclipse.inception.annotation.layer.document.api.event.DocumentMetadataDeletedEvent;
+import org.eclipse.inception.constraints.ConstraintsService;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.SourceDocument;
@@ -54,8 +55,6 @@ import org.eclipse.inception.schema.api.layer.LayerSupportRegistry;
 import org.eclipse.inception.support.logging.LogMessage;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.core.annotation.AnnotationAwareOrderComparator;
-
-import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
 
 public class DocumentMetadataLayerAdapterImpl
     extends TypeAdapter_ImplBase

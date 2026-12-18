@@ -20,7 +20,7 @@
  */
 package org.eclipse.inception.annotation.layer.span;
 
-import static de.tudarmstadt.ukp.clarin.webanno.constraints.grammar.ConstraintsParser.parse;
+import static org.eclipse.inception.constraints.grammar.ConstraintsParser.parse;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
 import static org.apache.uima.fit.util.FSUtil.getFeature;
@@ -35,6 +35,7 @@ import org.apache.uima.fit.factory.CasFactory;
 import org.eclipse.inception.annotation.feature.string.StringFeatureSupport;
 import org.eclipse.inception.annotation.layer.span.SpanAdapterImpl;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
+import org.eclipse.inception.constraints.ConstraintsService;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
@@ -47,8 +48,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
 
 /**
  * Verifies that {@code TypeAdapter#updateFeatureValues} defers constraint-driven hidden feature

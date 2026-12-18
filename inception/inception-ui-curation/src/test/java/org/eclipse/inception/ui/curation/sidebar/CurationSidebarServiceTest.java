@@ -20,10 +20,10 @@
  */
 package org.eclipse.inception.ui.curation.sidebar;
 
-import static de.tudarmstadt.ukp.inception.curation.model.CurationSessionPreferences.KEY_CURATION_SESSION;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.curation.model.CurationSessionPreferences.KEY_CURATION_SESSION;
 import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
 import static org.eclipse.inception.model.PermissionLevel.CURATOR;
 import static org.eclipse.inception.security.model.Role.ROLE_USER;
@@ -31,6 +31,9 @@ import static org.mockito.Mockito.when;
 
 import java.util.List;
 
+import org.eclipse.inception.curation.api.CurationSessionService;
+import org.eclipse.inception.curation.service.CurationDocumentService;
+import org.eclipse.inception.curation.service.CurationSessionServiceImpl;
 import org.eclipse.inception.model.AnnotationSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.ProjectPermission;
@@ -48,9 +51,6 @@ import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
-import de.tudarmstadt.ukp.inception.curation.api.CurationSessionService;
-import de.tudarmstadt.ukp.inception.curation.service.CurationDocumentService;
-import de.tudarmstadt.ukp.inception.curation.service.CurationSessionServiceImpl;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesServiceImpl;
 import de.tudarmstadt.ukp.inception.preferences.model.UserProjectPreference;
@@ -61,7 +61,7 @@ import de.tudarmstadt.ukp.inception.project.api.ProjectService;
                 "spring.main.banner-mode=off" })
 @EnableAutoConfiguration
 @EntityScan({ //
-        "de.tudarmstadt.ukp.inception.curation", //
+        "org.eclipse.inception.curation", //
         "de.tudarmstadt.ukp.inception.preferences.model", //
         "org.eclipse.inception.model", //
         "org.eclipse.inception.security.model" })

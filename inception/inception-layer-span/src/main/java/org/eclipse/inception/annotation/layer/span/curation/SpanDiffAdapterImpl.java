@@ -36,13 +36,13 @@ import org.apache.uima.jcas.cas.AnnotationBase;
 import org.apache.uima.jcas.tcas.Annotation;
 import org.eclipse.inception.annotation.layer.span.api.SpanDiffAdapter;
 import org.eclipse.inception.annotation.layer.span.api.SpanPosition;
+import org.eclipse.inception.curation.api.DiffAdapter_ImplBase;
+import org.eclipse.inception.curation.api.Position;
 
 import de.tudarmstadt.ukp.dkpro.core.api.lexmorph.type.pos.POS;
 import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
-import de.tudarmstadt.ukp.inception.curation.api.DiffAdapter_ImplBase;
-import de.tudarmstadt.ukp.inception.curation.api.Position;
 
 public class SpanDiffAdapterImpl
     extends DiffAdapter_ImplBase

@@ -1,2 +1,2 @@
-de.tudarmstadt.ukp.inception.curation.config.CurationServiceAutoConfiguration
-de.tudarmstadt.ukp.inception.curation.config.CurationDocumentServiceAutoConfiguration
+org.eclipse.inception.curation.config.CurationServiceAutoConfiguration
+org.eclipse.inception.curation.config.CurationDocumentServiceAutoConfiguration

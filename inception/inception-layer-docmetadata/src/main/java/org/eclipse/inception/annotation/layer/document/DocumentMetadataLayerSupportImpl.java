@@ -39,6 +39,7 @@ import org.eclipse.inception.annotation.layer.document.api.DocumentMetadataLayer
 import org.eclipse.inception.annotation.layer.document.config.DocumentMetadataLayerSupportAutoConfiguration;
 import org.eclipse.inception.annotation.layer.document.config.DocumentMetadataLayerSupportProperties;
 import org.eclipse.inception.api.annotation.rendering.NopRenderer;
+import org.eclipse.inception.constraints.ConstraintsService;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.rendering.Renderer;
@@ -49,8 +50,6 @@ import org.eclipse.inception.schema.api.layer.LayerTypes;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
-
-import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
 
 /**
  * Support for document-level annotations.

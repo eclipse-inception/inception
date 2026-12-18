@@ -25,11 +25,11 @@ import java.util.List;
 import java.util.Set;
 
 import org.dkpro.statistics.agreement.coding.ICodingAnnotationStudy;
+import org.eclipse.inception.curation.casdiff.ConfigurationSet;
+import org.eclipse.inception.curation.casdiff.DiffResult;
+import org.eclipse.inception.curation.casdiff.Tag;
 
 import de.tudarmstadt.ukp.clarin.webanno.agreement.FullAgreementResult_ImplBase;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.ConfigurationSet;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.DiffResult;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Tag;
 
 public class FullCodingAgreementResult
     extends FullAgreementResult_ImplBase<ICodingAnnotationStudy>

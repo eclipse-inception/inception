@@ -34,6 +34,7 @@ import java.io.File;
 import java.io.IOException;
 
 import org.eclipse.inception.annotation.storage.config.CasStorageServiceAutoConfiguration;
+import org.eclipse.inception.diag.config.CasDoctorAutoConfiguration;
 import org.eclipse.inception.log.config.EventLoggingAutoConfiguration;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.recommendation.imls.llm.config.ToolLibraryAutoConfiguration;
@@ -71,7 +72,6 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
-import de.tudarmstadt.ukp.clarin.webanno.diag.config.CasDoctorAutoConfiguration;
 import de.tudarmstadt.ukp.clarin.webanno.project.config.ProjectServiceAutoConfiguration;
 import de.tudarmstadt.ukp.inception.assistant.config.AssistantAutoConfiguration;
 import de.tudarmstadt.ukp.inception.assistant.config.AssistantToolsAutoConfiguration;

@@ -39,6 +39,7 @@ import org.apache.uima.cas.SerialFormat;
 import org.apache.uima.util.CasIOUtils;
 import org.eclipse.inception.api.casstorage.CasStorageService;
 import org.eclipse.inception.api.casstorage.session.CasStorageSession;
+import org.eclipse.inception.curation.service.CurationDocumentService;
 import org.eclipse.inception.export.model.ExportedAnnotationLayer;
 import org.eclipse.inception.export.model.ExportedAnnotationLayerReference;
 import org.eclipse.inception.model.AnnotationSet;
@@ -57,7 +58,6 @@ import org.springframework.context.event.EventListener;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.FileSystemUtils;
 
-import de.tudarmstadt.ukp.inception.curation.service.CurationDocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 import de.tudarmstadt.ukp.inception.documents.api.RepositoryProperties;
 import de.tudarmstadt.ukp.inception.export.LayerImportExportUtils;

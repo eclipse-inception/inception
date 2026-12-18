@@ -20,10 +20,10 @@
  */
 package org.eclipse.inception.ui.curation.page;
 
-import static de.tudarmstadt.ukp.inception.curation.service.CurationMergeMode.LOAD_ONLY;
 import static java.lang.invoke.MethodHandles.lookup;
 import static org.apache.commons.lang3.exception.ExceptionUtils.getRootCauseMessage;
 import static org.eclipse.inception.api.annotation.page.AnnotationPageBase.PAGE_PARAM_DOCUMENT;
+import static org.eclipse.inception.curation.service.CurationMergeMode.LOAD_ONLY;
 import static org.eclipse.inception.model.AnnotationDocumentStateChangeFlag.EXPLICIT_ANNOTATOR_USER_ACTION;
 import static org.eclipse.inception.model.AnnotationSet.CURATION_SET;
 import static org.eclipse.inception.model.PermissionLevel.CURATOR;
@@ -40,6 +40,11 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.curation.api.CurationSessionService;
+import org.eclipse.inception.curation.service.CurationDocumentService;
+import org.eclipse.inception.curation.service.CurationEditingService;
+import org.eclipse.inception.curation.service.CurationNotPossibleException;
+import org.eclipse.inception.curation.service.CurationService;
 import org.eclipse.inception.model.AnnotationDocument;
 import org.eclipse.inception.model.AnnotationDocumentState;
 import org.eclipse.inception.model.AnnotationSet;
@@ -61,11 +66,6 @@ import org.eclipse.inception.workload.model.WorkloadManagementService;
 import org.slf4j.Logger;
 import org.wicketstuff.annotation.mount.MountPath;
 
-import de.tudarmstadt.ukp.inception.curation.api.CurationSessionService;
-import de.tudarmstadt.ukp.inception.curation.service.CurationDocumentService;
-import de.tudarmstadt.ukp.inception.curation.service.CurationEditingService;
-import de.tudarmstadt.ukp.inception.curation.service.CurationNotPossibleException;
-import de.tudarmstadt.ukp.inception.curation.service.CurationService;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 @MountPath(NS_PROJECT + "/${" + PAGE_PARAM_PROJECT + "}" + CurationPage.PAGE_PATH + "/#{"

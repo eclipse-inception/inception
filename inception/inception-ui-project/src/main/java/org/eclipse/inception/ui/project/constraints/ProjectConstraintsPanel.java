@@ -56,6 +56,7 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.bootstrap.BootstrapFileInputField;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.constraints.ConstraintsService;
 import org.eclipse.inception.model.ConstraintSet;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
@@ -66,9 +67,8 @@ import org.eclipse.inception.ui.core.settings.ProjectSettingsPanelBase;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
-import de.tudarmstadt.ukp.clarin.webanno.constraints.grammar.ConstraintsParser;
-import de.tudarmstadt.ukp.clarin.webanno.constraints.grammar.ParseException;
+import org.eclipse.inception.constraints.grammar.ConstraintsParser;
+import org.eclipse.inception.constraints.grammar.ParseException;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
 

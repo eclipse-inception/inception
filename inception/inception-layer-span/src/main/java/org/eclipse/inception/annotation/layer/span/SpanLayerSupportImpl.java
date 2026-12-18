@@ -35,6 +35,7 @@ import org.eclipse.inception.annotation.layer.span.api.SpanAdapter;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerBehavior;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerTraits;
+import org.eclipse.inception.constraints.ConstraintsService;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
@@ -43,8 +44,6 @@ import org.eclipse.inception.schema.api.layer.LayerType;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
-
-import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
 
 /**
  * <p>

@@ -69,6 +69,7 @@ import org.eclipse.inception.api.annotation.actionbar.ActionBarKeyBindingsPanel;
 import org.eclipse.inception.api.annotation.page.AnnotationPageBase;
 import org.eclipse.inception.api.annotation.paging.PagingKeyBindingsPanel;
 import org.eclipse.inception.api.annotation.preferences.UserPreferencesService;
+import org.eclipse.inception.constraints.ConstraintsService;
 import org.eclipse.inception.editor.AnnotationEditorExtensionRegistry;
 import org.eclipse.inception.editor.AnnotationEditorRegistry;
 import org.eclipse.inception.editor.state.AnnotatorStateImpl;
@@ -106,7 +107,6 @@ import org.springframework.beans.BeansException;
 import org.wicketstuff.event.annotation.OnEvent;
 import org.wicketstuff.jquery.core.Options;
 
-import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
 import de.tudarmstadt.ukp.clarin.webanno.ui.annotation.actionbar.undo.UndoKeyBindingsPanel;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentAccess;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;

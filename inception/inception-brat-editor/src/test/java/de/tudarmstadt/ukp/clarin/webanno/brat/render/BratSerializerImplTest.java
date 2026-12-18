@@ -56,6 +56,7 @@ import org.eclipse.inception.api.annotation.rendering.ColorRenderer;
 import org.eclipse.inception.api.annotation.rendering.LabelRenderer;
 import org.eclipse.inception.api.annotation.rendering.PreRenderer;
 import org.eclipse.inception.api.annotation.rendering.PreRendererImpl;
+import org.eclipse.inception.constraints.ConstraintsService;
 import org.eclipse.inception.editor.state.AnnotatorStateImpl;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
@@ -75,7 +76,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import de.tudarmstadt.ukp.clarin.webanno.brat.config.BratAnnotationEditorPropertiesImpl;
-import de.tudarmstadt.ukp.clarin.webanno.constraints.ConstraintsService;
 import de.tudarmstadt.ukp.dkpro.core.api.lexmorph.type.pos.POS;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Sentence;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;

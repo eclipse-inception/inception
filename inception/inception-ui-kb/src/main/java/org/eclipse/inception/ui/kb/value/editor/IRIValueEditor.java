@@ -33,6 +33,7 @@ import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.conceptlinking.service.ConceptLinkingService;
 import org.eclipse.inception.support.lambda.LambdaModelAdapter;
 import org.eclipse.inception.ui.kb.feature.KnowledgeBaseItemAutoCompleteField;
 import org.eclipse.rdf4j.model.IRI;
@@ -43,7 +44,6 @@ import org.slf4j.LoggerFactory;
 import org.wicketstuff.jquery.core.renderer.ITextRenderer;
 import org.wicketstuff.jquery.core.renderer.TextRenderer;
 
-import de.tudarmstadt.ukp.inception.conceptlinking.service.ConceptLinkingService;
 import de.tudarmstadt.ukp.inception.kb.ConceptFeatureValueType;
 import de.tudarmstadt.ukp.inception.kb.KnowledgeBaseService;
 import de.tudarmstadt.ukp.inception.kb.graph.KBHandle;

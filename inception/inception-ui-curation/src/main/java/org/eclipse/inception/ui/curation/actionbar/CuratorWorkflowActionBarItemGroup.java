@@ -20,8 +20,8 @@
  */
 package org.eclipse.inception.ui.curation.actionbar;
 
-import static de.tudarmstadt.ukp.inception.curation.service.CurationMergeMode.FILL_ONLY;
-import static de.tudarmstadt.ukp.inception.curation.service.CurationMergeMode.RECREATE;
+import static org.eclipse.inception.curation.service.CurationMergeMode.FILL_ONLY;
+import static org.eclipse.inception.curation.service.CurationMergeMode.RECREATE;
 import static org.eclipse.inception.model.SourceDocumentState.CURATION_FINISHED;
 import static org.eclipse.inception.model.SourceDocumentState.CURATION_IN_PROGRESS;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.enabledWhen;
@@ -46,6 +46,12 @@ import org.eclipse.inception.api.annotation.actionbar.DocumentStateHandler;
 import org.eclipse.inception.api.annotation.exception.NotEditableException;
 import org.eclipse.inception.api.annotation.exception.ValidationException;
 import org.eclipse.inception.api.annotation.page.AnnotationPageBase;
+import org.eclipse.inception.curation.api.CurationSessionService;
+import org.eclipse.inception.curation.merge.strategy.MergeStrategy;
+import org.eclipse.inception.curation.merge.strategy.MergeStrategyFactory;
+import org.eclipse.inception.curation.model.CurationWorkflow;
+import org.eclipse.inception.curation.service.CurationDocumentService;
+import org.eclipse.inception.curation.service.CurationService;
 import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.editorstate.DocumentEditor;
 import org.eclipse.inception.security.UserDao;
@@ -55,12 +61,6 @@ import org.eclipse.inception.ui.curation.page.MergeDialog;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.behavior.CssClassNameModifier;
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7IconType;
-import de.tudarmstadt.ukp.inception.curation.api.CurationSessionService;
-import de.tudarmstadt.ukp.inception.curation.merge.strategy.MergeStrategy;
-import de.tudarmstadt.ukp.inception.curation.merge.strategy.MergeStrategyFactory;
-import de.tudarmstadt.ukp.inception.curation.model.CurationWorkflow;
-import de.tudarmstadt.ukp.inception.curation.service.CurationDocumentService;
-import de.tudarmstadt.ukp.inception.curation.service.CurationService;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 public class CuratorWorkflowActionBarItemGroup

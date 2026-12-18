@@ -20,13 +20,13 @@
  */
 package org.eclipse.inception.ui.curation.sidebar;
 
-import static de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.CasDiff.doDiff;
 import static java.lang.Math.max;
 import static java.lang.Math.min;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
 import static java.util.stream.Collectors.joining;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
+import static org.eclipse.inception.curation.casdiff.CasDiff.doDiff;
 import static org.eclipse.inception.model.MultiValueMode.NONE;
 import static org.eclipse.inception.support.uima.ICasUtil.selectAnnotationByAddr;
 import static org.eclipse.inception.support.uima.ICasUtil.selectFsByAddr;
@@ -48,6 +48,15 @@ import org.eclipse.inception.annotation.layer.relation.api.RelationAdapter;
 import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
 import org.eclipse.inception.api.annotation.exception.NotEditableException;
+import org.eclipse.inception.curation.api.CurationSessionService;
+import org.eclipse.inception.curation.api.CurationVID;
+import org.eclipse.inception.curation.api.DiffAdapterRegistry;
+import org.eclipse.inception.curation.casdiff.CasDiff;
+import org.eclipse.inception.curation.casdiff.Configuration;
+import org.eclipse.inception.curation.merge.CasMerge;
+import org.eclipse.inception.diam.editor.actions.ScrollToHandler;
+import org.eclipse.inception.diam.editor.actions.SelectAnnotationHandler;
+import org.eclipse.inception.diam.editor.lazydetails.LazyDetailsLookupService;
 import org.eclipse.inception.editor.AnnotationEditorExtensionImplBase;
 import org.eclipse.inception.model.AnnotationFeature;
 import org.eclipse.inception.model.AnnotationLayer;
@@ -70,15 +79,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
 
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.CasDiff;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.Configuration;
-import de.tudarmstadt.ukp.inception.curation.api.CurationSessionService;
-import de.tudarmstadt.ukp.inception.curation.api.CurationVID;
-import de.tudarmstadt.ukp.inception.curation.api.DiffAdapterRegistry;
-import de.tudarmstadt.ukp.inception.curation.merge.CasMerge;
-import de.tudarmstadt.ukp.inception.diam.editor.actions.ScrollToHandler;
-import de.tudarmstadt.ukp.inception.diam.editor.actions.SelectAnnotationHandler;
-import de.tudarmstadt.ukp.inception.diam.editor.lazydetails.LazyDetailsLookupService;
 import de.tudarmstadt.ukp.inception.documents.api.DocumentService;
 
 /**

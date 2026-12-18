@@ -57,11 +57,11 @@ import org.dkpro.core.io.xmi.XmiReader;
 import org.dkpro.statistics.agreement.InsufficientDataException;
 import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
+import org.eclipse.inception.curation.casdiff.CasDiff;
 import org.eclipse.inception.tsv.WebannoTsv2Reader;
 import org.eclipse.inception.tsv.WebannoTsv3XReader;
 
 import de.tudarmstadt.ukp.clarin.webanno.agreement.results.coding.FullCodingAgreementResult;
-import de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.CasDiff;
 import de.tudarmstadt.ukp.dkpro.core.api.segmentation.type.Token;
 
 public class AgreementTestUtils
