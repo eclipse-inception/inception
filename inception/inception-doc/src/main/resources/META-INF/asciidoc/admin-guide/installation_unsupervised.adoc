@@ -23,7 +23,7 @@ To perform an unsupervised installations of {product-name}, you can:
 
 * set a custom password for the default `admin` account
 * create the `admin` account with the `ROLE_REMOTE`
-* enable/disable telemetry support to avoid the admin being asked on the first login
+* enable telemetry support, and accept or reject it to avoid the admin being asked on the first login
 
 .Custom default admin user/password
 To set a custom default admin user name and password, add the following line to the `settings.properties` 
@@ -54,8 +54,35 @@ Mind that the remote API still needs to be enabled separately.
 
 .Enable/disable telemetry
 
-You can use either of the following two lines to enable or disable telemetry submission and avoid
-the `admin` user being asked about telemetry submission on the first login.
+Telemetry support is disabled by default. To enable it, add the following lines to the
+`settings.properties` file. They set the Matomo server that should receive the telemetry data,
+the path of the Matomo tracking endpoint on that server, the ID of the site configured for it
+there, and the URL under which the telemetry events are reported to that site. If telemetry is
+enabled and any of these settings is missing, {product-name} does not start.
+
+```
+telemetry.enabled=true
+telemetry.matomo.server-host=matomo.example.org
+telemetry.matomo.server-path=matomo.php
+telemetry.matomo.site-id=1
+telemetry.matomo.context=https://example.org/telemetry
+```
+
+The telemetry data is sent via HTTPS, and the certificate of the Matomo server must be valid.
+To use a different scheme, e.g. for a test server, set `telemetry.matomo.server-scheme`, e.g. to
+`http`.
+
+With telemetry support enabled, the `admin` user is asked about telemetry submission on the first
+login. The question names the Matomo server host. To also tell the `admin` user who receives the
+data and why, set `telemetry.matomo.description`. The text may use Markdown formatting, e.g.:
+
+```
+telemetry.matomo.description=The usage statistics go to the **Example Lab** \
+  and help us report the number of installations to our funders.
+```
+
+You can use either of the following two lines to accept or reject telemetry submission and
+avoid that question.
 
 ```
 telemetry.auto-respond=ACCEPT

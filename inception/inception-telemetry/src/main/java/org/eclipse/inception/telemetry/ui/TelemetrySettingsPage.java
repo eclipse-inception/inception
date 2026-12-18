@@ -42,14 +42,18 @@ import org.eclipse.inception.telemetry.TelemetryService;
 import org.eclipse.inception.telemetry.TelemetrySupport;
 import org.eclipse.inception.telemetry.model.TelemetrySettings;
 import org.eclipse.inception.ui.core.page.ApplicationPageBase;
-import org.wicketstuff.annotation.mount.MountPath;
 
+/**
+ * Mounted by {@link org.eclipse.inception.telemetry.config.TelemetryServiceAutoConfiguration}
+ * instead of via {@code @MountPath}, so that it is only reachable when telemetry is enabled.
+ */
 @AuthorizeInstantiation("ROLE_ADMIN")
-@MountPath("/telemetry.html")
 public class TelemetrySettingsPage
     extends ApplicationPageBase
 {
     private static final long serialVersionUID = -3257036055275434572L;
+
+    public static final String MOUNT_PATH = "/telemetry.html";
 
     private @SpringBean TelemetryService telemetryService;
 

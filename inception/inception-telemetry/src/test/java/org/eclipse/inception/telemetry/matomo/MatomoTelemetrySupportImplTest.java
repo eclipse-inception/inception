@@ -25,6 +25,7 @@ import static java.net.URLDecoder.decode;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.eclipse.inception.support.json.JSONUtil.fromJsonString;
 import static org.eclipse.inception.telemetry.matomo.MatomoTelemetrySupportImpl.CURRENT_SETTINGS_VERSION;
 import static org.mockito.ArgumentMatchers.any;
@@ -75,6 +76,7 @@ class MatomoTelemetrySupportImplTest
         properties.setServerHost(matomoServer.getHostName() + ":" + matomoServer.getPort());
         properties.setServerPath("/");
         properties.setSiteId(1);
+        properties.setContext("https://example.org/telemetry");
 
         instanceId = UUID.randomUUID();
         var identityService = mock(InstanceIdentityService.class);
@@ -128,7 +130,7 @@ class MatomoTelemetrySupportImplTest
         assertThat(url.queryParameter("_id"))
                 .isEqualTo(format("%016x", instanceId.getMostSignificantBits()));
         assertThat(url.queryParameter("ua")).isNotNull();
-        assertThat(url.queryParameter("url")).isEqualTo("https://webanno.github.io/telemetry");
+        assertThat(url.queryParameter("url")).isEqualTo("https://example.org/telemetry");
 
         var map = fromJsonString(HashMap.class, decode(url.queryParameter("_cvar"), UTF_8));
         assertThat(map.get("1")).isEqualTo(asList("app", "app"));
@@ -158,7 +160,7 @@ class MatomoTelemetrySupportImplTest
         assertThat(url.queryParameter("_id"))
                 .isEqualTo(format("%016x", instanceId.getMostSignificantBits()));
         assertThat(url.queryParameter("ua")).isNotNull();
-        assertThat(url.queryParameter("url")).isEqualTo("https://webanno.github.io/telemetry");
+        assertThat(url.queryParameter("url")).isEqualTo("https://example.org/telemetry");
 
         var map = fromJsonString(HashMap.class, decode(url.queryParameter("_cvar"), UTF_8));
         assertThat(map.get("1")).isEqualTo(asList("app", "app"));
@@ -177,5 +179,20 @@ class MatomoTelemetrySupportImplTest
         telemetrySettings.setVersion(CURRENT_SETTINGS_VERSION - 1);
         assertThat(telemetrySettings.getVersion()).isNotEqualTo(CURRENT_SETTINGS_VERSION);
         assertThat(sut.isEnabled()).isFalse();
+    }
+
+    @Test
+    void thatStartupFailsWithoutConfiguredServer()
+    {
+        var unconfigured = new MatomoTelemetryServicePropertiesImpl();
+
+        assertThatThrownBy(() -> new MatomoTelemetrySupportImpl(mock(TelemetryService.class),
+                mock(InstanceIdentityService.class), mock(UserDao.class),
+                mock(SessionRegistry.class), unconfigured, "app")) //
+                        .isInstanceOf(IllegalStateException.class) //
+                        .hasMessageContaining("telemetry.matomo.server-host") //
+                        .hasMessageContaining("telemetry.matomo.server-path") //
+                        .hasMessageContaining("telemetry.matomo.site-id") //
+                        .hasMessageContaining("telemetry.matomo.context");
     }
 }

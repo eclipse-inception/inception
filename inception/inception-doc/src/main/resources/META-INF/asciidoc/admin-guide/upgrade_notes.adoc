@@ -55,6 +55,18 @@ You need to update your configuration if it refers to {product-name} classes or 
 External plugins and recommenders that are compiled against the Java API of {product-name} need to be adapted to the new package names and rebuilt.
 External recommenders that talk to {product-name} over HTTP are not affected.
 
+=== Telemetry disabled by default
+
+Telemetry is now disabled by default, and {product-name} no longer comes with a preconfigured telemetry server.
+If your `settings.properties` file does not set `telemetry.enabled`, no telemetry data is sent after the upgrade.
+
+If your `settings.properties` file sets `telemetry.enabled=true`, you now also need to configure the Matomo server that receives the data, using the settings `telemetry.matomo.server-host`, `telemetry.matomo.server-path`, `telemetry.matomo.site-id` and `telemetry.matomo.context` (see the section on unsupervised installation).
+If any of them is missing, {product-name} does not start and names the missing settings in its error message.
+If you do not run a Matomo server of your own, remove `telemetry.enabled=true` instead.
+
+If you keep telemetry enabled, the next administrator who opens a page after the upgrade is asked again whether to send telemetry data, because the data now goes to the server you configured.
+Consent given in an earlier version no longer applies.
+
 === Credentials in SPARQL URLs no longer supported
 
 Remote knowledge bases can no longer pass credentials as part of the SPARQL URL (`https://USERNAME:PASSWORD@host/sparql`).

@@ -26,20 +26,19 @@
       <div class="" wicket:enclosure="enabled">
         <div class="flex-h-container flex-gutter">
           <div class="flex-content">
-            <p>
-              This usage data collector helps the developer team of
+            <div wicket:id="description"></div>
+            <p wicket:id="defaultDescription">
+              This usage data collector helps discover the number of installations of
               <wicket:message key="product.name" />
-              discover the number of installations and the size of the user base. These are
-              important indicators for the success of the product and are e.g. included in reports
-              to funders. Please support the future development of
+              and the size of its user base. Please support
               <wicket:message key="product.name" />
-              by submitting these <b>anonymous usage statistics</b> to the developers at UKP Lab,
-              Technische Universität Darmstadt, Germany.
+              by submitting these <b>anonymous usage statistics</b>.
             </p>
             <p>
-              When enabled, the anonymous usage statistics are sent to our server every time the 
-              application is started and immediately when turning the collection on here. Also,
-              an update is sent in regular intervals for long-running instances.
+              When enabled, the anonymous usage statistics are sent to the server
+              <code wicket:id="serverHost"></code> every time the application is started and
+              immediately when turning the collection on here. Also, an update is sent in regular
+              intervals for long-running instances.
             </p>
             <p>
               <b>NOTE:</b> This collector does <b>not</b> collect any data from users (e.g. 

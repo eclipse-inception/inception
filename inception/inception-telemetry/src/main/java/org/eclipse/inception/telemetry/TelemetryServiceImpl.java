@@ -156,6 +156,7 @@ public class TelemetryServiceImpl
                         break;
                     }
                     support.writeTraits(settings, traits);
+                    settings.setVersion(support.getVersion());
                     settingsToSave.add(settings);
                 }
             }

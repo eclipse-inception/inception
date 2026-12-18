@@ -112,8 +112,8 @@
       <artifactId>wicket-auth-roles</artifactId>
     </dependency>
     <dependency>
-      <groupId>org.wicketstuff</groupId>
-      <artifactId>wicketstuff-annotation</artifactId>
+      <groupId>com.giffing.wicket.spring.boot.starter</groupId>
+      <artifactId>wicket-spring-boot-context</artifactId>
     </dependency>
     <dependency>
       <groupId>org.wicketstuff</groupId>
