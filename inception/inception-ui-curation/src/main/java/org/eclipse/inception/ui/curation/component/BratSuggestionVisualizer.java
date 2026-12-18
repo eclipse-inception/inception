@@ -54,6 +54,11 @@ import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.api.annotation.comment.AnnotatorCommentDialogPanel;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.brat.annotation.BratRequestUtils;
+import org.eclipse.inception.brat.message.GetCollectionInformationResponse;
+import org.eclipse.inception.brat.render.BratSerializer;
+import org.eclipse.inception.brat.resource.BratCurationResourceReference;
+import org.eclipse.inception.brat.schema.BratSchemaGenerator;
 import org.eclipse.inception.diam.editor.DiamAjaxBehavior;
 import org.eclipse.inception.diam.editor.DiamRequest;
 import org.eclipse.inception.diam.editor.actions.EditorAjaxRequestHandlerBase;
@@ -90,11 +95,6 @@ import org.wicketstuff.jquery.ui.settings.JQueryUILibrarySettings;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.image.Icon;
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.icon.FontAwesome7IconType;
-import de.tudarmstadt.ukp.clarin.webanno.brat.annotation.BratRequestUtils;
-import de.tudarmstadt.ukp.clarin.webanno.brat.message.GetCollectionInformationResponse;
-import de.tudarmstadt.ukp.clarin.webanno.brat.render.BratSerializer;
-import de.tudarmstadt.ukp.clarin.webanno.brat.resource.BratCurationResourceReference;
-import de.tudarmstadt.ukp.clarin.webanno.brat.schema.BratSchemaGenerator;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 public abstract class BratSuggestionVisualizer

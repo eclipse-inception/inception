@@ -7,7 +7,7 @@
   </Appenders>
 
   <Loggers>
-<!--     <Logger name="de.tudarmstadt.ukp.inception.diam" level="TRACE"/> -->
+<!--     <Logger name="org.eclipse.inception.diam" level="TRACE"/> -->
 <!--     <Logger name="org.springframework.messaging" level="TRACE"/>  -->
 <!--     <Logger name="org.springframework.web.socket.messaging" level="TRACE"/>  -->
 <!--     If there are exceptions during authorization, increase the StompSubProtocolHandler log level! -->
@@ -17,7 +17,7 @@
 <!--     <Logger name="org.springframework.security" level="TRACE" /> -->
 <!--     <Logger name="org.springframework.security.authorization" level="TRACE" /> -->
 <!--     <Logger name="org.eclipse.inception.support.test.websocket" level="TRACE" /> -->
-<!--     <Logger name="de.tudarmstadt.ukp.inception.assistant" level="TRACE"/> -->
+<!--     <Logger name="org.eclipse.inception.assistant" level="TRACE"/> -->
 
     <Root level="WARN">
       <AppenderRef ref="ConsoleAppender" />

@@ -194,7 +194,7 @@
                   <goal>java</goal>
                 </goals>
                 <configuration>
-                  <mainClass>de.tudarmstadt.ukp.inception.build.legal.LegalDocumentationGenerator</mainClass>
+                  <mainClass>org.eclipse.inception.build.legal.LegalDocumentationGenerator</mainClass>
                   <includeProjectDependencies>false</includeProjectDependencies>
                   <includePluginDependencies>true</includePluginDependencies>
                   <arguments>
@@ -287,7 +287,7 @@
                   <goal>java</goal>
                 </goals>
                 <configuration>
-                  <mainClass>de.tudarmstadt.ukp.inception.build.legal.LegalDocumentationGenerator</mainClass>
+                  <mainClass>org.eclipse.inception.build.legal.LegalDocumentationGenerator</mainClass>
                   <includeProjectDependencies>false</includeProjectDependencies>
                   <includePluginDependencies>true</includePluginDependencies>
                   <arguments>

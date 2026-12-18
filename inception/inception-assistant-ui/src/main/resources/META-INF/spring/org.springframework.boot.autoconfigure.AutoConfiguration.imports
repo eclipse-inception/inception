@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.assistant.config.AssistantUiAutoConfiguration
+org.eclipse.inception.assistant.config.AssistantUiAutoConfiguration

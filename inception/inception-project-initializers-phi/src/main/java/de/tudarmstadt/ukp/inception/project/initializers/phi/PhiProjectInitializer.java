@@ -31,6 +31,7 @@ import java.util.Optional;
 import org.apache.uima.UIMAException;
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.request.resource.ResourceReference;
+import org.eclipse.inception.brat.annotation.BratTokenWrappingAnnotationEditorFactory;
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.io.jsoncas.UimaJsonCasFormatSupport;
 import org.eclipse.inception.model.Project;
@@ -40,7 +41,6 @@ import org.eclipse.inception.support.wicket.resource.Strings;
 import org.springframework.context.ApplicationContext;
 import org.springframework.core.annotation.Order;
 
-import de.tudarmstadt.ukp.clarin.webanno.brat.annotation.BratTokenWrappingAnnotationEditorFactory;
 import de.tudarmstadt.ukp.clarin.webanno.project.initializers.QuickProjectInitializer;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 import de.tudarmstadt.ukp.inception.project.api.ProjectInitializationRequest;

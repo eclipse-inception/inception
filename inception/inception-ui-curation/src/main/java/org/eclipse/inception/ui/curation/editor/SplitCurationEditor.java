@@ -37,6 +37,8 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.util.ListModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.api.casstorage.CasProvider;
+import org.eclipse.inception.brat.annotation.BratLineOrientedAnnotationEditorFactory;
+import org.eclipse.inception.brat.annotation.BratSentenceOrientedAnnotationEditorFactory;
 import org.eclipse.inception.editor.AnnotationEditorBase;
 import org.eclipse.inception.editor.AnnotationEditorRegistry;
 import org.eclipse.inception.editor.ContextMenuLookup;
@@ -52,8 +54,6 @@ import org.eclipse.inception.ui.curation.component.model.AnnotatorSegmentState;
 import org.apache.wicket.markup.head.IHeaderResponse;
 import org.wicketstuff.jquery.core.Options;
 
-import de.tudarmstadt.ukp.clarin.webanno.brat.annotation.BratLineOrientedAnnotationEditorFactory;
-import de.tudarmstadt.ukp.clarin.webanno.brat.annotation.BratSentenceOrientedAnnotationEditorFactory;
 import de.tudarmstadt.ukp.inception.preferences.PreferencesService;
 
 /**

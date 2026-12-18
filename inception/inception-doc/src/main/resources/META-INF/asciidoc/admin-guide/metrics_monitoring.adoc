@@ -85,7 +85,7 @@ names to https://prometheus.io/docs/practices/naming/[Prometheus Naming conventi
 ssl: false
 whitelistObjectNames: ["de.tudarmstadt.ukp.inception.recommendation.metrics:*", 
 "de.tudarmstadt.ukp.clarin.webanno.api.dao.metrics:*", "org.eclipse.inception.security.metrics:*"]
-blacklistObjectNames: ["de.tudarmstadt.ukp.clarin.webanno.brat.metrics:*"]
+blacklistObjectNames: ["org.eclipse.inception.brat.metrics:*"]
 lowercaseOutputName: true
 lowercaseOutputLabelNames: true
 rules:

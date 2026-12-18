@@ -24,14 +24,13 @@ import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.feedback.IFeedback;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.model.IModel;
+import org.eclipse.inception.brat.preferences.BratAnnotationEditorManagerPrefPanel;
 import org.eclipse.inception.diam.sidebar.preferences.DiamSidebarFactoryUserPrefsPanel;
 import org.eclipse.inception.diam.sidebar.preferences.DiamSidebarManagerPrefPanel;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.support.lambda.LambdaAjaxButton;
 import org.eclipse.inception.support.lambda.LambdaForm;
 import org.eclipse.inception.ui.core.settings.ProjectSettingsPanelBase;
-
-import de.tudarmstadt.ukp.clarin.webanno.brat.preferences.BratAnnotationEditorManagerPrefPanel;
 
 public class AnnotationPreferencesProjectSettingsPanel
     extends ProjectSettingsPanelBase

@@ -63,6 +63,7 @@ import org.eclipse.inception.annotation.layer.chain.api.ChainLayerSupport;
 import org.eclipse.inception.annotation.layer.relation.api.RelationLayerSupport;
 import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
+import org.eclipse.inception.brat.schema.BratSchemaGenerator;
 import org.eclipse.inception.curation.api.DiffAdapterRegistry;
 import org.eclipse.inception.curation.casdiff.ConfigurationSet;
 import org.eclipse.inception.curation.merge.AlreadyMergedException;
@@ -99,7 +100,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.wicketstuff.jquery.ui.widget.menu.IMenuItem;
 
-import de.tudarmstadt.ukp.clarin.webanno.brat.schema.BratSchemaGenerator;
 import de.tudarmstadt.ukp.inception.project.api.ProjectService;
 
 /**
