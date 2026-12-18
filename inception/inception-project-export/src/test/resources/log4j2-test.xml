@@ -7,9 +7,9 @@
   </Appenders>
   <Loggers>
 <!--     <Logger name="de.tudarmstadt" level="INFO"/> -->
-<!--     <Logger name="de.tudarmstadt.ukp.clarin.webanno.api.dao.CasMetadataUtils" level="TRACE"/> -->
-<!--     <logger name="de.tudarmstadt.ukp.clarin.webanno.api.dao.CasStorageServiceImpl" level="TRACE"/> -->
-<!--     <Logger name="de.tudarmstadt.ukp.clarin.webanno.api.dao.casstorage.CasStorageSession" level="TRACE"/> -->
+<!--     <Logger name="org.eclipse.inception.annotation.storage.CasMetadataUtils" level="TRACE"/> -->
+<!--     <logger name="org.eclipse.inception.annotation.storage.CasStorageServiceImpl" level="TRACE"/> -->
+<!--     <Logger name="org.eclipse.inception.api.casstorage.session.CasStorageSession" level="TRACE"/> -->
 <!--     <Logger name="org.springframework.messaging.simp.broker.SimpleBrokerMessageHandler" level="DEBUG"/> -->
 <!--     <Logger name="org.springframework.web.socket" level="TRACE" /> -->
 <!--     <Logger name="org.springframework.security" level="TRACE" /> -->

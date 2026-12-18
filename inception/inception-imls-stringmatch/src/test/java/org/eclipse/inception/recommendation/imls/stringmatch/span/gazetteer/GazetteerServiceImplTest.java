@@ -66,9 +66,7 @@ import jakarta.persistence.EntityManager;
                 "spring.main.banner-mode=off" })
 @Transactional
 @EntityScan(basePackages = { //
-        "org.eclipse.inception", //
-        "de.tudarmstadt.ukp.inception", //
-        "de.tudarmstadt.ukp.clarin.webanno" })
+        "org.eclipse.inception" })
 public class GazetteerServiceImplTest
 {
     @TempDir

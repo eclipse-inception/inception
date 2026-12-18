@@ -100,9 +100,7 @@ import org.springframework.test.context.DynamicPropertySource;
                 "workload.dynamic.enabled=true" })
 @AutoConfigureTestDatabase(replace = Replace.AUTO_CONFIGURED)
 @EntityScan({ //
-        "org.eclipse.inception", //
-        "de.tudarmstadt.ukp.inception", //
-        "de.tudarmstadt.ukp.clarin.webanno" })
+        "org.eclipse.inception" })
 @Import({ //
         EventLoggingAutoConfiguration.class, //
         ConstraintsServiceAutoConfiguration.class, //

@@ -74,7 +74,7 @@
             <configuration>
               <layoutFactory implementation="org.eclipse.inception.bootloader.ExtensibleClasspathEnabledWarLayoutFactory" />
               <!-- This module has no classes of its own to detect the main class from -->
-              <mainClass>de.tudarmstadt.ukp.inception.INCEpTION</mainClass>
+              <mainClass>org.eclipse.inception.INCEpTION</mainClass>
               <!--
                 We want the original file to be the WAR and the repackaged all-inclusive runnable
                 thing with the embedded Tomcat to be the JAR.

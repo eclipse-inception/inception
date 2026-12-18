@@ -101,9 +101,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
                 RemoteApiAutoConfiguration.class, //
                 TestService.class })
 @EntityScan({ //
-        "org.eclipse.inception", //
-        "de.tudarmstadt.ukp.inception", //
-        "de.tudarmstadt.ukp.clarin.webanno" })
+        "org.eclipse.inception" })
 @AutoConfigureTestRestTemplate
 public class WebhookServiceTest
 {

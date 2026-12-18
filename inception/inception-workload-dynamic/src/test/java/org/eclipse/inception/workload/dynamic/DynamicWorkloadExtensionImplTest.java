@@ -95,9 +95,7 @@ import de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity;
                 "spring.main.banner-mode=off", //
                 "workload.dynamic.enabled=true" })
 @EntityScan({ //
-        "org.eclipse.inception", //
-        "de.tudarmstadt.ukp.inception", //
-        "de.tudarmstadt.ukp.clarin.webanno" })
+        "org.eclipse.inception" })
 @Import({ //
         EventLoggingAutoConfiguration.class, //
         ConstraintsServiceAutoConfiguration.class, //

@@ -19,7 +19,7 @@
 
 = Running {product-name}
 
-To run {product-name} from your IDE, locate the class `de.tudarmstadt.ukp.inception.INCEpTION` and run it
+To run {product-name} from your IDE, locate the class `org.eclipse.inception.INCEpTION` and run it
 as a Java application. This runs {product-name} as a Spring Boot application using an embedded
 web server - similar to running the compiled JAR file from the command line. You may want to define
 the following system properties in your launch configuration:

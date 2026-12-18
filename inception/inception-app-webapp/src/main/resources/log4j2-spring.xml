@@ -77,7 +77,7 @@
   <Loggers>
     <Logger name="INCEpTION" level="INFO" />
     <Logger name="de.tudarmstadt" level="INFO"/>
-    <Logger name="de.tudarmstadt.ukp.inception" level="INFO"/>
+    <Logger name="org.eclipse.inception" level="INFO"/>
     <Logger name="org.springframework.boot.web.embedded.tomcat.TomcatWebServer" level="INFO"/>
     <Logger name="liquibase" level="WARN"/>
     <Logger name="liquibase.analytics.configuration.AnalyticsArgs" level="FATAL" />
@@ -99,7 +99,7 @@
       <Logger name="inception.cli" level="INFO"/>
       <Logger name="inception.boot" level="WARN"/>
       <Logger name="org.eclipse.inception.support.spring.DatabaseInfoService" level="WARN"/>
-      <Logger name="de.tudarmstadt.ukp.inception.app.config.InceptionApplicationContextInitializer" level="WARN"/>
+      <Logger name="org.eclipse.inception.app.config.InceptionApplicationContextInitializer" level="WARN"/>
       <!-- Silence routine framework noise that surfaces on every CLI invocation -->
       <Logger name="liquibase" level="ERROR"/>
       <Logger name="org.springframework.boot" level="WARN"/>

@@ -64,7 +64,7 @@ public class OllamazureContainer
 {
     private static final int OLLAMAZURE_PORT = 4041;
 
-    private static final String DOCKERFILE = "de/tudarmstadt/ukp/inception/support/test/llm/"
+    private static final String DOCKERFILE = "org/eclipse/inception/support/test/llm/"
             + "ollamazure/Dockerfile";
 
     /**

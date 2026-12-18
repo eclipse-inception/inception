@@ -25,7 +25,7 @@ Community Version is used, but this guide should also apply to the Enterprise Ve
 After checking out {product-name} from GitHub, open IntelliJ and import the project. The easiest
 way is to go to `File -> Open` and the select the `pom.xml` in the {product-name} root directory.
 IntelliJ IDEA will then guide you through the import process, the defaults work out of the box.
-INCEpTION can now be started via running `inception-app-webapp/src/main/java/de/tudarmstadt/ukp/inception/INCEpTION.java`.
+INCEpTION can now be started via running `inception-app-webapp/src/main/java/org/eclipse/inception/INCEpTION.java`.
 
 If you get errors that certain classes are not found, then open a terminal, go to the INCEpTION
 repository root and run

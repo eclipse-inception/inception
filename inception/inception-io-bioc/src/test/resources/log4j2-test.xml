@@ -7,7 +7,7 @@
   </Appenders>
 
   <Loggers>
-    <Logger name="de.tudarmstadt.ukp.inception.externalsearch.pubmed.bioc" level="INFO"/>
+    <Logger name="org.eclipse.inception.io.bioc" level="INFO"/>
     <Root level="WARN">
       <AppenderRef ref="ConsoleAppender" />
     </Root>

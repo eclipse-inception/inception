@@ -119,7 +119,7 @@ This two-phase approach ensures all link interactions are completely blocked.
 
 ### 4. Java Integration
 
-**File**: `de.tudarmstadt.ukp.inception.pdfeditor2.view.pdfjs.PdfJsViewerPage`
+**File**: `org.eclipse.inception.pdfeditor2.view.pdfjs.PdfJsViewerPage`
 
 The Java side is now simplified to only handle resource loading:
 - Uses Wicket's built-in ES module support via `JavaScriptReferenceType.MODULE`

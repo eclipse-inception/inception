@@ -100,9 +100,7 @@ import org.springframework.web.client.ResourceAccessException;
                 RemoteApiAutoConfiguration.class, //
                 TestService.class })
 @EntityScan({ //
-        "org.eclipse.inception", //
-        "de.tudarmstadt.ukp.inception", //
-        "de.tudarmstadt.ukp.clarin.webanno" })
+        "org.eclipse.inception" })
 @Disabled("Should not call badssl.com during automated testing")
 public class HttpWebhookDriverTest
 {

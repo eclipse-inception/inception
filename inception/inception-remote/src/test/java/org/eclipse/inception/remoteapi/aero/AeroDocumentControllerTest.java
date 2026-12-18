@@ -69,9 +69,7 @@ import org.springframework.web.context.WebApplicationContext;
         exclude = { //
                 SearchServiceAutoConfiguration.class })
 @EntityScan({ //
-        "org.eclipse.inception", //
-        "de.tudarmstadt.ukp.inception", //
-        "de.tudarmstadt.ukp.clarin.webanno" })
+        "org.eclipse.inception" })
 @TestMethodOrder(MethodOrderer.MethodName.class)
 @DirtiesContext(classMode = ClassMode.BEFORE_EACH_TEST_METHOD)
 public class AeroDocumentControllerTest

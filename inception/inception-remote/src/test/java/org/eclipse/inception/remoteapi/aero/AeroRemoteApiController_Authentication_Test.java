@@ -75,9 +75,7 @@ import com.giffing.wicket.spring.boot.starter.WicketAutoConfiguration;
                 SearchServiceAutoConfiguration.class, //
                 WicketAutoConfiguration.class })
 @EntityScan({ //
-        "org.eclipse.inception", //
-        "de.tudarmstadt.ukp.inception", //
-        "de.tudarmstadt.ukp.clarin.webanno" })
+        "org.eclipse.inception" })
 @TestMethodOrder(MethodOrderer.MethodName.class)
 @AutoConfigureTestRestTemplate
 class AeroRemoteApiController_Authentication_Test
