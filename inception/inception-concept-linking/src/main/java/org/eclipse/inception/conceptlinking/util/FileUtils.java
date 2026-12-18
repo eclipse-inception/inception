@@ -28,13 +28,10 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
-import org.eclipse.inception.conceptlinking.model.Property;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -67,51 +64,5 @@ public class FileUtils
                 + "impact on the suggestion ranking.";
         List<String> lines = readLines(r, reason);
         return new HashSet<>(lines);
-    }
-
-    public static Map<String, Property> loadPropertyLabels(File r)
-    {
-        String reason = "Using entity linking support without propertyId:propertyLabel dictionary "
-                + "file may have a negative impact on the suggestion ranking.";
-        Map<String, Property> property2LabelMap = new HashMap<>();
-        List<String> lines = readLines(r, reason);
-        for (String line : lines) {
-            if (!line.startsWith("#")) {
-                String[] col = line.split("\t");
-                Property label = new Property(col[1], col[3], col[4], col[5]);
-                property2LabelMap.put(col[0].trim(), label);
-            }
-        }
-        return property2LabelMap;
-    }
-
-    public static Map<String, Integer> loadEntityFrequencyMap(File r)
-    {
-        String reason = "Using entity linking support without entity frequency file will "
-                + "have a negative impact on the suggestion ranking.";
-        Map<String, Integer> entityFreqMap = new HashMap<>();
-        List<String> lines = readLines(r, reason);
-        for (String line : lines) {
-            if (!line.startsWith("#")) {
-                String[] col = line.split("\t");
-                entityFreqMap.put(col[0], Integer.parseInt(col[1]));
-            }
-        }
-        return entityFreqMap;
-    }
-
-    public static Set<String> loadPropertyBlacklist(File r)
-    {
-        String reason = "Using entity linking support without property blacklist file may have a negative "
-                + "impact on the suggestion ranking.";
-        Set<String> propertyBlacklist = new HashSet<>();
-        List<String> lines = readLines(r, reason);
-        for (String line : lines) {
-            if (!line.startsWith("#")) {
-                String[] col = line.split("\t");
-                propertyBlacklist.add(col[0]);
-            }
-        }
-        return propertyBlacklist;
     }
 }

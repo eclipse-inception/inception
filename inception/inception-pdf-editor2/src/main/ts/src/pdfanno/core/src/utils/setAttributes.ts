@@ -1,10 +1,10 @@
 const UPPER_REGEX = /[A-Z]/g;
 
 // Don't convert these attributes from camelCase to hyphenated-attributes
-const BLACKLIST = ['viewBox'];
+const DENYLIST = ['viewBox'];
 
 const keyCase = (key) => {
-    if (BLACKLIST.indexOf(key) === -1) {
+    if (DENYLIST.indexOf(key) === -1) {
         key = key.replace(UPPER_REGEX, (match) => '-' + match.toLowerCase());
     }
     return key;

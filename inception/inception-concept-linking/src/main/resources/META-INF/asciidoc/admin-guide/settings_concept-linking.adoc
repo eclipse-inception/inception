@@ -86,31 +86,9 @@ examples of how the parameters can be configured below:
 
 == Resources
 
-In order to improve the quality of suggestions, several additional resources can be incorporated.
-These are to be put into the `.inception/resources` folder. These include:
+To improve the quality of suggestions, a stopword list can be put into the
+`.inception/resources` folder:
 
-* properties_with_labels.txt
-- List of properties, each line containing information for one property, tab-separated
-|===
-| ID | Label | Description | Aliases | Data type | Count
-|P6
-|head of government
-|head of the executive power of this town, city, municipality, state,
- country, or other governmental body
-|government headed by, executive power headed by, president, chancellor
-|wikibase-item
-|17,592
-|===
-
-* property_blacklist.txt
-- A list of properties that are filtered when computing the Semantic Signature, one property ID per line,
-e.g. `P1005`, `P1014`
-
-
-* stopwords-en.txt
-- A list of stopwords, one stopword per line, e.g. `i`, `me`
-
-* wikidata_entity_freqs.map
-- Each line consists of a the ID of a concept and its frequency in the KB, tab-separated,
-e.g. `Q4664130  409104, Q30 205747`
-
+* `stopwords-en.txt`
+- A list of stopwords, one stopword per line, e.g. `i`, `me`. Stopwords are left out of the
+  words around a mention that are compared with the candidate entities.

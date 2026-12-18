@@ -83,9 +83,9 @@ names to https://prometheus.io/docs/practices/naming/[Prometheus Naming conventi
 [source,yaml]
 ----
 ssl: false
-whitelistObjectNames: ["org.eclipse.inception.recommendation.metrics:*", 
+includeObjectNames: ["org.eclipse.inception.recommendation.metrics:*", 
 "org.eclipse.inception.documents.metrics:*", "org.eclipse.inception.security.metrics:*"]
-blacklistObjectNames: ["org.eclipse.inception.brat.metrics:*"]
+excludeObjectNames: ["org.eclipse.inception.brat.metrics:*"]
 lowercaseOutputName: true
 lowercaseOutputLabelNames: true
 rules:
@@ -111,7 +111,7 @@ Make sure to use a port, 9404 in this case, that is not open to the public
 
 [source,sh]
 ----
-$ java -javaagent:./jmx_prometheus_javaagent-0.13.0.jar=9404:config.yaml -jar inception.jar
+$ java -javaagent:./jmx_prometheus_javaagent-1.7.0.jar=9404:config.yaml -jar inception.jar
 ----
 
 The JMX exporter will also automatically expose JVM metrics in the `java.lang` namespace 
