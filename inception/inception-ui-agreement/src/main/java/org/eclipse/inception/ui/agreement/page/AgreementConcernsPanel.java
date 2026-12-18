@@ -20,11 +20,11 @@
  */
 package org.eclipse.inception.ui.agreement.page;
 
-import static de.tudarmstadt.ukp.clarin.webanno.agreement.diagnostics.AgreementConcerns.suggestSegmentationMeasures;
-import static de.tudarmstadt.ukp.clarin.webanno.agreement.diagnostics.AgreementDiagnosticType.BOUNDARY_DISAGREEMENT;
-import static de.tudarmstadt.ukp.clarin.webanno.agreement.measures.AgreementMeasureParadigm.CODING;
 import static java.lang.Math.round;
 import static java.util.Collections.emptyList;
+import static org.eclipse.inception.agreement.diagnostics.AgreementConcerns.suggestSegmentationMeasures;
+import static org.eclipse.inception.agreement.diagnostics.AgreementDiagnosticType.BOUNDARY_DISAGREEMENT;
+import static org.eclipse.inception.agreement.measures.AgreementMeasureParadigm.CODING;
 import static org.eclipse.inception.support.lambda.LambdaBehavior.visibleWhen;
 
 import java.io.Serializable;
@@ -44,17 +44,16 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.LambdaModel;
 import org.apache.wicket.model.StringResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
+import org.eclipse.inception.agreement.AgreementResult_ImplBase;
+import org.eclipse.inception.agreement.config.AgreementDiagnosticsProperties;
+import org.eclipse.inception.agreement.diagnostics.AgreementConcern;
+import org.eclipse.inception.agreement.diagnostics.AgreementDiagnosticType;
+import org.eclipse.inception.agreement.diagnostics.AgreementDiagnostics;
+import org.eclipse.inception.agreement.measures.AgreementMeasureSupport;
+import org.eclipse.inception.agreement.measures.AgreementMeasureSupportRegistry;
 import org.eclipse.inception.security.UserDao;
 import org.eclipse.inception.security.model.User;
 import org.eclipse.inception.support.lambda.LambdaAjaxLink;
-
-import de.tudarmstadt.ukp.clarin.webanno.agreement.AgreementResult_ImplBase;
-import de.tudarmstadt.ukp.clarin.webanno.agreement.config.AgreementDiagnosticsProperties;
-import de.tudarmstadt.ukp.clarin.webanno.agreement.diagnostics.AgreementConcern;
-import de.tudarmstadt.ukp.clarin.webanno.agreement.diagnostics.AgreementDiagnostics;
-import de.tudarmstadt.ukp.clarin.webanno.agreement.diagnostics.AgreementDiagnosticType;
-import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.AgreementMeasureSupport;
-import de.tudarmstadt.ukp.clarin.webanno.agreement.measures.AgreementMeasureSupportRegistry;
 
 /**
  * Collapsible panel reporting characteristics of the annotated data that affect how the agreement
