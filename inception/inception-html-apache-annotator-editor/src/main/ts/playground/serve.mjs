@@ -45,11 +45,11 @@ const modules = path.resolve(tsRoot, '../../../..');
 const outdir = path.resolve(tsRoot, '../../../target/playground');
 const docsDir = path.join(
     modules,
-    'inception-test-scenarios/src/main/resources/de/tudarmstadt/ukp/inception/testscenarios/scrollsync'
+    'inception-test-scenarios/src/main/resources/org/eclipse/inception/testscenarios/scrollsync'
 );
 const diffDocsDir = path.join(
     modules,
-    'inception-test-scenarios/src/main/resources/de/tudarmstadt/ukp/inception/testscenarios/diffmode'
+    'inception-test-scenarios/src/main/resources/org/eclipse/inception/testscenarios/diffmode'
 );
 
 const portArg = process.argv.indexOf('--port');

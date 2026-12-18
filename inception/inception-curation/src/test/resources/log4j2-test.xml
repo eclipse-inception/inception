@@ -11,8 +11,8 @@
       <AppenderRef ref="ConsoleAppender" />
     </Root>
     
-<!--     <Logger name="de.tudarmstadt.ukp.clarin.webanno.curation.casdiff" level="TRACE" /> -->
-<!--     <Logger name="de.tudarmstadt.ukp.inception.curation.merge" level="TRACE" /> -->
-<!--     <Logger name="de.tudarmstadt.ukp.inception.curation.merge.strategy" level="TRACE" /> -->
+<!--     <Logger name="org.eclipse.inception.curation.casdiff" level="TRACE" /> -->
+<!--     <Logger name="org.eclipse.inception.curation.merge" level="TRACE" /> -->
+<!--     <Logger name="org.eclipse.inception.curation.merge.strategy" level="TRACE" /> -->
   </Loggers>
 </Configuration>

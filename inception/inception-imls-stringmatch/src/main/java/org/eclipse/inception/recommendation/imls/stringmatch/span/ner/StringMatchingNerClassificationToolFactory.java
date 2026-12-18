@@ -1,0 +1,101 @@
+/*
+ * Copyright (c) Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package org.eclipse.inception.recommendation.imls.stringmatch.span.ner;
+
+import static java.util.Arrays.asList;
+import static org.apache.uima.cas.CAS.TYPE_NAME_STRING;
+import static org.eclipse.inception.model.AnchoringMode.SINGLE_TOKEN;
+import static org.eclipse.inception.model.AnchoringMode.TOKENS;
+
+import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationLayer;
+import org.eclipse.inception.recommendation.api.model.Recommender;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngine;
+import org.eclipse.inception.recommendation.api.recommender.RecommendationEngineFactoryImplBase;
+import org.eclipse.inception.recommendation.imls.stringmatch.config.StringMatchingRecommenderAutoConfiguration;
+import org.eclipse.inception.recommendation.imls.stringmatch.span.StringMatchingRecommender;
+import org.eclipse.inception.recommendation.imls.stringmatch.span.StringMatchingRecommenderTraits;
+
+/**
+ * <p>
+ * This class is exposed as a Spring Component via
+ * {@link StringMatchingRecommenderAutoConfiguration#stringMatchingNerClassificationToolFactory}.
+ * </p>
+ */
+public class StringMatchingNerClassificationToolFactory
+    extends RecommendationEngineFactoryImplBase<Void>
+{
+    // This is a string literal so we can rename/refactor the class without it changing its ID
+    // and without the database starting to refer to non-existing recommendation tools.
+    public static final String ID = "de.tudarmstadt.ukp.inception.recommendation.imls.stringmatch.ner.StringMatchingNerClassificationTool";
+
+    @Override
+    public String getId()
+    {
+        return ID;
+    }
+
+    @Override
+    public String getName()
+    {
+        return "Multi-Token String Matcher";
+    }
+
+    @Override
+    public RecommendationEngine build(Recommender aRecommender)
+    {
+        StringMatchingRecommenderTraits traits = new StringMatchingRecommenderTraits();
+        return new StringMatchingRecommender(aRecommender, traits);
+    }
+
+    @Override
+    public boolean accepts(AnnotationLayer aLayer)
+    {
+        if (aLayer == null) {
+            return false;
+        }
+
+        return asList(SINGLE_TOKEN, TOKENS).contains(aLayer.getAnchoringMode()) //
+                && !aLayer.isCrossSentence() //
+                && SpanLayerSupport.TYPE.equals(aLayer.getType());
+    }
+
+    @Override
+    public boolean accepts(AnnotationFeature aFeature)
+    {
+        if (aFeature == null) {
+            return false;
+        }
+
+        if (!accepts(aFeature.getLayer())) {
+            return false;
+        }
+
+        return TYPE_NAME_STRING.equals(aFeature.getType()) || aFeature.isVirtualFeature();
+    }
+
+    @Override
+    public boolean isDeprecated()
+    {
+        return true;
+    }
+}

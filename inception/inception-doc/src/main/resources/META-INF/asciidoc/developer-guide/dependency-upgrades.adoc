@@ -222,7 +222,7 @@ Bundled code without such a name passes, so look at the new and upgraded jars of
 ----
 cd inception/inception-kb
 PROFILES=$(ruby -ryaml -e 'puts YAML.load_file(ARGV[0]).keys.reject { |k| k == "snomed-ct" }.join(",")' \
-  src/main/resources/de/tudarmstadt/ukp/inception/kb/yaml/knowledgebase-profiles.yaml)
+  src/main/resources/org/eclipse/inception/kb/yaml/knowledgebase-profiles.yaml)
 mvn test -P'full-tests,!rat-check' \
   -Dtest=SPARQLQueryBuilderGenericTest -Dsurefire.failIfNoSpecifiedTests=false \
   -Dinception.kb.test.profiles=$PROFILES -Dinception.kb.test.require-reachable=true

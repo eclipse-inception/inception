@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.clarin.webanno.curation.casdiff.config.CasDiffAutoConfiguration
+org.eclipse.inception.curation.casdiff.config.CasDiffAutoConfiguration

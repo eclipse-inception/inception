@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.feature.lookup.config.LookupServiceAutoConfiguration
+org.eclipse.inception.feature.lookup.config.LookupServiceAutoConfiguration

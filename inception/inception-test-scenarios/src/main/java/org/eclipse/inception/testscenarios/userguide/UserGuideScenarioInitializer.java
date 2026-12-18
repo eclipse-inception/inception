@@ -1,0 +1,165 @@
+/*
+ * Copyright (c) Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package org.eclipse.inception.testscenarios.userguide;
+
+import static java.util.Arrays.asList;
+import static org.eclipse.inception.model.PermissionLevel.ANNOTATOR;
+import static org.eclipse.inception.model.PermissionLevel.CURATOR;
+import static org.eclipse.inception.model.PermissionLevel.MANAGER;
+import static org.eclipse.inception.support.uima.AnnotationBuilder.buildAnnotation;
+import static org.eclipse.inception.testscenarios.ScenarioDocuments.importDocument;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Optional;
+
+import org.apache.uima.cas.CAS;
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.project.api.ProjectInitializationRequest;
+import org.eclipse.inception.project.api.ProjectInitializer;
+import org.eclipse.inception.project.api.ProjectService;
+import org.eclipse.inception.project.initializers.NamedEntityLayerInitializer;
+import org.eclipse.inception.project.initializers.QuickProjectInitializer;
+import org.eclipse.inception.security.UserDao;
+import org.eclipse.inception.security.model.User;
+import org.eclipse.inception.testscenarios.config.InceptionTestScenariosAutoConfiguration;
+import org.springframework.core.annotation.Order;
+
+/**
+ * Builds a project to take the screenshots of the annotation page in the user guide from.
+ * <p>
+ * <code>harbour-festival-draft.html</code> and <code>harbour-festival-final.html</code> are two
+ * revisions of a short, readable text. Compared side by side, they show every kind of difference:
+ * unchanged, changed, deleted, inserted and replaced paragraphs. Both carry named entity
+ * annotations made by the current user, so the annotation sidebar has something to list.
+ * <p>
+ * The text of both documents was written for the user guide by Claude Opus 5.5 (Anthropic), an AI
+ * model, and is not taken from any other source; see the provenance comment in each file.
+ * <p>
+ * <b>This class is exposed as a Spring Component via
+ * {@link InceptionTestScenariosAutoConfiguration#userGuideScenarioInitializer}.</b>
+ */
+@Order(9000)
+public class UserGuideScenarioInitializer
+    implements QuickProjectInitializer
+{
+    // HtmlFormatSupport.ID - a literal so that the module does not depend on inception-io-html
+    // just for a constant the compiler would inline anyway
+    private static final String FORMAT_HTML = "htmldoc";
+
+    // NamedEntity.class.getName() - a literal so that the module does not depend on the DKPro Core
+    // NER API just for the type name
+    private static final String NAMED_ENTITY = "de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity";
+    private static final String NAMED_ENTITY_VALUE = "value";
+
+    private static final String DOC_DRAFT = "harbour-festival-draft.html";
+    private static final String DOC_FINAL = "harbour-festival-final.html";
+
+    private final DocumentService documentService;
+    private final ProjectService projectService;
+    private final UserDao userService;
+
+    public UserGuideScenarioInitializer(DocumentService aDocumentService,
+            ProjectService aProjectService, UserDao aUserService)
+    {
+        documentService = aDocumentService;
+        projectService = aProjectService;
+        userService = aUserService;
+    }
+
+    @Override
+    public String getName()
+    {
+        return "TEST: user guide screenshots";
+    }
+
+    @Override
+    public Optional<String> getDescription()
+    {
+        return Optional.of("Two annotated revisions of a short text, to take the screenshots of "
+                + "the annotation page and of comparing documents side by side.");
+    }
+
+    @Override
+    public boolean hasExamples()
+    {
+        return true;
+    }
+
+    @Override
+    public boolean alreadyApplied(Project aProject)
+    {
+        return false;
+    }
+
+    @Override
+    public List<Class<? extends ProjectInitializer>> getDependencies()
+    {
+        return asList(NamedEntityLayerInitializer.class);
+    }
+
+    @Override
+    public void configure(ProjectInitializationRequest aRequest) throws IOException
+    {
+        var project = aRequest.getProject();
+        project.setName("Harbour festival");
+        project.setDescription("""
+                User guide screenshot scenario.
+
+                `harbour-festival-draft.html` and `harbour-festival-final.html` are two revisions
+                of the same text with named entity annotations. Open them side by side and
+                compare them.
+                """);
+
+        var currentUser = userService.getCurrentUser();
+        projectService.assignRole(project, currentUser, MANAGER, CURATOR, ANNOTATOR);
+
+        var draft = importDocument(documentService, project, getClass(), DOC_DRAFT, FORMAT_HTML);
+        var fin = importDocument(documentService, project, getClass(), DOC_FINAL, FORMAT_HTML);
+
+        annotate(draft, currentUser);
+        annotate(fin, currentUser);
+    }
+
+    private void annotate(SourceDocument aDocument, User aUser) throws IOException
+    {
+        var annotationDocument = documentService.createOrGetAnnotationDocument(aDocument, aUser);
+        var cas = documentService.readAnnotationCas(annotationDocument);
+
+        addEntities(cas, "Millbrook Harbour Festival", "OTH");
+        addEntities(cas, "Millbrook Sailing Club|Kessel Yard|Harbour Choir", "ORG");
+        addEntities(cas, "Clara Hensley", "PER");
+        addEntities(cas,
+                "Millbrook(?! Harbour| Sailing)|Port Alder|Gullsand Point|Gullsand|Anchor Lane",
+                "LOC");
+
+        documentService.writeAnnotationCas(cas, aDocument, aUser);
+    }
+
+    private void addEntities(CAS aCas, String aPattern, String aLabel)
+    {
+        var builder = buildAnnotation(aCas, NAMED_ENTITY);
+        builder.withFeature(NAMED_ENTITY_VALUE, aLabel);
+        builder.onAllMatches(aPattern).buildAllAndAddToIndexes();
+    }
+}

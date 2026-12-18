@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.io.bioc.config.BioCAutoConfiguration
+org.eclipse.inception.project.initializers.ud.config.UniversalDependenciesProjectInitializersAutoConfiguration

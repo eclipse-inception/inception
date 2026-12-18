@@ -1,0 +1,81 @@
+/*
+ * Copyright (c) Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package org.eclipse.inception.export.config;
+
+import java.util.List;
+
+import org.eclipse.inception.api.casstorage.CasStorageService;
+import org.eclipse.inception.api.export.DocumentImportExportService;
+import org.eclipse.inception.api.format.FormatSupport;
+import org.eclipse.inception.diag.ChecksRegistry;
+import org.eclipse.inception.diag.RepairsRegistry;
+import org.eclipse.inception.export.DocumentImportExportServiceImpl;
+import org.eclipse.inception.export.exporters.ProjectLogExporter;
+import org.eclipse.inception.export.exporters.ProjectMetaInfExporter;
+import org.eclipse.inception.export.exporters.ProjectSettingsExporter;
+import org.eclipse.inception.io.xmi.XmiFormatSupport;
+import org.eclipse.inception.project.api.ProjectService;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Lazy;
+
+@Configuration
+// @EnableConfigurationProperties({ DocumentImportExportServicePropertiesImpl.class })
+public class DocumentImportExportServiceAutoConfiguration
+{
+    @Bean
+    public DocumentImportExportService documentImportExportService(
+            @Lazy @Autowired(required = false) List<FormatSupport> aFormats,
+            CasStorageService aCasStorageService, AnnotationSchemaService aAnnotationService,
+            DocumentImportExportServiceProperties aServiceProperties,
+            ChecksRegistry aChecksRegistry, RepairsRegistry aRepairsRegistry,
+            XmiFormatSupport fallbackFormat)
+    {
+        return new DocumentImportExportServiceImpl(aFormats, aCasStorageService, aAnnotationService,
+                aServiceProperties, aChecksRegistry, aRepairsRegistry, fallbackFormat);
+    }
+
+    @Bean
+    public DocumentImportExportServiceProperties documentImportExportServiceProperties()
+    {
+        return new DocumentImportExportServicePropertiesImpl();
+    }
+
+    @Bean
+    public ProjectSettingsExporter projectSettingsExporter(ProjectService aProjectService)
+    {
+        return new ProjectSettingsExporter(aProjectService);
+    }
+
+    @Bean
+    public ProjectLogExporter projectLogExporter(ProjectService aProjectService)
+    {
+        return new ProjectLogExporter(aProjectService);
+    }
+
+    @Bean
+    public ProjectMetaInfExporter projectMetaInfExporter(ProjectService aProjectService)
+    {
+        return new ProjectMetaInfExporter(aProjectService);
+    }
+}

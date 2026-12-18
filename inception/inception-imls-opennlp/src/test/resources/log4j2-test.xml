@@ -8,8 +8,8 @@
 
   <Loggers>
 <!--     <Logger name="de.tudarmstadt.ukp.dkpro.core.api.datasets.DatasetFactory" level="INFO"/> -->
-<!--     <Logger name="de.tudarmstadt.ukp.inception.recommendation" level="INFO"/> -->
-<!--     <Logger name="de.tudarmstadt.ukp.inception.recommendation.api.util.OverlapIterator" level="INFO"/> -->
+<!--     <Logger name="org.eclipse.inception.recommendation" level="INFO"/> -->
+<!--     <Logger name="org.eclipse.inception.recommendation.api.util.OverlapIterator" level="INFO"/> -->
     
     <Root level="WARN">
       <AppenderRef ref="ConsoleAppender" />

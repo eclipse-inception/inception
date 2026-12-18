@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.processing.config.ProcessingAutoConfiguration
+org.eclipse.inception.processing.config.ProcessingAutoConfiguration

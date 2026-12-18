@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.annotation.feature.link.config.LinkFeatureAutoConfiguration
+org.eclipse.inception.annotation.feature.link.config.LinkFeatureAutoConfiguration

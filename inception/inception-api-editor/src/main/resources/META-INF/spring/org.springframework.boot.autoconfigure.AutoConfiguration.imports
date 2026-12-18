@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.editor.config.AnnotationEditorAutoConfiguration
+org.eclipse.inception.editor.config.AnnotationEditorAutoConfiguration

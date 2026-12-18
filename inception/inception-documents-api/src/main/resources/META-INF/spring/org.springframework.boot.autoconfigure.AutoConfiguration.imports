@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.documents.api.RepositoryAutoConfiguration
+org.eclipse.inception.documents.api.RepositoryAutoConfiguration

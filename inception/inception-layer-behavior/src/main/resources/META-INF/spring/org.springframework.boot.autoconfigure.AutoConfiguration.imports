@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.annotation.layer.behavior.config.LayerBehaviorAutoConfiguration
+org.eclipse.inception.annotation.layer.behavior.config.LayerBehaviorAutoConfiguration

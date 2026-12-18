@@ -2,7 +2,7 @@ NOTE: See META-INF/DEPENDENCIES-EMBEDDED.spdx.json
 
 == Foodista sample documents
 
-Folder: src/main/resources/de/tudarmstadt/ukp/inception/project/initializers/neannotation/data
+Folder: src/main/resources/org/eclipse/inception/project/initializers/neannotation/data
 
 These sample documents contain blog posts by Michael and Eli from Foodista.com. Each document
 states its source and license at its end. The files named "abbreviated" are shortened versions of

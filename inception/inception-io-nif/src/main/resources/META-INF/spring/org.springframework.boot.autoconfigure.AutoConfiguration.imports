@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.io.nif.config.NifFormatSupportAutoConfiguration
+org.eclipse.inception.io.nif.config.NifFormatSupportAutoConfiguration

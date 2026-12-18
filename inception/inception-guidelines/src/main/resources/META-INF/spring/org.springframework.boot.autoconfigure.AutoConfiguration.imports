@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.guidelines.config.GuidelinesServiceAutoConfiguration
+org.eclipse.inception.guidelines.config.GuidelinesServiceAutoConfiguration

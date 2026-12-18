@@ -1,0 +1,156 @@
+/*
+ * Copyright (c) Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package org.eclipse.inception.schema.config;
+
+import java.util.List;
+
+import org.eclipse.inception.annotation.feature.bool.BooleanFeatureSupport;
+import org.eclipse.inception.annotation.feature.multistring.MultiValueStringFeatureSupport;
+import org.eclipse.inception.annotation.feature.number.NumberFeatureSupport;
+import org.eclipse.inception.annotation.feature.string.StringFeatureSupport;
+import org.eclipse.inception.annotation.feature.string.StringFeatureSupportProperties;
+import org.eclipse.inception.annotation.feature.string.StringFeatureSupportPropertiesImpl;
+import org.eclipse.inception.annotation.layer.behaviors.LayerBehavior;
+import org.eclipse.inception.annotation.layer.behaviors.LayerBehaviorRegistry;
+import org.eclipse.inception.annotation.layer.behaviors.LayerBehaviorRegistryImpl;
+import org.eclipse.inception.api.casstorage.CasStorageService;
+import org.eclipse.inception.api.export.DocumentImportExportService;
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.documents.api.RepositoryProperties;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.config.AnnotationSchemaProperties;
+import org.eclipse.inception.schema.api.feature.FeatureSupport;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistry;
+import org.eclipse.inception.schema.api.feature.FeatureSupportRegistryImpl;
+import org.eclipse.inception.schema.api.layer.LayerSupport;
+import org.eclipse.inception.schema.api.layer.LayerSupportRegistry;
+import org.eclipse.inception.schema.api.layer.LayerSupportRegistryImpl;
+import org.eclipse.inception.schema.exporters.AnnotationDocumentExporter;
+import org.eclipse.inception.schema.exporters.LayerExporter;
+import org.eclipse.inception.schema.exporters.TagSetExporter;
+import org.eclipse.inception.schema.service.AnnotationSchemaServiceEventAdapter;
+import org.eclipse.inception.schema.service.AnnotationSchemaServiceImpl;
+import org.eclipse.inception.security.UserDao;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Lazy;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+
+@Configuration
+@EnableConfigurationProperties({ //
+        AnnotationSchemaPropertiesImpl.class, //
+        StringFeatureSupportPropertiesImpl.class })
+public class AnnotationSchemaServiceAutoConfiguration
+{
+    private @PersistenceContext EntityManager entityManager;
+
+    @Bean(AnnotationSchemaService.SERVICE_NAME)
+    public AnnotationSchemaService annotationSchemaService(
+            LayerSupportRegistry aLayerSupportRegistry,
+            FeatureSupportRegistry aFeatureSupportRegistry,
+            AnnotationSchemaProperties aAnnotationEditorProperties,
+            ApplicationEventPublisher aApplicationEventPublisher)
+    {
+        return new AnnotationSchemaServiceImpl(aLayerSupportRegistry, aFeatureSupportRegistry,
+                aApplicationEventPublisher, aAnnotationEditorProperties, entityManager);
+    }
+
+    @Bean
+    public FeatureSupportRegistry featureSupportRegistry(
+            @Lazy @Autowired(required = false) List<FeatureSupport<?>> aFeatureSupports)
+    {
+        return new FeatureSupportRegistryImpl(aFeatureSupports);
+    }
+
+    @Bean
+    public BooleanFeatureSupport booleanFeaturesupport()
+    {
+        return new BooleanFeatureSupport();
+    }
+
+    @Bean
+    public NumberFeatureSupport numberFeaturesupport()
+    {
+        return new NumberFeatureSupport();
+    }
+
+    @Bean
+    public StringFeatureSupport stringFeaturesupport(StringFeatureSupportProperties aProperties,
+            AnnotationSchemaService aSchemaService)
+    {
+        return new StringFeatureSupport(aProperties, aSchemaService);
+    }
+
+    @Bean
+    public MultiValueStringFeatureSupport multiValueStringFeatureSupport(
+            StringFeatureSupportProperties aProperties, AnnotationSchemaService aSchemaService)
+    {
+        return new MultiValueStringFeatureSupport(aProperties, aSchemaService);
+    }
+
+    @Bean
+    public LayerSupportRegistry layerSupportRegistry(
+            @Lazy @Autowired(required = false) List<LayerSupport<?, ?>> aLayerSupports)
+    {
+        return new LayerSupportRegistryImpl(aLayerSupports);
+    }
+
+    @Bean
+    public LayerBehaviorRegistry LayerBehaviorRegistry(
+            @Lazy @Autowired(required = false) List<LayerBehavior> aLayerSupports)
+    {
+        return new LayerBehaviorRegistryImpl(aLayerSupports);
+    }
+
+    @Bean
+    public AnnotationSchemaServiceEventAdapter annotationSchemaServiceEventAdapter(
+            AnnotationSchemaService aService)
+    {
+        return new AnnotationSchemaServiceEventAdapter(aService);
+    }
+
+    @Bean
+    public AnnotationDocumentExporter annotationDocumentExporter(DocumentService aDocumentService,
+            CasStorageService aCasStorageService, UserDao aUserRepository,
+            DocumentImportExportService aImportExportService,
+            RepositoryProperties aRepositoryProperties)
+    {
+        return new AnnotationDocumentExporter(aDocumentService, aCasStorageService, aUserRepository,
+                aImportExportService, aRepositoryProperties);
+    }
+
+    @Bean
+    public LayerExporter layerExporter(AnnotationSchemaService aAnnotationService)
+    {
+        return new LayerExporter(aAnnotationService);
+    }
+
+    @Bean
+    public TagSetExporter tagSetExporter(AnnotationSchemaService aAnnotationService)
+    {
+        return new TagSetExporter(aAnnotationService);
+    }
+}

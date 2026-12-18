@@ -10,10 +10,10 @@
       "licenseConcluded": "CC-BY-4.0",
       "description": "Graz Synthetic Clinical text Corpus with Protected Health Information Annotations. The sample documents and the PHI tagset of the project template are derived from this dataset.",
       "hasFiles": [
-        "de/tudarmstadt/ukp/inception/project/initializers/phi/data/Albers.txt_phi.json",
-        "de/tudarmstadt/ukp/inception/project/initializers/phi/data/Amanda_Alzheimer.txt_phi.json",
-        "de/tudarmstadt/ukp/inception/project/initializers/phi/data/Baastrup.txt_phi.json",
-        "de/tudarmstadt/ukp/inception/project/initializers/phi/phi.json"
+        "org/eclipse/inception/project/initializers/phi/data/Albers.txt_phi.json",
+        "org/eclipse/inception/project/initializers/phi/data/Amanda_Alzheimer.txt_phi.json",
+        "org/eclipse/inception/project/initializers/phi/data/Baastrup.txt_phi.json",
+        "org/eclipse/inception/project/initializers/phi/phi.json"
       ]
     }
   ]

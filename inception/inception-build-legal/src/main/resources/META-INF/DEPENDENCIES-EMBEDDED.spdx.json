@@ -10,7 +10,7 @@
       "licenseDeclared": "CC-BY-3.0",
       "description": "JSON schema of the SPDX 2.3 specification, used unchanged to validate the generated SBOM.",
       "hasFiles": [
-        "de/tudarmstadt/ukp/inception/build/legal/spdx-schema-2.3.json"
+        "org/eclipse/inception/build/legal/spdx-schema-2.3.json"
       ]
     }
   ]

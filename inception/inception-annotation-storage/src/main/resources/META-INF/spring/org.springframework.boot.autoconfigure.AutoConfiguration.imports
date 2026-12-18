@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.annotation.storage.config.CasStorageServiceAutoConfiguration
+org.eclipse.inception.annotation.storage.config.CasStorageServiceAutoConfiguration

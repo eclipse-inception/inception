@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.clarin.webanno.tsv.config.WebAnnoFormatsAutoConfiguration
+org.eclipse.inception.tsv.config.WebAnnoFormatsAutoConfiguration

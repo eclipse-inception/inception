@@ -1,7 +1,7 @@
 == Spring Security
 
-Files: src/main/java/de/tudarmstadt/ukp/inception/security/oauth/OAuth2AdapterImpl.java
-       src/main/java/de/tudarmstadt/ukp/inception/security/saml/Saml2AdapterImpl.java
+Files: src/main/java/org/eclipse/inception/security/oauth/OAuth2AdapterImpl.java
+       src/main/java/org/eclipse/inception/security/saml/Saml2AdapterImpl.java
 
 These classes contain code adapted from Spring Security, which is licensed under the
 Apache License 2.0.

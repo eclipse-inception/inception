@@ -1,4 +1,4 @@
-de.tudarmstadt.ukp.clarin.webanno.security.config.SecurityAutoConfiguration
-de.tudarmstadt.ukp.inception.security.config.InceptionSecurityActuatorAutoConfiguration
-de.tudarmstadt.ukp.inception.security.config.InceptionSecurityWebUIApiAutoConfiguration
-de.tudarmstadt.ukp.clarin.webanno.security.config.InceptionSecurityAutoConfiguration
+org.eclipse.inception.security.config.SecurityAutoConfiguration
+org.eclipse.inception.security.config.InceptionSecurityActuatorAutoConfiguration
+org.eclipse.inception.security.config.InceptionSecurityWebUIApiAutoConfiguration
+org.eclipse.inception.security.config.InceptionSecurityAutoConfiguration

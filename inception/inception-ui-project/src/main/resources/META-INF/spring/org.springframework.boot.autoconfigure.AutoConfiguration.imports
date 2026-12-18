@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.clarin.webanno.ui.project.config.ProjectUiAutoConfiguration
+org.eclipse.inception.ui.project.config.ProjectUiAutoConfiguration

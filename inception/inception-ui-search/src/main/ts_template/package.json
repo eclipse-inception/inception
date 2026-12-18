@@ -13,8 +13,8 @@
   },
   "author": "INCEpTION Team",
   "scripts": {
-    "build": "sass scss/SearchAnnotationSidebar.scss ../../../target/js/de/tudarmstadt/ukp/inception/app/ui/search/sidebar/SearchAnnotationSidebar.css",
-    "build:minified": "sass scss/SearchAnnotationSidebar.scss ../../../target/js/de/tudarmstadt/ukp/inception/app/ui/search/sidebar/SearchAnnotationSidebar.min.css --style compressed",
+    "build": "sass scss/SearchAnnotationSidebar.scss ../../../target/js/org/eclipse/inception/app/ui/search/sidebar/SearchAnnotationSidebar.css",
+    "build:minified": "sass scss/SearchAnnotationSidebar.scss ../../../target/js/org/eclipse/inception/app/ui/search/sidebar/SearchAnnotationSidebar.min.css --style compressed",
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{js,ts,svelte,css,scss,json}\"",
     "format:check": "prettier --check \"**/*.{js,ts,svelte,css,scss,json}\""

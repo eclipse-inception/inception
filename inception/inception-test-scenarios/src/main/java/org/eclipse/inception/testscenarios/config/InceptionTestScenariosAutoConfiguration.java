@@ -1,0 +1,235 @@
+/*
+ * Copyright (c) Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package org.eclipse.inception.testscenarios.config;
+
+import java.lang.invoke.MethodHandles;
+
+import org.eclipse.inception.documents.api.DocumentService;
+import org.eclipse.inception.project.api.ProjectService;
+import org.eclipse.inception.project.initializers.doclabeling.BasicDocumentLabelLayerInitializer;
+import org.eclipse.inception.project.initializers.doclabeling.config.InceptionDocumentLabelingProjectInitializersAutoConfiguration;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.security.UserDao;
+import org.eclipse.inception.testscenarios.accounts.ScenarioAccountService;
+import org.eclipse.inception.testscenarios.curation.CurationAnonymousScenarioInitializer;
+import org.eclipse.inception.testscenarios.curation.CurationDocumentMetadataOutsideTagsetScenarioInitializer;
+import org.eclipse.inception.testscenarios.curation.CurationDocumentMetadataScenarioInitializer;
+import org.eclipse.inception.testscenarios.curation.CurationMixedEditabilityScenarioInitializer;
+import org.eclipse.inception.testscenarios.curation.CurationScenarioInitializer;
+import org.eclipse.inception.testscenarios.curation.CurationSentenceLayerScenarioInitializer;
+import org.eclipse.inception.testscenarios.diffmode.DiffModeScenarioInitializer;
+import org.eclipse.inception.testscenarios.editorplacement.EditorPlacementScenarioInitializer;
+import org.eclipse.inception.testscenarios.recommender.RecommenderScenarioInitializer;
+import org.eclipse.inception.testscenarios.scrollsync.ScrollSyncScenarioInitializer;
+import org.eclipse.inception.testscenarios.searchbulk.SearchBulkScenarioInitializer;
+import org.eclipse.inception.testscenarios.splitview.SplitViewScenarioInitializer;
+import org.eclipse.inception.testscenarios.tei.TeiDocumentsScenarioInitializer;
+import org.eclipse.inception.testscenarios.urlfragment.UrlFragmentScenarioInitializer;
+import org.eclipse.inception.testscenarios.userguide.UserGuideScenarioInitializer;
+import org.eclipse.inception.testscenarios.workload.DynamicWorkloadScenarioInitializer;
+import org.eclipse.inception.testscenarios.workload.MatrixWorkloadScenarioInitializer;
+import org.eclipse.inception.workload.model.WorkloadManagementService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.boot.autoconfigure.AutoConfigureAfter;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+/**
+ * Project initializers that exist purely to set up reproducible test scenarios.
+ * <p>
+ * These are gated at build time rather than at runtime: the module is compiled by every build - and
+ * hence cannot rot - but the web application only depends on it under the {@code test-scenarios}
+ * Maven profile. In a shipped application these classes are not on the classpath at all, so there
+ * is no property that could switch them on by accident.
+ */
+@AutoConfigureAfter({ InceptionDocumentLabelingProjectInitializersAutoConfiguration.class })
+@Configuration
+public class InceptionTestScenariosAutoConfiguration
+{
+    private static final Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+
+    public InceptionTestScenariosAutoConfiguration()
+    {
+        // Logged as a warning so it is not filtered out: a build that carries these initializers
+        // lets any project creator create accounts with a well-known password.
+        LOG.warn("Test scenarios are enabled. This build must not be used in production.");
+    }
+
+    @Bean
+    public ScenarioAccountService scenarioAccountService(UserDao aUserService,
+            ProjectService aProjectService)
+    {
+        return new ScenarioAccountService(aUserService, aProjectService);
+    }
+
+    @Bean
+    public CurationScenarioInitializer curationScenarioInitializer(DocumentService aDocumentService,
+            ProjectService aProjectService, UserDao aUserService,
+            ScenarioAccountService aScenarioAccountService)
+    {
+        return new CurationScenarioInitializer(aDocumentService, aProjectService, aUserService,
+                aScenarioAccountService);
+    }
+
+    @Bean
+    public CurationMixedEditabilityScenarioInitializer curationMixedEditabilityScenarioInitializer(
+            DocumentService aDocumentService, ProjectService aProjectService, UserDao aUserService,
+            ScenarioAccountService aScenarioAccountService)
+    {
+        return new CurationMixedEditabilityScenarioInitializer(aDocumentService, aProjectService,
+                aUserService, aScenarioAccountService);
+    }
+
+    @Bean
+    public CurationAnonymousScenarioInitializer curationAnonymousScenarioInitializer(
+            DocumentService aDocumentService, ProjectService aProjectService, UserDao aUserService,
+            ScenarioAccountService aScenarioAccountService)
+    {
+        return new CurationAnonymousScenarioInitializer(aDocumentService, aProjectService,
+                aUserService, aScenarioAccountService);
+    }
+
+    // The document label layer only exists if document metadata support is enabled
+    @ConditionalOnBean(BasicDocumentLabelLayerInitializer.class)
+    @Bean
+    public CurationDocumentMetadataScenarioInitializer curationDocumentMetadataScenarioInitializer(
+            DocumentService aDocumentService, ProjectService aProjectService, UserDao aUserService,
+            ScenarioAccountService aScenarioAccountService)
+    {
+        return new CurationDocumentMetadataScenarioInitializer(aDocumentService, aProjectService,
+                aUserService, aScenarioAccountService);
+    }
+
+    // The document label layer only exists if document metadata support is enabled
+    @ConditionalOnBean(BasicDocumentLabelLayerInitializer.class)
+    @Bean
+    public CurationDocumentMetadataOutsideTagsetScenarioInitializer curationDocumentMetadataOutsideTagsetScenarioInitializer(
+            DocumentService aDocumentService, ProjectService aProjectService, UserDao aUserService,
+            ScenarioAccountService aScenarioAccountService)
+    {
+        return new CurationDocumentMetadataOutsideTagsetScenarioInitializer(aDocumentService,
+                aProjectService, aUserService, aScenarioAccountService);
+    }
+
+    @Bean
+    public CurationSentenceLayerScenarioInitializer curationSentenceLayerScenarioInitializer(
+            DocumentService aDocumentService, ProjectService aProjectService, UserDao aUserService,
+            ScenarioAccountService aScenarioAccountService,
+            AnnotationSchemaService aAnnotationSchemaService)
+    {
+        return new CurationSentenceLayerScenarioInitializer(aDocumentService, aProjectService,
+                aUserService, aScenarioAccountService, aAnnotationSchemaService);
+    }
+
+    @Bean
+    public RecommenderScenarioInitializer recommenderScenarioInitializer(
+            DocumentService aDocumentService, ProjectService aProjectService, UserDao aUserService)
+    {
+        return new RecommenderScenarioInitializer(aDocumentService, aProjectService, aUserService);
+    }
+
+    @Bean
+    public EditorPlacementScenarioInitializer editorPlacementScenarioInitializer(
+            DocumentService aDocumentService, ProjectService aProjectService, UserDao aUserService)
+    {
+        return new EditorPlacementScenarioInitializer(aDocumentService, aProjectService,
+                aUserService);
+    }
+
+    @Bean
+    public SplitViewScenarioInitializer splitViewScenarioInitializer(
+            DocumentService aDocumentService, ProjectService aProjectService, UserDao aUserService,
+            ScenarioAccountService aScenarioAccountService)
+    {
+        return new SplitViewScenarioInitializer(aDocumentService, aProjectService, aUserService,
+                aScenarioAccountService);
+    }
+
+    @Bean
+    public SearchBulkScenarioInitializer searchBulkScenarioInitializer(
+            DocumentService aDocumentService, ProjectService aProjectService, UserDao aUserService,
+            ScenarioAccountService aScenarioAccountService)
+    {
+        return new SearchBulkScenarioInitializer(aDocumentService, aProjectService, aUserService,
+                aScenarioAccountService);
+    }
+
+    @Bean
+    public UrlFragmentScenarioInitializer urlFragmentScenarioInitializer(
+            DocumentService aDocumentService, ProjectService aProjectService, UserDao aUserService,
+            ScenarioAccountService aScenarioAccountService)
+    {
+        return new UrlFragmentScenarioInitializer(aDocumentService, aProjectService, aUserService,
+                aScenarioAccountService);
+    }
+
+    @Bean
+    public DynamicWorkloadScenarioInitializer dynamicWorkloadScenarioInitializer(
+            DocumentService aDocumentService, ProjectService aProjectService, UserDao aUserService,
+            ScenarioAccountService aScenarioAccountService,
+            WorkloadManagementService aWorkloadManagementService)
+    {
+        return new DynamicWorkloadScenarioInitializer(aDocumentService, aProjectService,
+                aUserService, aScenarioAccountService, aWorkloadManagementService);
+    }
+
+    @Bean
+    public MatrixWorkloadScenarioInitializer matrixWorkloadScenarioInitializer(
+            DocumentService aDocumentService, ProjectService aProjectService, UserDao aUserService,
+            ScenarioAccountService aScenarioAccountService,
+            WorkloadManagementService aWorkloadManagementService)
+    {
+        return new MatrixWorkloadScenarioInitializer(aDocumentService, aProjectService,
+                aUserService, aScenarioAccountService, aWorkloadManagementService);
+    }
+
+    @Bean
+    public DiffModeScenarioInitializer diffModeScenarioInitializer(DocumentService aDocumentService,
+            ProjectService aProjectService, UserDao aUserService)
+    {
+        return new DiffModeScenarioInitializer(aDocumentService, aProjectService, aUserService);
+    }
+
+    @Bean
+    public UserGuideScenarioInitializer userGuideScenarioInitializer(
+            DocumentService aDocumentService, ProjectService aProjectService, UserDao aUserService)
+    {
+        return new UserGuideScenarioInitializer(aDocumentService, aProjectService, aUserService);
+    }
+
+    @Bean
+    public ScrollSyncScenarioInitializer scrollSyncScenarioInitializer(
+            DocumentService aDocumentService, ProjectService aProjectService, UserDao aUserService,
+            ScenarioAccountService aScenarioAccountService)
+    {
+        return new ScrollSyncScenarioInitializer(aDocumentService, aProjectService, aUserService,
+                aScenarioAccountService);
+    }
+
+    @Bean
+    public TeiDocumentsScenarioInitializer teiDocumentsScenarioInitializer(
+            DocumentService aDocumentService, ProjectService aProjectService, UserDao aUserService)
+    {
+        return new TeiDocumentsScenarioInitializer(aDocumentService, aProjectService, aUserService);
+    }
+}

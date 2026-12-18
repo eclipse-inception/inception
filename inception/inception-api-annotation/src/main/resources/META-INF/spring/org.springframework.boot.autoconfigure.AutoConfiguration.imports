@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.clarin.webanno.api.annotation.config.AnnotationAutoConfiguration
+org.eclipse.inception.api.annotation.config.AnnotationAutoConfiguration

@@ -11,7 +11,7 @@
       "licenseConcluded": "Apache-2.0",
       "licenseComments": "According to source, same as Wicket, so assuming Apache License 2.0",
       "hasFiles": [
-        "de/tudarmstadt/ukp/inception/support/wicket/AjaxDownloadBehavior.java"
+        "org/eclipse/inception/support/wicket/AjaxDownloadBehavior.java"
       ]
     },
     {
@@ -23,7 +23,7 @@
       "homepage": "https://wicket.apache.org",
       "licenseDeclared": "Apache-2.0",
       "hasFiles": [
-        "de/tudarmstadt/ukp/inception/support/kendo/wicket-jquery-focus-patch.js"
+        "org/eclipse/inception/support/kendo/wicket-jquery-focus-patch.js"
       ],
       "externalRefs": [
         {
@@ -41,7 +41,7 @@
       "homepage": "https://github.com/wicketstuff/core",
       "licenseDeclared": "Apache-2.0",
       "hasFiles": [
-        "de/tudarmstadt/ukp/inception/support/wicket/ContextMenu.html"
+        "org/eclipse/inception/support/wicket/ContextMenu.html"
       ],
       "externalRefs": [
         {
@@ -57,7 +57,7 @@
       "licenseDeclared": "Apache-2.0",
       "description": "Modified version of the Trie that was part of AnnoLab. AnnoLab is no longer available online.",
       "hasFiles": [
-        "de/tudarmstadt/ukp/inception/support/text/Trie.java"
+        "org/eclipse/inception/support/text/Trie.java"
       ]
     },
     {
@@ -69,7 +69,7 @@
       "homepage": "https://wicket.apache.org",
       "licenseDeclared": "Apache-2.0",
       "hasFiles": [
-        "de/tudarmstadt/ukp/inception/support/kendo/wicket-jquery-focus-patch.js"
+        "org/eclipse/inception/support/kendo/wicket-jquery-focus-patch.js"
       ],
       "externalRefs": [
         {

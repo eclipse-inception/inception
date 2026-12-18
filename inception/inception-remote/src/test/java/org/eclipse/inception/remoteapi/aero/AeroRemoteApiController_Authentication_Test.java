@@ -1,0 +1,187 @@
+/*
+ * Copyright (c) Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package org.eclipse.inception.remoteapi.aero;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.eclipse.inception.remoteapi.Controller_ImplBase.API_BASE;
+import static org.eclipse.inception.security.model.Role.ROLE_ADMIN;
+import static org.eclipse.inception.security.model.Role.ROLE_REMOTE;
+import static org.eclipse.inception.security.model.Role.ROLE_USER;
+import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+import static org.springframework.http.HttpStatus.FORBIDDEN;
+import static org.springframework.http.HttpStatus.OK;
+import static org.springframework.http.HttpStatus.UNAUTHORIZED;
+
+import java.nio.file.Path;
+
+import org.apache.commons.lang3.RandomStringUtils;
+import org.eclipse.inception.model.Project;
+import org.eclipse.inception.project.api.ProjectService;
+import org.eclipse.inception.search.config.SearchServiceAutoConfiguration;
+import org.eclipse.inception.security.UserDao;
+import org.eclipse.inception.security.model.User;
+import org.eclipse.inception.support.deployment.DeploymentModeServiceImpl;
+import org.eclipse.inception.support.spring.ApplicationContextProvider;
+import org.eclipse.inception.ui.core.dashboard.config.DashboardAutoConfiguration;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.MethodOrderer;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestMethodOrder;
+import org.junit.jupiter.api.io.TempDir;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.SpringBootConfiguration;
+import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+import org.springframework.boot.persistence.autoconfigure.EntityScan;
+import org.springframework.boot.resttestclient.TestRestTemplate;
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Bean;
+import org.springframework.security.authentication.AuthenticationEventPublisher;
+import org.springframework.security.authentication.DefaultAuthenticationEventPublisher;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+
+import com.giffing.wicket.spring.boot.starter.WicketAutoConfiguration;
+
+@ActiveProfiles(DeploymentModeServiceImpl.PROFILE_AUTH_MODE_DATABASE)
+@SpringBootTest( //
+        webEnvironment = RANDOM_PORT, //
+        properties = { //
+                "server.address=127.0.0.1", //
+                "spring.main.banner-mode=off", //
+                "remote-api.enabled=true" })
+@EnableAutoConfiguration( //
+        exclude = { //
+                DashboardAutoConfiguration.class, //
+                SearchServiceAutoConfiguration.class, //
+                WicketAutoConfiguration.class })
+@EntityScan({ //
+        "org.eclipse.inception" })
+@TestMethodOrder(MethodOrderer.MethodName.class)
+@AutoConfigureTestRestTemplate
+class AeroRemoteApiController_Authentication_Test
+{
+    static @TempDir Path tempFolder;
+
+    @DynamicPropertySource
+    static void registerDynamicProperties(DynamicPropertyRegistry registry)
+    {
+        registry.add("repository.path", () -> tempFolder.toAbsolutePath().toString());
+    }
+
+    private @Autowired UserDao userRepository;
+    private @Autowired ProjectService projectService;
+
+    private @Autowired TestRestTemplate template;
+
+    private static Project project;
+    private static String password;
+    private static User remoteApiAdminUser;
+    private static User remoteApiNormalUser;
+    private static User nonRemoteNormalUser;
+
+    @BeforeEach
+    void setup() throws Exception
+    {
+        setupOnce();
+    }
+
+    void setupOnce() throws Exception
+    {
+        if (project != null) {
+            return;
+        }
+
+        password = RandomStringUtils.random(16, true, true);
+
+        project = new Project("project1");
+        projectService.createProject(project);
+
+        remoteApiAdminUser = new User("admin", ROLE_ADMIN, ROLE_REMOTE);
+        remoteApiAdminUser.setPassword(password);
+        userRepository.create(remoteApiAdminUser);
+
+        remoteApiNormalUser = new User("user", ROLE_USER, ROLE_REMOTE);
+        remoteApiNormalUser.setPassword(password);
+        userRepository.create(remoteApiNormalUser);
+
+        nonRemoteNormalUser = new User("non-remote-user", ROLE_USER);
+        nonRemoteNormalUser.setPassword(password);
+        userRepository.create(nonRemoteNormalUser);
+    }
+
+    @Test
+    void thatRemoteApiAdminUserCanAuthenticate()
+    {
+        var response = template.withBasicAuth(remoteApiAdminUser.getUsername(), password)
+                .getForEntity(API_BASE + "/projects", String.class);
+
+        assertThat(response.getStatusCode()).isEqualTo(OK);
+        assertThat(response.getBody()).contains("\"project1\"");
+    }
+
+    @Test
+    void thatRemoteApiNormalUserCanAuthenticate()
+    {
+        var response = template.withBasicAuth(remoteApiNormalUser.getUsername(), password)
+                .getForEntity(API_BASE + "/projects", String.class);
+
+        assertThat(response.getStatusCode()).isEqualTo(OK);
+        assertThat(response.getBody()).as("Returns empty project list").contains("\"body\":[]");
+    }
+
+    @Test
+    void thatUserCannotAuthenticateWithoutRemoteApiRole()
+    {
+        var response = template.withBasicAuth(nonRemoteNormalUser.getUsername(), password)
+                .getForEntity(API_BASE + "/projects", String.class);
+
+        assertThat(response.getStatusCode()).isEqualTo(FORBIDDEN);
+        assertThat(response.getBody()).contains("\"Forbidden\"");
+    }
+
+    @Test
+    void thatNonExistingUserCannotAuthenticate()
+    {
+        var response = template.withBasicAuth("some-user", password)
+                .getForEntity(API_BASE + "/projects", String.class);
+
+        assertThat(response.getStatusCode()).isEqualTo(UNAUTHORIZED);
+        assertThat(response.getBody()).contains("\"Unauthorized\"");
+    }
+
+    @SpringBootConfiguration
+    public static class TestContext
+    {
+        @Bean
+        AuthenticationEventPublisher authenticationEventPublisher()
+        {
+            return new DefaultAuthenticationEventPublisher();
+        }
+
+        @Bean
+        public ApplicationContextProvider applicationContextProvider()
+        {
+            return new ApplicationContextProvider();
+        }
+    }
+}

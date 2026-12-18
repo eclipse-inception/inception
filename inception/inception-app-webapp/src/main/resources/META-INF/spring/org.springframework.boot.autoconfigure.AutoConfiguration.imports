@@ -1,3 +1,3 @@
-de.tudarmstadt.ukp.inception.app.config.LiquibaseLockCheckAutoConfiguration
-de.tudarmstadt.ukp.inception.app.config.InceptionSecurityWebUIBuiltInAutoConfiguration
-de.tudarmstadt.ukp.inception.app.config.InceptionSecurityWebUIPreAuthenticatedAutoConfiguration
+org.eclipse.inception.app.config.LiquibaseLockCheckAutoConfiguration
+org.eclipse.inception.app.config.InceptionSecurityWebUIBuiltInAutoConfiguration
+org.eclipse.inception.app.config.InceptionSecurityWebUIPreAuthenticatedAutoConfiguration

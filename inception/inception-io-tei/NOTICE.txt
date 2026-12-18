@@ -1,6 +1,6 @@
 == DKPro Core TeiReader/TeiWriter
 
-Classes in the package "de.tudarmstadt.ukp.inception.io.tei.dkprobackport" have been backported to INCEpTION from the
+Classes in the package "org.eclipse.inception.io.tei.dkprobackport" have been backported to INCEpTION from the
 yet unreleased DKPro Core 2.5.0. They should be removed and instead the upstream classes be used once DKPro Core 2.5.0
 has been released.
 

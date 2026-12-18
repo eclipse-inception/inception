@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.kb.config.KnowledgeBaseServiceAutoConfiguration
+org.eclipse.inception.kb.config.KnowledgeBaseServiceAutoConfiguration

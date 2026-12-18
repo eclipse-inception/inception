@@ -14,7 +14,7 @@ consists of the following classes and interfaces:
   Any Spring component implementing the `LayerBehavior` interface is
   loaded, and will be named in the logs when the web app is launched. The classpath scanning
   used to locate Spring beans is limited to specific Java packages, e.g. any packages starting
-  with `de.tudarmstadt.ukp.clarin.webanno`.
+  with `org.eclipse.inception`.
 
 A layer behavior may have any of the following responsibilities:
 

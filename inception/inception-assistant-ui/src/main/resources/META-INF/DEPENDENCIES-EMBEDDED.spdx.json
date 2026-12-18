@@ -11,7 +11,7 @@
       "licenseComments": "Font Awesome Free: icons under CC BY 4.0, fonts under SIL OFL 1.1, code under MIT. Only icons are used here. The modifications made for INCEpTION (Technische Universität Darmstadt) are also licensed under CC BY 4.0.",
       "description": "Icon derived from the Font Awesome Free robot icon (classic solid).",
       "hasFiles": [
-        "de/tudarmstadt/ukp/inception/assistant/sidebar/AssistantSidebarIcon.svg"
+        "org/eclipse/inception/assistant/sidebar/AssistantSidebarIcon.svg"
       ],
       "externalRefs": [
         {

@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.clarin.webanno.telemetry.config.TelemetryServiceAutoConfiguration
+org.eclipse.inception.telemetry.config.TelemetryServiceAutoConfiguration

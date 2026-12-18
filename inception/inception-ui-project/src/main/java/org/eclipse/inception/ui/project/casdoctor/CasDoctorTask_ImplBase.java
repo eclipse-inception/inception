@@ -1,0 +1,92 @@
+/*
+ * Copyright (c) Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package org.eclipse.inception.ui.project.casdoctor;
+
+import static org.eclipse.inception.api.casstorage.CasAccessMode.UNMANAGED_NON_INITIALIZING_ACCESS;
+import static org.eclipse.inception.model.AnnotationSet.INITIAL_SET;
+import static org.eclipse.inception.scheduling.TaskScope.PROJECT;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.apache.uima.UIMAException;
+import org.apache.uima.cas.CAS;
+import org.eclipse.inception.api.casstorage.CasStorageService;
+import org.eclipse.inception.api.export.DocumentImportExportService;
+import org.eclipse.inception.documents.api.DocumentStorageService;
+import org.eclipse.inception.model.SourceDocument;
+import org.eclipse.inception.scheduling.ProjectTask;
+import org.eclipse.inception.scheduling.Task;
+import org.eclipse.inception.support.logging.LogMessage;
+import org.springframework.beans.factory.annotation.Autowired;
+
+public abstract class CasDoctorTask_ImplBase
+    extends Task
+    implements ProjectTask
+{
+    private @Autowired CasStorageService casStorageService;
+    private @Autowired DocumentStorageService documentStorageService;
+    private @Autowired DocumentImportExportService importExportService;
+
+    private final List<LogMessageSet> messageSets = new ArrayList<>();
+
+    public CasDoctorTask_ImplBase(Builder<? extends Builder<?>> aBuilder)
+    {
+        super(aBuilder.withCancellable(true).withScope(PROJECT));
+    }
+
+    public List<LogMessageSet> getMessageSets()
+    {
+        return messageSets;
+    }
+
+    protected CAS createOrReadInitialCasWithoutSavingOrChecks(SourceDocument aDocument,
+            LogMessageSet aMessageSet)
+        throws IOException, UIMAException
+    {
+        if (casStorageService.existsCas(aDocument, INITIAL_SET)) {
+            return casStorageService.readCas(aDocument, INITIAL_SET,
+                    UNMANAGED_NON_INITIALIZING_ACCESS);
+        }
+
+        var cas = importExportService.importCasFromFileNoChecks(
+                documentStorageService.getSourceDocumentFile(aDocument), aDocument);
+        aMessageSet.add(
+                LogMessage.info(getClass(), "Created initial CAS for [%s]", aDocument.getName()));
+        return cas;
+    }
+
+    protected void noticeIfThereAreNoMessages(LogMessageSet aSet)
+    {
+        if (aSet.getMessages().isEmpty()) {
+            aSet.add(LogMessage.info(getClass(), "Nothing to report."));
+        }
+    }
+
+    protected static class Builder<T extends Builder<?>>
+        extends Task.Builder<T>
+    {
+        protected Builder()
+        {
+        }
+    }
+}

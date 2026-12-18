@@ -30,7 +30,7 @@ const argv = yargs(hideBin(process.argv)).argv
 
 const dev = Boolean(argv.live || argv.once)
 
-const packagePath = 'de/tudarmstadt/ukp/clarin/webanno/ui/annotation/ws/split'
+const packagePath = 'org/eclipse/inception/ui/annotation/ws/split'
 
 let outbase = `../../../target/js/${packagePath}`
 if (dev) {

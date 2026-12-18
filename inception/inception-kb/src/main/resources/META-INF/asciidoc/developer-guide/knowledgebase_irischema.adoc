@@ -86,7 +86,7 @@ NOTE: If the structure of the general IRI Schema is changed (e.g. a new attribut
 | `KnowledgeBaseProfile` and  `KnowledgeBaseMapping`
 | Read pre-configured knowledge base profiles from a yaml file.
   The actual IRI Schema is modeled in KnowledgeBaseMapping.java.
-  The yaml file is located at: `.../inception-kb/src/main/resources/de/tudarmstadt/ukp/inception/kb/knowledgebase-profiles.yaml`
+  The yaml file is located at: `.../inception-kb/src/main/resources/org/eclipse/inception/kb/yaml/knowledgebase-profiles.yaml`
 
 | `SchemaProfile`
 | Defines some specific IRI Schemas (e.g RDF, WIKIDATA, SKOS).

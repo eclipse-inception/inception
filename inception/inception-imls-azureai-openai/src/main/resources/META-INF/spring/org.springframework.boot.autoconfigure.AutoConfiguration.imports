@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.recommendation.imls.llm.azureaiopenai.config.AzureAiOpenAiRecommenderAutoConfiguration
+org.eclipse.inception.recommendation.imls.llm.azureaiopenai.config.AzureAiOpenAiRecommenderAutoConfiguration

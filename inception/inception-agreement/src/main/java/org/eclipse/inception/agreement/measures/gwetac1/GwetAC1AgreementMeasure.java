@@ -1,0 +1,91 @@
+/*
+ * Copyright (c) Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package org.eclipse.inception.agreement.measures.gwetac1;
+
+import static java.lang.Double.NaN;
+import static java.util.Arrays.asList;
+import static java.util.stream.Collectors.toCollection;
+import static org.eclipse.inception.agreement.CodingStudyUtils.makeCodingStudy;
+import static org.eclipse.inception.curation.casdiff.CasDiff.doDiff;
+
+import java.util.LinkedHashSet;
+import java.util.Map;
+
+import org.apache.uima.cas.CAS;
+import org.dkpro.statistics.agreement.InsufficientDataException;
+import org.dkpro.statistics.agreement.coding.GwetAC1Agreement;
+import org.eclipse.inception.agreement.measures.DefaultAgreementTraits;
+import org.eclipse.inception.agreement.results.coding.CodingAgreementMeasure_ImplBase;
+import org.eclipse.inception.agreement.results.coding.FullCodingAgreementResult;
+import org.eclipse.inception.curation.api.DiffAdapterRegistry;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.Tag;
+import org.eclipse.inception.schema.api.AnnotationSchemaService;
+
+public class GwetAC1AgreementMeasure
+    extends CodingAgreementMeasure_ImplBase<DefaultAgreementTraits>
+{
+    private final AnnotationSchemaService annotationService;
+    private final DiffAdapterRegistry diffAdapterRegistry;
+
+    public GwetAC1AgreementMeasure(AnnotationFeature aFeature, DefaultAgreementTraits aTraits,
+            AnnotationSchemaService aAnnotationService, DiffAdapterRegistry aDiffAdapterRegistry)
+    {
+        super(aFeature, aTraits);
+        annotationService = aAnnotationService;
+        diffAdapterRegistry = aDiffAdapterRegistry;
+    }
+
+    @Override
+    public FullCodingAgreementResult getAgreement(Map<String, CAS> aCasMap)
+    {
+        var feature = getFeature();
+
+        var adapters = diffAdapterRegistry.getDiffAdapters(asList(feature.getLayer()));
+
+        var diff = doDiff(adapters, aCasMap);
+
+        var tagset = annotationService.listTags(feature.getTagset()).stream() //
+                .map(Tag::getName) //
+                .collect(toCollection(LinkedHashSet::new));
+
+        var agreementResult = makeCodingStudy(diff, feature.getLayer().getName(), feature.getName(),
+                tagset, true, aCasMap);
+
+        if (agreementResult.isEmpty()) {
+            agreementResult.setAgreement(NaN);
+        }
+        else if (agreementResult.getObservedCategories().size() == 1) {
+            agreementResult.setAgreement(1.0d);
+        }
+        else {
+            try {
+                var measure = new GwetAC1Agreement(agreementResult.getStudy());
+                agreementResult.setAgreement(measure.calculateAgreement());
+            }
+            catch (InsufficientDataException e) {
+                agreementResult.setAgreement(NaN);
+            }
+        }
+
+        return agreementResult;
+    }
+}

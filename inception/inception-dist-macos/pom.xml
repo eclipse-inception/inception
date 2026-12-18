@@ -175,7 +175,7 @@
                     <argument>${project.build.directory}/jpackage-input</argument>
                     <argument>${project.build.directory}/jpackage-aarch64</argument>
                     <argument>inception-app-webapp-${project.version}.jar</argument>
-                    <argument>de.tudarmstadt.ukp.inception.INCEpTION</argument>
+                    <argument>org.eclipse.inception.INCEpTION</argument>
                     <argument>${parsedVersion.majorVersion}.${parsedVersion.minorVersion}</argument>
                     <argument>${project.build.directory}/icon.icns</argument>
                     <argument>${project.basedir}/src/main/resources/entitlements.plist</argument>
@@ -194,7 +194,7 @@
                   <goal>java</goal>
                 </goals>
                 <configuration>
-                  <mainClass>de.tudarmstadt.ukp.inception.build.legal.LegalDocumentationGenerator</mainClass>
+                  <mainClass>org.eclipse.inception.build.legal.LegalDocumentationGenerator</mainClass>
                   <includeProjectDependencies>false</includeProjectDependencies>
                   <includePluginDependencies>true</includePluginDependencies>
                   <arguments>
@@ -244,7 +244,7 @@
                     <argument>${project.build.directory}/jpackage-input</argument>
                     <argument>${project.build.directory}/jpackage-aarch64</argument>
                     <argument>inception-app-webapp-${project.version}.jar</argument>
-                    <argument>de.tudarmstadt.ukp.inception.INCEpTION</argument>
+                    <argument>org.eclipse.inception.INCEpTION</argument>
                     <argument>${parsedVersion.majorVersion}.${parsedVersion.minorVersion}</argument>
                     <argument>${project.build.directory}/icon.icns</argument>
                     <argument>${project.basedir}/src/main/resources/entitlements.plist</argument>
@@ -268,7 +268,7 @@
                     <argument>${project.build.directory}/jpackage-input</argument>
                     <argument>${project.build.directory}/jpackage-x86_64</argument>
                     <argument>inception-app-webapp-${project.version}.jar</argument>
-                    <argument>de.tudarmstadt.ukp.inception.INCEpTION</argument>
+                    <argument>org.eclipse.inception.INCEpTION</argument>
                     <argument>${parsedVersion.majorVersion}.${parsedVersion.minorVersion}</argument>
                     <argument>${project.build.directory}/icon.icns</argument>
                     <argument>${project.basedir}/src/main/resources/entitlements.plist</argument>
@@ -287,7 +287,7 @@
                   <goal>java</goal>
                 </goals>
                 <configuration>
-                  <mainClass>de.tudarmstadt.ukp.inception.build.legal.LegalDocumentationGenerator</mainClass>
+                  <mainClass>org.eclipse.inception.build.legal.LegalDocumentationGenerator</mainClass>
                   <includeProjectDependencies>false</includeProjectDependencies>
                   <includePluginDependencies>true</includePluginDependencies>
                   <arguments>
@@ -337,7 +337,7 @@
                     <argument>${project.build.directory}/jpackage-input</argument>
                     <argument>${project.build.directory}/jpackage-x86_64</argument>
                     <argument>inception-app-webapp-${project.version}.jar</argument>
-                    <argument>de.tudarmstadt.ukp.inception.INCEpTION</argument>
+                    <argument>org.eclipse.inception.INCEpTION</argument>
                     <argument>${parsedVersion.majorVersion}.${parsedVersion.minorVersion}</argument>
                     <argument>${project.build.directory}/icon.icns</argument>
                     <argument>${project.basedir}/src/main/resources/entitlements.plist</argument>

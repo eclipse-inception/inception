@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.externalsearch.pubmed.config.PubMedDocumentRepositoryAutoConfiguration
+org.eclipse.inception.externalsearch.pubmed.config.PubMedDocumentRepositoryAutoConfiguration

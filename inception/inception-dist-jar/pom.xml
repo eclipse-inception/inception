@@ -72,9 +72,9 @@
               <goal>repackage</goal>
             </goals>
             <configuration>
-              <layoutFactory implementation="de.tudarmstadt.ukp.inception.bootloader.ExtensibleClasspathEnabledWarLayoutFactory" />
+              <layoutFactory implementation="org.eclipse.inception.bootloader.ExtensibleClasspathEnabledWarLayoutFactory" />
               <!-- This module has no classes of its own to detect the main class from -->
-              <mainClass>de.tudarmstadt.ukp.inception.INCEpTION</mainClass>
+              <mainClass>org.eclipse.inception.INCEpTION</mainClass>
               <!--
                 We want the original file to be the WAR and the repackaged all-inclusive runnable
                 thing with the embedded Tomcat to be the JAR.
@@ -169,7 +169,7 @@
               <goal>java</goal>
             </goals>
             <configuration>
-              <mainClass>de.tudarmstadt.ukp.inception.build.legal.LegalDocumentationGenerator</mainClass>
+              <mainClass>org.eclipse.inception.build.legal.LegalDocumentationGenerator</mainClass>
               <includeProjectDependencies>false</includeProjectDependencies>
               <includePluginDependencies>true</includePluginDependencies>
               <arguments>
@@ -274,7 +274,7 @@
                   <goal>java</goal>
                 </goals>
                 <configuration>
-                  <mainClass>de.tudarmstadt.ukp.inception.build.legal.DashLicenseCheck</mainClass>
+                  <mainClass>org.eclipse.inception.build.legal.DashLicenseCheck</mainClass>
                   <includeProjectDependencies>false</includeProjectDependencies>
                   <includePluginDependencies>true</includePluginDependencies>
                   <arguments>

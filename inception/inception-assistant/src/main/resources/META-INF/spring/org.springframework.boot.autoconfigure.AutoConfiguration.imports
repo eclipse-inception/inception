@@ -1,2 +1,2 @@
-de.tudarmstadt.ukp.inception.assistant.config.AssistantAutoConfiguration
-de.tudarmstadt.ukp.inception.assistant.config.AssistantToolsAutoConfiguration
+org.eclipse.inception.assistant.config.AssistantAutoConfiguration
+org.eclipse.inception.assistant.config.AssistantToolsAutoConfiguration

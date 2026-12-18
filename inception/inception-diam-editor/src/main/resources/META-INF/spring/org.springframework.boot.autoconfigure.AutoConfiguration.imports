@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.diam.sidebar.config.AnnotationBrowserSidebarAutoConfiguration
+org.eclipse.inception.diam.sidebar.config.AnnotationBrowserSidebarAutoConfiguration

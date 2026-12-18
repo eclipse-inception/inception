@@ -8,11 +8,11 @@
 
   <Loggers>
 <!--     <Logger name="mtas" level="INFO"/> -->
-<!--     <Logger name="de.tudarmstadt.ukp.inception.search" level="TRACE"/> -->
-<!--     <Logger name="de.tudarmstadt.ukp.clarin.webanno.api.dao.DocumentServiceImpl" level="INFO"/> -->
-<!-- 		<logger name="de.tudarmstadt.ukp.clarin.webanno.api.dao.CasStorageServiceImpl" level="INFO"/> -->
-<!-- 		<Logger name="de.tudarmstadt.ukp.clarin.webanno.api.dao.casstorage.CasStorageSession" level="INFO"/> -->
-<!-- 		<Logger name="de.tudarmstadt.ukp.inception.scheduling.SchedulingServiceImpl" level="TRACE"/> -->
+<!--     <Logger name="org.eclipse.inception.search" level="TRACE"/> -->
+<!--     <Logger name="org.eclipse.inception.documents.DocumentServiceImpl" level="INFO"/> -->
+<!-- 		<logger name="org.eclipse.inception.annotation.storage.CasStorageServiceImpl" level="INFO"/> -->
+<!-- 		<Logger name="org.eclipse.inception.api.casstorage.session.CasStorageSession" level="INFO"/> -->
+<!-- 		<Logger name="org.eclipse.inception.scheduling.SchedulingServiceImpl" level="TRACE"/> -->
 <!-- 		<Logger name="org.springframework.transaction.support.TransactionSynchronizationUtils" level="DEBUG"/> -->
 
     <Root level="WARN">

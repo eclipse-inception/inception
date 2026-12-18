@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.clarin.webanno.conll.config.ConllFormatsAutoConfiguration
+org.eclipse.inception.conll.config.ConllFormatsAutoConfiguration

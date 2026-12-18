@@ -11,8 +11,8 @@
       "licenseComments": "Each document states CC BY 3.0 at its end. The Foodista terms of use (https://www.foodista.com/terms, effective January 23, 2026) offer the content under CC BY 4.0.",
       "description": "Abbreviated version of the blog post. The JSON file additionally contains example annotations.",
       "hasFiles": [
-        "de/tudarmstadt/ukp/inception/project/initializers/neannotation/data/foodista_blog_2019_08_13_northern-british-columbia_abbreviated.json",
-        "de/tudarmstadt/ukp/inception/project/initializers/neannotation/data/foodista_blog_2019_08_13_northern-british-columbia_abbreviated.txt"
+        "org/eclipse/inception/project/initializers/neannotation/data/foodista_blog_2019_08_13_northern-british-columbia_abbreviated.json",
+        "org/eclipse/inception/project/initializers/neannotation/data/foodista_blog_2019_08_13_northern-british-columbia_abbreviated.txt"
       ]
     },
     {
@@ -25,8 +25,8 @@
       "licenseComments": "Each document states CC BY 3.0 at its end. The Foodista terms of use (https://www.foodista.com/terms, effective January 23, 2026) offer the content under CC BY 4.0.",
       "description": "Abbreviated version of the blog post. The JSON file additionally contains example annotations.",
       "hasFiles": [
-        "de/tudarmstadt/ukp/inception/project/initializers/neannotation/data/foodista_blog_2019_10_22_lewiston-clarkstons-new-wine-district_abbreviated.json",
-        "de/tudarmstadt/ukp/inception/project/initializers/neannotation/data/foodista_blog_2019_10_22_lewiston-clarkstons-new-wine-district_abbreviated.txt"
+        "org/eclipse/inception/project/initializers/neannotation/data/foodista_blog_2019_10_22_lewiston-clarkstons-new-wine-district_abbreviated.json",
+        "org/eclipse/inception/project/initializers/neannotation/data/foodista_blog_2019_10_22_lewiston-clarkstons-new-wine-district_abbreviated.txt"
       ]
     },
     {
@@ -39,7 +39,7 @@
       "licenseComments": "Each document states CC BY 3.0 at its end. The Foodista terms of use (https://www.foodista.com/terms, effective January 23, 2026) offer the content under CC BY 4.0.",
       "description": "Blog post used as a sample document.",
       "hasFiles": [
-        "de/tudarmstadt/ukp/inception/project/initializers/neannotation/data/foodista_blog_2024_09_18_the-schoolhouse-district-of-downtown-woodinville-washington.txt"
+        "org/eclipse/inception/project/initializers/neannotation/data/foodista_blog_2024_09_18_the-schoolhouse-district-of-downtown-woodinville-washington.txt"
       ]
     }
   ]

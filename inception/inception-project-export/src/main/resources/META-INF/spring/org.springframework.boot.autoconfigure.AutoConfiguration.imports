@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.project.export.config.ProjectExportServiceAutoConfiguration
+org.eclipse.inception.project.export.config.ProjectExportServiceAutoConfiguration

@@ -30,7 +30,7 @@ const argv = yargs(hideBin(process.argv)).argv
 
 const dev = Boolean(argv.live || argv.once)
 
-const packagePath = 'de/tudarmstadt/ukp/inception/annotation/layer/document/sidebar'
+const packagePath = 'org/eclipse/inception/annotation/layer/document/sidebar'
 
 let outbase = `../../../target/js/${packagePath}`
 if (dev) {

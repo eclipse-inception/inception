@@ -1,1 +1,1 @@
-de.tudarmstadt.ukp.inception.testscenarios.config.InceptionTestScenariosAutoConfiguration
+org.eclipse.inception.testscenarios.config.InceptionTestScenariosAutoConfiguration

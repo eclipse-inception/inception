@@ -9,7 +9,7 @@
   <Loggers>
     <Logger name="org.deeplearning4j.optimize.listeners" level="INFO"/>
     <Logger name="de.tudarmstadt.ukp.dkpro.core.api.datasets.DatasetFactory" level="INFO"/>
-    <Logger name="de.tudarmstadt.ukp.inception.recommendation" level="TRACE"/>
+    <Logger name="org.eclipse.inception.recommendation" level="TRACE"/>
     <Root level="ERROR">
       <AppenderRef ref="ConsoleAppender" />
     </Root>

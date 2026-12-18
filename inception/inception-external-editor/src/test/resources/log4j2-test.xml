@@ -8,8 +8,8 @@
   </Appenders>
 
   <Loggers>
-<!--     <Logger name="de.tudarmstadt.ukp.clarin.webanno.support.WatchedResourceFile" level="TRACE"/> -->
-<!--     <Logger name="de.tudarmstadt.ukp.inception.externaleditor.policy.SafetyNetDocumentPolicyTest" level="TRACE"/> -->
+<!--     <Logger name="org.eclipse.inception.support.io.WatchedResourceFile" level="TRACE"/> -->
+<!--     <Logger name="org.eclipse.inception.externaleditor.policy.SafetyNetDocumentPolicyTest" level="TRACE"/> -->
     
     <Root level="WARN">
       <AppenderRef ref="ConsoleAppender" />
