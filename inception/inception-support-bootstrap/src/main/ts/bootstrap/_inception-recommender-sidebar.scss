@@ -1,0 +1,75 @@
+/*
+ * Copyright (c) Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+// Recommender cards in the recommender sidebar adapt to the width of the card, which follows
+// the width of the sidebar rather than the width of the window.
+.recommender-card {
+    container: recommender-card / inline-size;
+    // Below this width the card stops shrinking and the sidebar scrolls horizontally instead
+    min-width: 10rem;
+
+    .recommender-metrics {
+        display: flex;
+        flex-wrap: wrap;
+
+        > * {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+    }
+
+    .recommender-metric {
+        display: flex;
+        column-gap: 0.5rem;
+    }
+
+    .recommender-metric-value {
+        flex-grow: 1;
+        text-align: end;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .card-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.25rem;
+    }
+}
+
+// Narrow card: the two metric columns become one list, and "Accept best" takes its own row
+@container recommender-card (max-width: 13rem) {
+    .recommender-card {
+        .recommender-metrics > * {
+            flex-basis: 100%;
+            border-right: none !important;
+        }
+
+        .recommender-metrics > * + * {
+            padding-top: 0 !important;
+        }
+
+        .recommender-accept-best {
+            flex: 1 0 100%;
+        }
+    }
+}

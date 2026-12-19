@@ -224,6 +224,7 @@ public class SidebarTabbedPanel<T extends SidebarTab>
     @Override
     protected String getTabContainerCssClass()
     {
-        return "nav flex-column dashboard-sidebar collapsed dashboard-sidebar-light border border-start-0";
+        return "nav flex-column flex-static-item dashboard-sidebar collapsed dashboard-sidebar-light "
+                + "border border-start-0";
     }
 }

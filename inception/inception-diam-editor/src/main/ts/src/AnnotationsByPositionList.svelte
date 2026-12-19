@@ -107,10 +107,10 @@
                     <li class="list-group-item list-group-item-action p-0">
                         <!-- svelte-ignore a11y_click_events_have_key_events -->
                         <div
-                            class="flex-grow-1 my-1 mx-2 overflow-hidden"
+                            class="flex-grow-1 my-1 mx-2 d-flex align-items-start overflow-hidden"
                             onclick={() => scrollToSpan(firstSpan)}
                         >
-                            <div class="float-end labels">
+                            <div class="labels order-last flex-shrink-0">
                                 {#each spans as span (span.vid)}
                                     <span
                                         onmouseover={(ev) =>
@@ -149,10 +149,10 @@
                                 </div>
                                 <!-- svelte-ignore a11y_click_events_have_key_events -->
                                 <div
-                                    class="flex-grow-1 my-1 mx-2 overflow-hidden"
+                                    class="flex-grow-1 my-1 mx-2 d-flex align-items-start overflow-hidden"
                                     onclick={() => scrollToRelation(relation)}
                                 >
-                                    <div class="float-end labels">
+                                    <div class="labels order-last flex-shrink-0">
                                         <LabelBadge
                                             {data}
                                             annotation={relation}
@@ -179,6 +179,9 @@
             var(--bs-body-bg) 15px
         );
         padding-left: 20px;
+        // Overlap the end of the text by the width of the gradient, so the text fades out
+        // instead of being cut off at the buttons
+        margin-left: -20px;
         z-index: 10;
         position: relative;
     }

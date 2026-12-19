@@ -48,3 +48,15 @@ $card-action-button-padding: 1px 4px;
         background-color: $body-bg;
     }
 }
+
+// A card in a resizable area (e.g. a sidebar) hides the action labels by its own width,
+// not only by the window width
+.card-adaptive-actions {
+    container: card-adaptive-actions / inline-size;
+}
+
+@container card-adaptive-actions (max-width: 20rem) {
+    .card-header .actions .btn-action-label {
+        display: none !important;
+    }
+}
