@@ -58,17 +58,17 @@
         <ul class="list-group list-group-flush">
           <li wicket:id="layer" class="list-group-item p-0">
             <div class="bg-body sticky-top border-bottom">
-              <div class="bg-light-subtle px-2 py-1 showOnHoverTrigger">
+              <div class="d-flex align-items-center bg-light-subtle px-2 py-1 showOnHoverTrigger">
                 <span class="collapse-layer-btn d-inline-block">
                   <button wicket:id="collapseLayer" class="btn btn-link p-0 text-reset">
                     <i class="fas fa-caret-down d-inline-block"></i>
                   </button>
                 </span>
-                <span>
+                <span class="text-truncate">
                   <i class="fas fa-layer-group m-1 text-body-secondary"/>
                   <span wicket:id="layerName" class="fw-bold"/>
                 </span>
-                <small class="float-end">
+                <small class="ms-auto ps-1 flex-shrink-0 text-nowrap">
                   <span wicket:id="visibleLayerToggle" class="showOnHover border-0"/>
                 </small>
               </div>
@@ -77,8 +77,8 @@
               <li wicket:id="feature" class="list-group-item p-0 px-2">
                 <div class="bg-body sticky-top" style="top: 33px; z-index: 1000">
                   <div class="d-flex justify-content-between py-1 border-0 showOnHoverTrigger">
-                    <span wicket:id="featureName"/>
-                    <small>
+                    <span wicket:id="featureName" class="text-truncate"/>
+                    <small class="ps-1 flex-shrink-0 text-nowrap">
                       <span wicket:id="visibleFeatureToggle" class="showOnHover border-0"/>
                     </small>
                   </div>
@@ -86,8 +86,8 @@
                 <ul class="list-group list-group-flush ms-2">
                   <li wicket:id="tag" class="list-group-item border-0 p-0">
                     <div class="d-flex justify-content-between ps-2 py-1 p-0 border-0 showOnHoverTrigger">
-                      <small wicket:id="tagName"/>
-                      <small>
+                      <small wicket:id="tagName" class="text-truncate"/>
+                      <small class="ps-1 flex-shrink-0 text-nowrap">
                         <a wicket:id="focusTag" tabindex="1000" class="showOnHover text-reset text-decoration-none"><small style="margin: 1px;"><i class="fa-solid fa-arrows-to-eye"/></small></a>
                         <span wicket:id="visibleTagToggle" class="showOnHover border-0"/>
                       </small>

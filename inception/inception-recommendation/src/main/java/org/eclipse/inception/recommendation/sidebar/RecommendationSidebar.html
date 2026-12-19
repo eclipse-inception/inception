@@ -22,7 +22,7 @@
 <html xmlns:wicket="http://wicket.apache.org">
 <wicket:panel>
   <div class="flex-content flex-v-container flex-gutter flex-only-internal-gutter">
-    <div class="flex-content card">
+    <div class="flex-content card card-adaptive-actions">
       <div wicket:id="logDialog"></div>
       <div class="card-header">
         <wicket:message key="recommender"/>
@@ -30,11 +30,11 @@
         <div class="actions">
           <button wicket:id="showLog" class="btn btn-secondary" wicket:message="title:showLog">
             <i class="fas fa-clipboard-list"></i>
-            <span class="d-none d-xl-inline">&nbsp;<wicket:message key="showLog"/></span>
+            <span class="btn-action-label">&nbsp;<wicket:message key="showLog"/></span>
           </button> 
           <button wicket:id="retrain" class="btn btn-secondary" wicket:message="title:retrain">
             <i class="fas fa-redo"></i>
-            <span class="d-none d-xl-inline">&nbsp;<wicket:message key="retrain"/></span>
+            <span class="btn-action-label">&nbsp;<wicket:message key="retrain"/></span>
           </button> 
           <span class="dropdown" aria-haspopup="true" aria-expanded="false">
             <button class="btn btn-action btn-secondary dropdown-toggle flex-content" type="button" data-bs-toggle="dropdown">
@@ -84,15 +84,15 @@
       <div class="card-body flex-v-container">
         <span class="flex-content no-data-notice" wicket:id="noRecommendersLabel"></span>
         <div wicket:id="mainContainer" class="flex-content flex-v-container">
-          <div class="flex-grow-0 d-flex flex-row justify-content-between">
+          <div class="flex-grow-0 d-flex flex-row flex-wrap column-gap-2 justify-content-between">
             <div class="form-check form-switch">
               <input wicket:id="enabled" class="form-check-input" type="checkbox" role="switch">
               <label class="form-check-label" wicket:for="enabled">Update suggestions</label>
             </div>
-            <div wicket:id="progress"/>
+            <div wicket:id="progress" class="ms-auto"/>
           </div>
           <div class="scrolling flex-content">
-            <div wicket:id="recommenders" ></div>
+            <div wicket:id="recommenders" class="min-content-width"></div>
           </div>
         </div>
       </div>

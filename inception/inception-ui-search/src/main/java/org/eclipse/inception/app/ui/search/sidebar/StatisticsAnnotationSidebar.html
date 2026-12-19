@@ -45,12 +45,12 @@ tr td:nth-child(2), tr th:nth-child(2) {
     </div>
     <div wicket:id="mainContainer" class="flex-v-container flex-content">
       <form wicket:id="settings" class="flex-content flex-v-container">
-        <div class="card-body flex-grow-0 flex-v-container">
+        <div class="card-body flex-grow-0 flex-v-container form-adaptive">
           <div class="flex-h-container flex-v-container">
             <div class="row form-row">
               <div class="col-sm-4">
                 <label class="col-form-label text-nowrap">
-                  <span class="d-none d-xl-inline"><wicket:message key="granularity" /></span>
+                  <wicket:message key="granularity" />
                 </label>
               </div>
               <div class="col-sm-8">
@@ -60,9 +60,8 @@ tr td:nth-child(2), tr th:nth-child(2) {
             </div>
             <div class="row form-row">
               <div class="col-sm-4">
-                <label class="col-form-label text-nowrap"> <span class="d-none d-xl-inline">
-                    <wicket:message key="statistic" />
-                </span>
+                <label class="col-form-label text-nowrap">
+                  <wicket:message key="statistic" />
                 </label>
               </div>
               <div class="col-sm-8">
@@ -84,9 +83,7 @@ tr td:nth-child(2), tr th:nth-child(2) {
               <div class="col-sm-12">
                 <button wicket:id="calculate" type="submit" class="btn btn btn-primary"
                   wicket:message="title:calculate">
-                  <i class="fas fa-play"></i> <span class="d-none d-xl-inline">&nbsp; <wicket:message
-                      key="calculate" />
-                  </span>
+                  <i class="fas fa-play"></i>&nbsp;<wicket:message key="calculate" />
                 </button>
               </div>
             </div>
