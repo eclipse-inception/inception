@@ -59,6 +59,7 @@
     });
 </script>
 
+<div class="span-text">
 {#if text.length === 0}
     <span class="text-muted">(empty)</span>
 {:else if text.length > maxLength}
@@ -69,8 +70,20 @@
 {:else}
     <span style="overflow-wrap: normal;">{text}</span>{#if textAfter.length > 0}<span class="text-muted trailing-text">{textAfter}</span>{/if}
 {/if}
+</div>
 
 <style lang="scss">
+    // The text takes the space next to the labels and shows at most three lines
+    .span-text {
+        flex: 1 1 0;
+        min-width: 0;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        overflow: hidden;
+    }
+
     .trailing-text {
         font-weight: lighter;
         width: 0px;

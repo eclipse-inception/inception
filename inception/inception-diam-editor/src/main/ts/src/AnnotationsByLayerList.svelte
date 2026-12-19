@@ -233,8 +233,8 @@
                                         >
                                             <!-- svelte-ignore a11y_click_events_have_key_events -->
                                             <!-- svelte-ignore a11y_no_static_element_interactions -->
-                                            <div class="flex-grow-1 my-1 mx-2 position-relative overflow-hidden"  onclick={() => scrollToSpan(ann)}>
-                                                <div class="float-end labels">
+                                            <div class="flex-grow-1 my-1 mx-2 position-relative d-flex align-items-start overflow-hidden"  onclick={() => scrollToSpan(ann)}>
+                                                <div class="labels order-last flex-shrink-0">
                                                     <LabelBadge
                                                         {data}
                                                         annotation={ann}
@@ -266,10 +266,10 @@
                                                     <!-- svelte-ignore a11y_click_events_have_key_events -->
                                                     <!-- svelte-ignore a11y_no_static_element_interactions -->
                                                     <div
-                                                        class="flex-grow-1 my-1 mx-2 overflow-hidden"
+                                                        class="flex-grow-1 my-1 mx-2 d-flex align-items-start overflow-hidden"
                                                         onclick={() => scrollToSpan(target)}
                                                     >
-                                                        <div class="float-end labels">
+                                                        <div class="labels order-last flex-shrink-0">
                                                             <LabelBadge
                                                                 {data}
                                                                 annotation={relation}
@@ -341,6 +341,9 @@
     .labels {
         background: linear-gradient(to right, transparent 0px, var(--bs-body-bg) 15px);
         padding-left: 20px;
+        // Overlap the end of the text by the width of the gradient, so the text fades out
+        // instead of being cut off at the buttons
+        margin-left: -20px;
         z-index: 10;
         position: relative;
     }

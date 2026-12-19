@@ -23,7 +23,7 @@
 <wicket:panel>
   <div wicket:id="detailsDialog"/>
   <div wicket:id="recommenderContainer" class="flex-v-container flex-gutter flex-only-internal-gutter">
-    <div wicket:id="recommender" class="card">
+    <div wicket:id="recommender" class="card recommender-card">
       <div class="card-header small">
         <span wicket:id="state" class="badge float-end ms-2 p-1">
           <i wicket:id="icon" style="font-size: 120%;"/>
@@ -34,44 +34,44 @@
         <div wicket:id="noEvaluationMessage" class="small no-data-notice"/>
       </div>
       <div wicket:id="resultsContainer" class="card-body small p-0">
-        <div class="d-flex flex-row p-2 border-bottom">
+        <div class="d-flex flex-row flex-wrap column-gap-2 p-2 border-bottom">
           <span wicket:id="sampleUnit" title="Sample granularity"/>
-          <span class="flex-grow-1 text-end">
+          <span class="flex-grow-1 text-end text-nowrap">
             <span title="Sample count in training set"><i class="fas fa-brain text-muted pe-1"/><span wicket:id="trainingSampleCount"/></span>
             <span title="Sample count in evaluation set"><i class="fas fa-vial text-muted ps-2 pe-3"/><span wicket:id="testSampleCount"/></span>
           </span>
         </div>
-        <div class="flex-h-container">
-          <div class="d-flex flex-fill flex-column px-2 pt-2 border-end">
-            <div class="d-flex flex-row">
+        <div class="recommender-metrics">
+          <div class="d-flex flex-column px-2 pt-2 border-end">
+            <div class="recommender-metric">
               <label>F1</label>
-              <span wicket:id="f1Score" class="flex-grow-1 text-end"/>
+              <span wicket:id="f1Score" class="recommender-metric-value"/>
             </div>
-            <div class="d-flex flex-row">
+            <div class="recommender-metric">
               <label>Accuracy</label>
-              <span wicket:id="accuracy" class="flex-grow-1 text-end"/>
+              <span wicket:id="accuracy" class="recommender-metric-value"/>
             </div>
           </div>
-          <div class="d-flex flex-fill flex-column px-2 pt-2 ">
-            <div class="d-flex flex-row">
+          <div class="d-flex flex-column px-2 pt-2">
+            <div class="recommender-metric">
               <label>Precision</label>
-              <span wicket:id="precision" class="flex-grow-1 text-end"/>
+              <span wicket:id="precision" class="recommender-metric-value"/>
             </div>
-            <div class="d-flex flex-row">
+            <div class="recommender-metric">
               <label>Recall</label>
-              <span wicket:id="recall" class="flex-grow-1 text-end"/>
+              <span wicket:id="recall" class="recommender-metric-value"/>
             </div>
           </div>
         </div>
       </div>
-      <div class="card-footer actions text-end">
+      <div class="card-footer actions">
         <button wicket:id="exportModel" class="btn btn-sm btn-secondary">
           <i class="fas fa-download"/>
         </button>
         <button wicket:id="showDetails" class="btn btn-sm btn-secondary">
           <i class="fas fa-table"/>
         </button>
-        <button wicket:id="acceptBest" class="btn btn-sm btn-success text-nowrap">
+        <button wicket:id="acceptBest" class="btn btn-sm btn-success text-nowrap recommender-accept-best">
           <i class="fas fa-check"/> Accept best
         </button>
       </div>

@@ -246,6 +246,32 @@ span.form-control {
 .flex-static-item {
     flex: none !important;
 }
+/* Let a flex item shrink below its content width instead of squeezing its siblings */
+.flex-shrinkable-item {
+    min-width: 0;
+}
+/* Grow with content wider than a horizontally scrolling parent, so borders enclose it */
+.min-content-width {
+    min-width: min-content;
+}
+
+/* A form in a resizable area (e.g. a sidebar) stacks label and field when the form itself is
+   narrow; the grid columns alone only follow the window width */
+.form-adaptive {
+    container: form-adaptive / inline-size;
+}
+
+@container form-adaptive (max-width: 22rem) {
+    .form-adaptive .row > [class*='col-'] {
+        flex: 0 0 auto;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .form-adaptive .row .col-form-label {
+        padding-bottom: 0;
+    }
+}
 .flex-growing-item {
     flex: 1;
 }
