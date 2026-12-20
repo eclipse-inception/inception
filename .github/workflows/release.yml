@@ -419,6 +419,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      # release-notes.sh reads the type and labels of each issue in the changelog.
+      issues: read
 
     env:
       VERSION: ${{ inputs.version }}
