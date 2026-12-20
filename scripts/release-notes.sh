@@ -24,9 +24,13 @@
 #
 # The release workflow uses them for the draft it creates. Run it locally to
 # preview the notes, or to re-render them for a draft whose notes were lost.
-# The issue-type emojis past releases carry are not reproduced - GitHub's
-# generated changelog has no way to know them - so add those while editing the
-# draft if wanted.
+#
+# The changelog is post-processed to match past releases: the pull requests of
+# one issue are merged into a single entry listing all of their links, each
+# entry gets the emoji of its issue type, and the entries are sorted by type and
+# issue number. What the issues do not record is left to editing the draft: the
+# sections of a feature release, the experimental marker and entries whose type
+# does not fit how they should be presented.
 #
 # Needs the release tags locally (git fetch --tags) and a gh login, or GH_TOKEN.
 #
@@ -94,6 +98,123 @@ changelog() {
     || info "(changelog generation failed - fill this in manually)"
 }
 
+# The emoji an issue gets in the notes, from its type, or from its labels for
+# documentation. The emojis differ from those in the type names on purpose; they
+# are the ones past release notes use. Empty for an issue without a type, or one
+# that cannot be read.
+issue_emoji() {
+  local fields type labels
+  fields="$(gh api "repos/$REPO/issues/$1" \
+    --jq '[.type.name // "", ([.labels[].name] | join(","))] | @tsv' 2>/dev/null)" \
+    || { printf 'Could not read issue #%s - no emoji for it.\n' "$1" >&2; return 0; }
+  IFS=$'\t' read -r type labels <<<"$fields" || true
+  case ",$labels," in
+    *",📖 Documentation,"*) printf '📘\n'; return 0 ;;
+  esac
+  case "$type" in
+    *Enhancement) printf '⭐️\n' ;;
+    *Bug) printf '🦟\n' ;;
+    *Removal) printf '🪦\n' ;;
+    *Refactoring) printf '⚙️\n' ;;
+  esac
+}
+
+# Rewrites the "What's Changed" list of GitHub's generated changelog:
+#
+#   * #6174 - Upgrade dependencies by @a in .../pull/6175
+#   * #6174 - Upgrade dependencies by @a in .../pull/6196
+#
+# becomes
+#
+#   * ⚙️ #6174 - Upgrade dependencies by @a in .../pull/6175, .../pull/6196
+#
+# Both title styles are recognised, "#<n> - " and "Issue #<n>: ". Entries
+# without an issue number (such as from bots) keep their line and follow the
+# others. Everything outside the list is passed through unchanged.
+decorate_changelog() {
+  local changes="$1" emojis issue
+  emojis="$(mktemp)"
+  for issue in $(sed -nE 's/^\* (Issue )?#([0-9]+)(:| -) .*/\2/p' "$changes" | sort -un); do
+    printf '%s\t%s\n' "$issue" "$(issue_emoji "$issue")" >>"$emojis"
+  done
+
+  awk -F '\t' -v emojis="$emojis" '
+    BEGIN {
+      while ((getline line < emojis) > 0) {
+        split(line, f, "\t")
+        emoji[f[1]] = f[2]
+      }
+      rank["⭐️"] = 1; rank["📘"] = 2; rank["🦟"] = 3; rank["🪦"] = 4; rank["⚙️"] = 5
+    }
+
+    function flush(    i, j, t, n, e, prefix) {
+      # Insertion sort by type, then issue number; the lists are short.
+      for (i = 2; i <= count; i++) {
+        t = order[i]
+        for (j = i - 1; j >= 1 && key[order[j]] > key[t]; j--) order[j + 1] = order[j]
+        order[j + 1] = t
+      }
+      for (i = 1; i <= count; i++) {
+        n = order[i]
+        e = emoji[n]
+        prefix = (e == "") ? "" : e " "
+        print "* " prefix title[n] " by " authors[n] " in " urls[n]
+      }
+      for (i = 1; i <= others; i++) print other[i]
+      count = 0; others = 0
+      split("", order); split("", title); split("", authors); split("", urls)
+      split("", key); split("", other)
+    }
+
+    /^## / || /^\*\*Full Changelog\*\*/ {
+      if (inlist) flush()
+      inlist = ($0 == "## What'"'"'s Changed")
+      print
+      next
+    }
+
+    inlist && /^\* / {
+      # "* <title> by @<author> in <url>"
+      nf = split($0, w, " ")
+      if (nf >= 5 && w[nf - 1] == "in" && w[nf - 3] == "by" && w[nf - 2] ~ /^@/) {
+        url = w[nf]; author = w[nf - 2]
+        t = substr($0, 3, length($0) - 2 - length(" by " author " in " url))
+        if (t ~ /^(Issue #[0-9]+: |#[0-9]+ - )/) {
+          match(t, /#[0-9]+/)
+          n = substr(t, RSTART + 1, RLENGTH - 1) + 0
+          if (!(n in title)) {
+            order[++count] = n
+            title[n] = t
+            authors[n] = author
+            urls[n] = url
+            r = (emoji[n] in rank) ? rank[emoji[n]] : 6
+            key[n] = r * 10000000 + n
+          }
+          else {
+            urls[n] = urls[n] ", " url
+            if (index(", " authors[n] ", ", ", " author ", ") == 0)
+              authors[n] = authors[n] ", " author
+          }
+          next
+        }
+      }
+      other[++others] = $0
+      next
+    }
+
+    # A blank line inside the list is kept, but the entries collected so far
+    # are written out first so that the line stays after them.
+    inlist && /^$/ { flush(); print; next }
+
+    { print }
+
+    END { if (inlist) flush() }
+  ' "$changes"
+  local status=$?
+  rm -f "$emojis"
+  return $status
+}
+
 require_tool gh
 git -C "$PROJECT_ROOT" rev-parse -q --verify "refs/tags/$tag" >/dev/null 2>&1 \
   || die "Tag $tag does not exist locally (git fetch --tags)."
@@ -114,6 +235,16 @@ TEMPLATE="$SCRIPT_DIR/release-notes.md.template"
 changes_file="$(mktemp)"
 trap 'rm -f "$changes_file"' EXIT
 changelog >"$changes_file"
+
+# The notes are better undecorated than missing: if the post-processing fails,
+# the plain changelog stays.
+decorated_file="$(mktemp)"
+trap 'rm -f "$changes_file" "$decorated_file"' EXIT
+if decorate_changelog "$changes_file" >"$decorated_file"; then
+  cp "$decorated_file" "$changes_file"
+else
+  printf 'Could not decorate the changelog - using it as generated.\n' >&2
+fi
 
 awk -v kind="$(release_kind)" -v changes_file="$changes_file" \
     -v version="$version" -v prev="$prev_version" -v java="$java_ver" \
