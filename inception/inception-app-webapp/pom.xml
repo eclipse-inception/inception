@@ -834,6 +834,11 @@
       <artifactId>spring-boot-starter-oauth2-client</artifactId>
     </dependency>
     <dependency>
+      <!-- Turns the spring.security.saml2.relyingparty.* properties into the SAML login -->
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-security-saml2</artifactId>
+    </dependency>
+    <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-tomcat</artifactId>
     </dependency>
@@ -1289,6 +1294,7 @@
               <usedDependency>org.springframework.boot:spring-boot-starter-tomcat</usedDependency>
               <usedDependency>org.springframework.boot:spring-boot-starter-data-jpa</usedDependency>
               <usedDependency>org.springframework.boot:spring-boot-starter-oauth2-client</usedDependency>
+              <usedDependency>org.springframework.boot:spring-boot-security-saml2</usedDependency>
               <usedDependency>org.springframework.boot:spring-boot-properties-migrator</usedDependency>
               <usedDependency>org.springframework:spring-webmvc</usedDependency>
               <usedDependency>org.springframework:spring-expression</usedDependency>
