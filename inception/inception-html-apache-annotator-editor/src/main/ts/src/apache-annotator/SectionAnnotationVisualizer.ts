@@ -19,25 +19,20 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 import './SectionAnnotationVisualizer.scss';
-import {
-    AnnotatedText,
-    bgToFgColor,
-    type DiamAjax,
-    Span,
-    type VID,
-} from '@inception-project/inception-js-api';
+import { AnnotatedText, bgToFgColor, Span, type VID } from '@inception-project/inception-js-api';
+import { isSuggestion, nodeToElement, type SelectAnnotation } from './Utilities';
 
 export class SectionAnnotationVisualizer {
     private sectionSelector: string;
-    private ajax: DiamAjax;
+    private selectAnnotation: SelectAnnotation;
     private root: Element;
     private suspended = false;
     private lastFingerprint: string | undefined = undefined;
 
-    public constructor(root: Element, ajax: DiamAjax, sectionSelector: string) {
+    public constructor(root: Element, sectionSelector: string, selectAnnotation: SelectAnnotation) {
         this.root = root;
-        this.ajax = ajax;
         this.sectionSelector = sectionSelector;
+        this.selectAnnotation = selectAnnotation;
 
         if (this.sectionSelector) {
             const root = this.root.closest('.i7n-wrapper') || this.root;
@@ -405,19 +400,22 @@ export class SectionAnnotationVisualizer {
         }
         e.style.color = bgToFgColor(ann.color || '#000000');
         e.style.backgroundColor = `${ann.color}`;
-        e.addEventListener('click', (event) => this.selectAnnotation(event));
+        e.addEventListener('click', (event) => this.onClick(event));
         e.addEventListener('mouseenter', (event) => this.addAnnotationHighlight(event));
         e.addEventListener('mouseleave', (event) => this.removeAnnotationHighight(event));
         return e;
     }
 
-    private selectAnnotation(event: MouseEvent) {
+    private onClick(event: MouseEvent) {
         if (!(event.target instanceof Element)) return;
 
         const vid = event.target.getAttribute('data-iaa-id');
         if (!vid) return;
 
-        this.ajax.selectAnnotation(vid, { scrollTo: true });
+        // Only suggestions have a double-click action. The first click has already selected the annotation.
+        if (event.detail > 1 && !isSuggestion(vid)) return;
+
+        this.selectAnnotation(vid, { scrollTo: true });
     }
 
     private addAnnotationHighlight(event: MouseEvent) {
@@ -448,6 +446,11 @@ export class SectionAnnotationVisualizer {
             );
         }
     }
+}
+
+/** Whether the node is part of a panel that lists the annotations of a section. */
+export function isInSectionPanel(node: Node): boolean {
+    return !!nodeToElement(node)?.closest('.iaa-visible-annotations-panel');
 }
 
 export function getTop(root) {

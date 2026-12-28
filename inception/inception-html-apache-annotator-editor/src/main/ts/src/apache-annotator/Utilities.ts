@@ -21,7 +21,17 @@
 
 import { highlightText } from '@apache-annotator/dom';
 import type { VID } from '@inception-project/inception-js-api/src/model/VID';
-import { calculateStartOffset, offsetToRange } from '@inception-project/inception-js-api';
+import {
+    calculateStartOffset,
+    type DiamSelectAnnotationOptions,
+    offsetToRange,
+} from '@inception-project/inception-js-api';
+
+/**
+ * Handles a click on something that stands for an annotation. Wired to
+ * ApacheAnnotatorSelector.selectAnnotationOrAcceptSuggestion.
+ */
+export type SelectAnnotation = (vid: VID, options?: DiamSelectAnnotationOptions) => void;
 
 export interface SelectionLike {
     anchorNode: Node | null | undefined;
@@ -327,6 +337,14 @@ export function distinctHighlightStack(target: Node | null): HTMLElement[] {
         }
     }
     return stack;
+}
+
+/**
+ * @param vid an annotation ID.
+ * @returns whether the ID is that of a recommender's suggestion, which can be accepted or rejected.
+ */
+export function isSuggestion(vid: VID | null | undefined): boolean {
+    return vid?.toString().startsWith('rec:') ?? false;
 }
 
 /**

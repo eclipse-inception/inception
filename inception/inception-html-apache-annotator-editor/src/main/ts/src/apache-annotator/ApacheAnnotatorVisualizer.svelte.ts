@@ -67,6 +67,7 @@ import {
     removeClassFromAncestors,
     safeHighlightText,
     compileNsSelector,
+    type SelectAnnotation,
 } from './Utilities';
 
 export const NO_LABEL = '◌';
@@ -149,7 +150,8 @@ export class ApacheAnnotatorVisualizer {
         element: Element,
         ajax: DiamAjax,
         sectionSelector: string,
-        pickRelationTarget: PickRelationTarget
+        pickRelationTarget: PickRelationTarget,
+        selectAnnotation: SelectAnnotation
     ) {
         this.ajax = ajax;
         this.root = element;
@@ -179,11 +181,13 @@ export class ApacheAnnotatorVisualizer {
         );
         this.sectionAnnotationVisualizer = new SectionAnnotationVisualizer(
             this.root,
-            this.ajax,
-            this.sectionSelector
+            this.sectionSelector,
+            selectAnnotation
         );
-        this.relationVisualizer = new RelationVisualizer(this.root, this.ajax, (vid) =>
-            this.getHighlightsForAnnotation(vid)
+        this.relationVisualizer = new RelationVisualizer(
+            this.root,
+            (vid) => this.getHighlightsForAnnotation(vid),
+            selectAnnotation
         );
         this.relationDragController = new RelationDragController(
             this.root,

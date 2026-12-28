@@ -57,6 +57,8 @@ export class SectionAnnotationCreator {
 
     public resume() {
         this.suspended = false;
+        // The annotations may have been rendered in the meantime, which can move the sections
+        this.ensureVisibility();
     }
 
     public destroy() {

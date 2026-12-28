@@ -23,13 +23,12 @@ import {
     AnnotatedText,
     AnnotationOutEvent,
     AnnotationOverEvent,
-    type DiamAjax,
     Relation,
     type VID,
 } from '@inception-project/inception-js-api';
 import { ArrowMarkerPool } from './ArrowMarkerPool';
 import { SVG_NS, svgEl } from './SvgUtilities';
-import { fanAngle } from './Utilities';
+import { fanAngle, type SelectAnnotation } from './Utilities';
 
 /**
  * Renders relations for the Apache Annotator editor:
@@ -189,8 +188,8 @@ interface Arc {
 
 export class RelationVisualizer {
     private root: Element;
-    private ajax: DiamAjax;
     private resolveHighlights: HighlightResolver;
+    private selectAnnotation: SelectAnnotation;
 
     private overlay: SVGSVGElement;
     private defs: SVGDefsElement;
@@ -226,10 +225,14 @@ export class RelationVisualizer {
     /** The transient relation-creation rubber-band path, while a drag is in progress; else undefined. */
     private dragArc?: SVGPathElement;
 
-    public constructor(root: Element, ajax: DiamAjax, resolveHighlights: HighlightResolver) {
+    public constructor(
+        root: Element,
+        resolveHighlights: HighlightResolver,
+        selectAnnotation: SelectAnnotation
+    ) {
         this.root = root;
-        this.ajax = ajax;
         this.resolveHighlights = resolveHighlights;
+        this.selectAnnotation = selectAnnotation;
 
         this.overlay = document.createElementNS(SVG_NS, 'svg');
         this.overlay.classList.add('iaa-relation-overlay');
@@ -1051,14 +1054,15 @@ export class RelationVisualizer {
             target.dispatchEvent(new AnnotationOutEvent(relation, e));
         });
 
-        // A click selects the relation. blockEditorGestures keeps the mousedown/mouseup/click from
-        // reaching the editor root: in normal mode that would open the selector / try to create a
-        // span; in keyboard mode it would move the (contentEditable) caret. stopPropagation on the
-        // click additionally keeps it from the keyboard mode's caret-placement click handler.
+        // A click selects the relation, or accepts or rejects a suggested one. blockEditorGestures
+        // keeps the mousedown/mouseup/click from reaching the editor root: in normal mode that would
+        // open the selector / try to create a span; in keyboard mode it would move the
+        // (contentEditable) caret. stopPropagation on the click additionally keeps it from the
+        // keyboard mode's caret-placement click handler.
         this.blockEditorGestures(target);
         target.addEventListener('click', (e) => {
             e.stopPropagation();
-            this.ajax.selectAnnotation(relation.vid);
+            this.selectAnnotation(relation.vid);
         });
     }
 
@@ -1075,7 +1079,7 @@ export class RelationVisualizer {
         this.blockEditorGestures(hit);
         hit.addEventListener('click', (e) => {
             e.stopPropagation();
-            this.ajax.selectAnnotation(stub.far.vid, { scrollTo: true });
+            this.selectAnnotation(stub.far.vid, { scrollTo: true });
         });
         const title = svgEl('title');
         title.textContent = stub.far.label || String(stub.far.vid);
