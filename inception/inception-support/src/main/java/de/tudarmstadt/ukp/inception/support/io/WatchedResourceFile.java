@@ -65,7 +65,12 @@ public class WatchedResourceFile<T>
         }
     }
 
-    public Optional<T> get() throws IOException
+    /**
+     * Synchronized so that a request arriving while the resource is being loaded waits for it. The
+     * modification time is set only after loading succeeded, so that a failure is not mistaken for
+     * a loaded resource and the next request tries again.
+     */
+    public synchronized Optional<T> get() throws IOException
     {
         if (resourceLocation == null) {
             LOG.trace("No resource has been set.");
@@ -95,11 +100,10 @@ public class WatchedResourceFile<T>
                                 resourceLocation, mtime);
                     }
 
-                    resourceMTime = mtime;
-
                     try (var is = Files.newInputStream(resourcePath)) {
                         resource = loader.apply(is);
                     }
+                    resourceMTime = mtime;
                 }
                 else {
                     LOG.trace(
@@ -124,12 +128,12 @@ public class WatchedResourceFile<T>
         }
 
         if (resourceMTime == null) {
-            resourceMTime = Instant.now();
             LOG.trace("Static resource [{}] has not been loaded yet - loading resource...",
                     resourceLocation);
             try (var is = resourceLocation.openStream()) {
                 resource = loader.apply(is);
             }
+            resourceMTime = Instant.now();
         }
 
         return Optional.ofNullable(resource);
