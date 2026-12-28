@@ -27,7 +27,7 @@ jobs:
 
     steps:
     - name: Harden Runner
-      uses: step-security/harden-runner@v2.24.0
+      uses: step-security/harden-runner@v2.24.1
       with:
         # egress-policy: audit
         egress-policy: block
@@ -132,7 +132,7 @@ jobs:
     - name: Set up Maven
       uses: stCarolas/setup-maven@v5.1
       with:
-        maven-version: 3.10.2
+        maven-version: 3.10.3
 
     # The cache of setup-java (`cache: maven`) is keyed on the POM hashes without a fallback, so
     # every POM change started from an empty local repository and depended on every remote

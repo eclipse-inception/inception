@@ -19,4 +19,14 @@
 [[IgnoredVulns]]
 id = "GHSA-g3hv-75wg-m249"
 reason = "minimatch 10.2.6, dev-only: reached through eslint-plugin-import-x, whose locked copy this bugfix line keeps, and through @typescript-eslint/typescript-estree. typescript-estree 8.73.0 accepts the fix in ^11.0.1, but bun keeps 10.2.6 nested under it in some locks."
-ignoreUntil = 2026-12-09
+ignoreUntil = 2027-03-31
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+reason = "minimatch 10.2.6, dev-only: same copies as GHSA-g3hv-75wg-m249. The fix is only in the 11.x line."
+ignoreUntil = 2027-03-31
+
+[[IgnoredVulns]]
+id = "GHSA-wp8c-jm64-5g84"
+reason = "parse5 8.0.1, dev-only: reached through jsdom, which the tests use. The fix in 8.1.1 requires the next major version of the entities package."
+ignoreUntil = 2027-03-31

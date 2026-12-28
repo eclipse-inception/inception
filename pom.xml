@@ -78,12 +78,12 @@
     <product.name>INCEpTION</product.name>
 
     <build-ant-version>1.10.18</build-ant-version>
-    <build-groovy-version>5.1.3</build-groovy-version>
+    <build-groovy-version>5.1.5</build-groovy-version>
 
     <junit.version>6.1.3</junit.version>
     <mockito.version>5.24.0</mockito.version>
     <assertj.version>3.27.7</assertj.version>
-    <xmlunit.version>2.14.0</xmlunit.version>
+    <xmlunit.version>2.14.1</xmlunit.version>
     <testcontainers.version>2.0.5</testcontainers.version>
     <keycloak-admin-client.version>26.0.13</keycloak-admin-client.version>
     <testcontainers-keycloak.version>4.4.1</testcontainers-keycloak.version>
@@ -98,10 +98,10 @@
 
     <pdfbox.version>3.0.8</pdfbox.version>
 
-    <spring.version>7.0.10</spring.version>
-    <spring.boot.version>4.1.3</spring.boot.version>
-    <spring.data.version>4.1.3</spring.data.version>
-    <spring.security.version>7.1.2</spring.security.version>
+    <spring.version>7.0.12</spring.version>
+    <spring.boot.version>4.1.4</spring.boot.version>
+    <spring.data.version>4.1.4</spring.data.version>
+    <spring.security.version>7.1.4</spring.security.version>
     <springdoc.version>3.1.1</springdoc.version>
     <swagger.version>2.2.56</swagger.version>
     <jjwt.version>0.13.0</jjwt.version>
@@ -112,7 +112,7 @@
     <sentry.version>8.58.0</sentry.version>
 
     <tomcat.version>11.0.30</tomcat.version>
-    <jetty.version>12.1.15</jetty.version>
+    <jetty.version>12.1.16</jetty.version>
     <servlet-api.version>6.1.0</servlet-api.version>
     <!--
       Pinned in inception-dependencies to undo the provided scope that the imported wicket-parent
@@ -123,19 +123,23 @@
     <hamcrest.version>3.0</hamcrest.version>
 
     <mariadb.driver.version>3.5.11</mariadb.driver.version>
-    <mssql.driver.version>13.6.2.jre11</mssql.driver.version>
+    <mssql.driver.version>13.6.3.jre11</mssql.driver.version>
     <mysql.driver.version>26.7.0</mysql.driver.version>
-    <postgres.driver.version>42.7.14</postgres.driver.version>
+    <postgres.driver.version>42.7.15</postgres.driver.version>
     <hibernate.version>7.4.18.Final</hibernate.version>
     <hibernate.validator.version>9.1.6.Final</hibernate.validator.version>
     <liquibase.version>4.33.0</liquibase.version>
     <liquibase-slf4j.version>5.1.0</liquibase-slf4j.version>
 
-    <wicket.version>10.11.0</wicket.version>
-    <wicketstuff.version>10.11.0</wicketstuff.version>
-    <wicket-bootstrap.version>7.0.16</wicket-bootstrap.version>
-    <wicket-jquery-selectors.version>4.0.16</wicket-jquery-selectors.version>
-    <wicket-webjars.version>4.0.16</wicket-webjars.version>
+    <wicket.version>10.13.0</wicket.version>
+    <wicketstuff.version>10.13.0</wicketstuff.version>
+    <!--
+      10.11.0 is the last release of this module. Wicketstuff removed it in 10.12.0.
+    -->
+    <wicketstuff-htmlcompressor.version>10.11.0</wicketstuff-htmlcompressor.version>
+    <wicket-bootstrap.version>7.0.17</wicket-bootstrap.version>
+    <wicket-jquery-selectors.version>4.0.17</wicket-jquery-selectors.version>
+    <wicket-webjars.version>4.0.17</wicket-webjars.version>
     <wicket-spring-boot.version>5.0.0</wicket-spring-boot.version>
 
     <!--
@@ -215,7 +219,7 @@
       unrelated and merely happened to share the version number 1.2.0.
       -->
     <jaxen.version>2.0.6</jaxen.version>
-    <jaxb.version>4.0.9</jaxb.version>
+    <jaxb.version>4.0.10</jaxb.version>
     <!--
       jaxb-impl-version / jaxb-core-version must remain on the 2.3.x line: it is the last
       release providing the legacy javax.xml.bind implementation. Newer 4.x releases
@@ -225,18 +229,18 @@
     <jaxb-impl-version>2.3.9</jaxb-impl-version>
     <jaxb-core-version>2.3.0.1</jaxb-core-version>
     <jaxb-api-version>2.3.1</jaxb-api-version>
-    <jakarta.xml.bind-api-version>4.0.5</jakarta.xml.bind-api-version>
+    <jakarta.xml.bind-api-version>4.0.6</jakarta.xml.bind-api-version>
     <jakarta.data.version>1.0.2</jakarta.data.version>
     <javax.validation.version>2.0.1.Final</javax.validation.version>
     <wlfxb.version>1.4.3</wlfxb.version>
-    <snappy.version>1.1.10.12</snappy.version>
+    <snappy.version>1.1.10.13</snappy.version>
     <lz4-java.version>1.11.4</lz4-java.version>
     <guava.version>33.7.2-jre</guava.version>
     <jsonld-java.version>0.13.6</jsonld-java.version>
     <jna.version>5.19.1</jna.version>
     <jsoup.version>1.23.2</jsoup.version>
     <matomo-java-tracker-core-version>4.0.0</matomo-java-tracker-core-version>
-    <mime4j.version>0.8.15</mime4j.version>
+    <mime4j.version>0.8.16</mime4j.version>
     <hsqldb.version>2.7.4</hsqldb.version>
     <opensaml.version>5.2.3</opensaml.version>
     <oauth2-oidc-sdk.version>11.38.2</oauth2-oidc-sdk.version>
@@ -248,17 +252,17 @@
     <jtokkit.version>1.1.0</jtokkit.version>
     <rhino.version>1.7.15.1</rhino.version>
     <httpcore5.version>5.4.4</httpcore5.version>
-    <httpclient5.version>5.6.5</httpclient5.version>
+    <httpclient5.version>5.6.6</httpclient5.version>
     <omtd-share-annotations.version>3.0.2.7</omtd-share-annotations.version>
     <webstomp-client.version>1.2.6</webstomp-client.version>
 
-    <node.version>24.23.0</node.version>
+    <node.version>24.24.0</node.version>
     <apache-annotator.version>^0.2.0</apache-annotator.version>
     <bootstrap.version>~5.3.9</bootstrap.version>
     <cross-env.version>^10.1.0</cross-env.version>
     <color-convert.version>^3.1.3</color-convert.version>
     <dayjs.version>^1.11.23</dayjs.version>
-    <dompurify.version>~3.5.1</dompurify.version>
+    <dompurify.version>~3.5.2</dompurify.version>
     <esbuild.version>^0.28.2</esbuild.version>
     <esbuild-sass-plugin.version>^3.7.0</esbuild-sass-plugin.version>
     <esbuild-svelte.version>^0.9.5</esbuild-svelte.version>
@@ -270,7 +274,7 @@
     <eslint-plugin-promise.version>^7.3.0</eslint-plugin-promise.version>
     <eslint-plugin-svelte.version>^3.24.1</eslint-plugin-svelte.version>
     <events.version>^3.3.0</events.version>
-    <fast-json-patch.version>~3.1.3</fast-json-patch.version>
+    <fast-json-patch.version>~3.1.4</fast-json-patch.version>
     <font-awesome.version>7.3.0</font-awesome.version>
     <fs-extra.version>^11.4.1</fs-extra.version>
     <immutable.version>^5.1.9</immutable.version>
@@ -283,7 +287,7 @@
     <neostandard.version>^0.14.2</neostandard.version>
     <playwright.version>1.65.2</playwright.version>
     <popperjs.version>^2.11.8</popperjs.version>
-    <prettier.version>^3.10.2</prettier.version>
+    <prettier.version>~3.10.3</prettier.version>
     <prettier-plugin-svelte.version>^3.5.2</prettier-plugin-svelte.version>
     <recogitojs.version>^1.8.4</recogitojs.version>
     <recogito-connections.version>^0.1.11</recogito-connections.version>
@@ -294,7 +298,7 @@
     <svelte.version>^5.57.3</svelte.version>
     <svelte-preprocess.version>^6.0.6</svelte-preprocess.version>
     <sveltejs-vite-plugin-svelte.version>~7.3.3</sveltejs-vite-plugin-svelte.version>
-    <svgdotjs-svg-js.version>^3.2.8</svgdotjs-svg-js.version>
+    <svgdotjs-svg-js.version>~3.2.12</svgdotjs-svg-js.version>
     <svgdotjs-svg-filter-js.version>^3.0.10</svgdotjs-svg-filter-js.version>
     <temp-write.version>^6.0.1</temp-write.version>
     <testing-library-svelte.version>^5.4.2</testing-library-svelte.version>
@@ -308,7 +312,7 @@
     <undici.version>~7.30.1</undici.version>
     <uuid.version>^14.0.3</uuid.version>
     <urijs.version>^1.19.11</urijs.version>
-    <vite.version>~8.4.2</vite.version>
+    <vite.version>~8.4.6</vite.version>
     <vitest.version>^4.1.12</vitest.version>
     <yargs.version>^18.2.1</yargs.version>
   </properties>
@@ -349,7 +353,7 @@
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>versions-maven-plugin</artifactId>
-          <version>2.25.2</version>
+          <version>2.26.0</version>
           <configuration>
             <rulesUri>file:${maven.multiModuleProjectDirectory}/inception/inception-build/src/main/resources/inception/rules.xml</rulesUri>
             <!--
@@ -405,7 +409,7 @@
             <plugin>
               <groupId>com.diffplug.spotless</groupId>
               <artifactId>spotless-maven-plugin</artifactId>
-              <version>3.11.0</version>
+              <version>3.12.0</version>
               <inherited>true</inherited>
               <configuration>
                 <java>

@@ -29,7 +29,7 @@
     {
       "name": "Wicketstuff jQuery UI ContextMenu template",
       "description": "Modified copy of the ContextMenu.html template of Wicketstuff jQuery UI. The icon no longer has the ui-icon class, so that Font Awesome icons can be used.",
-      "versionInfo": "10.11.0",
+      "versionInfo": "10.13.0",
       "originator": "Organization: Wicketstuff",
       "homepage": "https://github.com/wicketstuff/core",
       "licenseDeclared": "Apache-2.0",
