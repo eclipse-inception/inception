@@ -15,7 +15,7 @@ FROM eclipse-temurin:25-jre-noble@sha256:e1f573688f5faf6da5726c0edc3a52bfd8b160f
 # ports.ubuntu.com, which serves arm64, and snapshot.ubuntu.com/ubuntu-ports answers 401. The
 # snapshot's /ubuntu tree carries arm64 as well (not documented, but verified 2026-12-21). If the
 # snapshot service is down (it has had outages of a few hours), retry the build later.
-ARG UBUNTU_SNAPSHOT=20261221T000000Z
+ARG UBUNTU_SNAPSHOT=20261228T000000Z
 
 LABEL maintainer="INCEpTION Team"
 
