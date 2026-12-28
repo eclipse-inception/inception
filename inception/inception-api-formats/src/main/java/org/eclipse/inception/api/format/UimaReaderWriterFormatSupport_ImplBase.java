@@ -25,18 +25,15 @@ import static org.apache.commons.io.FileUtils.copyFile;
 import static org.apache.commons.io.FilenameUtils.getBaseName;
 import static org.apache.commons.io.FilenameUtils.getExtension;
 import static org.apache.commons.lang3.StringUtils.rightPad;
-import static org.apache.uima.fit.factory.AnalysisEngineFactory.createEngine;
 import static org.apache.uima.fit.factory.CollectionReaderFactory.createReader;
 import static org.apache.uima.fit.factory.ConfigurationParameterFactory.addConfigurationParameters;
-import static org.apache.uima.fit.util.LifeCycleUtil.collectionProcessComplete;
-import static org.apache.uima.fit.util.LifeCycleUtil.destroy;
+import static org.apache.uima.fit.pipeline.SimplePipeline.runPipeline;
 
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import org.apache.uima.UIMAException;
-import org.apache.uima.analysis_engine.AnalysisEngine;
 import org.apache.uima.analysis_engine.AnalysisEngineDescription;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.collection.CollectionException;
@@ -125,18 +122,7 @@ public abstract class UimaReaderWriterFormatSupport_ImplBase
                 JCasFileWriter_ImplBase.PARAM_TARGET_LOCATION, aTargetFolder,
                 JCasFileWriter_ImplBase.PARAM_STRIP_EXTENSION, aStripExtension);
 
-        // Not using SimplePipeline.runPipeline here now because it internally works
-        // with an aggregate engine which is slow due to
-        // https://issues.apache.org/jira/browse/UIMA-6200
-        AnalysisEngine engine = null;
-        try {
-            engine = createEngine(writer);
-            engine.process(aCas);
-            collectionProcessComplete(engine);
-        }
-        finally {
-            destroy(engine);
-        }
+        runPipeline(aCas, writer);
 
         if (aTargetFolder.listFiles().length > 1) {
             throw new IOException("Writers are only allowed to produce exactly one output file. "

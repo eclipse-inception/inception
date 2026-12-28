@@ -24,13 +24,9 @@ import static org.eclipse.inception.bootstrap.BootstrapFileInputField.initConfig
 
 import java.util.List;
 
-import org.apache.wicket.markup.head.IHeaderResponse;
-import org.apache.wicket.markup.head.JavaScriptReferenceHeaderItem;
 import org.apache.wicket.markup.html.form.upload.FileUpload;
 import org.apache.wicket.model.IModel;
 
-import de.agilecoders.wicket.core.Bootstrap;
-import de.agilecoders.wicket.core.settings.IBootstrapSettings;
 import de.agilecoders.wicket.extensions.markup.html.bootstrap.form.fileinput.FileInputConfig;
 
 /**
@@ -60,15 +56,5 @@ public class BootstrapFileInput
     {
         super(aId);
         initConfig(getConfig());
-    }
-
-    @Override
-    public void renderHead(final IHeaderResponse response)
-    {
-        // Workaround https://github.com/l0rdn1kk0n/wicket-bootstrap/issues/957
-        IBootstrapSettings settings = Bootstrap.getSettings(getApplication());
-        response.render(
-                JavaScriptReferenceHeaderItem.forReference(settings.getJsResourceReference()));
-        super.renderHead(response);
     }
 }

@@ -1,1 +1,0 @@
-shortcut.remove("${keys}");

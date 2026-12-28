@@ -21,16 +21,13 @@
 package org.eclipse.inception.io.xmi;
 
 import static java.io.File.createTempFile;
-import static org.apache.uima.fit.factory.AnalysisEngineFactory.createEngine;
 import static org.apache.uima.fit.factory.ConfigurationParameterFactory.addConfigurationParameters;
-import static org.apache.uima.fit.util.LifeCycleUtil.collectionProcessComplete;
-import static org.apache.uima.fit.util.LifeCycleUtil.destroy;
+import static org.apache.uima.fit.pipeline.SimplePipeline.runPipeline;
 import static org.eclipse.inception.support.io.ZipUtils.zipFolder;
 
 import java.io.File;
 import java.io.IOException;
 
-import org.apache.uima.analysis_engine.AnalysisEngine;
 import org.apache.uima.analysis_engine.AnalysisEngineProcessException;
 import org.apache.uima.cas.CAS;
 import org.apache.uima.resource.ResourceInitializationException;
@@ -59,18 +56,7 @@ public abstract class XmiFormatSupport_ImplBase
                 JCasFileWriter_ImplBase.PARAM_TARGET_LOCATION, aTargetFolder,
                 JCasFileWriter_ImplBase.PARAM_STRIP_EXTENSION, aStripExtension);
 
-        // Not using SimplePipeline.runPipeline here now because it internally works
-        // with an aggregate engine which is slow due to
-        // https://issues.apache.org/jira/browse/UIMA-6200
-        AnalysisEngine engine = null;
-        try {
-            engine = createEngine(writer);
-            engine.process(aCas);
-            collectionProcessComplete(engine);
-        }
-        finally {
-            destroy(engine);
-        }
+        runPipeline(aCas, writer);
 
         // The DKPro XmiWriter produces not only the XMI file but also a typesystem.xml file.
         // So we ZIP up the target folder and return that ZIP file as the export result.

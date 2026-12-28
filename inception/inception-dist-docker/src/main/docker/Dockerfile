@@ -6,6 +6,17 @@
 
 FROM eclipse-temurin:25-jre-noble@sha256:e1f573688f5faf6da5726c0edc3a52bfd8b160f512532ba3aa5a37a79d5c9ffb
 
+# Ubuntu archive snapshot (https://snapshot.ubuntu.com) that the packages are upgraded and
+# installed from: the released archive frozen at this point in time, so that the same commit always
+# builds the same image, and the image gets the Ubuntu security fixes published after the base
+# image was built. Move it forward together with the base image digest.
+#
+# The sources are pointed at the snapshot explicitly: apt's --snapshot option does not cover
+# ports.ubuntu.com, which serves arm64, and snapshot.ubuntu.com/ubuntu-ports answers 401. The
+# snapshot's /ubuntu tree carries arm64 as well (not documented, but verified 2026-12-21). If the
+# snapshot service is down (it has had outages of a few hours), retry the build later.
+ARG UBUNTU_SNAPSHOT=20261221T000000Z
+
 LABEL maintainer="INCEpTION Team"
 
 # Define network ports
@@ -30,13 +41,16 @@ WORKDIR /opt/inception
 COPY @docker.jarfile@ inception-app-standalone.jar
 COPY launch.sh .
 
-# Update to latest package versions
+# Upgrade the packages of the base image and install ours from the archive snapshot
 # Make sure INCEpTION is running in en_US.UTF-8 locale
 # Set up user, group and home folder permissions
 # Set up application data folder
 RUN set -ex \
-    && DEBIAN_FRONTEND=noninteractive \
+    && export DEBIAN_FRONTEND=noninteractive \
+    && sed -i -E "s|^URIs: .*|URIs: https://snapshot.ubuntu.com/ubuntu/${UBUNTU_SNAPSHOT}/|" \
+      /etc/apt/sources.list.d/ubuntu.sources \
     && apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends locales curl jq \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* \

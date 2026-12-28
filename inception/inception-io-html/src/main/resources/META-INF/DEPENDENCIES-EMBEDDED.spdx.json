@@ -3,10 +3,10 @@
   "packages": [
     {
       "name": "jsoup",
-      "versionInfo": "1.23.2",
+      "versionInfo": "1.24.1",
       "originator": "Person: Jonathan Hedley",
       "homepage": "https://jsoup.org",
-      "downloadLocation": "https://github.com/jhy/jsoup/tree/jsoup-1.23.2",
+      "downloadLocation": "https://github.com/jhy/jsoup/tree/jsoup-1.24.1",
       "licenseDeclared": "MIT",
       "description": "Methods copied from jsoup because they are private there. The exact origin of each method is documented by a permalink in the source file.",
       "hasFiles": [
@@ -16,7 +16,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:maven/org.jsoup/jsoup@1.23.2"
+          "referenceLocator": "pkg:maven/org.jsoup/jsoup@1.24.1"
         }
       ]
     }

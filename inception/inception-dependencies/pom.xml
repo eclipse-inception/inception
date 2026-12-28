@@ -37,6 +37,16 @@
         <groupId>org.apache.tomcat.embed</groupId>
         <artifactId>tomcat-embed-core</artifactId>
         <version>${tomcat.version}</version>
+        <exclusions>
+          <!--
+            Tomcat's own build of the Jakarta Annotations API, with the same classes as
+            jakarta.annotation-api, which we use directly. Spring Boot excludes it the same way.
+          -->
+          <exclusion>
+            <groupId>org.apache.tomcat</groupId>
+            <artifactId>tomcat-annotations-api</artifactId>
+          </exclusion>
+        </exclusions>
       </dependency>
       <dependency>
         <groupId>org.apache.tomcat.embed</groupId>
@@ -215,6 +225,16 @@
         <groupId>javax.xml.bind</groupId>
         <artifactId>jaxb-api</artifactId>
         <version>${jaxb-api-version}</version>
+        <exclusions>
+          <!--
+            jaxb-impl brings com.sun.activation:jakarta.activation 1.2.2, which contains the same
+            javax.activation classes plus their implementation.
+          -->
+          <exclusion>
+            <groupId>javax.activation</groupId>
+            <artifactId>javax.activation-api</artifactId>
+          </exclusion>
+        </exclusions>
       </dependency>
       <dependency>
         <groupId>com.sun.xml.bind</groupId>
@@ -230,11 +250,6 @@
         <groupId>org.glassfish.jaxb</groupId>
         <artifactId>jaxb-runtime</artifactId>
         <version>${jaxb.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>javax.activation</groupId>
-        <artifactId>javax.activation-api</artifactId>
-        <version>${javax.activation-api-version}</version>
       </dependency>
       <dependency>
         <groupId>jaxen</groupId>
@@ -314,17 +329,6 @@
           <exclusion>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-classic</artifactId>
-          </exclusion>
-          <!--
-            mock-oauth2-server does not use kotlinx-serialization itself, but pulls it in
-            transitively. Merely having it on the test classpath makes Spring auto-register
-            KotlinSerializationJsonMessageConverter ahead of the Jackson converter, which then
-            fails for every plain Java message class (e.g. MTaskStateUpdate) sent over
-            WebSocket/STOMP.
-          -->
-          <exclusion>
-            <groupId>org.jetbrains.kotlinx</groupId>
-            <artifactId>kotlinx-serialization-json-jvm</artifactId>
           </exclusion>
           <!--
             The Netty BOM (imported through Spring Boot) manages netty-codec-native-quic with
@@ -445,7 +449,7 @@
         <version>${wicket-bootstrap.version}</version>
         <exclusions>
           <exclusion>
-            <groupId>org.webjars</groupId>
+            <groupId>org.webjars.npm</groupId>
             <artifactId>bootstrap</artifactId>
           </exclusion>
         </exclusions>
@@ -1166,12 +1170,17 @@
       <!-- Springdoc -->
       <dependency>
         <groupId>io.swagger.core.v3</groupId>
-        <artifactId>swagger-annotations-jakarta</artifactId>
+        <artifactId>swagger-annotations</artifactId>
         <version>${swagger.version}</version>
       </dependency>
       <dependency>
         <groupId>io.swagger.core.v3</groupId>
-        <artifactId>swagger-models-jakarta</artifactId>
+        <artifactId>swagger-models</artifactId>
+        <version>${swagger.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.swagger.core.v3</groupId>
+        <artifactId>swagger-core</artifactId>
         <version>${swagger.version}</version>
       </dependency>
       <dependency>
@@ -1268,16 +1277,6 @@
       </dependency>
       <dependency>
         <groupId>org.apache.lucene</groupId>
-        <artifactId>lucene-backwards-codeces</artifactId>
-        <version>${lucene.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.apache.lucene</groupId>
-        <artifactId>lucene-spatial</artifactId>
-        <version>${lucene.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.apache.lucene</groupId>
         <artifactId>lucene-spatial-extras</artifactId>
         <version>${lucene.version}</version>
       </dependency>
@@ -1342,6 +1341,21 @@
         <version>${lucene.version}</version>
       </dependency>
       <dependency>
+        <groupId>org.apache.lucene</groupId>
+        <artifactId>lucene-grouping</artifactId>
+        <version>${lucene.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.lucene</groupId>
+        <artifactId>lucene-facet</artifactId>
+        <version>${lucene.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.lucene</groupId>
+        <artifactId>lucene-spatial3d</artifactId>
+        <version>${lucene.version}</version>
+      </dependency>
+      <dependency>
         <groupId>org.apache.solr</groupId>
         <artifactId>solr-solrj</artifactId>
         <version>${solr.version}</version>
@@ -1349,6 +1363,16 @@
           <exclusion>
             <groupId>org.slf4j</groupId>
             <artifactId>jcl-over-slf4j</artifactId>
+          </exclusion>
+          <!--
+            solr-api still uses the Swagger 2 artifact swagger-annotations-jakarta. Since Swagger 3,
+            the same classes come in swagger-annotations, which springdoc brings in. Solr only
+            annotates its API classes with them and does not need them at runtime, so the old
+            artifact would only ship a second copy of the same classes.
+          -->
+          <exclusion>
+            <groupId>io.swagger.core.v3</groupId>
+            <artifactId>swagger-annotations-jakarta</artifactId>
           </exclusion>
         </exclusions>
       </dependency>
@@ -1863,10 +1887,6 @@
         <exclusions>
           <exclusion>
             <groupId>org.apache.lucene</groupId>
-            <artifactId>lucene-spatial</artifactId>
-          </exclusion>
-          <exclusion>
-            <groupId>org.apache.lucene</groupId>
             <artifactId>lucene-spatial-extras</artifactId>
           </exclusion>
           <exclusion>
@@ -1882,10 +1902,6 @@
         <exclusions>
           <exclusion>
             <groupId>org.apache.lucene</groupId>
-            <artifactId>lucene-spatial</artifactId>
-          </exclusion>
-          <exclusion>
-            <groupId>org.apache.lucene</groupId>
             <artifactId>lucene-spatial-extras</artifactId>
           </exclusion>
           <exclusion>
@@ -1899,10 +1915,6 @@
         <artifactId>opensearch-core</artifactId>
         <version>${opensearch.version}</version>
         <exclusions>
-          <exclusion>
-            <groupId>org.apache.lucene</groupId>
-            <artifactId>lucene-spatial</artifactId>
-          </exclusion>
           <exclusion>
             <groupId>org.apache.lucene</groupId>
             <artifactId>lucene-spatial-extras</artifactId>

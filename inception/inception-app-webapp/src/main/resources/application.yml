@@ -58,8 +58,11 @@ spring:
     analytics-enabled: false
 
 server:
-  # Use the forward-header handling of the embedded Tomcat - usually works best
-  forward-headers-strategy: NATIVE
+  request:
+    header:
+      forwarded:
+        # Use the forward-header handling of the embedded web server - usually works best
+        strategy: web-server
   servlet:
     session:
       cookie:

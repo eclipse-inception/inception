@@ -76,8 +76,9 @@ public class VirtuosoRepositoryTest
 
     private static final int VIRTUOSO_PORT = 8890;
 
-    // Pinned: 7.2.17 and the "latest" image (7.2.18-dev at the time of writing) reject SPARQL
-    // updates that end with a semicolon, which RDF4J always appends, so no test data can be loaded
+    // Pinned to 7.2.16 - do not upgrade until the issue below is fixed in a release. 7.2.17 and
+    // the "latest" image (7.2.18-dev at the time of writing) reject SPARQL updates that end with a
+    // semicolon, which RDF4J always appends, so no test data can be loaded
     // (https://github.com/openlink/virtuoso-opensource/issues/1486)
     @Container
     private static final GenericContainer<?> VIRTUOSO = new GenericContainer<>(

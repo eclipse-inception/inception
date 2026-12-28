@@ -50,7 +50,6 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.eclipse.inception.agreement.PairwiseAgreementResult;
 import org.eclipse.inception.agreement.measures.DefaultAgreementTraits;
 import org.eclipse.inception.agreement.results.coding.event.PairwiseAgreementScoreClickedEvent;
-import org.eclipse.inception.bootstrap.PopoverBehavior;
 import org.eclipse.inception.documents.api.DocumentService;
 import org.eclipse.inception.project.api.ProjectService;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
@@ -61,6 +60,7 @@ import org.eclipse.inception.support.wicket.DescriptionTooltipBehavior;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import de.agilecoders.wicket.core.markup.html.bootstrap.components.PopoverBehavior;
 import de.agilecoders.wicket.core.markup.html.bootstrap.components.PopoverConfig;
 import de.agilecoders.wicket.core.markup.html.bootstrap.components.TooltipConfig.Placement;
 

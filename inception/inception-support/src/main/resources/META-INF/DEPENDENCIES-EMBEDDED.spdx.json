@@ -15,28 +15,9 @@
       ]
     },
     {
-      "name": "wicket-jquery-focus-patch.js",
-      "description": "The file wicket-jquery-focus-patch.js is a stripped-down version of Apache Wicket's wicket-ajax-jquery.js which is licensed under the Apache License 2.0.",
-      "versionInfo": "7.8.0",
-      "supplier": "Organization: INCEpTION Team",
-      "originator": "Organization: Apache Software Foundation",
-      "homepage": "https://wicket.apache.org",
-      "licenseDeclared": "Apache-2.0",
-      "hasFiles": [
-        "org/eclipse/inception/support/kendo/wicket-jquery-focus-patch.js"
-      ],
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:maven/org.apache.wicket/wicket-core@7.8.0"
-        }
-      ]
-    },
-    {
       "name": "Wicketstuff jQuery UI ContextMenu template",
       "description": "Modified copy of the ContextMenu.html template of Wicketstuff jQuery UI. The icon no longer has the ui-icon class, so that Font Awesome icons can be used.",
-      "versionInfo": "10.13.0",
+      "versionInfo": "11.1.0",
       "originator": "Organization: Wicketstuff",
       "homepage": "https://github.com/wicketstuff/core",
       "licenseDeclared": "Apache-2.0",
@@ -47,7 +28,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:maven/org.wicketstuff/wicketstuff-jquery-ui@10.13.0"
+          "referenceLocator": "pkg:maven/org.wicketstuff/wicketstuff-jquery-ui@11.1.0"
         }
       ]
     },
@@ -63,7 +44,7 @@
     {
       "name": "wicket-jquery-focus-patch.js",
       "description": "The file wicket-jquery-focus-patch.js is a stripped-down version of Apache Wicket's wicket-ajax-jquery.js which is licensed under the Apache License 2.0.",
-      "versionInfo": "10.12.0",
+      "versionInfo": "11.1.0",
       "supplier": "Organization: INCEpTION Team",
       "originator": "Organization: Apache Software Foundation",
       "homepage": "https://wicket.apache.org",
@@ -75,7 +56,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:maven/org.apache.wicket/wicket-core@10.12.0"
+          "referenceLocator": "pkg:maven/org.apache.wicket/wicket-core@11.1.0"
         }
       ]
     }

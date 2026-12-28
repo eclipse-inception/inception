@@ -114,8 +114,8 @@ public class FeatureStructureBuilder<T extends FeatureStructure>
                 // as the varargs definition, but we may want to set a value of type Annotation
                 // and from Annotation to FeatureStructure is a long way through the inheritance
                 // hierarchy.
-                // Note: this bug exists at least up to commons-lang3 3.11 - it might be fixed
-                // in later versions.
+                // Note: commons-lang3 3.22.0 still fails on arrays (e.g. Annotation[]) - only a
+                // single value works without this workaround.
                 MethodUtils.invokeStaticMethod(FSUtil.class, "setFeature",
                         new Object[] { aFS, aName, aValue }, new Class[] { FeatureStructure.class,
                                 String.class, FeatureStructure[].class });
@@ -124,8 +124,8 @@ public class FeatureStructureBuilder<T extends FeatureStructure>
 
             // Workaround for https://issues.apache.org/jira/browse/LANG-1596
             // Note: we probable need to add this workaround for more types...
-            // Note: this bug exists at least up to commons-lang3 3.11 - it might be fixed
-            // in later versions.
+            // Note: commons-lang3 3.22.0 still fails on Boolean[] and boolean[] - only a single
+            // Boolean works without this workaround.
             if (aValue instanceof Boolean) {
                 FSUtil.setFeature(aFS, aName, (boolean) aValue);
                 return;

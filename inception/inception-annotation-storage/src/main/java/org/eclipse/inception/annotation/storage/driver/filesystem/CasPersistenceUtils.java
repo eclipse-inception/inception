@@ -236,10 +236,11 @@ public final class CasPersistenceUtils
             var serializer = (CASCompleteSerializer) ois.readObject();
             deserializeCASComplete(serializer, (CASImpl) aCas);
 
-            // Workaround for UIMA adding back deleted DocumentAnnotations
-            // https://issues.apache.org/jira/browse/UIMA-6199
-            // If there is a DocumentMetaData annotation, then we can drop any of the default UIMA
-            // DocumentAnnotation instances (excluding the DocumentMetaData of course)
+            // UIMA before 3.2.0 added deleted DocumentAnnotations back to the indexes on load
+            // (https://issues.apache.org/jira/browse/UIMA-6199). UIMA no longer does, but CASes
+            // saved by older versions after such a load still contain them, so keep removing
+            // them. If there is a DocumentMetaData annotation, then we can drop any of the default
+            // UIMA DocumentAnnotation instances (excluding the DocumentMetaData of course)
             if (!aCas.select(DocumentMetaData.class.getName()).isEmpty()) {
                 aCas.select(CAS.TYPE_NAME_DOCUMENT_ANNOTATION).filter(
                         fs -> !DocumentMetaData.class.getName().equals(fs.getType().getName()))
