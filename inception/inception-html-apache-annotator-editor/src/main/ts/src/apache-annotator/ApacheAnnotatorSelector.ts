@@ -15,15 +15,32 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import type { DiamAjax, VID } from '@inception-project/inception-js-api';
-import { getInlineLabelClientRect, highlights, isPointInRect, rangeClientRect } from './Utilities';
+import type {
+    DiamAjax,
+    DiamSelectAnnotationOptions,
+    VID,
+} from '@inception-project/inception-js-api';
+import {
+    getInlineLabelClientRect,
+    highlights,
+    isPointInRect,
+    isSuggestion,
+    rangeClientRect,
+} from './Utilities';
 import { NO_LABEL } from './ApacheAnnotatorVisualizer.svelte';
 import { createPopper, type Instance } from '@popperjs/core';
 
 /**
+ * How long to wait for a second click on a suggestion before accepting it.
+ */
+const DOUBLE_CLICK_DELAY_MS = 300;
+
+/**
  * How the overlapping-annotation popup behaves:
  * - `mouse`: opened by clicking a stack of annotations. Each entry can be selected
- *   (click the label) or deleted (click the ❌), so both affordances are shown.
+ *   (click the label) or deleted (click the ❌), so both affordances are shown. For
+ *   suggestions, this means accepting and rejecting. Double-clicking the label of a
+ *   suggestion rejects it as well.
  * - `keyboard-select`: opened via the keyboard to pick an annotation to select. Only
  *   selection is offered (no ❌); activating an entry selects it.
  * - `keyboard-delete`: opened via the keyboard to pick an annotation to delete.
@@ -53,6 +70,14 @@ export class ApacheAnnotatorSelector {
     // chosen target vid. Cleared (without being called) when the popup is dismissed,
     // which the controller treats as a cancel.
     private pendingTargetPick: ((vid: VID) => void) | undefined;
+
+    // The suggestion that was clicked and will be accepted unless a second click follows
+    private pendingAccept:
+        { vid: VID; options?: DiamSelectAnnotationOptions; timer: number } | undefined;
+
+    // The suggestion that was just rejected by a double-click. It stays rendered until the server
+    // has responded, so further clicks of the same sequence can still hit it.
+    private justRejected: { vid: VID; until: number } | undefined;
 
     public constructor(element: Element, ajax: DiamAjax) {
         this.ajax = ajax;
@@ -102,8 +127,9 @@ export class ApacheAnnotatorSelector {
         if (hls.length === 1) {
             const vid = hls[0].getAttribute('data-iaa-id');
             if (!vid) return false;
+            this.settlePendingAccept(vid);
             if (mode === 'keyboard-delete') {
-                this.ajax.deleteAnnotation(vid);
+                this.deleteOrReject(vid);
                 focusFallback?.focus();
             } else {
                 this.ajax.selectAnnotation(vid);
@@ -203,11 +229,105 @@ export class ApacheAnnotatorSelector {
             // inline label
             const vid = hls[0].getAttribute('data-iaa-id');
             if (!vid) return;
-            this.ajax.selectAnnotation(vid);
+            this.selectAnnotationOrAcceptSuggestion(vid);
             return;
         }
 
         this.createPopup(mouseEvent.clientX, mouseEvent.clientY, hls, false, 'mouse');
+    }
+
+    /**
+     * Annotations are selected right away. A suggestion is accepted once no second click on it has
+     * followed. If this is the second click, the suggestion is rejected instead. Any clicks that follow
+     * right after that are ignored.
+     */
+    public selectAnnotationOrAcceptSuggestion(
+        vid: VID,
+        options?: DiamSelectAnnotationOptions
+    ): void {
+        if (this.pendingAccept?.vid === vid) {
+            this.cancelPendingAccept();
+            this.ignoreFurtherClicks(vid);
+            this.rejectSuggestion(vid);
+            return;
+        }
+
+        if (this.justRejected?.vid === vid && performance.now() < this.justRejected.until) {
+            this.ignoreFurtherClicks(vid);
+            return;
+        }
+
+        // The user has moved on, so there will be no second click on the previous suggestion
+        this.acceptPendingSuggestion();
+
+        if (isSuggestion(vid)) {
+            this.scheduleAcceptSuggestion(vid, options);
+        } else {
+            this.selectAnnotation(vid, options);
+        }
+    }
+
+    private scheduleAcceptSuggestion(vid: VID, options?: DiamSelectAnnotationOptions): void {
+        const timer = window.setTimeout(
+            () => this.acceptPendingSuggestion(),
+            DOUBLE_CLICK_DELAY_MS
+        );
+        this.pendingAccept = { vid, options, timer };
+    }
+
+    private ignoreFurtherClicks(vid: VID): void {
+        this.justRejected = { vid, until: performance.now() + DOUBLE_CLICK_DELAY_MS };
+    }
+
+    private selectAnnotation(vid: VID, options?: DiamSelectAnnotationOptions): void {
+        this.destroyPopup();
+        this.ajax.selectAnnotation(vid, options);
+    }
+
+    private rejectSuggestion(vid: VID): void {
+        this.destroyPopup();
+        this.ajax.triggerExtensionAction(vid);
+    }
+
+    /**
+     * Accept a clicked suggestion without waiting any longer for a second click. To be called before
+     * any other action, so that the server gets the requests in the order of the user's actions.
+     */
+    public acceptPendingSuggestion(): void {
+        const pending = this.pendingAccept;
+        if (!pending) return;
+
+        this.cancelPendingAccept();
+        // The server takes selecting a suggestion as accepting it
+        this.selectAnnotation(pending.vid, pending.options);
+    }
+
+    /**
+     * To be called before acting on the given annotation: the action replaces a pending accept of the
+     * same suggestion, while a pending accept of another one is not held back any longer.
+     */
+    private settlePendingAccept(vid: VID): void {
+        if (this.pendingAccept?.vid === vid) {
+            this.cancelPendingAccept();
+        } else {
+            this.acceptPendingSuggestion();
+        }
+    }
+
+    private cancelPendingAccept(): void {
+        window.clearTimeout(this.pendingAccept?.timer);
+        this.pendingAccept = undefined;
+    }
+
+    /**
+     * Suggestions cannot be deleted, the server ignores that. They are rejected instead.
+     */
+    private deleteOrReject(vid: VID): void {
+        if (isSuggestion(vid)) {
+            this.rejectSuggestion(vid);
+        } else {
+            this.ajax.deleteAnnotation(vid);
+        }
     }
 
     private createPopup(
@@ -217,6 +337,9 @@ export class ApacheAnnotatorSelector {
         focusForKeyboard: boolean,
         mode: PopupMode = 'mouse'
     ) {
+        // Accepting closes the popup, so do not leave it to the timer
+        this.acceptPendingSuggestion();
+
         this.popupMode = mode;
 
         this.popupAnchor = document.createElement('div');
@@ -369,8 +492,12 @@ export class ApacheAnnotatorSelector {
     private onSelectAnnotation(event: Event, id: VID) {
         console.log(`Selecting annotation ${id}`);
         event.stopPropagation();
-        this.destroyPopup();
-        this.ajax.selectAnnotation(id);
+        if (event instanceof MouseEvent) {
+            // Leaves the popup open for a second click on a suggestion
+            this.selectAnnotationOrAcceptSuggestion(id);
+            return;
+        }
+        this.selectAnnotation(id);
     }
 
     private onDeleteAnnotation(event: Event, id: VID) {
@@ -380,12 +507,14 @@ export class ApacheAnnotatorSelector {
         // return focus to the document so the user can keep annotating without the
         // mouse. For mouse-driven deletes (no fallback) this is a no-op.
         const fallback = this.focusFallback;
+        this.settlePendingAccept(id);
         this.destroyPopup();
-        this.ajax.deleteAnnotation(id);
+        this.deleteOrReject(id);
         fallback?.focus();
     }
 
     destroy(): void {
+        this.cancelPendingAccept();
         this.destroyPopup();
     }
 }

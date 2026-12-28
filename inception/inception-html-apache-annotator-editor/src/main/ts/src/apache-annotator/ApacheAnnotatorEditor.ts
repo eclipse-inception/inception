@@ -44,12 +44,14 @@ import {
     highlights,
     distinctHighlightStack,
     isPointOnInlineLabel,
+    isSuggestion,
     compileNsSelector,
     closestWithMatcher,
     type SelectionLike,
     expandSelectionOverProtectedElements,
 } from './Utilities';
 import { KeyboardEditorMode } from './KeyboardEditorMode';
+import { isInSectionPanel } from './SectionAnnotationVisualizer';
 
 export class ApacheAnnotatorEditor implements AnnotationEditor {
     private ajax: DiamAjax;
@@ -69,6 +71,8 @@ export class ApacheAnnotatorEditor implements AnnotationEditor {
     private viewportSyncId?: string;
     private protectedElements: Set<string>;
     private protectedElementsMatcher?: (el: Element) => boolean;
+    // Whether the mouse button was last pressed in a section panel, which handles clicks itself
+    private pressedInSectionPanel = false;
     private activeResizeCleanup: (() => void) | undefined = undefined;
     private documentStructure: DocumentStructureStrategy;
     private documentContainer: HTMLElement | undefined = undefined;
@@ -155,14 +159,15 @@ export class ApacheAnnotatorEditor implements AnnotationEditor {
                 this.root.ownerDocument.body.appendChild(this.horizSplitPane);
 
                 // The selector is created first so the visualizer's relation-drag controller can
-                // defer multi-hit target disambiguation to it.
+                // defer multi-hit target disambiguation to it. It also handles clicks on relations.
                 this.selector = new ApacheAnnotatorSelector(this.root, this.ajax);
                 this.vis = new ApacheAnnotatorVisualizer(
                     this.root,
                     this.ajax,
                     this.sectionSelector,
                     (clientX, clientY, targets, onPick) =>
-                        this.selector.pickRelationTarget(clientX, clientY, targets, onPick)
+                        this.selector.pickRelationTarget(clientX, clientY, targets, onPick),
+                    (vid, options) => this.selector.selectAnnotationOrAcceptSuggestion(vid, options)
                 );
                 this.vis.protectedElementSelector = [...protectedElements].join(',');
 
@@ -199,6 +204,10 @@ export class ApacheAnnotatorEditor implements AnnotationEditor {
                     },
                 });
 
+                this.root.ownerDocument.addEventListener('mousedown', this.trackPress, {
+                    capture: true,
+                });
+                this.root.addEventListener('mousedown', (e) => this.onMouseDown(e));
                 this.root.addEventListener('mouseup', (e) => this.onMouseUp(e));
 
                 this.root.addEventListener('contextmenu', (e) => this.onRightClick(e));
@@ -438,7 +447,38 @@ export class ApacheAnnotatorEditor implements AnnotationEditor {
         }
     }
 
+    /**
+     * Listens on the document because a text selection can start in the page margin, which may be
+     * outside the root.
+     */
+    private trackPress = (event: Event): void => {
+        this.pressedInSectionPanel = event.target instanceof Node && isInSectionPanel(event.target);
+    };
+
+    /**
+     * The browser selects a word on the second press of a double-click, and {@link onMouseUp} turns
+     * a selection into an annotation. On suggestions, a double-click means rejecting, so keep the
+     * word from being selected there. The labels in the section panels are not part of the document
+     * text, so they must not be selected at all.
+     */
+    private onMouseDown(event: Event): void {
+        if (!(event instanceof MouseEvent) || !(event.target instanceof Node)) return;
+
+        if (this.pressedInSectionPanel) {
+            event.preventDefault();
+            return;
+        }
+
+        if (event.detail < 2) return;
+
+        if (highlights(event.target).some((hl) => isSuggestion(hl.getAttribute('data-iaa-id')))) {
+            event.preventDefault();
+        }
+    }
+
     onMouseUp(event: Event): void {
+        if (this.pressedInSectionPanel) return;
+
         const sel = window.getSelection();
         if (!sel) return;
 
@@ -470,6 +510,7 @@ export class ApacheAnnotatorEditor implements AnnotationEditor {
             calculateStartOffset(this.root, safeSel.focusNode) + safeSel.focusOffset;
         const begin = Math.min(anchorOffset, focusOffset);
         const end = Math.max(anchorOffset, focusOffset);
+        this.selector.acceptPendingSuggestion();
         this.ajax.createSpanAnnotation([[begin, end]], '');
     }
 
@@ -493,7 +534,10 @@ export class ApacheAnnotatorEditor implements AnnotationEditor {
             stack.length === 1 ? stack[0] : stack.find((hl) => isPointOnInlineLabel(point, hl));
         if (direct) {
             const vid = direct.getAttribute('data-iaa-id');
-            if (vid) this.ajax.openContextMenu(vid, event);
+            if (vid) {
+                this.selector.acceptPendingSuggestion();
+                this.ajax.openContextMenu(vid, event);
+            }
             return;
         }
 
@@ -551,6 +595,10 @@ export class ApacheAnnotatorEditor implements AnnotationEditor {
 
     destroy(): void {
         this.disconnectViewportSync();
+
+        this.root.ownerDocument.removeEventListener('mousedown', this.trackPress, {
+            capture: true,
+        });
 
         // Clean up any active resize operation
         if (this.activeResizeCleanup) {

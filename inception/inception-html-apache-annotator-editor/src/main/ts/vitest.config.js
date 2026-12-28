@@ -28,6 +28,17 @@ const BROWSER_TESTS = 'src/**/*.browser.test.ts';
 
 export default defineConfig((env) =>
   mergeConfig(viteConfig(env), {
+    resolve: {
+      // Stylesheets import from packages as `~package/...`, which the sass plugin of the bundle
+      // resolves but Vite does not
+      alias: [{ find: /^~/, replacement: '' }],
+    },
+    css: {
+      // Bootstrap still uses deprecated Sass features
+      preprocessorOptions: {
+        scss: { quietDeps: true, silenceDeprecations: ['import'] },
+      },
+    },
     test: {
       projects: [
         {
