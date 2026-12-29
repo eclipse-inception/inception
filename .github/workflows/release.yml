@@ -56,7 +56,7 @@ jobs:
 
     steps:
     - name: Harden Runner
-      uses: step-security/harden-runner@v2.24.0
+      uses: step-security/harden-runner@v2.24.1
       with:
         egress-policy: audit
 
@@ -114,7 +114,7 @@ jobs:
 
     steps:
     - name: Harden Runner
-      uses: step-security/harden-runner@v2.24.0
+      uses: step-security/harden-runner@v2.24.1
       with:
         egress-policy: audit
 
@@ -251,7 +251,7 @@ jobs:
 
     steps:
     - name: Harden Runner
-      uses: step-security/harden-runner@v2.24.0
+      uses: step-security/harden-runner@v2.24.1
       with:
         egress-policy: audit
 
@@ -313,7 +313,7 @@ jobs:
 
     steps:
     - name: Harden Runner
-      uses: step-security/harden-runner@v2.24.0
+      uses: step-security/harden-runner@v2.24.1
       with:
         egress-policy: audit
 
@@ -369,7 +369,7 @@ jobs:
 
     steps:
     - name: Harden Runner
-      uses: step-security/harden-runner@v2.24.0
+      uses: step-security/harden-runner@v2.24.1
       with:
         egress-policy: audit
 
@@ -429,7 +429,7 @@ jobs:
 
     steps:
     - name: Harden Runner
-      uses: step-security/harden-runner@v2.24.0
+      uses: step-security/harden-runner@v2.24.1
       with:
         egress-policy: audit
 

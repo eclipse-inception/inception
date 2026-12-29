@@ -90,6 +90,25 @@ The split-pane curation mode now always opens the current split-pane curation pa
 If the setting is still present in your `settings.properties` file, it is ignored and can be removed.
 Bookmarks pointing to the legacy page (URLs containing `/curate-split-legacy`) no longer work.
 
+== INCEpTION 42.7
+
+=== Lost statements in local knowledge bases
+
+Due to a bug in the RDF4J library, {product-name} 41.0 to 42.6 could lose or duplicate statements in local knowledge bases.
+This happened when a local knowledge base was changed after {product-name} had been restarted, e.g. by editing it or by importing another file.
+Remote knowledge bases are not affected, and neither are local knowledge bases that were not changed after a restart.
+
+This release fixes the bug. If you have used one of the affected versions with local knowledge bases:
+
+* *Before the upgrade*, stop {product-name} and back up its home folder and its database.
+  When a local knowledge base is opened for the first time after the upgrade, its incorrect internal files are discarded and rebuilt automatically.
+  No manual action is required for this.
+  For very large knowledge bases, this can make the first access take noticeably longer.
+* *After the upgrade*, check the local knowledge bases that were changed while using an affected version.
+  Statements that are already lost are not restored by the upgrade.
+  If statements are missing, import the knowledge base again from its original files or restore it from a backup made before the statements were lost.
+* *Do not go back* to one of the affected versions after the upgrade, because this causes the problem again.
+
 == INCEpTION 42.0
 
 === Legacy remote API disabled by default

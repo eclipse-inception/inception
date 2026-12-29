@@ -45,4 +45,4 @@ runs:
   - name: Set up Maven
     uses: stCarolas/setup-maven@v5.1
     with:
-      maven-version: 3.10.2
+      maven-version: 3.10.3

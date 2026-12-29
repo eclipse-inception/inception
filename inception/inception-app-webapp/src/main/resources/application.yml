@@ -90,3 +90,7 @@ springdoc:
   swagger-ui:
     enabled: ${remote-api.enabled:${webanno.remote-api.enable:false}}
     tagsSorter: alpha
+  # The cached API description can contain the host name from another client's request
+  # (GHSA-x95v-pjqx-w86x). This is fixed in SpringDoc 3.3.1, which requires Spring Boot 4.2.
+  cache:
+    disabled: true
