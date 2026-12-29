@@ -22,6 +22,8 @@ package org.eclipse.inception.kb;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.nio.file.Files.getLastModifiedTime;
+import static java.nio.file.Files.newInputStream;
+import static java.nio.file.Files.newOutputStream;
 import static java.nio.file.Files.readAllBytes;
 import static java.nio.file.Files.setLastModifiedTime;
 import static java.nio.file.Files.write;
@@ -40,6 +42,7 @@ import java.nio.file.attribute.FileTime;
 import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
+import java.util.Properties;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
@@ -228,22 +231,35 @@ public class KnowledgeBaseServiceImplImportExportIntegrationTest
     @Test
     public void restart_WithUnchangedAllocationFiles_ShouldNotRebuildThem() throws Exception
     {
-        var subjects = subjects("before", 500);
         sut.registerKnowledgeBase(kb, sut.getNativeConfig());
-        importLabels(subjects);
+        importLabels(subjects("before", 500));
 
         sut.destroy();
-        var longAgo = FileTime.from(Instant.parse("2020-01-01T00:00:00Z"));
-        var files = listAllocationFiles();
-        for (var file : files) {
-            setLastModifiedTime(file, longAgo);
+
+        assertThatRestartDoesNotRebuildAllocationFiles();
+    }
+
+    @Test
+    public void restart_WithMetadataFileOfOtherVersion_ShouldNotRebuildAllocationFiles()
+        throws Exception
+    {
+        sut.registerKnowledgeBase(kb, sut.getNativeConfig());
+        importLabels(subjects("before", 500));
+
+        sut.destroy();
+        var metadataFile = repositoryDir().resolve("inception-meta.properties");
+        var metadata = new Properties();
+        try (var is = newInputStream(metadataFile)) {
+            metadata.load(is);
         }
-        sut = createKnowledgeBaseService();
-        assertThat(listSubjects()).hasSameSizeAs(subjects);
-        sut.destroy();
+        assertThat(metadata).containsKey("written-by");
+        metadata.setProperty("written-by", "99.0");
+        metadata.setProperty("some-future-key", "some value");
+        try (var os = newOutputStream(metadataFile)) {
+            metadata.store(os, null);
+        }
 
-        assertThat(files).isNotEmpty() //
-                .allSatisfy(file -> assertThat(getLastModifiedTime(file)).isEqualTo(longAgo));
+        assertThatRestartDoesNotRebuildAllocationFiles();
     }
 
     @Test
@@ -319,6 +335,22 @@ public class KnowledgeBaseServiceImplImportExportIntegrationTest
                         Stream.concat(aExisting.stream(), added.stream()).toList());
     }
 
+    private void assertThatRestartDoesNotRebuildAllocationFiles() throws Exception
+    {
+        var longAgo = FileTime.from(Instant.parse("2020-01-01T00:00:00Z"));
+        var files = listAllocationFiles();
+        for (var file : files) {
+            setLastModifiedTime(file, longAgo);
+        }
+
+        sut = createKnowledgeBaseService();
+        assertThat(listSubjects()).isNotEmpty();
+        sut.destroy();
+
+        assertThat(files).isNotEmpty() //
+                .allSatisfy(file -> assertThat(getLastModifiedTime(file)).isEqualTo(longAgo));
+    }
+
     private List<String> subjects(String aPrefix, int aCount)
     {
         return IntStream.range(0, aCount) //
@@ -336,10 +368,14 @@ public class KnowledgeBaseServiceImplImportExportIntegrationTest
         }
     }
 
+    private Path repositoryDir()
+    {
+        return temporaryFolder.toPath().resolve("kb/repositories/" + kb.getRepositoryId());
+    }
+
     private List<Path> listAllocationFiles() throws IOException
     {
-        var dir = temporaryFolder.toPath().resolve("kb/repositories/" + kb.getRepositoryId());
-        try (var files = Files.list(dir)) {
+        try (var files = Files.list(repositoryDir())) {
             return files.filter(f -> f.getFileName().toString().endsWith(".alloc")).toList();
         }
     }
