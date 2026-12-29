@@ -377,7 +377,7 @@
       <dependency>
         <groupId>org.wicketstuff</groupId>
         <artifactId>wicketstuff-htmlcompressor</artifactId>
-        <version>${wicketstuff.version}</version>
+        <version>${wicketstuff-htmlcompressor.version}</version>
       </dependency>
       <dependency>
         <groupId>org.wicketstuff</groupId>
@@ -437,7 +437,7 @@
         <version>${wicket-bootstrap.version}</version>
         <exclusions>
           <exclusion>
-            <groupId>org.webjars</groupId>
+            <groupId>org.webjars.npm</groupId>
             <artifactId>bootstrap</artifactId>
           </exclusion>
         </exclusions>

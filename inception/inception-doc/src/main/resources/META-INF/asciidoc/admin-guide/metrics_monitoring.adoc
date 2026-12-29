@@ -80,9 +80,9 @@ names to https://prometheus.io/docs/practices/naming/[Prometheus Naming conventi
 [source,yaml]
 ----
 ssl: false
-whitelistObjectNames: ["de.tudarmstadt.ukp.inception.recommendation.metrics:*", 
-"de.tudarmstadt.ukp.clarin.webanno.api.dao.metrics:*", "de.tudarmstadt.ukp.clarin.webanno.security.metrics:*"]
-blacklistObjectNames: ["de.tudarmstadt.ukp.clarin.webanno.brat.metrics:*"]
+includeObjectNames: ["de.tudarmstadt.ukp.inception.recommendation.metrics:*", 
+"de.tudarmstadt.ukp.inception.documents.metrics:*", "de.tudarmstadt.ukp.clarin.webanno.security.metrics:*"]
+excludeObjectNames: ["de.tudarmstadt.ukp.clarin.webanno.brat.metrics:*"]
 lowercaseOutputName: true
 lowercaseOutputLabelNames: true
 rules:
@@ -93,7 +93,7 @@ rules:
     type: GAUGE
     attrNameSnakeCase: true
   
-  - pattern: 'de.tudarmstadt.ukp.clarin.webanno.([\.\w]+).metrics<name=(\w+), type=(\w+)><>(\w+): (\d+)'
+  - pattern: 'de.tudarmstadt.ukp.inception.(documents).metrics<name=(\w+), type=(\w+)><>(\w+): (\d+)'
     name: webanno_$4
     value: $5
     help: "Inception metric $4"
@@ -108,7 +108,7 @@ Make sure to use a port, 9404 in this case, that is not open to the public
 
 [source,sh]
 ----
-$ java -javaagent:./jmx_prometheus_javaagent-0.13.0.jar=9404:config.yaml -jar inception.jar
+$ java -javaagent:./jmx_prometheus_javaagent-1.7.0.jar=9404:config.yaml -jar inception.jar
 ----
 
 The JMX exporter will also automatically expose JVM metrics in the `java.lang` namespace 
