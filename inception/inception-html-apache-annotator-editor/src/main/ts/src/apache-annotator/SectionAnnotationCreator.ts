@@ -29,7 +29,8 @@ export class SectionAnnotationCreator {
     private ajax: DiamAjax;
     private root: Element;
 
-    private observer!: IntersectionObserver;
+    /** Only set if the document format defines section elements */
+    private observer: IntersectionObserver | undefined;
     private observerDebounceTimeout: number | undefined;
     private suspended = false;
 
@@ -59,7 +60,7 @@ export class SectionAnnotationCreator {
     }
 
     public destroy() {
-        this.observer.disconnect();
+        this.observer?.disconnect();
         this.root.querySelectorAll('.iaa-section-control').forEach((e) => e.remove());
         this.hidePreviewFrame();
     }
@@ -91,8 +92,9 @@ export class SectionAnnotationCreator {
             threshold: 0.0,
         };
 
-        this.observer = new IntersectionObserver((e, o) => this.handleIntersect(e, o), options);
-        this.root.querySelectorAll(this.sectionSelector).forEach((e) => this.observer.observe(e));
+        const observer = new IntersectionObserver((e, o) => this.handleIntersect(e, o), options);
+        this.root.querySelectorAll(this.sectionSelector).forEach((e) => observer.observe(e));
+        this.observer = observer;
     }
 
     render(doc: AnnotatedText) {

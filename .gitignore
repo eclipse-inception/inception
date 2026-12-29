@@ -26,6 +26,7 @@ dependency-reduced-pom.xml
 **/node_modules
 **/src/main/ts/package.json
 **/src/main/ts/package-lock.json
+**/src/main/ts/bun.lock
 # Failure screenshots from Vitest browser-mode tests
 **/src/main/ts/.vitest-attachments/
 **/src/main/ts/.vitest/
