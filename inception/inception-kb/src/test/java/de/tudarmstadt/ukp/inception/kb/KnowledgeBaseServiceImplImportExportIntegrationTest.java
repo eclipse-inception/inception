@@ -17,15 +17,30 @@
  */
 package de.tudarmstadt.ukp.inception.kb;
 
+import static java.nio.charset.StandardCharsets.UTF_8;
+import static java.nio.file.Files.getLastModifiedTime;
+import static java.nio.file.Files.readAllBytes;
+import static java.nio.file.Files.setLastModifiedTime;
+import static java.nio.file.Files.write;
+import static java.util.stream.Collectors.joining;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.parallel.ExecutionMode.SAME_THREAD;
 
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.attribute.FileTime;
+import java.time.Instant;
+import java.util.List;
 import java.util.Objects;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
+import org.eclipse.rdf4j.model.vocabulary.RDFS;
 import org.eclipse.rdf4j.rio.RDFFormat;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -83,14 +98,8 @@ public class KnowledgeBaseServiceImplImportExportIntegrationTest
     @BeforeEach
     public void setUp()
     {
-        var repoProps = new RepositoryPropertiesImpl();
-        repoProps.setPath(temporaryFolder);
-
-        var kbProperties = new KnowledgeBasePropertiesImpl();
-        var entityManager = testEntityManager.getEntityManager();
-
         testFixtures = new TestFixtures(testEntityManager);
-        sut = new KnowledgeBaseServiceImpl(repoProps, kbProperties, entityManager);
+        sut = createKnowledgeBaseService();
         project = createProject(PROJECT_NAME);
         kb = buildKnowledgeBase(project, KB_NAME);
     }
@@ -185,6 +194,55 @@ public class KnowledgeBaseServiceImplImportExportIntegrationTest
     }
 
     @Test
+    public void importData_AfterRestart_ShouldKeepExistingStatements() throws Exception
+    {
+        var before = subjects("before", 500);
+        sut.registerKnowledgeBase(kb, sut.getNativeConfig());
+        importLabels(before);
+
+        sut.destroy();
+
+        assertThatImportAfterRestartKeepsStatements(before);
+    }
+
+    @Test
+    public void importData_AfterUseOfAffectedRdf4jVersion_ShouldKeepExistingStatements()
+        throws Exception
+    {
+        var before = subjects("before", 500);
+        sut.registerKnowledgeBase(kb, sut.getNativeConfig());
+        importLabels(before);
+
+        sut.destroy();
+        for (var file : listAllocationFiles()) {
+            reverseBitsLikeRdf4j530To532(file);
+        }
+
+        assertThatImportAfterRestartKeepsStatements(before);
+    }
+
+    @Test
+    public void restart_WithUnchangedAllocationFiles_ShouldNotRebuildThem() throws Exception
+    {
+        var subjects = subjects("before", 500);
+        sut.registerKnowledgeBase(kb, sut.getNativeConfig());
+        importLabels(subjects);
+
+        sut.destroy();
+        var longAgo = FileTime.from(Instant.parse("2020-01-01T00:00:00Z"));
+        var files = listAllocationFiles();
+        for (var file : files) {
+            setLastModifiedTime(file, longAgo);
+        }
+        sut = createKnowledgeBaseService();
+        assertThat(listSubjects()).hasSameSizeAs(subjects);
+        sut.destroy();
+
+        assertThat(files).isNotEmpty() //
+                .allSatisfy(file -> assertThat(getLastModifiedTime(file)).isEqualTo(longAgo));
+    }
+
+    @Test
     public void exportData_WithLocalKnowledgeBase_ShouldExportKnowledgeBase() throws Exception
     {
         var concept = new KBConcept();
@@ -232,6 +290,78 @@ public class KnowledgeBaseServiceImplImportExportIntegrationTest
     }
 
     // Helper
+
+    private KnowledgeBaseServiceImpl createKnowledgeBaseService()
+    {
+        var repoProps = new RepositoryPropertiesImpl();
+        repoProps.setPath(temporaryFolder);
+
+        return new KnowledgeBaseServiceImpl(repoProps, new KnowledgeBasePropertiesImpl(),
+                testEntityManager.getEntityManager());
+    }
+
+    private void assertThatImportAfterRestartKeepsStatements(List<String> aExisting)
+        throws Exception
+    {
+        var added = subjects("after", 500);
+        sut = createKnowledgeBaseService();
+        importLabels(added);
+
+        // Read again after another restart so that we get what is on disk and not what is cached
+        sut.destroy();
+        sut = createKnowledgeBaseService();
+        assertThat(listSubjects()) //
+                .containsExactlyInAnyOrderElementsOf(
+                        Stream.concat(aExisting.stream(), added.stream()).toList());
+    }
+
+    private List<String> subjects(String aPrefix, int aCount)
+    {
+        return IntStream.range(0, aCount) //
+                .mapToObj(i -> "http://example.org/" + aPrefix + "-" + i) //
+                .toList();
+    }
+
+    private void importLabels(List<String> aSubjects) throws Exception
+    {
+        var turtle = aSubjects.stream() //
+                .map(s -> "<" + s + "> <" + RDFS.LABEL + "> \"" + s + "\" .") //
+                .collect(joining("\n"));
+        try (var is = new ByteArrayInputStream(turtle.getBytes(UTF_8))) {
+            sut.importData(kb, "labels.ttl", is);
+        }
+    }
+
+    private List<Path> listAllocationFiles() throws IOException
+    {
+        var dir = temporaryFolder.toPath().resolve("kb/repositories/" + kb.getRepositoryId());
+        try (var files = Files.list(dir)) {
+            return files.filter(f -> f.getFileName().toString().endsWith(".alloc")).toList();
+        }
+    }
+
+    /**
+     * RDF4J 5.3.0 to 5.3.2 reverse the order of the bits within each byte after the file header.
+     */
+    private void reverseBitsLikeRdf4j530To532(Path aFile) throws IOException
+    {
+        var headerLength = 4;
+        var data = readAllBytes(aFile);
+        for (var i = headerLength; i < data.length; i++) {
+            data[i] = (byte) (Integer.reverse(data[i]) >>> 24);
+        }
+        write(aFile, data);
+    }
+
+    private List<String> listSubjects()
+    {
+        try (var conn = sut.getConnection(kb);
+                var statements = conn.getStatements(null, RDFS.LABEL, null, false)) {
+            return statements.stream() //
+                    .map(statement -> statement.getSubject().stringValue()) //
+                    .toList();
+        }
+    }
 
     private Project createProject(String name)
     {

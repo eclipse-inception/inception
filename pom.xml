@@ -150,7 +150,7 @@
     <opensearch.version>3.8.0</opensearch.version>
     <jena.version>6.2.0</jena.version>
     <libthrift.version>0.24.0</libthrift.version>
-    <rdf4j.version>5.3.2</rdf4j.version>
+    <rdf4j.version>5.3.3</rdf4j.version>
     <owlapi-version>5.5.1</owlapi-version>
 
     <asciidoctor.plugin.version>3.2.0</asciidoctor.plugin.version>

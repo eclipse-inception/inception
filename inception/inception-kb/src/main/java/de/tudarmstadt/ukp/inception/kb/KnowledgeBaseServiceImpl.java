@@ -95,7 +95,6 @@ import org.eclipse.rdf4j.repository.config.RepositoryConfig;
 import org.eclipse.rdf4j.repository.config.RepositoryConfigException;
 import org.eclipse.rdf4j.repository.config.RepositoryImplConfig;
 import org.eclipse.rdf4j.repository.manager.LocalRepositoryManager;
-import org.eclipse.rdf4j.repository.manager.RepositoryProvider;
 import org.eclipse.rdf4j.repository.sail.SailRepository;
 import org.eclipse.rdf4j.repository.sail.SailRepositoryConnection;
 import org.eclipse.rdf4j.repository.sail.config.SailRepositoryConfig;
@@ -248,7 +247,8 @@ public class KnowledgeBaseServiceImpl
             }
         }
 
-        repoManager = RepositoryProvider.getRepositoryManager(kbRepositoriesRoot);
+        repoManager = new AllocationCheckingRepositoryManager(kbRepositoriesRoot);
+        repoManager.init();
         repoManager.setHttpClient(PerThreadSslCheckingHttpClientUtils
                 .newPerThreadSslCheckingHttpClientBuilder().build());
 
