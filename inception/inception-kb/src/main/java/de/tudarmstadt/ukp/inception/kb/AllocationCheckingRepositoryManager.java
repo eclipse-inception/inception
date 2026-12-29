@@ -17,23 +17,27 @@
  */
 package de.tudarmstadt.ukp.inception.kb;
 
+import static de.tudarmstadt.ukp.inception.support.SettingsUtil.getVersion;
 import static java.nio.file.Files.deleteIfExists;
 import static java.nio.file.Files.isDirectory;
 import static java.nio.file.Files.isRegularFile;
+import static java.nio.file.Files.newBufferedReader;
+import static java.nio.file.Files.newBufferedWriter;
 import static java.nio.file.Files.newDirectoryStream;
 import static java.nio.file.Files.readAllBytes;
-import static java.nio.file.Files.readString;
-import static java.nio.file.Files.writeString;
 import static java.util.Collections.emptyList;
+import static java.util.Objects.requireNonNullElse;
 import static java.util.concurrent.ConcurrentHashMap.newKeySet;
 import static org.apache.commons.codec.digest.DigestUtils.sha256Hex;
 
 import java.io.File;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
+import java.nio.charset.CharacterCodingException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Properties;
 import java.util.Set;
 
 import org.eclipse.rdf4j.repository.Repository;
@@ -65,7 +69,9 @@ class AllocationCheckingRepositoryManager
 {
     private static final Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-    static final String CHECKSUMS_FILE = "inception-alloc-checksums.txt";
+    static final String METADATA_FILE = "inception-meta.properties";
+    static final String KEY_WRITTEN_BY = "written-by";
+    static final String KEY_CHECKSUM_PREFIX = "checksum.";
     static final String ALLOCATION_FILES_PATTERN = "triples-*.alloc";
 
     // Repositories may be closed and re-opened while the manager is running. Nobody else can have
@@ -111,9 +117,7 @@ class AllocationCheckingRepositoryManager
 
         try {
             var files = listAllocationFiles(dir);
-            var checksumsFile = dir.resolve(CHECKSUMS_FILE);
-            if (files.isEmpty() || (isRegularFile(checksumsFile)
-                    && readString(checksumsFile).equals(calculateChecksums(files)))) {
+            if (files.isEmpty() || calculateChecksums(files).equals(readRecordedChecksums(dir))) {
                 return;
             }
 
@@ -137,7 +141,7 @@ class AllocationCheckingRepositoryManager
         try {
             var files = listAllocationFiles(dir);
             if (!files.isEmpty()) {
-                writeString(dir.resolve(CHECKSUMS_FILE), calculateChecksums(files));
+                writeMetadata(dir, calculateChecksums(files));
             }
         }
         catch (IOException e) {
@@ -156,19 +160,50 @@ class AllocationCheckingRepositoryManager
         try (var stream = newDirectoryStream(aDir, ALLOCATION_FILES_PATTERN)) {
             stream.forEach(files::add);
         }
-        files.sort(null);
         return files;
     }
 
-    private static String calculateChecksums(List<Path> aFiles) throws IOException
+    private static Properties calculateChecksums(List<Path> aFiles) throws IOException
     {
-        var checksums = new StringBuilder();
+        var checksums = new Properties();
         for (var file : aFiles) {
-            checksums.append(sha256Hex(readAllBytes(file)));
-            checksums.append("  ");
-            checksums.append(file.getFileName());
-            checksums.append('\n');
+            checksums.setProperty(KEY_CHECKSUM_PREFIX + file.getFileName(),
+                    sha256Hex(readAllBytes(file)));
         }
-        return checksums.toString();
+        return checksums;
+    }
+
+    private static Properties readRecordedChecksums(Path aDir) throws IOException
+    {
+        var metadataFile = aDir.resolve(METADATA_FILE);
+        if (!isRegularFile(metadataFile)) {
+            return new Properties();
+        }
+
+        var metadata = new Properties();
+        try (var reader = newBufferedReader(metadataFile)) {
+            metadata.load(reader);
+        }
+        catch (IllegalArgumentException | CharacterCodingException e) {
+            LOG.warn("Ignoring malformed file [{}]", metadataFile, e);
+            return new Properties();
+        }
+
+        // Other keys are ignored on purpose so that they can be added without causing a rebuild
+        metadata.keySet().removeIf(key -> !key.toString().startsWith(KEY_CHECKSUM_PREFIX));
+        return metadata;
+    }
+
+    private static void writeMetadata(Path aDir, Properties aChecksums) throws IOException
+    {
+        var metadata = new Properties();
+        // Only for information. It cannot be used to decide if the allocation files are trustworthy
+        // because versions that do not know this file do not update it.
+        metadata.setProperty(KEY_WRITTEN_BY, requireNonNullElse(getVersion(), "unknown"));
+        metadata.putAll(aChecksums);
+
+        try (var writer = newBufferedWriter(aDir.resolve(METADATA_FILE))) {
+            metadata.store(writer, null);
+        }
     }
 }
