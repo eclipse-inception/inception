@@ -20,7 +20,6 @@
  */
 package org.eclipse.inception.kb;
 
-import static de.tudarmstadt.ukp.inception.support.SettingsUtil.getVersion;
 import static java.nio.file.Files.deleteIfExists;
 import static java.nio.file.Files.isDirectory;
 import static java.nio.file.Files.isRegularFile;
@@ -32,6 +31,7 @@ import static java.util.Collections.emptyList;
 import static java.util.Objects.requireNonNullElse;
 import static java.util.concurrent.ConcurrentHashMap.newKeySet;
 import static org.apache.commons.codec.digest.DigestUtils.sha256Hex;
+import static org.eclipse.inception.support.SettingsUtil.getVersion;
 
 import java.io.File;
 import java.io.IOException;
