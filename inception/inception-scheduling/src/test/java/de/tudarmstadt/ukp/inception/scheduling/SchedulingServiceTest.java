@@ -21,14 +21,23 @@ import static de.tudarmstadt.ukp.inception.scheduling.MatchResult.NO_MATCH;
 import static de.tudarmstadt.ukp.inception.scheduling.MatchResult.QUEUE_THIS;
 import static java.time.Duration.ofSeconds;
 import static java.util.Arrays.asList;
+import static java.util.Comparator.comparingInt;
+import static java.util.concurrent.CompletableFuture.supplyAsync;
+import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.awaitility.Awaitility.await;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.junit.jupiter.api.AfterEach;
@@ -53,6 +62,7 @@ public class SchedulingServiceTest
     private @Mock ApplicationContext mockContext;
     private @Mock ProjectService projectService;
 
+    private SchedulingProperties properties;
     private SessionRegistryImpl sessionRegistry;
     private SchedulingServiceImpl sut;
 
@@ -64,8 +74,8 @@ public class SchedulingServiceTest
 
         sessionRegistry = new SessionRegistryImpl();
 
-        sut = new SchedulingServiceImpl(mockContext, new SchedulingProperties(), sessionRegistry,
-                projectService);
+        properties = new SchedulingProperties();
+        sut = new SchedulingServiceImpl(mockContext, properties, sessionRegistry, projectService);
 
         // Simulate the application having fully started so that tasks are actually dispatched
         // instead of being parked until the application is ready (cf. onApplicationReady).
@@ -216,6 +226,158 @@ public class SchedulingServiceTest
                 .as("Task of an owner without a session must be removed") //
                 .doesNotContain(task);
         assertThat(task.executed).isFalse();
+    }
+
+    @Test
+    public void thatTaskWaitingForFreeWorkerIsListedOnceAndNotAsRunning()
+    {
+        var blockers = occupyAllWorkers();
+        var waiting = buildBlockingTask("waiting");
+
+        sut.enqueue(waiting);
+
+        assertThat(sut.getAllTasks()).filteredOn(t -> t == waiting).hasSize(1);
+        assertThat(sut.getScheduledAndRunningTasks()).filteredOn(t -> t == waiting).hasSize(1);
+        assertThat(sut.getScheduledTasks()).containsExactly(waiting);
+        assertThat(sut.getRunningTasks()).doesNotContain(waiting);
+
+        blockers.get(0).release();
+
+        await().atMost(15, SECONDS).until(() -> sut.getRunningTasks().contains(waiting));
+        assertThat(sut.getScheduledTasks()).isEmpty();
+        assertThat(sut.getAllTasks()).filteredOn(t -> t == waiting).hasSize(1);
+    }
+
+    @Test
+    public void thatTaskStoppedWhileWaitingForFreeWorkerDoesNotBlockMatchingTasks()
+    {
+        occupyAllWorkers();
+        var stopped = buildDummyTask("user1", "waiting");
+        var next = buildDummyTask("user1", "waiting");
+
+        sut.enqueue(stopped);
+        sut.stopAllTasksForProject(stopped.getProject());
+
+        assertThat(sut.getAllTasks()).doesNotContain(stopped);
+
+        sut.enqueue(next);
+
+        assertThat(sut.getEnqueuedTasks()) //
+                .as("Task must not be parked behind a task that will never run") //
+                .isEmpty();
+        assertThat(sut.getScheduledTasks()).containsExactly(next);
+    }
+
+    @Test
+    public void thatStoppedRunningTaskRemainsListedAsRunningUntilItEnds()
+    {
+        var task = buildBlockingTask("project1");
+        sut.enqueue(task);
+        await().atMost(15, SECONDS).untilTrue(task.executed);
+
+        sut.stopAllTasksForProject(task.getProject());
+
+        assertThat(task.getMonitor().isCancelled()).isTrue();
+        assertThat(sut.getRunningTasks()) //
+                .as("A running task can only be asked to stop and runs until it does") //
+                .containsExactly(task);
+
+        task.release();
+
+        await().atMost(15, SECONDS).until(() -> sut.getRunningTasks().isEmpty());
+    }
+
+    @Test
+    public void thatEnqueuedTaskRemainsListedWhileItIsBeingScheduled() throws Exception
+    {
+        var task = buildBlockingTask("project1");
+        sut.suspendTasks(task.getProject());
+        sut.enqueue(task);
+
+        // The beans are injected into the task on its way from the queue to the executor
+        var tasksDuringScheduling = new ArrayList<Task>();
+        var beanFactory = mock(AutowireCapableBeanFactory.class);
+        when(beanFactory.initializeBean(any(), any())).thenAnswer(call -> {
+            tasksDuringScheduling.addAll(sut.getAllTasks());
+            return call.getArgument(0);
+        });
+        when(mockContext.getAutowireCapableBeanFactory()).thenReturn(beanFactory);
+
+        sut.resumeTasks(task.getProject());
+
+        assertThat(tasksDuringScheduling).containsExactly(task);
+        assertThat(sut.getAllTasks()).containsExactly(task);
+    }
+
+    @Test
+    public void thatEqualTasksWhichDoNotMatchAreTrackedSeparately()
+    {
+        var first = buildBlockingTask("project1");
+        var second = buildBlockingTask("project1");
+        assertThat(first).isEqualTo(second);
+
+        sut.enqueue(first);
+        sut.enqueue(second);
+
+        await().atMost(15, SECONDS)
+                .untilAsserted(() -> assertThat(sut.getRunningTasks())
+                        .usingElementComparator(comparingInt(Task::getId))
+                        .containsExactlyInAnyOrder(first, second));
+
+        second.release();
+
+        await().atMost(15, SECONDS).untilAsserted(() -> assertThat(sut.getRunningTasks())
+                .usingElementComparator(comparingInt(Task::getId)).containsExactly(first));
+    }
+
+    @Test
+    public void thatSuspendingProjectWaitsForTasksWaitingForFreeWorker() throws Exception
+    {
+        var blockers = occupyAllWorkers();
+        var waiting = buildBlockingTask("waiting");
+        waiting.release();
+        sut.enqueue(waiting);
+
+        var ranBeforeSuspended = supplyAsync(() -> {
+            try {
+                sut.suspendTasks(waiting.getProject());
+                return waiting.executed.get();
+            }
+            catch (TimeoutException e) {
+                throw new IllegalStateException(e);
+            }
+        });
+
+        // The task has already been handed to the executor, so it can no longer be held back
+        assertThatExceptionOfType(TimeoutException.class)
+                .isThrownBy(() -> ranBeforeSuspended.get(500, MILLISECONDS));
+
+        blockers.get(0).release();
+
+        assertThat(ranBeforeSuspended.get(15, SECONDS)).isTrue();
+    }
+
+    private List<BlockingTask> occupyAllWorkers()
+    {
+        var blockers = new ArrayList<BlockingTask>();
+        for (var i = 0; i < properties.getNumberOfThreads(); i++) {
+            var blocker = buildBlockingTask("blocker" + i);
+            blockers.add(blocker);
+            sut.enqueue(blocker);
+        }
+        await().atMost(15, SECONDS)
+                .until(() -> blockers.stream().allMatch(blocker -> blocker.executed.get()));
+        return blockers;
+    }
+
+    private BlockingTask buildBlockingTask(String aProjectName)
+    {
+        var task = BlockingTask.builder() //
+                .withSessionOwner(buildUser("user1")) //
+                .withProject(buildProject(aProjectName)) //
+                .build();
+        task.afterPropertiesSet();
+        return task;
     }
 
     private void invokeCleanUpTasks() throws Exception
@@ -407,6 +569,57 @@ public class SchedulingServiceTest
             public RecordingDebouncingTask build()
             {
                 return new RecordingDebouncingTask(this);
+            }
+        }
+    }
+
+    /**
+     * Task that records that it has been started and then blocks its worker until released. It
+     * never matches another task, although instances with the same user and project are equal.
+     */
+    private static class BlockingTask
+        extends Task
+        implements MatchableTask
+    {
+        private static final String TYPE = "BlockingTask";
+
+        private final AtomicBoolean executed = new AtomicBoolean();
+        private final CountDownLatch released = new CountDownLatch(1);
+
+        BlockingTask(Builder<? extends Builder<?>> aBuilder)
+        {
+            super(aBuilder.withType(TYPE).withTrigger("test"));
+        }
+
+        void release()
+        {
+            released.countDown();
+        }
+
+        @Override
+        public void execute() throws Exception
+        {
+            executed.set(true);
+            released.await();
+        }
+
+        @Override
+        public MatchResult matches(Task aTask)
+        {
+            return NO_MATCH;
+        }
+
+        public static Builder<Builder<?>> builder()
+        {
+            return new Builder<>();
+        }
+
+        public static class Builder<T extends Builder<?>>
+            extends Task.Builder<T>
+        {
+            public BlockingTask build()
+            {
+                return new BlockingTask(this);
             }
         }
     }
