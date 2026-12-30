@@ -46,7 +46,6 @@ import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecord;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordChangeLocation;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Position;
-import de.tudarmstadt.ukp.inception.recommendation.api.model.RelationPosition;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.SuggestionGroup;
 import de.tudarmstadt.ukp.inception.schema.api.AnnotationSchemaService;
 import de.tudarmstadt.ukp.inception.schema.api.adapter.TypeAdapter;
@@ -119,11 +118,7 @@ public abstract class ArcSuggestionSupport_ImplBase
                 continue;
             }
 
-            var relationPosition = new RelationPosition(learningRecord.getOffsetSourceBegin(),
-                    learningRecord.getOffsetSourceEnd(), learningRecord.getOffsetTargetBegin(),
-                    learningRecord.getOffsetTargetEnd());
-
-            groupedRecordedAnnotations.put(relationPosition, learningRecord);
+            groupedRecordedAnnotations.put(getPosition(learningRecord), learningRecord);
         }
 
         for (var feature : schemaService.listSupportedFeatures(aLayer)) {
@@ -201,6 +196,15 @@ public abstract class ArcSuggestionSupport_ImplBase
 
     protected abstract MultiValuedMap<Position, AnnotationFS> groupAnnotationsInWindow(CAS aCas,
             TypeAdapter aAdapter, int aWindowBegin, int aWindowEnd);
+
+    /**
+     * @param aRecord
+     *            a learning record.
+     * @return the position of the suggestion the record was created for. It must be of the same
+     *         type as the positions of the suggestions handled by this class, because positions of
+     *         different types are never equal.
+     */
+    protected abstract Position getPosition(LearningRecord aRecord);
 
     @Override
     public LearningRecord toLearningRecord(SourceDocument aDocument, String aDataOwner,

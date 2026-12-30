@@ -51,6 +51,7 @@ import de.tudarmstadt.ukp.inception.recommendation.api.RecommendationService;
 import de.tudarmstadt.ukp.inception.recommendation.api.SuggestionRenderer;
 import de.tudarmstadt.ukp.inception.recommendation.api.SuggestionSupportQuery;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSuggestion;
+import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecord;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordChangeLocation;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction;
 import de.tudarmstadt.ukp.inception.recommendation.api.model.Position;
@@ -276,6 +277,13 @@ public class RelationSuggestionSupport
         }
 
         return groupedAnnotations;
+    }
+
+    @Override
+    protected Position getPosition(LearningRecord aRecord)
+    {
+        return new RelationPosition(aRecord.getOffsetSourceBegin(), aRecord.getOffsetSourceEnd(),
+                aRecord.getOffsetTargetBegin(), aRecord.getOffsetTargetEnd());
     }
 
     @Override
