@@ -82,9 +82,16 @@ public class SchedulingServiceImpl
     private final SessionRegistry sessionRegistry;
     private final ProjectService projectService;
 
-    private final List<Task> runningTasks;
+    // Guards the task lists below. One lock for all of them, so that a task moves from one list to
+    // the next in a single step and readers never see it twice or not at all. Do not call into
+    // tasks while holding it. Tasks are removed by identity because different tasks can be equal,
+    // see #removeTask.
+    private final Object taskListsLock = new Object();
     private final List<Task> enqueuedTasks;
+    private final List<Task> scheduledTasks;
+    private final List<Task> runningTasks;
     private final List<Task> pendingAcknowledgement;
+
     private final Map<Project, AtomicInteger> suspended;
 
     private volatile boolean applicationReady = false;
@@ -99,9 +106,10 @@ public class SchedulingServiceImpl
         projectService = aProjectService;
         executor = new InspectableThreadPoolExecutor(aConfig.getNumberOfThreads(),
                 aConfig.getQueueSize(), this::beforeExecute, this::afterExecute);
-        runningTasks = Collections.synchronizedList(new ArrayList<>());
-        enqueuedTasks = Collections.synchronizedList(new ArrayList<>());
-        pendingAcknowledgement = Collections.synchronizedList(new ArrayList<>());
+        scheduledTasks = new ArrayList<>();
+        runningTasks = new ArrayList<>();
+        enqueuedTasks = new ArrayList<>();
+        pendingAcknowledgement = new ArrayList<>();
         suspended = Collections.synchronizedMap(new LinkedHashMap<>());
         watchdog = Executors.newScheduledThreadPool(1);
         watchdog.scheduleAtFixedRate(this::scheduleEligibleTasks, 5, 5, SECONDS);
@@ -111,12 +119,10 @@ public class SchedulingServiceImpl
     private void beforeExecute(Thread aThread, Runnable aRunnable)
     {
         Validate.notNull(aRunnable, "Task cannot be null");
-        // The task is normally already present here because schedule() pre-registers it before
-        // calling executor.execute() to close a visibility race with concurrent enqueue() calls.
-        synchronized (runningTasks) {
-            if (!runningTasks.contains((Task) aRunnable)) {
-                runningTasks.add((Task) aRunnable);
-            }
+        var task = (Task) aRunnable;
+        synchronized (taskListsLock) {
+            removeTask(scheduledTasks, task);
+            runningTasks.add(task);
         }
         LOG.debug("Starting task: {} ", aRunnable);
     }
@@ -133,13 +139,23 @@ public class SchedulingServiceImpl
         scheduleEligibleTasks();
     }
 
+    private void removeTask(List<Task> aTasks, Task aTask)
+    {
+        synchronized (taskListsLock) {
+            aTasks.removeIf(t -> t == aTask);
+        }
+    }
+
+    private void removeAndDestroy(List<Task> aTasks, Task aTask)
+    {
+        removeTask(aTasks, aTask);
+        aTask.destroy();
+    }
+
     private void handleTaskEnded(Task aTask)
     {
-        synchronized (runningTasks) {
-            runningTasks.remove(aTask);
-        }
-
-        synchronized (pendingAcknowledgement) {
+        synchronized (taskListsLock) {
+            removeTask(runningTasks, aTask);
             // if (aTask.getMonitor().isCancelled() || !aTask.getScope().isDestroyOnEnd()) {
             pendingAcknowledgement.add(aTask);
             // }
@@ -157,7 +173,9 @@ public class SchedulingServiceImpl
     {
         // We return copy here, as else the list the receiver sees might be updated
         // when new tasks are running or existing ones stopped.
-        return new ArrayList<>(enqueuedTasks);
+        synchronized (taskListsLock) {
+            return new ArrayList<>(enqueuedTasks);
+        }
     }
 
     /**
@@ -166,9 +184,12 @@ public class SchedulingServiceImpl
     @Override
     public List<Task> getScheduledTasks()
     {
-        List<Task> result = new ArrayList<>();
-        executor.getQueue().forEach(r -> result.add((Task) r));
-        return result;
+        // The executor queue is not sufficient here. A task is in neither the queue nor in
+        // runningTasks while a worker has taken it from the queue but not yet called
+        // beforeExecute(), or if it was handed directly to a new worker, bypassing the queue.
+        synchronized (taskListsLock) {
+            return new ArrayList<>(scheduledTasks);
+        }
     }
 
     /**
@@ -179,7 +200,9 @@ public class SchedulingServiceImpl
     {
         // We return copy here, as else the list the receiver sees might be updated
         // when new tasks are running or existing ones stopped.
-        return new ArrayList<>(runningTasks);
+        synchronized (taskListsLock) {
+            return new ArrayList<>(runningTasks);
+        }
     }
 
     /**
@@ -191,27 +214,31 @@ public class SchedulingServiceImpl
     {
         // We return copy here, as else the list the receiver sees might be updated
         // when new tasks are running or existing ones stopped.
-        return new ArrayList<>(pendingAcknowledgement);
+        synchronized (taskListsLock) {
+            return new ArrayList<>(pendingAcknowledgement);
+        }
     }
 
     @Override
     public List<Task> getScheduledAndRunningTasks()
     {
-        var result = new ArrayList<Task>();
-        result.addAll(getScheduledTasks());
-        result.addAll(getRunningTasks());
-        return result;
+        synchronized (taskListsLock) {
+            var result = new ArrayList<Task>(scheduledTasks);
+            result.addAll(runningTasks);
+            return result;
+        }
     }
 
     @Override
     public List<Task> getAllTasks()
     {
-        var result = new ArrayList<Task>();
-        result.addAll(getEnqueuedTasks());
-        result.addAll(getScheduledTasks());
-        result.addAll(getRunningTasks());
-        result.addAll(getTasksPendingAcknowledgment());
-        return result;
+        synchronized (taskListsLock) {
+            var result = new ArrayList<Task>(enqueuedTasks);
+            result.addAll(scheduledTasks);
+            result.addAll(runningTasks);
+            result.addAll(pendingAcknowledgement);
+            return result;
+        }
     }
 
     /**
@@ -241,7 +268,7 @@ public class SchedulingServiceImpl
         }
 
         var tasksToUnqueue = new ArrayList<Task>();
-        for (var enqueuedTask : enqueuedTasks) {
+        for (var enqueuedTask : getEnqueuedTasks()) {
             switch (matchTask(aTask, enqueuedTask)) {
             case DISCARD_OR_QUEUE_THIS:
                 // Check if the incoming task should be discarded
@@ -266,42 +293,43 @@ public class SchedulingServiceImpl
         for (var taskToUnqueue : tasksToUnqueue) {
             LOG.debug("Matching task already queued - unqueuing exsting: [{}] in favor of "
                     + "incoming [{}]", taskToUnqueue, aTask);
-            enqueuedTasks.remove(taskToUnqueue);
+            removeTask(enqueuedTasks, taskToUnqueue);
         }
 
-        if (containsMatchingTask(getScheduledTasks(), aTask)) {
-            LOG.debug("Matching task already scheduled - adding to queue: [{}]", aTask);
-            enqueuedTasks.add(aTask);
-            return;
-        }
-
-        if (containsMatchingTask(getRunningTasks(), aTask)) {
-            LOG.debug("Matching task already running - adding to queue: [{}]", aTask);
-            enqueuedTasks.add(aTask);
+        if (containsMatchingTask(getScheduledAndRunningTasks(), aTask)) {
+            LOG.debug("Matching task already scheduled or running - adding to queue: [{}]", aTask);
+            park(aTask);
             return;
         }
 
         if (!aTask.isReadyToStart()) {
             LOG.debug("Task not yet ready to start - adding to queue: [{}]", aTask);
-            enqueuedTasks.add(aTask);
+            park(aTask);
             return;
         }
 
         if (!applicationReady) {
             LOG.debug("Application not yet ready - adding to queue: [{}]", aTask);
-            enqueuedTasks.add(aTask);
+            park(aTask);
             return;
         }
 
         if (aTask.getProject() != null && suspended.containsKey(aTask.getProject())) {
             LOG.debug("Tasks for project suspended - adding to queue: [{}]", aTask);
-            enqueuedTasks.add(aTask);
+            park(aTask);
             return;
         }
 
         schedule(aTask);
 
         logState();
+    }
+
+    private void park(Task aTask)
+    {
+        synchronized (taskListsLock) {
+            enqueuedTasks.add(aTask);
+        }
     }
 
     @Override
@@ -324,7 +352,9 @@ public class SchedulingServiceImpl
         var startTime = currentTimeMillis();
         var timeoutMillis = aTimeout.toMillis();
 
-        while (runningTasks.stream().anyMatch(t -> isTaskForProject(t, aProject))) {
+        // Scheduled tasks can no longer be held back, so we have to wait for them as well
+        while (getScheduledAndRunningTasks().stream()
+                .anyMatch(t -> isTaskForProject(t, aProject))) {
             // LOG.trace("Waiting for running tasks to end on project {}", aProject);
 
             if (currentTimeMillis() - startTime > timeoutMillis) {
@@ -334,12 +364,17 @@ public class SchedulingServiceImpl
                 msg.append(" to finish took longer than ");
                 msg.append(aTimeout);
                 msg.append("\n");
-                msg.append("The following tasks are still running:\n");
-                runningTasks.stream() //
+                msg.append("The following tasks are still scheduled or running:\n");
+                getScheduledAndRunningTasks().stream() //
                         .filter(t -> isTaskForProject(t, aProject)) //
                         .forEach(t -> {
                             msg.append("- ").append(t).append("\n");
-                            for (var frame : t.getThread().getStackTrace()) {
+                            var thread = t.getThread();
+                            if (thread == null) {
+                                msg.append("  (not started or already ended)\n");
+                                return;
+                            }
+                            for (var frame : thread.getStackTrace()) {
                                 msg.append("  ");
                                 msg.append(frame);
                                 msg.append("\n");
@@ -439,13 +474,12 @@ public class SchedulingServiceImpl
         // Make the task visible to concurrent enqueue/scheduleEligibleTasks before handing it to
         // the executor. When the pool has idle slots, executor.execute() hands the task directly
         // to a new worker (not via the queue); between that hand-off and the worker calling
-        // beforeExecute(), the task is in neither executor.getQueue() (= getScheduledTasks()) nor
-        // runningTasks. A concurrent enqueue() in this window would not see a matching task and
-        // schedule a racing one. beforeExecute() is idempotent for tasks already in runningTasks.
-        synchronized (runningTasks) {
-            if (!runningTasks.contains(aTask)) {
-                runningTasks.add(aTask);
-            }
+        // beforeExecute(), the task is in neither executor.getQueue() nor runningTasks. A
+        // concurrent enqueue() in this window would not see a matching task and schedule a racing
+        // one. beforeExecute() moves the task to runningTasks.
+        synchronized (taskListsLock) {
+            removeTask(enqueuedTasks, aTask);
+            scheduledTasks.add(aTask);
         }
 
         try {
@@ -453,28 +487,21 @@ public class SchedulingServiceImpl
         }
         catch (RejectedExecutionException e) {
             // If the executor rejects the task (e.g., the bounded queue is full), undo the
-            // pre-registration so we don't leak a task in runningTasks that will never run.
-            synchronized (runningTasks) {
-                runningTasks.remove(aTask);
-            }
+            // pre-registration so we don't leak a task in scheduledTasks that will never run.
+            removeTask(scheduledTasks, aTask);
             throw e;
         }
     }
 
     private synchronized void cleanUpTasks()
     {
-        pendingAcknowledgement.removeIf(runnable -> {
-            var task = (Task) runnable;
-
+        for (var task : getTasksPendingAcknowledgment()) {
             if (task.getScope().isDestroyOnEnd()
                     && currentTimeMillis() - task.getMonitor().getEndTime() > 5000) {
                 LOG.debug("Destroying self-destrucing task after quiet period: {}", task);
-                task.destroy();
-                return true;
+                removeAndDestroy(pendingAcknowledgement, task);
             }
-
-            return false;
-        });
+        }
 
         // var activeSessionCount = 0;
         var activeUsers = new HashSet<String>();
@@ -526,10 +553,7 @@ public class SchedulingServiceImpl
             return;
         }
 
-        var i = enqueuedTasks.iterator();
-
-        while (i.hasNext()) {
-            var t = i.next();
+        for (var t : getEnqueuedTasks()) {
             if (!t.isReadyToStart()) {
                 continue;
             }
@@ -546,7 +570,6 @@ public class SchedulingServiceImpl
                 continue;
             }
 
-            i.remove();
             schedule(t);
         }
 
@@ -603,11 +626,7 @@ public class SchedulingServiceImpl
     @Override
     public synchronized Optional<Task> findTask(Predicate<Task> aPredicate)
     {
-        return enqueuedTasks.stream().filter(aPredicate).findFirst() //
-                .or(() -> executor.getQueue().stream().map(Task.class::cast).filter(aPredicate)
-                        .findFirst())
-                .or(() -> runningTasks.stream().filter(aPredicate).findFirst())
-                .or(() -> pendingAcknowledgement.stream().filter(aPredicate).findFirst());
+        return getAllTasks().stream().filter(aPredicate).findFirst();
     }
 
     @Override
@@ -615,28 +634,28 @@ public class SchedulingServiceImpl
     {
         AtomicInteger count = new AtomicInteger();
 
-        enqueuedTasks.removeIf(task -> {
+        for (var task : getEnqueuedTasks()) {
             if (aPredicate.test(task)) {
                 LOG.debug("Destroying queued task: {}", task);
-                task.destroy();
+                removeAndDestroy(enqueuedTasks, task);
                 count.incrementAndGet();
-                return true;
             }
-            return false;
-        });
+        }
 
         executor.getQueue().removeIf(runnable -> {
             var task = (Task) runnable;
             if (aPredicate.test(task)) {
                 LOG.debug("Destroying scheduled task: {}", task);
-                task.destroy();
+                removeAndDestroy(scheduledTasks, task);
                 count.incrementAndGet();
                 return true;
             }
             return false;
         });
 
-        runningTasks.forEach(task -> {
+        // A matching task that is still in scheduledTasks at this point is no longer in the
+        // executor queue. A worker is just about to start it, so we cancel it like a running one.
+        getScheduledAndRunningTasks().forEach(task -> {
             if (aPredicate.test(task)) {
                 LOG.debug("Canceling running task: {}", task);
                 task.getMonitor().cancel();
@@ -645,16 +664,13 @@ public class SchedulingServiceImpl
             }
         });
 
-        pendingAcknowledgement.removeIf(runnable -> {
-            var task = (Task) runnable;
+        for (var task : getTasksPendingAcknowledgment()) {
             if (aPredicate.test(task)) {
                 LOG.debug("Destroying ack-pending task: {}", task);
-                task.destroy();
+                removeAndDestroy(pendingAcknowledgement, task);
                 count.incrementAndGet();
-                return true;
             }
-            return false;
-        });
+        }
 
         return count.get();
     }
@@ -676,7 +692,7 @@ public class SchedulingServiceImpl
                     "Running tasks for project {} did not terminate after {} - trying to interrupt them",
                     aEvent.getProject(), timeout);
             // Try interrupting running threads
-            runningTasks.forEach(task -> {
+            getRunningTasks().forEach(task -> {
                 try {
                     LOG.warn("Interrupting: {}", task);
                     task.getThread().interrupt();
@@ -763,9 +779,12 @@ public class SchedulingServiceImpl
         watchdog.shutdownNow();
         executor.shutdownNow();
 
-        enqueuedTasks.clear();
         executor.getQueue().clear();
-        pendingAcknowledgement.clear();
+        synchronized (taskListsLock) {
+            enqueuedTasks.clear();
+            scheduledTasks.clear();
+            pendingAcknowledgement.clear();
+        }
 
         try {
             watchdog.awaitTermination(30, SECONDS);
@@ -807,7 +826,9 @@ public class SchedulingServiceImpl
             factory.initializeBean(aTask, "transientTask");
 
             LOG.debug("Starting task (sync): {} ", aTask);
-            runningTasks.add(aTask);
+            synchronized (taskListsLock) {
+                runningTasks.add(aTask);
+            }
             aTask.runSync();
         }
         finally {

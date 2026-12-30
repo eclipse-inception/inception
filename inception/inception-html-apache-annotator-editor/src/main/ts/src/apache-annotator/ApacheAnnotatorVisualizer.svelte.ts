@@ -1208,7 +1208,9 @@ export class ApacheAnnotatorVisualizer {
         this.diffMarkLayer.destroy();
         this.diffHighlighter.destroy();
         this.tracker.disconnect();
-        this.sectionTracker.disconnect();
+        this.sectionTracker?.disconnect();
+        this.rootResizeTracker?.disconnect();
+        if (this.rootResizeTimeout) this.cancelScheduled(this.rootResizeTimeout);
         this.scrollContainer.removeEventListener('scroll', this.onContentScroll);
         if (this.relationScrollRaf !== undefined) cancelAnimationFrame(this.relationScrollRaf);
         this.clearHighlights();
