@@ -21,6 +21,7 @@ import static de.tudarmstadt.ukp.inception.recommendation.api.model.AnnotationSu
 
 import java.lang.invoke.MethodHandles;
 import java.util.Collection;
+import java.util.Objects;
 
 import org.apache.commons.collections4.MultiValuedMap;
 import org.apache.commons.collections4.multimap.ArrayListValuedHashMap;
@@ -110,10 +111,14 @@ public abstract class ArcSuggestionSupport_ImplBase
                 .map(group -> (SuggestionGroup<ArcSuggestion_ImplBase<?>>) group) //
                 .toList();
 
-        // Get previously rejected suggestions
+        // Get suggestions previously rejected in the current document
         var groupedRecordedAnnotations = new ArrayListValuedHashMap<Position, LearningRecord>();
         for (var learningRecord : learningRecordService.listLearningRecords(aSessionOwner, aUser,
                 aLayer)) {
+            if (!Objects.equals(learningRecord.getSourceDocument().getId(), aDocument.getId())) {
+                continue;
+            }
+
             var relationPosition = new RelationPosition(learningRecord.getOffsetSourceBegin(),
                     learningRecord.getOffsetSourceEnd(), learningRecord.getOffsetTargetBegin(),
                     learningRecord.getOffsetTargetEnd());
@@ -177,8 +182,13 @@ public abstract class ArcSuggestionSupport_ImplBase
                     }
                 }
 
-                // Hide previously rejected suggestions
+                // Hide suggestions previously rejected for the current feature
                 for (var learningRecord : groupedRecordedAnnotations.get(position)) {
+                    if (!Objects.equals(learningRecord.getAnnotationFeature().getName(),
+                            feature.getName())) {
+                        continue;
+                    }
+
                     for (var suggestion : group) {
                         if (suggestion.labelEquals(learningRecord.getAnnotation())) {
                             suggestion.hideSuggestion(learningRecord.getUserAction());
