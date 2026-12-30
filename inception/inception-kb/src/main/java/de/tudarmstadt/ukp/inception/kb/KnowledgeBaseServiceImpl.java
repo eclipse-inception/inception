@@ -101,6 +101,8 @@ import org.eclipse.rdf4j.repository.sail.config.SailRepositoryConfig;
 import org.eclipse.rdf4j.repository.sparql.SPARQLConnection;
 import org.eclipse.rdf4j.repository.sparql.SPARQLRepository;
 import org.eclipse.rdf4j.repository.sparql.config.SPARQLRepositoryConfig;
+import org.eclipse.rdf4j.repository.util.RDFInserter;
+import org.eclipse.rdf4j.repository.util.RDFLoader;
 import org.eclipse.rdf4j.rio.RDFFormat;
 import org.eclipse.rdf4j.rio.RDFParseException;
 import org.eclipse.rdf4j.rio.Rio;
@@ -923,7 +925,8 @@ public class KnowledgeBaseServiceImpl
         PipedStreamResource resource = null;
         try {
             // Detect the file format
-            var format = Rio.getParserFormatForFileName(aFilename).orElse(RDFXML);
+            var detectedFormat = Rio.getParserFormatForFileName(aFilename);
+            var format = detectedFormat.orElse(RDFXML);
 
             var lowerCaseFilename = aFilename.toLowerCase(ROOT);
             if (lowerCaseFilename.endsWith(".obo") || lowerCaseFilename.endsWith(".obo.gz")) {
@@ -945,7 +948,27 @@ public class KnowledgeBaseServiceImpl
                 // To avoid having two hashes here, we drop the hash from the base prefix configured
                 // by the user.
                 var prefix = CS.removeEnd(kb.getBasePrefix(), "#");
-                conn.add(is, prefix, format);
+
+                // The parsers of the OWL API number the blank nodes of every file from the start
+                // again, so without new IDs, the blank nodes of different files would be merged.
+                // The parsers of RDF4J already generate unique IDs, and mapping them again would
+                // take a lot of memory for large files. If the file name does not tell the format,
+                // it may be a ZIP file containing any of the formats.
+                var inserter = new RDFInserter(conn);
+                inserter.setPreserveBNodeIDs(
+                        detectedFormat.isPresent() && !(format instanceof OWLAPIRDFFormat));
+
+                conn.begin();
+                try {
+                    new RDFLoader(conn.getParserConfig(), conn.getValueFactory()).load(is, prefix,
+                            format, inserter);
+                    conn.commit();
+                }
+                finally {
+                    if (conn.isActive()) {
+                        conn.rollback();
+                    }
+                }
             }
         }
         finally {

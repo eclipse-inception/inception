@@ -25,10 +25,12 @@ import static java.nio.file.Files.readAllBytes;
 import static java.nio.file.Files.setLastModifiedTime;
 import static java.nio.file.Files.write;
 import static java.util.stream.Collectors.joining;
+import static org.apache.commons.io.IOUtils.toInputStream;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.parallel.ExecutionMode.SAME_THREAD;
 
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -42,7 +44,10 @@ import java.util.Objects;
 import java.util.Properties;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
 
+import org.eclipse.rdf4j.model.IRI;
 import org.eclipse.rdf4j.model.vocabulary.RDFS;
 import org.eclipse.rdf4j.rio.RDFFormat;
 import org.junit.jupiter.api.AfterEach;
@@ -170,6 +175,47 @@ public class KnowledgeBaseServiceImplImportExportIntegrationTest
         assertThat(propertyLabels).as("Check that properties all have been imported")
                 .containsExactlyInAnyOrder("Loves", "Hates", "Has Character", "Year Of Birth",
                         "Has biological class");
+    }
+
+    @Test
+    public void importData_WithSeveralOntologies_ShouldKeepTheirClassRestrictionsApart()
+        throws Exception
+    {
+        var functionalSyntax = """
+                Prefix(:=<http://example.org/>)
+                Ontology(<http://example.org/%1$s>
+                SubClassOf(:A%1$s ObjectSomeValuesFrom(:p%1$s :B%1$s)))
+                """;
+        var obo = """
+                format-version: 1.2
+                ontology: test%1$s
+
+                [Term]
+                id: EX:A%1$s
+                relationship: p%1$s EX:B%1$s
+
+                [Typedef]
+                id: p%1$s
+                xref: EX:p%1$s
+                """;
+        var zip = new ByteArrayOutputStream();
+        try (var zos = new ZipOutputStream(zip)) {
+            for (var id : List.of("5", "6")) {
+                zos.putNextEntry(new ZipEntry(id + ".ofn"));
+                zos.write(functionalSyntax.formatted(id).getBytes(UTF_8));
+            }
+        }
+        sut.registerKnowledgeBase(kb, sut.getNativeConfig());
+
+        sut.importData(kb, "1.ofn", toInputStream(functionalSyntax.formatted("1"), UTF_8));
+        sut.importData(kb, "2.ofn", toInputStream(functionalSyntax.formatted("2"), UTF_8));
+        sut.importData(kb, "3.obo", toInputStream(obo.formatted("3"), UTF_8));
+        sut.importData(kb, "4.obo", toInputStream(obo.formatted("4"), UTF_8));
+        sut.importData(kb, "more.zip", new ByteArrayInputStream(zip.toByteArray()));
+
+        assertThat(listClassRestrictions()).containsExactlyInAnyOrder( //
+                "A1 p1 B1", "A2 p2 B2", "EX_A3 EX_p3 EX_B3", "EX_A4 EX_p4 EX_B4", //
+                "A5 p5 B5", "A6 p6 B6");
     }
 
     @Test
@@ -314,6 +360,29 @@ public class KnowledgeBaseServiceImplImportExportIntegrationTest
 
         return new KnowledgeBaseServiceImpl(repoProps, new KnowledgeBasePropertiesImpl(),
                 testEntityManager.getEntityManager());
+    }
+
+    /**
+     * @return the local names of the restricted class, the property and the class it refers to.
+     */
+    private List<String> listClassRestrictions()
+    {
+        var query = """
+                PREFIX owl: <http://www.w3.org/2002/07/owl#>
+                PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+                SELECT DISTINCT ?class ?property ?value WHERE {
+                  ?class rdfs:subClassOf ?restriction .
+                  ?restriction owl:onProperty ?property ; owl:someValuesFrom ?value .
+                }
+                """;
+        try (var conn = sut.getConnection(kb);
+                var result = conn.prepareTupleQuery(query).evaluate()) {
+            return result.stream() //
+                    .map(row -> Stream.of("class", "property", "value") //
+                            .map(name -> ((IRI) row.getValue(name)).getLocalName()) //
+                            .collect(joining(" "))) //
+                    .toList();
+        }
     }
 
     private void assertThatImportAfterRestartKeepsStatements(List<String> aExisting)
