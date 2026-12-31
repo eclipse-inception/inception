@@ -632,10 +632,15 @@ public class SchedulingServiceTest
         }
 
         @Override
-        public void execute() throws Exception
+        public void execute()
         {
             executed.set(true);
-            released.await();
+            try {
+                released.await();
+            }
+            catch (InterruptedException e) {
+                // The scheduler is being shut down at the end of the test
+            }
         }
 
         @Override
