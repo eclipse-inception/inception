@@ -117,11 +117,6 @@
     </dependency>
     <dependency>
       <groupId>org.eclipse.inception</groupId>
-      <artifactId>inception-support-bootstrap</artifactId>
-      <version>${project.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>org.eclipse.inception</groupId>
       <artifactId>inception-annotation-storage-api</artifactId>
       <version>${project.version}</version>
     </dependency>

@@ -253,11 +253,11 @@
     </dependency>
     <dependency>
       <groupId>io.swagger.core.v3</groupId>
-      <artifactId>swagger-models-jakarta</artifactId>
+      <artifactId>swagger-models</artifactId>
     </dependency>
     <dependency>
       <groupId>io.swagger.core.v3</groupId>
-      <artifactId>swagger-annotations-jakarta</artifactId>
+      <artifactId>swagger-annotations</artifactId>
     </dependency>
    <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
@@ -505,7 +505,6 @@
               <ignoredDependency>org.eclipse.inception:inception-documents</ignoredDependency>
               <ignoredDependency>org.eclipse.inception:inception-schema</ignoredDependency>
               <ignoredDependency>org.eclipse.inception:inception-io-text</ignoredDependency>
-              <ignoredDependency>org.apache.tomcat:tomcat-annotations-api</ignoredDependency>
               <ignoredDependency>org.apache.tomcat.embed:tomcat-embed-core</ignoredDependency>
               <ignoredDependency>org.springframework.boot:spring-boot-starter-web</ignoredDependency>
               <ignoredDependency>org.springframework.boot:spring-boot-starter-data-jpa</ignoredDependency>

@@ -41,7 +41,7 @@ class InceptionPostgresql_Latest_IntegrationTest
     // .asCompatibleSubstituteFor("postgres");
     @SuppressWarnings("resource")
     static final PostgreSQLContainer<?> dbContainer = new PostgreSQLContainer<>(
-            "postgres:18.7-alpine") //
+            "postgres:19.0-alpine") //
                     .withDatabaseName("testdb") //
                     .withUsername("test") //
                     .withPassword("test");

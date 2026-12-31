@@ -76,7 +76,8 @@ public class KrippendorffAlphaAgreementMeasure
         // Alpha only uses values that can be paired within an item
         agreementResult.setScoringSingleValueItems(false);
 
-        var measure = createMeasure(agreementResult);
+        var measure = new KrippendorffAlphaAgreement(agreementResult.getStudy(),
+                new NominalDistanceFunction());
 
         if (agreementResult.isEmpty()) {
             agreementResult.setAgreement(NaN);
@@ -91,29 +92,5 @@ public class KrippendorffAlphaAgreementMeasure
         }
 
         return agreementResult;
-    }
-
-    private KrippendorffAlphaAgreement createMeasure(FullCodingAgreementResult agreementResult)
-    {
-        return new KrippendorffAlphaAgreement(agreementResult.getStudy(),
-                new NominalDistanceFunction())
-        {
-            @Override
-            public double calculateAgreement()
-            {
-                // See https://github.com/dkpro/dkpro-statistics/issues/35
-                double D_O = calculateObservedDisagreement();
-                double D_E = calculateExpectedDisagreement();
-                if (D_O == 0.0 && D_E == 0.0) {
-                    if (study.getItemCount() == 0) {
-                        return Double.NaN;
-                    }
-                    else {
-                        return 1.0;
-                    }
-                }
-                return 1.0 - (D_O / D_E);
-            }
-        };
     }
 }

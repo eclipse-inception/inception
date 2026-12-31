@@ -138,11 +138,12 @@ describe('diffWords', () => {
         afterEach(() => vi.restoreAllMocks());
 
         it('gives up once the time is up', () => {
-            // Ten milliseconds pass with every look at the clock
+            // Ten milliseconds pass with every look at the clock. The words are only reordered,
+            // because words that one text does not have are found without a search.
             let now = 0;
             vi.spyOn(Date, 'now').mockImplementation(() => (now += 10));
-            expect(diffWords('a b c d', 'a x c d', 1_000, 5)).toBeNull();
-            expect(diffWords('a b c d', 'a x c d', 1_000, 1_000)).not.toBeNull();
+            expect(diffWords('a b c d', 'a c b d', 1_000, 5)).toBeNull();
+            expect(diffWords('a b c d', 'a c b d', 1_000, 1_000)).not.toBeNull();
         });
 
         it('still finds texts without changes', () => {
@@ -236,15 +237,19 @@ describe('wordHighlights', () => {
     });
 
     it('keeps a segment it ran out of time on as one it cannot compare', () => {
+        // Reordered words, which take a search to compare
+        const reordered: Alignment = {
+            segments: [{ ...alignment.segments[1], texts: ['a b c d', 'a c b d'] }],
+        };
         let now = 0;
         vi.spyOn(Date, 'now').mockImplementation(() => (now += 10));
         try {
             const cache = new Map<number, WordChanges | null>();
-            expect(wordHighlights(alignment, 0, 2, cache, 1_000, 5)).toEqual({
+            expect(wordHighlights(reordered, 0, 1, cache, 1_000, 5)).toEqual({
                 left: [],
                 right: [],
             });
-            expect(cache.get(1)).toBeNull();
+            expect(cache.get(0)).toBeNull();
         } finally {
             vi.restoreAllMocks();
         }

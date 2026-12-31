@@ -50,6 +50,14 @@
           <groupId>javax.validation</groupId>
           <artifactId>validation-api</artifactId>
         </exclusion>
+        <!--
+          jaxb-impl brings com.sun.activation:jakarta.activation 1.2.2, which contains the same
+          javax.activation classes plus their implementation.
+        -->
+        <exclusion>
+          <groupId>javax.activation</groupId>
+          <artifactId>javax.activation-api</artifactId>
+        </exclusion>
       </exclusions>
     </dependency>
 

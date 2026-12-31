@@ -413,7 +413,8 @@ function alignPartition(
     context: AlignContext,
     emit: (segment: Run) => void
 ): void {
-    // Once the time is up the diff still runs, because it returns equal partitions without a search
+    // Once the time is up the diff still runs, because it returns partitions that are equal, or that
+    // differ only in blocks one side does not have, without a search
     const changes = diffArrays(
         sides.left.ids.slice(part.leftStart, part.leftEnd),
         sides.right.ids.slice(part.rightStart, part.rightEnd),

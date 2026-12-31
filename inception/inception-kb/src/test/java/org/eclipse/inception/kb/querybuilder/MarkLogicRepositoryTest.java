@@ -87,8 +87,8 @@ public class MarkLogicRepositoryTest
 {
     private static final Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-    private static final String MARKLOGIC_IMAGE_AMD64 = "progressofficial/marklogic-db:11.3.7-ubi9-2.3.1";
-    private static final String MARKLOGIC_IMAGE_ARM64 = "progressofficial/marklogic-db:11.3.7-ubi9-arm-2.3.1";
+    private static final String MARKLOGIC_IMAGE_AMD64 = "progressofficial/marklogic-db:12.1.1-ubi9-2.4.0";
+    private static final String MARKLOGIC_IMAGE_ARM64 = "progressofficial/marklogic-db:12.1.1-ubi9-arm-2.4.0";
     private static final String MARKLOGIC_IMAGE = markLogicImage();
 
     private static final String ADMIN_USER = "admin";

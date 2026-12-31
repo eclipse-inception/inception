@@ -36,6 +36,7 @@ import static org.apache.uima.fit.factory.TypeSystemDescriptionFactory.createTyp
 import static org.apache.uima.fit.util.FSUtil.setFeature;
 import static org.apache.uima.util.CasCreationUtils.mergeTypeSystems;
 import static org.apache.uima.util.TypeSystemUtil.isFeatureName;
+import static org.apache.uima.util.TypeSystemUtil.isTypeName;
 import static org.eclipse.inception.model.LinkMode.WITH_ROLE;
 import static org.eclipse.inception.model.MultiValueMode.ARRAY;
 import static org.eclipse.inception.project.api.ProjectService.withProjectLogger;
@@ -57,7 +58,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.StringTokenizer;
 
 import org.apache.uima.UIMAException;
 import org.apache.uima.cas.CAS;
@@ -1363,10 +1363,7 @@ public class AnnotationSchemaServiceImpl
         var realSourceCas = getRealCas(aSourceCas);
         // UIMA-6162 Workaround: synchronize CAS during de/serialization
         synchronized (((CASImpl) realSourceCas).getBaseCAS()) {
-            // Workaround for https://github.com/apache/uima-uimaj/issues/238
-            try (var context = ((CASImpl) realSourceCas).ll_enableV2IdRefs(false)) {
-                serializeWithCompression(realSourceCas, serializedCasContents, sourceTypeSystem);
-            }
+            serializeWithCompression(realSourceCas, serializedCasContents, sourceTypeSystem);
         }
 
         // Re-initialize the target CAS with new type system
@@ -1917,27 +1914,5 @@ public class AnnotationSchemaServiceImpl
                 aCas.addFsToIndexes(fs);
             }
         }
-    }
-
-    private static final String NAMESPACE_SEPARATOR_AS_STRING = "" + TypeSystem.NAMESPACE_SEPARATOR;
-
-    // Remove method when upgrading to UIMA 3.6.0
-    // See https://github.com/apache/uima-uimaj/issues/369
-    // return TypeSystemUtil.isTypeName(name);
-    public static boolean isTypeName(String name)
-    {
-        var tok = new StringTokenizer(name, NAMESPACE_SEPARATOR_AS_STRING, true);
-        while (tok.hasMoreTokens()) {
-            if (!isFeatureName(tok.nextToken())) {
-                return false;
-            }
-            if (tok.hasMoreTokens()) {
-                if (!tok.nextToken().equals(NAMESPACE_SEPARATOR_AS_STRING)
-                        || !tok.hasMoreTokens()) {
-                    return false;
-                }
-            }
-        }
-        return true;
     }
 }

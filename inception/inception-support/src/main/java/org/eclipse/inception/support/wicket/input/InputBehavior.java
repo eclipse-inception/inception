@@ -20,35 +20,19 @@
  */
 package org.eclipse.inception.support.wicket.input;
 
-import static java.util.Arrays.stream;
-import static java.util.stream.Collectors.joining;
-
-import java.util.HashMap;
-
 import org.apache.wicket.Component;
-import org.apache.wicket.markup.head.IHeaderResponse;
-import org.apache.wicket.markup.head.OnLoadHeaderItem;
-import org.apache.wicket.util.template.PackageTextTemplate;
-import org.apache.wicket.util.template.TextTemplate;
 
 import wicket.contrib.input.events.EventType;
 import wicket.contrib.input.events.key.KeyType;
 
 /**
- * Replacement for the Wicketstuff {@link wicket.contrib.input.events.InputBehavior} class which
- * fixes an issue with event listeners accumulating.
- * 
- * @see <a href="https://github.com/wicketstuff/core/issues/711">Wicketstuff Issue #711</a>
+ * Extension of the Wicketstuff {@link wicket.contrib.input.events.InputBehavior} class which allows
+ * setting the target component and whether the behavior is disabled in input fields.
  */
 public class InputBehavior
     extends wicket.contrib.input.events.InputBehavior
 {
     private static final long serialVersionUID = 3336108174893747098L;
-
-    private final TextTemplate shortcutRemove = new PackageTextTemplate(InputBehavior.class,
-            "remove-input-behavior.js");
-
-    private final KeyType[] keyCombo;
 
     private Component target;
     private boolean disabledInInput = false;
@@ -56,7 +40,6 @@ public class InputBehavior
     public InputBehavior(KeyType[] aKeyCombo, EventType aEventType)
     {
         super(aKeyCombo, aEventType);
-        keyCombo = aKeyCombo;
     }
 
     /**
@@ -78,23 +61,6 @@ public class InputBehavior
     public Boolean getDisable_in_input()
     {
         return disabledInInput;
-    }
-
-    @Override
-    public void renderHead(Component aC, IHeaderResponse aResponse)
-    {
-        aResponse.render(OnLoadHeaderItem.forScript(generateString(shortcutRemove)));
-
-        super.renderHead(aC, aResponse);
-    }
-
-    private String generateString(TextTemplate textTemplate)
-    {
-        // variables for the initialization script
-        var variables = new HashMap<String, Object>();
-        variables.put("keys", stream(keyCombo).map(KeyType::getKeyCode).collect(joining("+")));
-        textTemplate.interpolate(variables);
-        return textTemplate.asString();
     }
 
     @Override

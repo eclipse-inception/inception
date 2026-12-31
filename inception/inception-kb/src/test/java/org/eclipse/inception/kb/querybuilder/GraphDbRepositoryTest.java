@@ -64,6 +64,10 @@ public class GraphDbRepositoryTest
 {
     private static final Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
+    // Pinned to GraphDB 11 - do not upgrade to 12 until a GraphDB 12 license is available. The
+    // graphdb.license used here is a GraphDB 11 Free license, which GraphDB 12 rejects as being for
+    // another version. GraphDB 12 also no longer reads the license from /opt/graphdb/home/conf but
+    // from /usr/share/graphdb/conf, so the path below needs to change with the upgrade as well.
     private static final String GRAPHDB_IMAGE = "ontotext/graphdb:11.5.3";
     private static final int GRAPHDB_PORT = 7200;
 

@@ -68,6 +68,16 @@
     <dependency>
       <groupId>org.dkpro.core</groupId>
       <artifactId>dkpro-core-io-perseus-asl</artifactId>
+      <exclusions>
+        <!--
+          jaxb-impl brings com.sun.activation:jakarta.activation 1.2.2, which contains the same
+          javax.activation classes plus their implementation.
+        -->
+        <exclusion>
+          <groupId>javax.activation</groupId>
+          <artifactId>javax.activation-api</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
     <dependency>
       <groupId>org.dkpro.core</groupId>

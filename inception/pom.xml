@@ -48,7 +48,7 @@
     <dkpro.core.testCachePath>${session.executionRootDirectory}/inception/cache/dkpro-core-datasets</dkpro.core.testCachePath>
     <excludedTestCategories>slow</excludedTestCategories>
     <npm-install-command>install --frozen-lockfile</npm-install-command>
-    <bun.version>1.4.4</bun.version>
+    <bun.version>1.5.0</bun.version>
   </properties>
 
   <dependencyManagement>
@@ -124,11 +124,11 @@
       <artifactId>jaxb-core</artifactId>
       <scope>runtime</scope>
     </dependency>
-    <dependency>
-      <groupId>javax.activation</groupId>
-      <artifactId>javax.activation-api</artifactId>
-      <scope>runtime</scope>
-    </dependency>
+    <!--
+      No javax.activation-api, and the BOM excludes it from jaxb-api: jaxb-impl brings
+      com.sun.activation:jakarta.activation 1.2.2, which contains the same javax.activation
+      classes plus their implementation.
+    -->
     <!-- New jakarta JAXB -->
     <dependency>
       <groupId>jakarta.xml.bind</groupId>
@@ -551,7 +551,6 @@
             <dependency>javax.xml.bind:jaxb-api</dependency>
             <dependency>com.sun.xml.bind:jaxb-core</dependency>
             <dependency>com.sun.xml.bind:jaxb-impl</dependency>
-            <dependency>javax.activation:javax.activation-api</dependency>
             <!--
               - Servlet API
             -->

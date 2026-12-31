@@ -9,7 +9,7 @@
         "bootstrap": "^5.3.9",
         "eslint": "^10.14.0",
         "neostandard": "^0.14.2",
-        "prettier": "^3.10.2",
+        "prettier": "^3.10.3",
         "prettier-plugin-svelte": "^4.1.1",
         "sass": "^1.108.2",
         "typescript": "~6.0.3",
@@ -103,7 +103,7 @@
 
     "@humanwhocodes/retry": ["@humanwhocodes/retry@0.4.3", "", {}, "sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ=="],
 
-    "@inception-project/inception-support-bootstrap": ["@inception-project/inception-support-bootstrap@file:../../../../inception-support-bootstrap/src/main/ts", { "devDependencies": { "bootstrap": "^5.3.9", "cross-env": "^10.1.0", "esbuild": "^0.28.2", "esbuild-sass-plugin": "^3.7.0", "eslint": "^10.14.0", "neostandard": "^0.14.2", "prettier": "^3.10.2", "prettier-plugin-svelte": "^4.1.1", "sass": "^1.108.2", "typescript": "~6.0.3" } }],
+    "@inception-project/inception-support-bootstrap": ["@inception-project/inception-support-bootstrap@file:../../../../inception-support-bootstrap/src/main/ts", { "devDependencies": { "bootstrap": "^5.3.9", "cross-env": "^10.1.0", "esbuild": "^0.28.2", "esbuild-sass-plugin": "^3.7.0", "eslint": "^10.14.0", "neostandard": "^0.14.2", "prettier": "^3.10.3", "prettier-plugin-svelte": "^4.1.1", "sass": "^1.108.2", "typescript": "~6.0.3" } }],
 
     "@isaacs/nonrecursive-glob-match": ["@isaacs/nonrecursive-glob-match@1.1.0", "", {}, "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw=="],
 
@@ -347,7 +347,7 @@
 
     "prelude-ls": ["prelude-ls@1.2.1", "", {}, "sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g=="],
 
-    "prettier": ["prettier@3.10.2", "", { "bin": { "prettier": "bin/prettier.cjs" } }, "sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ=="],
+    "prettier": ["prettier@3.10.3", "", { "bin": { "prettier": "bin/prettier.cjs" } }, "sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA=="],
 
     "prettier-plugin-svelte": ["prettier-plugin-svelte@4.2.0", "", { "peerDependencies": { "prettier": "^3.0.0", "svelte": "^5.0.0" } }, "sha512-VgUFSR6+7/KLloVSIgKMwY/9OFxaixY/xsOBUCP95ZKaxSa6JBtLKzq6L1L/Tw6Jc1C7K+op7D1Yu5qD+YdPHA=="],
 

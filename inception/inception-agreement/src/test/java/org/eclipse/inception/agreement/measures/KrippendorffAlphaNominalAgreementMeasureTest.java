@@ -21,6 +21,8 @@
 package org.eclipse.inception.agreement.measures;
 
 import static java.util.Arrays.asList;
+import static org.apache.uima.cas.CAS.TYPE_NAME_STRING;
+import static org.apache.uima.fit.factory.CasFactory.createText;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
 import static org.assertj.core.api.Assertions.within;
@@ -28,9 +30,13 @@ import static org.eclipse.inception.curation.casdiff.Tag.COMPLETE;
 import static org.eclipse.inception.curation.casdiff.Tag.DIFFERENCE;
 import static org.eclipse.inception.curation.casdiff.Tag.INCOMPLETE_POSITION;
 import static org.eclipse.inception.curation.casdiff.Tag.USED;
+import static org.eclipse.inception.model.AnchoringMode.SINGLE_TOKEN;
+import static org.eclipse.inception.model.OverlapMode.NO_OVERLAP;
+import static org.eclipse.inception.support.uima.AnnotationBuilder.buildAnnotation;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.StreamSupport;
 
@@ -42,7 +48,10 @@ import org.eclipse.inception.agreement.measures.AgreementMeasureSupport;
 import org.eclipse.inception.agreement.measures.DefaultAgreementTraits;
 import org.eclipse.inception.agreement.measures.krippendorffalpha.KrippendorffAlphaAgreementMeasureSupport;
 import org.eclipse.inception.agreement.results.coding.FullCodingAgreementResult;
+import org.eclipse.inception.annotation.layer.span.api.SpanLayerSupport;
 import org.eclipse.inception.curation.casdiff.ConfigurationSet;
+import org.eclipse.inception.model.AnnotationFeature;
+import org.eclipse.inception.model.AnnotationLayer;
 import org.eclipse.inception.model.Project;
 import org.eclipse.inception.model.Tag;
 import org.eclipse.inception.model.TagSet;
@@ -50,6 +59,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+
+import de.tudarmstadt.ukp.dkpro.core.api.lexmorph.type.pos.POS;
 
 public class KrippendorffAlphaNominalAgreementMeasureTest
     extends AgreementMeasureTestSuite_ImplBase
@@ -216,6 +227,53 @@ public class KrippendorffAlphaNominalAgreementMeasureTest
         assertThat(result.getAgreement()).isCloseTo(0.4, within(0.01));
         // The two single-value items are part of the study, but alpha cannot pair their values
         assertThat(result.isScoringSingleValueItems()).isFalse();
+    }
+
+    /**
+     * An annotation without a value carries the empty label, which is a label like any other. So
+     * annotators who all leave the feature empty at the same positions agree perfectly.
+     */
+    @Test
+    public void annotatorsLeavingAllValuesEmptyAgreePerfectly() throws Exception
+    {
+        // Alpha is only defined if there are at least two labels to choose from
+        var tagset = new TagSet(project, "tagset");
+        when(annotationService.listTags(tagset))
+                .thenReturn(asList(new Tag(tagset, "+"), new Tag(tagset, "-")));
+
+        var layer = new AnnotationLayer(POS.class.getName(), POS.class.getSimpleName(),
+                SpanLayerSupport.TYPE, project, false, SINGLE_TOKEN, NO_OVERLAP);
+        layer.setId(1l);
+        layers.add(layer);
+
+        var feature = new AnnotationFeature(project, layer, POS._FeatName_PosValue,
+                POS._FeatName_PosValue, TYPE_NAME_STRING);
+        feature.setId(1l);
+        feature.setTagset(tagset);
+        features.add(feature);
+
+        var user1 = createText("test");
+        buildAnnotation(user1, POS.class).at(0, 1).buildAndAddToIndexes();
+        buildAnnotation(user1, POS.class).at(1, 2).buildAndAddToIndexes();
+
+        // A missing value and an empty string are the same label
+        var user2 = createText("test");
+        buildAnnotation(user2, POS.class).at(0, 1).buildAndAddToIndexes();
+        buildAnnotation(user2, POS.class).at(1, 2) //
+                .withFeature(POS._FeatName_PosValue, "") //
+                .buildAndAddToIndexes();
+
+        var result = sut.createMeasure(feature, traits).getAgreement(Map.of( //
+                "user1", user1, //
+                "user2", user2));
+
+        assertThat(result.getStudy().getItems())
+                .extracting(item -> StreamSupport.stream(item.getUnits().spliterator(), false)
+                        .map(IAnnotationUnit::getCategory).toList())
+                .containsExactly( //
+                        asList("", ""), //
+                        asList("", ""));
+        assertThat(result.getAgreement()).isEqualTo(1.0);
     }
 
     @Test

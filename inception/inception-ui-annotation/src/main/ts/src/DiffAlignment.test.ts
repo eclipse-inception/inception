@@ -362,13 +362,15 @@ describe('on a slow machine', () => {
     });
 
     it('does not diff a partition it reaches once the time is up', () => {
+        // The blocks after the section are only reordered, because blocks that one side does not
+        // have are found without a search
         const a = [A, B, C, D];
-        const b = [A2, B, C, X];
+        const b = [A2, B, D, C];
         const left = source(a, [sectionAt(a, 'k', 2)]);
         const right = source(b, [sectionAt(b, 'k', 2)]);
         const result = align(left, right, slowOptions());
         expectWellFormed(left, right, result);
-        // Even C, which both sides share, is not known to be unchanged
+        // Even though both sides share C and D, neither is known to be unchanged
         expect(result.segments.map((s) => s.kind)).toEqual(['changed', 'unchanged', 'replaced']);
         expect(result.segments[2]).toMatchObject({
             leftStart: 2,

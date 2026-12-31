@@ -109,7 +109,6 @@ import org.eclipse.inception.api.export.DocumentImportExportService;
 import org.eclipse.inception.api.format.FormatSupport;
 import org.eclipse.inception.bootstrap.BootstrapModalDialog;
 import org.eclipse.inception.bootstrap.IconToggleBox;
-import org.eclipse.inception.bootstrap.PopoverBehavior;
 import org.eclipse.inception.bootstrap.IconToggleBox.IconToggleBoxChangedEvent;
 import org.eclipse.inception.curation.service.CurationDocumentService;
 import org.eclipse.inception.documents.api.DocumentService;
@@ -172,6 +171,7 @@ import org.wicketstuff.annotation.mount.MountPath;
 import org.wicketstuff.event.annotation.OnEvent;
 
 import de.agilecoders.wicket.core.markup.html.bootstrap.behavior.CssClassNameAppender;
+import de.agilecoders.wicket.core.markup.html.bootstrap.components.PopoverBehavior;
 import de.agilecoders.wicket.core.markup.html.bootstrap.components.PopoverConfig;
 import de.agilecoders.wicket.core.markup.html.bootstrap.components.TooltipConfig.Placement;
 

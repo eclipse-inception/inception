@@ -20,12 +20,17 @@
  */
 package org.eclipse.inception.remoteapi.aero.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class RMessage
 {
     public RMessageLevel level;
     public String message;
 
-    public RMessage(RMessageLevel aLevel, String aMsg)
+    // The parameter names differ from the field names, so without the annotations, the OpenAPI
+    // documentation lists the parameters as additional properties
+    public RMessage(@JsonProperty("level") RMessageLevel aLevel,
+            @JsonProperty("message") String aMsg)
     {
         level = aLevel;
         message = aMsg;

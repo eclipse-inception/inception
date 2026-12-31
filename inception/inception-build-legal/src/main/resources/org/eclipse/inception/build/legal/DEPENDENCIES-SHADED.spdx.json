@@ -46,7 +46,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.10"
+          "referenceLocator": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.11.1"
         }
       ],
       "hasFiles": [
@@ -71,7 +71,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.10"
+          "referenceLocator": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.11.1"
         }
       ],
       "hasFiles": [
@@ -459,7 +459,7 @@
       "downloadLocation": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "licenseConcluded": "BSD-3-Clause",
-      "licenseComments": "kafka-clients relocates protobuf to org/apache/kafka/shaded/com/google/protobuf; the version is protobuf 3.25.5 from Kafka 4.2.2's gradle/dependencies.gradle (a dependency of opentelemetry-proto). protobuf-java is under the 3-clause BSD license. kafka-clients' NOTICE does not mention it, so the copyright notice of protobuf's LICENSE (tag v25.5, i.e. 3.25.5) is reproduced here.",
+      "licenseComments": "kafka-clients relocates protobuf to org/apache/kafka/shaded/com/google/protobuf; the version is protobuf 3.25.5 from Kafka 4.4.0's gradle/dependencies.gradle (unchanged since 4.2.2) (a dependency of opentelemetry-proto). protobuf-java is under the 3-clause BSD license. kafka-clients' NOTICE does not mention it, so the copyright notice of protobuf's LICENSE (tag v25.5, i.e. 3.25.5) is reproduced here.",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
@@ -469,7 +469,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.apache.kafka/kafka-clients@4.2.2"
+          "referenceLocator": "pkg:maven/org.apache.kafka/kafka-clients@4.4.0"
         }
       ],
       "attributionTexts": [
@@ -487,7 +487,7 @@
       "downloadLocation": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "licenseConcluded": "Apache-2.0",
-      "licenseComments": "kafka-clients relocates the OpenTelemetry protocol classes to org/apache/kafka/shaded/io/opentelemetry/proto; the version is opentelemetry-proto 1.3.2-alpha from Kafka 4.2.2's gradle/dependencies.gradle.",
+      "licenseComments": "kafka-clients relocates the OpenTelemetry protocol classes to org/apache/kafka/shaded/io/opentelemetry/proto; the version is opentelemetry-proto 1.3.2-alpha from Kafka 4.4.0's gradle/dependencies.gradle (unchanged since 4.2.2).",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
@@ -497,11 +497,40 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.apache.kafka/kafka-clients@4.2.2"
+          "referenceLocator": "pkg:maven/org.apache.kafka/kafka-clients@4.4.0"
         }
       ],
       "hasFiles": [
         "org/apache/kafka/shaded/io/opentelemetry/proto/"
+      ]
+    },
+    {
+      "name": "Apache Commons Net",
+      "versionInfo": "3.13.0",
+      "originator": "Organization: The Apache Software Foundation",
+      "homepage": "https://commons.apache.org/proper/commons-net/",
+      "downloadLocation": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
+      "licenseComments": "kafka-clients relocates commons-net to org/apache/kafka/shaded/org/apache/commons/net and carries its POM (META-INF/maven/commons-net/commons-net, version 3.13.0, Apache License 2.0), LICENSE.txt and NOTICE.txt. New in Kafka 4.4; 4.2.2 did not bundle it.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/commons-net/commons-net"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "contained-in",
+          "referenceLocator": "pkg:maven/org.apache.kafka/kafka-clients@4.4.0"
+        }
+      ],
+      "attributionTexts": [
+        "Apache Commons Net\nCopyright 2001-2026 The Apache Software Foundation\n\nThis product includes software developed at\nThe Apache Software Foundation (https://www.apache.org/)."
+      ],
+      "hasFiles": [
+        "org/apache/kafka/shaded/org/apache/commons/net/",
+        "META-INF/maven/commons-net/"
       ]
     },
     {
@@ -726,6 +755,31 @@
       ]
     },
     {
+      "name": "ASM",
+      "versionInfo": "9.10",
+      "originator": "Organization: INRIA, France Telecom",
+      "homepage": "https://asm.ow2.io",
+      "downloadLocation": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseComments": "spring-core repackages ASM, with Spring-specific patches, to org/springframework/asm. Its META-INF/NOTICE lists ASM (Copyright (c) 2000-2011 INRIA, France Telecom; Copyright (c) 1999-2009, OW2 Consortium) as licensed under the BSD 3-Clause License. The package-info of the package says only \"ASM 9.x\"; its Opcodes knows class file versions up to V27 (Java 27), like ASM 9.10 and 9.10.1, while 9.9 stops at V26 and 9.11 knows V28.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.ow2.asm/asm"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "contained-in",
+          "referenceLocator": "pkg:maven/org.springframework/spring-core@7.1.1"
+        }
+      ],
+      "hasFiles": [
+        "org/springframework/asm/"
+      ]
+    },
+    {
       "name": "CGLIB",
       "versionInfo": "3.3",
       "originator": "Organization: The cglib project",
@@ -733,7 +787,7 @@
       "downloadLocation": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "licenseConcluded": "Apache-2.0",
-      "licenseComments": "spring-core repackages CGLIB to org/springframework/cglib. Its META-INF/license.txt names \"CGLIB 3.3 (cglib:cglib:3.3)\", licensed under the Apache License, version 2.0, per the LICENSE file in the CGLIB distribution.",
+      "licenseComments": "spring-core repackages CGLIB, with Spring-specific patches, to org/springframework/cglib. Its META-INF/NOTICE lists CGLIB as licensed under the Apache License, version 2.0, without a version; up to 7.0.x its META-INF/license.txt named \"CGLIB 3.3 (cglib:cglib:3.3)\". The file set is unchanged in 7.1.1.",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
@@ -743,7 +797,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.springframework/spring-core@7.0.12"
+          "referenceLocator": "pkg:maven/org.springframework/spring-core@7.1.1"
         }
       ],
       "hasFiles": [
@@ -752,13 +806,13 @@
     },
     {
       "name": "JavaPoet",
-      "versionInfo": "0.10.0",
+      "versionInfo": "0.23.0",
       "originator": "Organization: Palantir Technologies Inc.",
       "homepage": "https://github.com/palantir/javapoet",
       "downloadLocation": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "licenseConcluded": "Apache-2.0",
-      "licenseComments": "spring-core repackages JavaPoet to org/springframework/javapoet. Its META-INF/license.txt names \"JavaPoet 0.10.0 (com.palantir.javapoet:javapoet:0.10.0)\", licensed under the Apache License, version 2.0, per the LICENSE file in the JavaPoet distribution.",
+      "licenseComments": "spring-core repackages JavaPoet to org/springframework/javapoet. Its META-INF/NOTICE lists JavaPoet as licensed under the Apache License, version 2.0; the version is 0.23.0 per Spring Framework's gradle/libs.versions.toml at tag v7.1.1.",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
@@ -768,7 +822,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.springframework/spring-core@7.0.12"
+          "referenceLocator": "pkg:maven/org.springframework/spring-core@7.1.1"
         }
       ],
       "hasFiles": [
@@ -783,7 +837,7 @@
       "downloadLocation": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "licenseConcluded": "Apache-2.0",
-      "licenseComments": "spring-core repackages Objenesis to org/springframework/objenesis. Its META-INF/license.txt names \"Objenesis 3.5 (org.objenesis:objenesis:3.5)\", licensed under the Apache License, version 2.0, and reproduces the NOTICE of the Objenesis distribution (Copyright 2006-2026 Joe Walnes, Henri Tremblay, Leonardo Mesquita).",
+      "licenseComments": "spring-core repackages Objenesis to org/springframework/objenesis. Its META-INF/NOTICE lists Objenesis as licensed under the Apache License, version 2.0, with the copyright of the Objenesis distribution (Copyright 2006-present Joe Walnes, Henri Tremblay, Leonardo Mesquita); the version is 3.5 per Spring Framework's gradle/libs.versions.toml at tag v7.1.1, and the classes are byte-identical to those in 7.0.10.",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
@@ -793,7 +847,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.springframework/spring-core@7.0.12"
+          "referenceLocator": "pkg:maven/org.springframework/spring-core@7.1.1"
         }
       ],
       "hasFiles": [
@@ -918,7 +972,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-core@10.6.0"
+          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-core@10.6.1"
         }
       ],
       "attributionTexts": [
@@ -978,7 +1032,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.springframework.boot/spring-boot-configuration-metadata@4.1.4"
+          "referenceLocator": "pkg:maven/org.springframework.boot/spring-boot-configuration-metadata@4.2.1"
         }
       ],
       "hasFiles": [
@@ -997,7 +1051,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.springframework.data/spring-data-commons@4.1.4"
+          "referenceLocator": "pkg:maven/org.springframework.data/spring-data-commons@4.2.1"
         }
       ],
       "hasFiles": [
@@ -1075,7 +1129,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.springframework/spring-aop@7.0.12"
+          "referenceLocator": "pkg:maven/org.springframework/spring-aop@7.1.1"
         }
       ],
       "hasFiles": [
@@ -1151,7 +1205,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.eclipse.jgit/org.eclipse.jgit@7.8.1.202611041320-r"
+          "referenceLocator": "pkg:maven/org.eclipse.jgit/org.eclipse.jgit@8.0.0.202612020050-r"
         }
       ],
       "hasFiles": [
@@ -1170,7 +1224,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-analysis-common@10.6.0"
+          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-analysis-common@10.6.1"
         }
       ],
       "hasFiles": [
@@ -1190,7 +1244,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-core@10.6.0"
+          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-core@10.6.1"
         }
       ],
       "hasFiles": [
@@ -1213,7 +1267,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-core@10.6.0"
+          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-core@10.6.1"
         }
       ],
       "hasFiles": [
@@ -1233,7 +1287,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-core@10.6.0"
+          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-core@10.6.1"
         }
       ],
       "hasFiles": [
@@ -1257,7 +1311,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-core@10.6.0"
+          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-core@10.6.1"
         }
       ],
       "hasFiles": [
@@ -1276,7 +1330,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-core@10.6.0"
+          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-core@10.6.1"
         }
       ],
       "hasFiles": [
@@ -1295,7 +1349,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-core@10.6.0"
+          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-core@10.6.1"
         }
       ],
       "hasFiles": [
@@ -1314,7 +1368,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-core@10.6.0"
+          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-core@10.6.1"
         }
       ],
       "hasFiles": [
@@ -1333,7 +1387,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-analysis-common@10.6.0"
+          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-analysis-common@10.6.1"
         }
       ],
       "hasFiles": [
@@ -1355,7 +1409,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-analysis-common@10.6.0"
+          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-analysis-common@10.6.1"
         }
       ],
       "hasFiles": [
@@ -1374,7 +1428,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-analysis-common@10.6.0"
+          "referenceLocator": "pkg:maven/org.apache.lucene/lucene-analysis-common@10.6.1"
         }
       ],
       "hasFiles": [
@@ -1469,7 +1523,7 @@
         {
           "referenceCategory": "OTHER",
           "referenceType": "contained-in",
-          "referenceLocator": "pkg:maven/org.wicketstuff/wicketstuff-clipboardjs@11.0.0"
+          "referenceLocator": "pkg:maven/org.wicketstuff/wicketstuff-clipboardjs@11.1.0"
         }
       ],
       "hasFiles": [
