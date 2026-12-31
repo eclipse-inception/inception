@@ -356,17 +356,8 @@ public class RelationSuggestionVisibilityCalculationTest
     @Test
     public void thatRejectedSuggestionWithMatchingLabelIsHidden() throws Exception
     {
-        var rejected = LearningRecord.builder() //
-                .withSourceDocument(doc) //
-                .withLayer(layer) //
-                .withAnnotationFeature(feature) //
-                .withOffsetBegin(0).withOffsetEnd(3) // source
-                .withOffsetBegin2(13).withOffsetEnd2(20) // target
-                .withAnnotation("DEP") //
-                .withUserAction(REJECTED) //
-                .build();
-        doReturn(asList(rejected)).when(learningRecordService).listLearningRecords(TEST_USER,
-                TEST_USER, layer);
+        doReturn(asList(rejectedRelation(doc, feature, "DEP"))).when(learningRecordService)
+                .listLearningRecords(TEST_USER, TEST_USER, layer);
 
         // Use endpoints with no existing relation in the CAS so the only reason to hide is the
         // learning record.
@@ -386,17 +377,8 @@ public class RelationSuggestionVisibilityCalculationTest
     @Test
     public void thatRejectedSuggestionWithDifferentLabelStaysVisible() throws Exception
     {
-        var rejected = LearningRecord.builder() //
-                .withSourceDocument(doc) //
-                .withLayer(layer) //
-                .withAnnotationFeature(feature) //
-                .withOffsetBegin(0).withOffsetEnd(3) //
-                .withOffsetBegin2(13).withOffsetEnd2(20) //
-                .withAnnotation("OTHER") //
-                .withUserAction(REJECTED) //
-                .build();
-        doReturn(asList(rejected)).when(learningRecordService).listLearningRecords(TEST_USER,
-                TEST_USER, layer);
+        doReturn(asList(rejectedRelation(doc, feature, "OTHER"))).when(learningRecordService)
+                .listLearningRecords(TEST_USER, TEST_USER, layer);
 
         var cas = getEmptyCasWithTokens();
         var suggestions = makeRelationSuggestionGroup(doc, feature,
@@ -408,6 +390,70 @@ public class RelationSuggestionVisibilityCalculationTest
         assertThat(getVisibleSuggestions(suggestions)) //
                 .as("Suggestion with different label than rejected record must remain visible") //
                 .hasSize(1);
+    }
+
+    @Test
+    public void thatSuggestionRejectedInOneDocumentStaysVisibleInOtherDocument() throws Exception
+    {
+        var otherDoc = SourceDocument.builder() //
+                .withId(13l) //
+                .withName("otherDoc") //
+                .withProject(project) //
+                .build();
+        doReturn(asList(rejectedRelation(otherDoc, feature, "DEP"))).when(learningRecordService)
+                .listLearningRecords(TEST_USER, TEST_USER, layer);
+
+        var cas = getEmptyCasWithTokens();
+        var suggestions = makeRelationSuggestionGroup(doc, feature,
+                new int[][] { { 1, 0, 3, 13, 20 } }, new String[] { "DEP" });
+
+        sut.calculateSuggestionVisibility(TEST_USER, doc, cas, TEST_USER, layer, suggestions, 0,
+                25);
+
+        assertThat(getVisibleSuggestions(suggestions)) //
+                .as("Rejecting a suggestion in another document must not hide it in this one") //
+                .hasSize(1);
+    }
+
+    @Test
+    public void thatSuggestionRejectedForOneFeatureStaysVisibleForOtherFeature() throws Exception
+    {
+        var otherFeature = AnnotationFeature.builder() //
+                .withId(3l) //
+                .withLayer(layer) //
+                .withName(Dependency._FeatName_flavor) //
+                .withType(TYPE_NAME_STRING) //
+                .build();
+        when(schemaService.listSupportedFeatures(layer)).thenReturn(asList(feature, otherFeature));
+        doReturn(asList(rejectedRelation(doc, otherFeature, "DEP"))).when(learningRecordService)
+                .listLearningRecords(TEST_USER, TEST_USER, layer);
+
+        var cas = getEmptyCasWithTokens();
+        var suggestions = makeRelationSuggestionGroup(doc, feature,
+                new int[][] { { 1, 0, 3, 13, 20 } }, new String[] { "DEP" });
+
+        sut.calculateSuggestionVisibility(TEST_USER, doc, cas, TEST_USER, layer, suggestions, 0,
+                25);
+
+        assertThat(getVisibleSuggestions(suggestions)) //
+                .as("Rejecting a label for another feature must not hide it for this one") //
+                .hasSize(1);
+    }
+
+    private LearningRecord rejectedRelation(SourceDocument aDocument, AnnotationFeature aFeature,
+            String aLabel)
+    {
+        return LearningRecord.builder() //
+                .withSourceDocument(aDocument) //
+                .withLayer(layer) //
+                .withAnnotationFeature(aFeature) //
+                .withOffsetBegin(0) //
+                .withOffsetEnd(3) //
+                .withOffsetBegin2(13) //
+                .withOffsetEnd2(20) //
+                .withAnnotation(aLabel) //
+                .withUserAction(REJECTED) //
+                .build();
     }
 
     private CAS getEmptyCasWithTokens() throws Exception

@@ -48,6 +48,7 @@ import org.eclipse.inception.recommendation.api.RecommendationService;
 import org.eclipse.inception.recommendation.api.SuggestionRenderer;
 import org.eclipse.inception.recommendation.api.SuggestionSupportQuery;
 import org.eclipse.inception.recommendation.api.model.AnnotationSuggestion;
+import org.eclipse.inception.recommendation.api.model.LearningRecord;
 import org.eclipse.inception.recommendation.api.model.LearningRecordChangeLocation;
 import org.eclipse.inception.recommendation.api.model.LearningRecordUserAction;
 import org.eclipse.inception.recommendation.api.model.LinkPosition;
@@ -230,6 +231,14 @@ public class LinkSuggestionSupport
         }
 
         return groupedAnnotations;
+    }
+
+    @Override
+    protected Position getPosition(LearningRecord aRecord)
+    {
+        return new LinkPosition(aRecord.getAnnotationFeature().getName(),
+                aRecord.getOffsetSourceBegin(), aRecord.getOffsetSourceEnd(),
+                aRecord.getOffsetTargetBegin(), aRecord.getOffsetTargetEnd());
     }
 
     @Override

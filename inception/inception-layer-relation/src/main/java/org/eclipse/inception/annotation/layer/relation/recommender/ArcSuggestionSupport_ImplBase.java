@@ -24,6 +24,7 @@ import static org.eclipse.inception.recommendation.api.model.AnnotationSuggestio
 
 import java.lang.invoke.MethodHandles;
 import java.util.Collection;
+import java.util.Objects;
 
 import org.apache.commons.collections4.MultiValuedMap;
 import org.apache.commons.collections4.multimap.ArrayListValuedHashMap;
@@ -43,7 +44,6 @@ import org.eclipse.inception.recommendation.api.model.LearningRecord;
 import org.eclipse.inception.recommendation.api.model.LearningRecordChangeLocation;
 import org.eclipse.inception.recommendation.api.model.LearningRecordUserAction;
 import org.eclipse.inception.recommendation.api.model.Position;
-import org.eclipse.inception.recommendation.api.model.RelationPosition;
 import org.eclipse.inception.recommendation.api.model.SuggestionGroup;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
 import org.eclipse.inception.schema.api.adapter.TypeAdapter;
@@ -112,15 +112,15 @@ public abstract class ArcSuggestionSupport_ImplBase
                 .map(group -> (SuggestionGroup<ArcSuggestion_ImplBase<?>>) group) //
                 .toList();
 
-        // Get previously rejected suggestions
+        // Get suggestions previously rejected in the current document
         var groupedRecordedAnnotations = new ArrayListValuedHashMap<Position, LearningRecord>();
         for (var learningRecord : learningRecordService.listLearningRecords(aSessionOwner, aUser,
                 aLayer)) {
-            var relationPosition = new RelationPosition(learningRecord.getOffsetSourceBegin(),
-                    learningRecord.getOffsetSourceEnd(), learningRecord.getOffsetTargetBegin(),
-                    learningRecord.getOffsetTargetEnd());
+            if (!Objects.equals(learningRecord.getSourceDocument().getId(), aDocument.getId())) {
+                continue;
+            }
 
-            groupedRecordedAnnotations.put(relationPosition, learningRecord);
+            groupedRecordedAnnotations.put(getPosition(learningRecord), learningRecord);
         }
 
         for (var feature : schemaService.listSupportedFeatures(aLayer)) {
@@ -179,8 +179,13 @@ public abstract class ArcSuggestionSupport_ImplBase
                     }
                 }
 
-                // Hide previously rejected suggestions
+                // Hide suggestions previously rejected for the current feature
                 for (var learningRecord : groupedRecordedAnnotations.get(position)) {
+                    if (!Objects.equals(learningRecord.getAnnotationFeature().getName(),
+                            feature.getName())) {
+                        continue;
+                    }
+
                     for (var suggestion : group) {
                         if (suggestion.labelEquals(learningRecord.getAnnotation())) {
                             suggestion.hideSuggestion(learningRecord.getUserAction());
@@ -193,6 +198,15 @@ public abstract class ArcSuggestionSupport_ImplBase
 
     protected abstract MultiValuedMap<Position, AnnotationFS> groupAnnotationsInWindow(CAS aCas,
             TypeAdapter aAdapter, int aWindowBegin, int aWindowEnd);
+
+    /**
+     * @param aRecord
+     *            a learning record.
+     * @return the position of the suggestion the record was created for. It must be of the same
+     *         type as the positions of the suggestions handled by this class, because positions of
+     *         different types are never equal.
+     */
+    protected abstract Position getPosition(LearningRecord aRecord);
 
     @Override
     public LearningRecord toLearningRecord(SourceDocument aDocument, String aDataOwner,
