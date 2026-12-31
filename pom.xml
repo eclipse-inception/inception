@@ -78,7 +78,7 @@
       projects expect; bump it in a pull request when the release line moves on. The
       flatten-maven-plugin writes the concrete version into the installed and deployed POMs.
     -->
-    <revision>43.0-SNAPSHOT</revision>
+    <revision>44.0-SNAPSHOT</revision>
     <!--
       The name of the product as shown to users, e.g. in the documentation and the generated legal
       documentation. Not project.name, which each module overrides with its own.
