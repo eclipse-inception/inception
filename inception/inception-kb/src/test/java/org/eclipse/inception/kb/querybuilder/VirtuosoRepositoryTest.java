@@ -216,10 +216,7 @@ public class VirtuosoRepositoryTest
                 "testWithLabelStartingWith_withLanguage_FTS_5",
                 // Virtuoso matches a multi-word query as a phrase, so "hand structure" does not
                 // match the label "Hand" as it does with the other full text indexes
-                "thatMatchingAgainstAdditionalSearchPropertiesWorks2",
-                // Virtuoso returns the blank node of an owl:Restriction superclass as a root
-                // concept - a bug in the roots query
-                "thatRootsCanBeRetrieved_owl");
+                "thatMatchingAgainstAdditionalSearchPropertiesWorks2");
 
         return SPARQLQueryBuilderLocalTestScenarios.tests().stream() //
                 .filter(scenario -> !exclusions.contains(scenario.name)) //

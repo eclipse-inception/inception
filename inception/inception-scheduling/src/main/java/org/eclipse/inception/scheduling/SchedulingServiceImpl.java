@@ -407,15 +407,23 @@ public class SchedulingServiceImpl
     {
         synchronized (suspended) {
             var suspendCount = suspended.get(aProject);
-            if (suspendCount != null) {
-                LOG.debug("Resuming tasks for {} [{}] [{}]", aProject, identityHashCode(aProject),
-                        suspendCount);
-                if (suspendCount.decrementAndGet() == 0) {
-                    suspended.remove(aProject);
-                    scheduleEligibleTasks();
-                }
+            if (suspendCount == null) {
+                return;
             }
+
+            LOG.debug("Resuming tasks for {} [{}] [{}]", aProject, identityHashCode(aProject),
+                    suspendCount);
+            if (suspendCount.decrementAndGet() > 0) {
+                return;
+            }
+
+            suspended.remove(aProject);
         }
+
+        // Must not be called while holding the lock on the suspended projects. Other threads access
+        // these while holding the lock on this service, so taking the locks in the opposite order
+        // here could cause a deadlock.
+        scheduleEligibleTasks();
     }
 
     @Override

@@ -1718,8 +1718,15 @@ public class SPARQLQueryBuilder
 
                 // LOG.trace("[{}] Bindings: {}", toHexString(hashCode()), bindings);
 
-                var id = bindings.getBinding(VAR_SUBJECT_NAME).getValue().stringValue();
-                if (!id.contains(":") || (!aAll && hasImplicitNamespace(kb, id))) {
+                // Skip blank nodes (e.g. anonymous OWL classes) and literals. Check the type, not
+                // the ID: Virtuoso uses blank node IDs that look like IRIs ("nodeID://b10005").
+                var subject = bindings.getValue(VAR_SUBJECT_NAME);
+                if (!subject.isIRI()) {
+                    continue;
+                }
+
+                var id = subject.stringValue();
+                if (!aAll && hasImplicitNamespace(kb, id)) {
                     continue;
                 }
 
