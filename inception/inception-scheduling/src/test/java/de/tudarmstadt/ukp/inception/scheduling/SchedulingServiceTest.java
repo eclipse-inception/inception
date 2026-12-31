@@ -19,9 +19,11 @@ package de.tudarmstadt.ukp.inception.scheduling;
 
 import static de.tudarmstadt.ukp.inception.scheduling.MatchResult.NO_MATCH;
 import static de.tudarmstadt.ukp.inception.scheduling.MatchResult.QUEUE_THIS;
+import static java.lang.Thread.State.BLOCKED;
 import static java.time.Duration.ofSeconds;
 import static java.util.Arrays.asList;
 import static java.util.Comparator.comparingInt;
+import static java.util.concurrent.CompletableFuture.runAsync;
 import static java.util.concurrent.CompletableFuture.supplyAsync;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static java.util.concurrent.TimeUnit.SECONDS;
@@ -355,6 +357,39 @@ public class SchedulingServiceTest
         blockers.get(0).release();
 
         assertThat(ranBeforeSuspended.get(15, SECONDS)).isTrue();
+    }
+
+    @Test
+    public void thatTasksCanBeEnqueuedWhileProjectIsBeingResumed() throws Exception
+    {
+        var parked = buildBlockingTask("suspended");
+        sut.suspendTasks(parked.getProject());
+        sut.enqueue(parked);
+
+        // The scheduler checks if a task is ready while it is being enqueued. We use this to resume
+        // the project at that point and to continue only once the resuming thread has to wait.
+        var resumer = new Thread(() -> sut.resumeTasks(parked.getProject()));
+        resumer.setDaemon(true);
+        var builder = BlockingTask.builder() //
+                .withSessionOwner(buildUser("user1")) //
+                .withProject(buildProject("other"));
+        var enqueued = new BlockingTask(builder)
+        {
+            @Override
+            public boolean isReadyToStart()
+            {
+                resumer.start();
+                await().atMost(15, SECONDS).until(() -> resumer.getState() == BLOCKED);
+                return true;
+            }
+        };
+        enqueued.afterPropertiesSet();
+
+        // Not on the test thread, so that a deadlock fails the test instead of hanging it
+        runAsync(() -> sut.enqueue(enqueued));
+
+        await().atMost(15, SECONDS).untilAsserted(() -> assertThat(sut.getRunningTasks())
+                .containsExactlyInAnyOrder(parked, enqueued));
     }
 
     private List<BlockingTask> occupyAllWorkers()
