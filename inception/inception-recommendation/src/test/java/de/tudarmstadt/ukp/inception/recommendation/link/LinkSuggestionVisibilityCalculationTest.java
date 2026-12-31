@@ -17,6 +17,8 @@
  */
 package de.tudarmstadt.ukp.inception.recommendation.link;
 
+import static de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordChangeLocation.MAIN_EDITOR;
+import static de.tudarmstadt.ukp.inception.recommendation.api.model.LearningRecordUserAction.REJECTED;
 import static de.tudarmstadt.ukp.inception.recommendation.service.Fixtures.getInvisibleSuggestions;
 import static de.tudarmstadt.ukp.inception.recommendation.service.Fixtures.getVisibleSuggestions;
 import static de.tudarmstadt.ukp.inception.support.uima.AnnotationBuilder.buildAnnotation;
@@ -227,6 +229,30 @@ public class LinkSuggestionVisibilityCalculationTest
                 .as("All suggestions are visible as they no longer overlap with annotations") //
                 .containsExactlyInAnyOrderElementsOf(
                         suggestions.stream().flatMap(g -> g.stream()).toList());
+    }
+
+    @Test
+    public void thatRejectedSuggestionIsHidden() throws Exception
+    {
+        // There is no link in the CAS, so the rejection is the only reason to hide the suggestion
+        var suggestions = makeLinkSuggestionGroup(document, linkFeature,
+                new int[][] { { 1, 5, 7, 10, 14 } });
+        var suggestion = suggestions.iterator().next().iterator().next();
+        var rejection = sut.toLearningRecord(document, TEST_USER, suggestion, linkFeature, REJECTED,
+                MAIN_EDITOR);
+        doReturn(asList(rejection)).when(learningRecordService).listLearningRecords(TEST_USER,
+                TEST_USER, linkHostLayer);
+
+        sut.calculateSuggestionVisibility(TEST_USER, document, cas, TEST_USER, linkHostLayer,
+                suggestions, 0, cas.getDocumentText().length());
+
+        assertThat(getVisibleSuggestions(suggestions)) //
+                .as("Rejected suggestion is not visible") //
+                .isEmpty();
+        assertThat(getInvisibleSuggestions(suggestions)) //
+                .extracting(AnnotationSuggestion::getReasonForHiding) //
+                .extracting(String::trim) //
+                .containsExactly("rejected");
     }
 
     private CAS createCas(List<AnnotationLayer> aLayers, List<AnnotationFeature> aFeatures)
