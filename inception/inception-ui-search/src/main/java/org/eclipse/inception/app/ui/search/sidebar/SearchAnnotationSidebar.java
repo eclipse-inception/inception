@@ -38,6 +38,7 @@ import java.io.InputStream;
 import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -97,10 +98,12 @@ import org.eclipse.inception.rendering.editorstate.AnnotationException;
 import org.eclipse.inception.rendering.editorstate.AnnotatorState;
 import org.eclipse.inception.rendering.editorstate.DiamContext;
 import org.eclipse.inception.rendering.editorstate.DocumentEditor;
+import org.eclipse.inception.rendering.editorstate.FeatureState;
 import org.eclipse.inception.rendering.selection.ActiveEditorChangedEvent;
 import org.eclipse.inception.rendering.selection.SelectionChangedEvent;
 import org.eclipse.inception.rendering.vmodel.VID;
 import org.eclipse.inception.schema.api.AnnotationSchemaService;
+import org.eclipse.inception.schema.api.adapter.TypeAdapter;
 import org.eclipse.inception.search.ResultsGroup;
 import org.eclipse.inception.search.SearchResult;
 import org.eclipse.inception.search.SearchService;
@@ -1041,10 +1044,14 @@ public class SearchAnnotationSidebar
 
     private boolean featureValuesMatchCurrentState(AnnotationFS aAnnotationFS)
     {
-        var aAdapter = (SpanAdapter) schemaService
-                .getAdapter(getModelObject().getSelectedAnnotationLayer());
-        for (var state : getModelObject().getFeatureStates()) {
-            var featureValue = state.value;
+        var adapter = schemaService.getAdapter(getModelObject().getSelectedAnnotationLayer());
+        return featureValuesMatch(adapter, getModelObject().getFeatureStates(), aAnnotationFS);
+    }
+
+    static boolean featureValuesMatch(TypeAdapter aAdapter, List<FeatureState> aFeatureStates,
+            AnnotationFS aAnnotationFS)
+    {
+        for (var state : aFeatureStates) {
             var feature = state.feature;
 
             // Ignore slot features - cf. https://github.com/inception-project/inception/issues/2505
@@ -1053,11 +1060,20 @@ public class SearchAnnotationSidebar
             }
 
             var valueAtFS = aAdapter.getFeatureValue(feature, aAnnotationFS);
-            if (!Objects.equals(valueAtFS, featureValue)) {
+            if (!Objects.equals(emptyToNull(valueAtFS), emptyToNull(state.value))) {
                 return false;
             }
         }
         return true;
+    }
+
+    /**
+     * The editor state represents a multi-value feature without a value as an empty list while the
+     * feature supports may return {@code null}.
+     */
+    private static Object emptyToNull(Object aValue)
+    {
+        return aValue instanceof Collection<?> values && values.isEmpty() ? null : aValue;
     }
 
     private void toggleHistoryItemPin(AjaxRequestTarget aTarget, ListItem<SearchHistoryItem> aItem)

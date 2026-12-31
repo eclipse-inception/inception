@@ -79,4 +79,28 @@ public class MultiValueConceptFeatureSupportTest
         assertThat(FSUtil.getFeature(spanFS, valueFeature.getName(), String[].class)) //
                 .isNull();
     }
+
+    @Test
+    public void thatMissingUnsetAndEmptyValuesAreEqual() throws Exception
+    {
+        // This type does not define the feature - like in a CAS which was last saved before the
+        // feature was added to the layer
+        var typeWithoutFeature = jcas.getTypeSystem().getType("webanno.custom.Span");
+        var missing = jcas.getCas().createAnnotation(typeWithoutFeature, 0, 5);
+
+        var unset = jcas.getCas().createAnnotation(spanFS.getType(), 0, 5);
+
+        var empty = jcas.getCas().createAnnotation(spanFS.getType(), 0, 5);
+        FSUtil.setFeature(empty, valueFeature.getName(), new String[0]);
+
+        assertThat(sut.isFeatureValueEqual(valueFeature, missing, unset)) //
+                .as("missing equals unset") //
+                .isTrue();
+        assertThat(sut.isFeatureValueEqual(valueFeature, empty, unset)) //
+                .as("empty equals unset") //
+                .isTrue();
+        assertThat(sut.isFeatureValueEqual(valueFeature, missing, empty)) //
+                .as("missing equals empty") //
+                .isTrue();
+    }
 }

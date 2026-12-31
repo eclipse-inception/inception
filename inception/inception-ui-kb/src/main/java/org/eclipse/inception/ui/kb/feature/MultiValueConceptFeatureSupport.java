@@ -284,11 +284,10 @@ public class MultiValueConceptFeatureSupport
         return editor;
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     public <V> V getNullFeatureValue(AnnotationFeature aFeature, FeatureStructure aFS)
     {
-        return (V) emptyList();
+        return null;
     }
 
     @SuppressWarnings("unchecked")
@@ -317,7 +316,8 @@ public class MultiValueConceptFeatureSupport
     @Override
     public ArrayList<KBHandle> wrapFeatureValue(AnnotationFeature aFeature, CAS aCAS, Object aValue)
     {
-        if (aValue == null) {
+        // An empty list is the same as no value - also when comparing annotations
+        if (aValue == null || (aValue instanceof List<?> list && list.isEmpty())) {
             return null;
         }
 
