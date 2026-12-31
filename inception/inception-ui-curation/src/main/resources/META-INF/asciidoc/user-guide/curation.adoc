@@ -283,13 +283,17 @@ If there is a tie on the most-voted label, then nothing is merged. When set to `
 If there is any tie within the `n` most-voted labels, then all labels that still meet the lowest score of the tie are merged as well. For example, if set to `2` and three annotators voted for label `X` and another two anotators voted for `Y` and `Z` respectively, then `Y` and `Z` have a tie at the second rank, so both of them are merged. 
 Note that this setting only affects annotations on layers that allow stacking annotations. For other layers, an implicit setting of `1` is used here.
 
-== Anonymized curation
-By default, the curator can see the annotators names on the curation page.
-However, in some cases, it may not be desirable for the curator to see the names.
-In this case, enable the option *Anonymous curation* in the project detail settings.
+== Hiding annotator names from curators
+By default, the curator can see the annotators' names on the curation page.
+Knowing who made an annotation can influence the curator, for example if some annotators are known to work more carefully than others.
+To reduce this bias, enable the option *Hide annotator names from curators* in the *Curation* section of the project settings.
 Users with the curator role will then only see an anonymous label like *Anonymized annotator 1* instead of the annotator names.
 Users who are project managers can still see the annotator names.
 
+NOTE: This option is meant to reduce bias during curation.
+      It does not guarantee that curators cannot find out who made an annotation, for example from other parts of the application.
+      Do not rely on it if annotators must remain anonymous to curators, for example because of an ethics review.
+
 NOTE: The order of the annotators is not randomized - only the names are removed from the UI.
       Only annotators who have marked their documents as *finished* are shown.
-      Thus, which annotator receives which number may changed depending on documents being marked as finished or put back into progress.
+      Thus, which annotator receives which number may change depending on documents being marked as finished or put back into progress.
