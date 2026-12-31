@@ -126,11 +126,10 @@ public class MultiValueStringFeatureSupport
                 && CAS.TYPE_NAME_STRING_ARRAY.equals(aFeature.getType());
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     public <V> V getNullFeatureValue(AnnotationFeature aFeature, FeatureStructure aFS)
     {
-        return (V) emptyList();
+        return null;
     }
 
     @SuppressWarnings("unchecked")
@@ -156,7 +155,9 @@ public class MultiValueStringFeatureSupport
     @Override
     public Serializable wrapFeatureValue(AnnotationFeature aFeature, CAS aCAS, Object aValue)
     {
-        if (aValue == null) {
+        // An empty list is the same as no value - also when comparing annotations
+        if (aValue == null || (aValue instanceof StringArray array && array.size() == 0)
+                || (aValue instanceof Collection<?> values && values.isEmpty())) {
             return null;
         }
 
@@ -395,29 +396,6 @@ public class MultiValueStringFeatureSupport
             }
         }
         return asList(results);
-    }
-
-    @Override
-    public <V> V getFeatureValue(AnnotationFeature aFeature, FeatureStructure aFS)
-    {
-        Object value;
-
-        var f = FeatureUtil.getFeature(aFS, aFeature).orElse(null);
-
-        if (f == null) {
-            value = null;
-        }
-        else if (f.getRange().isPrimitive()) {
-            value = FSUtil.getFeature(aFS, aFeature.getName(), Object.class);
-        }
-        else if (FSUtil.isMultiValuedFeature(aFS, f)) {
-            value = FSUtil.getFeature(aFS, aFeature.getName(), List.class);
-        }
-        else {
-            value = FSUtil.getFeature(aFS, aFeature.getName(), FeatureStructure.class);
-        }
-
-        return (V) wrapFeatureValue(aFeature, aFS.getCAS(), value);
     }
 
     @Override
