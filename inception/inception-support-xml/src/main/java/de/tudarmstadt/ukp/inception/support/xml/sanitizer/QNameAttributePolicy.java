@@ -36,4 +36,14 @@ public class QNameAttributePolicy
     {
         return qName;
     }
+
+    /**
+     * @param aQName
+     *            the name of the attribute that the new policy applies to
+     * @return a policy with the same conditions and action for a different attribute name.
+     */
+    QNameAttributePolicy withQName(QName aQName)
+    {
+        return new QNameAttributePolicy(aQName, getAction());
+    }
 }

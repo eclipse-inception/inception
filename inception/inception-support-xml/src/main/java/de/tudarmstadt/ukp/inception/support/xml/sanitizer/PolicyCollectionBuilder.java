@@ -304,12 +304,6 @@ public class PolicyCollectionBuilder
                 new AttributeValueMatchingPolicy(aAttribute, AttributeAction.PASS, aPattern));
     }
 
-    public void disallowAttribute(QName aAttribute, Pattern aPattern)
-    {
-        globalAttributePolicy(
-                new AttributeValueMatchingPolicy(aAttribute, AttributeAction.PASS, aPattern));
-    }
-
     public void globalAttributePolicy(AttributePolicy aPolicy)
     {
         if (aPolicy instanceof QNameMatchingAttributePolicy qnameMatchingAttributePolicy) {
@@ -328,8 +322,7 @@ public class PolicyCollectionBuilder
                         ? new QName(defaultNamespace,
                                 qnameAttributePolicy.getQName().getLocalPart())
                         : qnameAttributePolicy.getQName();
-                _globalAttributePolicy(
-                        new QNameAttributePolicy(attributeName, qnameAttributePolicy.getAction()));
+                _globalAttributePolicy(qnameAttributePolicy.withQName(attributeName));
 
                 if (matchWithoutNamespace) {
                     _globalAttributePolicy(qnameAttributePolicy);
