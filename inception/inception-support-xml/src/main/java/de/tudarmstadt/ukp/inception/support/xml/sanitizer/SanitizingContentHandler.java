@@ -107,12 +107,10 @@ public class SanitizingContentHandler
     public void startElement(String aUri, String aLocalName, String aQName, Attributes aAtts)
         throws SAXException
     {
-        var localNamespaces = new LinkedHashMap<String, String>();
+        var outerNamespaces = new LinkedHashMap<String, String>();
         for (var nsDecl : prefixMappings(aAtts).entrySet()) {
-            var oldValue = namespaceMappings.put(nsDecl.getKey(), nsDecl.getValue());
-            if (oldValue == null) {
-                localNamespaces.put(nsDecl.getKey(), nsDecl.getValue());
-            }
+            var outerValue = namespaceMappings.put(nsDecl.getKey(), nsDecl.getValue());
+            outerNamespaces.put(nsDecl.getKey(), outerValue);
         }
 
         var element = toQName(aUri, aLocalName, aQName);
@@ -124,12 +122,12 @@ public class SanitizingContentHandler
         switch (action) {
         case PASS:
             var attributes = sanitizeAttributes(element, aAtts);
-            startElement(element, attributes, policy, action, localNamespaces);
+            startElement(element, attributes, policy, action, outerNamespaces);
             break;
         case PRUNE: // fall-through
         case SKIP: // fall-through
         case DROP:
-            startElement(element, null, policy, action, localNamespaces);
+            startElement(element, null, policy, action, outerNamespaces);
             break;
         default:
             throw new SAXException("Unsupported element action: [" + action + "]");
@@ -138,7 +136,7 @@ public class SanitizingContentHandler
 
     private void startElement(QName aElement, Attributes aAtts,
             Optional<QNameElementPolicy> aPolicy, ElementAction aAction,
-            Map<String, String> aLocalNamespaces)
+            Map<String, String> aOuterNamespaces)
         throws SAXException
     {
         var element = aElement;
@@ -169,11 +167,23 @@ public class SanitizingContentHandler
             }
         }
 
-        stack.push(new Frame(element, aPolicy, action, aLocalNamespaces));
+        stack.push(new Frame(element, aPolicy, action, aOuterNamespaces));
 
         if (action == ElementAction.PASS || policies.isDebug()) {
             super.startElement(element.getNamespaceURI(), element.getLocalPart(), getQName(element),
                     aAtts);
+        }
+    }
+
+    private void restoreNamespaces(Map<String, String> aOuterNamespaces)
+    {
+        for (var mapping : aOuterNamespaces.entrySet()) {
+            if (mapping.getValue() == null) {
+                namespaceMappings.remove(mapping.getKey());
+            }
+            else {
+                namespaceMappings.put(mapping.getKey(), mapping.getValue());
+            }
         }
     }
 
@@ -203,7 +213,7 @@ public class SanitizingContentHandler
             super.endElement(frame.element.getNamespaceURI(), frame.element.getLocalPart(), qName);
         }
 
-        frame.namespaces.keySet().forEach(namespaceMappings::remove);
+        restoreNamespaces(frame.outerNamespaces);
 
         if (stack.isEmpty()) {
             if (policies.isDebug() && LOG.isDebugEnabled()) {
@@ -328,16 +338,22 @@ public class SanitizingContentHandler
         }
     }
 
+    /**
+     * @param outerNamespaces
+     *            the namespace mappings to go back to when the element ends, for each prefix that
+     *            the element declares. The value is {@code null} if the prefix was not mapped
+     *            before.
+     */
     private record Frame( //
             QName element, //
             @SuppressWarnings("unused") Optional<QNameElementPolicy> policy, //
             ElementAction action, //
-            Map<String, String> namespaces)
+            Map<String, String> outerNamespaces)
     {
         private Frame
         {
-            if (namespaces == null || namespaces.isEmpty()) {
-                namespaces = emptyMap();
+            if (outerNamespaces == null || outerNamespaces.isEmpty()) {
+                outerNamespaces = emptyMap();
             }
         }
 
