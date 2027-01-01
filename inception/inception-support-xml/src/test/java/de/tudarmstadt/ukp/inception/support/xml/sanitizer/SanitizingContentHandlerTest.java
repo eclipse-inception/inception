@@ -27,6 +27,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.io.StringWriter;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 import javax.xml.namespace.QName;
 
@@ -225,6 +226,62 @@ public class SanitizingContentHandlerTest
         sut.endDocument();
 
         assertThat(buffer.toString()).isEqualTo("<root><child attr1=\"x\">text</child></root>");
+    }
+
+    @Test
+    void thatValuePatternsApplyInDefaultNamespace() throws Exception
+    {
+        var xhtml = "http://www.w3.org/1999/xhtml";
+
+        var buffer = new StringWriter();
+        var policy = PolicyCollectionBuilder.caseInsensitive() //
+                .defaultNamespace(xhtml) //
+                .allowElements("body", "p") //
+                .allowAttributes("id").matchingValue(Pattern.compile("[a-z]+")).globally() //
+                .defaultAttributeAction(AttributeAction.DROP) //
+                .build();
+
+        var sut = new SanitizingContentHandler(makeXmlSerializer(buffer), policy);
+
+        sut.startDocument();
+        sut.startElement("body", Map.of("xmlns", xhtml));
+        sut.startElement("p", Map.of("id", "good"));
+        sut.endElement("p");
+        sut.startElement("p", Map.of("id", "b$d"));
+        sut.endElement("p");
+        sut.endElement("body");
+        sut.endDocument();
+
+        assertThat(buffer.toString())
+                .isEqualTo("<body xmlns=\"" + xhtml + "\"><p id=\"good\"/><p/></body>");
+    }
+
+    @Test
+    void thatDropRuleInDefaultNamespaceKeepsValuesNotMatchingPattern() throws Exception
+    {
+        var xhtml = "http://www.w3.org/1999/xhtml";
+
+        var buffer = new StringWriter();
+        var policy = PolicyCollectionBuilder.caseInsensitive() //
+                .defaultNamespace(xhtml) //
+                .allowElements("body", "p") //
+                .disallowAttributes("id").matchingValue(Pattern.compile("bad.*")).globally() //
+                .defaultAttributeAction(AttributeAction.PASS) //
+                .build();
+
+        var sut = new SanitizingContentHandler(makeXmlSerializer(buffer), policy);
+
+        sut.startDocument();
+        sut.startElement("body", Map.of("xmlns", xhtml));
+        sut.startElement("p", Map.of("id", "good"));
+        sut.endElement("p");
+        sut.startElement("p", Map.of("id", "bad1"));
+        sut.endElement("p");
+        sut.endElement("body");
+        sut.endDocument();
+
+        assertThat(buffer.toString())
+                .isEqualTo("<body xmlns=\"" + xhtml + "\"><p id=\"good\"/><p/></body>");
     }
 
     @ParameterizedTest(name = "{0}")

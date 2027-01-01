@@ -37,6 +37,14 @@ public class AttributeValueMatchingPolicy
     }
 
     @Override
+    AttributeValueMatchingPolicy withQName(QName aQName)
+    {
+        var policy = new AttributeValueMatchingPolicy(aQName, getAction(), pattern);
+        policy.setDelegate(delegate);
+        return policy;
+    }
+
+    @Override
     public void setDelegate(AttributePolicy aDelegate)
     {
         delegate = aDelegate;
