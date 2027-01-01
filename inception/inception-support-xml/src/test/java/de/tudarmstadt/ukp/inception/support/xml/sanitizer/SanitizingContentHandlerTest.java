@@ -351,4 +351,35 @@ public class SanitizingContentHandlerTest
         assertThat(buffer.toString()).isEqualTo(
                 "<ns:ROOT xmlns:ns=\"http://namespace.org\" xmlns:other=\"otherNs\" xmlns=\"default\"/>");
     }
+
+    @Test
+    void thatNamespaceOverriddenByChildIsRestoredForItsSiblings() throws Exception
+    {
+        var xhtml = "http://www.w3.org/1999/xhtml";
+        var svg = "http://www.w3.org/2000/svg";
+
+        var buffer = new StringWriter();
+        var policy = PolicyCollectionBuilder.caseInsensitive() //
+                .defaultNamespace(xhtml) //
+                .allowElements("body", "p") //
+                .build();
+
+        var sut = new SanitizingContentHandler(makeXmlSerializer(buffer), policy);
+
+        sut.startDocument();
+        sut.startElement("body", Map.of("xmlns", xhtml));
+        sut.startElement("svg", Map.of("xmlns", svg));
+        sut.startElement("p");
+        sut.characters("in");
+        sut.endElement("p");
+        sut.endElement("svg");
+        sut.startElement("p");
+        sut.characters("after");
+        sut.endElement("p");
+        sut.endElement("body");
+        sut.endDocument();
+
+        assertThat(buffer.toString())
+                .isEqualTo("<body xmlns=\"" + xhtml + "\">  <p>after</p></body>");
+    }
 }
